@@ -41,6 +41,23 @@ def find_word(words, test, after=0):
     return None
 
 
+def sentence_marks(voice, words):
+    """Re-attach the script's punctuation to TTS words (edge-tts drops it) so captions end at sentences."""
+    tokens = re.findall(r"\S+", voice)
+    marks = [""] * len(words)
+    ti = 0
+    for j, w in enumerate(words):
+        cw = clean(w["text"])
+        for k in range(ti, min(ti + 4, len(tokens))):
+            ct = clean(tokens[k])
+            if ct and (ct == cw or ct.endswith(cw)):
+                m = re.search(r"[.,!?;:]+$", tokens[k].rstrip("\"'"))
+                marks[j] = m.group(0)[-1] if m else ""
+                ti = k + 1
+                break
+    return marks
+
+
 def cues_for(tpl, words, dur, params):
     """Moments inside a scene (local frames) where visuals and sound should hit."""
     if tpl == "hook":
@@ -136,8 +153,9 @@ def build(script, out_dir):
         speech = edit.duration(mp3)
         extra = int(float(sc.get("pause_after", 0)) * FPS)
         dur = LEAD + math.ceil(speech * FPS) + PAD + extra
-        local = [{"t": x["text"], "s": LEAD + round(x["start"] * FPS), "e": LEAD + round(x["end"] * FPS),
-                  "hl": clean(x["text"]) in highlights} for x in w]
+        punct = sentence_marks(sc["voice"], w)
+        local = [{"t": x["text"] + punct[j], "s": LEAD + round(x["start"] * FPS), "e": LEAD + round(x["end"] * FPS),
+                  "hl": clean(x["text"]) in highlights} for j, x in enumerate(w)]
         cues = cues_for(sc["template"], local, dur, sc.get("params", {}))
         scenes.append({"template": sc["template"], "params": sc.get("params", {}), "from": t, "dur": dur,
                        "audio": f"voice/{sid}/s{i:02d}.mp3", "audioFrom": LEAD, "words": local, "cues": cues})

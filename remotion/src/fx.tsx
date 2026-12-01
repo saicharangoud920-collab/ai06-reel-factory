@@ -328,8 +328,8 @@ export const Phone: React.FC<{ typed: string; suggestion: string; revealAt: numb
                 <div
                   key={i}
                   style={{
-                    flex: 1, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: HEAVY, fontWeight: 800,
-                    fontSize: mid ? 30 : 26, color: mid ? C.amber : C.muted, opacity: mid ? interpolate(sp, [0, 1], [0, 1]) : 0.7,
+                    flex: mid ? 1.7 : 1, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: HEAVY, fontWeight: 800,
+                    fontSize: mid ? 28 : 24, whiteSpace: "nowrap", color: mid ? C.amber : C.muted, opacity: mid ? interpolate(sp, [0, 1], [0, 1]) : 0.7,
                     scale: mid ? String(interpolate(sp, [0, 1], [0.4, 1]) * (1 + 0.05 * pulse)) : "1",
                     textShadow: mid ? glow(C.amber, 0.6 + 0.4 * pulse) : "none",
                     borderLeft: i ? "2px solid #2d3345" : "none",
@@ -355,7 +355,7 @@ export const Phone: React.FC<{ typed: string; suggestion: string; revealAt: numb
           <div
             key={i}
             style={{
-              position: "absolute", left: "50%", bottom: 228, width: 160, height: 70, translate: "-50% 0", borderRadius: 40,
+              position: "absolute", left: "50%", bottom: 222, width: 200, height: 72, translate: "-50% 0", borderRadius: 40,
               border: `3px solid ${C.amber}`, opacity: interpolate(k, [0, 36], [0.9, 0]), scale: String(interpolate(k, [0, 36], [1, 2.2])),
             }}
           />

@@ -60,10 +60,10 @@ const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
   if (!c) return null;
   const pop = spring({ frame: f - c.s, fps, config: { damping: 13, stiffness: 220 } });
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 330 }}>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 300 }}>
       <div
         style={{
-          display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 22px", maxWidth: 860,
+          display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px 36px", maxWidth: 880,
           scale: String(interpolate(pop, [0, 1], [0.7, 1])), opacity: interpolate(pop, [0, 0.4], [0, 1], clamp),
         }}
       >
@@ -78,7 +78,7 @@ const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
                 display: "inline-block", fontFamily: HEAVY, fontWeight: 900, fontSize: 80, textTransform: "uppercase", color,
                 WebkitTextStroke: "3px #000", paintOrder: "stroke fill", letterSpacing: -0.5,
                 textShadow: active ? `${glow(C.amber, 0.5)}, 0 8px 0 #000` : "0 8px 0 #000",
-                scale: active ? "1.13" : "1", translate: active ? "0px -8px" : "0px 0px",
+                scale: active ? "1.07" : "1", translate: active ? "0px -6px" : "0px 0px",
               }}
             >
               {w.t.replace(/[.,!?;:]$/, "")}

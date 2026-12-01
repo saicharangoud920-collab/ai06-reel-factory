@@ -69,7 +69,7 @@ export const Flow: React.FC<P> = ({ s }) => {
   const inputs: string[] = (s.params.inputs || []).slice(0, 8);
   const absorb = s.cues.absorb ?? Math.round(s.dur * 0.3);
   const out = s.cues.out ?? Math.round(s.dur * 0.62);
-  const core = { x: 540, y: 930 };
+  const core = { x: 540, y: 800 };
   const absorbTimes = inputs.map((_, i) => absorb + i * 5 + 16);
   const pulse = absorbTimes.reduce((acc, t) => acc + (f >= t ? Math.exp(-(f - t) / 5) : 0), 0);
   const outSp = spring({ frame: f - out, fps, config: { damping: 10, stiffness: 160 } });
@@ -81,7 +81,7 @@ export const Flow: React.FC<P> = ({ s }) => {
       {/* beam from core to answer */}
       <div
         style={{
-          position: "absolute", left: core.x - 5, top: core.y + 160, width: 10, height: 190 * beam, borderRadius: 10,
+          position: "absolute", left: core.x - 5, top: core.y + 160, width: 10, height: 170 * beam, borderRadius: 10,
           background: `linear-gradient(180deg, ${C.purple}, ${C.amber})`, boxShadow: glow(C.amber, 0.7),
         }}
       />
@@ -115,7 +115,7 @@ export const Flow: React.FC<P> = ({ s }) => {
       })}
       <div
         style={{
-          position: "absolute", top: core.y + 360, left: 0, right: 0, display: "flex", justifyContent: "center",
+          position: "absolute", top: core.y + 330, left: 0, right: 0, display: "flex", justifyContent: "center",
           opacity: outSp, scale: String(interpolate(outSp, [0, 1], [0.2, 1])),
         }}
       >
@@ -129,7 +129,7 @@ export const Flow: React.FC<P> = ({ s }) => {
           {s.params.output}
         </div>
       </div>
-      <Particles at={out} x={540} y={core.y + 420} seed={`f${s.from}`} />
+      <Particles at={out} x={540} y={core.y + 380} seed={`f${s.from}`} />
       <Flash at={[out]} strength={0.35} color={C.amber} />
     </AbsoluteFill>
   );
@@ -255,8 +255,8 @@ export const Network: React.FC<P> = ({ s }) => {
   const outs: string[] = s.params.outputs || [];
   const start = s.cues.start ?? 18;
   const gap = Math.max(10, Math.round((s.dur - start - 30) / sizes.length));
-  const xs = sizes.map((_, i) => 150 + (i * 700) / Math.max(1, sizes.length - 1));
-  const nodes = sizes.map((n, li) => new Array(n).fill(0).map((_, j) => ({ x: xs[li], y: 960 + (j - (n - 1) / 2) * 120 })));
+  const xs = sizes.map((_, i) => 130 + (i * 600) / Math.max(1, sizes.length - 1));
+  const nodes = sizes.map((n, li) => new Array(n).fill(0).map((_, j) => ({ x: xs[li], y: 880 + (j - (n - 1) / 2) * 115 })));
   const lit = (li: number) => interpolate(f, [start + li * gap, start + li * gap + 8], [0, 1], clamp);
   return (
     <AbsoluteFill>
@@ -303,7 +303,7 @@ export const Network: React.FC<P> = ({ s }) => {
           <div
             key={o}
             style={{
-              position: "absolute", left: n.x + 60, top: n.y - 34, opacity: on, fontFamily: HEAVY, fontWeight: 900, fontSize: 44,
+              position: "absolute", left: n.x + 62, top: n.y - 28, opacity: on, fontFamily: HEAVY, fontWeight: 900, fontSize: 40, whiteSpace: "nowrap",
               color: j === 0 ? C.amber : C.muted, textTransform: "uppercase", textShadow: j === 0 ? glow(C.amber, 0.6) : "none",
             }}
           >
@@ -323,7 +323,7 @@ export const Dial: React.FC<P> = ({ s }) => {
   const reveal = s.cues.reveal ?? Math.round(s.dur * 0.5);
   const hit = s.cues.hit ?? reveal + 22;
   const v = interpolate(f, [reveal, hit], [0, value], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const R = 280;
+  const R = 245;
   const circ = 2 * Math.PI * R;
   const beat = f < reveal ? 1 + 0.04 * Math.max(0, Math.sin(f * 0.5)) : 1;
   const stamp = spring({ frame: f - hit, fps, config: { damping: 9, stiffness: 140 } });
@@ -340,7 +340,7 @@ export const Dial: React.FC<P> = ({ s }) => {
           </div>
         </div>
       ) : null}
-      <div style={{ position: "absolute", left: 540 - R - 40, top: 1000 - R - 40, width: 2 * R + 80, height: 2 * R + 80, scale: String(beat) }}>
+      <div style={{ position: "absolute", left: 540 - R - 40, top: 900 - R - 40, width: 2 * R + 80, height: 2 * R + 80, scale: String(beat) }}>
         <svg width={2 * R + 80} height={2 * R + 80} style={{ overflow: "visible" }}>
           <defs>
             <linearGradient id="dg" x1="0" y1="0" x2="1" y2="1">
@@ -358,7 +358,7 @@ export const Dial: React.FC<P> = ({ s }) => {
         <div
           style={{
             position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center",
-            fontFamily: HEAVY, fontWeight: 900, fontSize: f < reveal ? 150 : 190, color: f < reveal ? C.muted : C.amber,
+            fontFamily: HEAVY, fontWeight: 900, fontSize: f < reveal ? 140 : 170, color: f < reveal ? C.muted : C.amber,
             textShadow: f < reveal ? "none" : glow(C.amber, 1),
           }}
         >
@@ -368,7 +368,7 @@ export const Dial: React.FC<P> = ({ s }) => {
       {s.params.verdict ? (
         <div
           style={{
-            position: "absolute", top: 1330, left: 0, right: 0, display: "flex", justifyContent: "center",
+            position: "absolute", top: 1190, left: 0, right: 0, display: "flex", justifyContent: "center",
             opacity: interpolate(stamp, [0, 0.2], [0, 1], clamp), scale: String(interpolate(stamp, [0, 1], [3, 1])), rotate: "-6deg",
           }}
         >
@@ -377,7 +377,7 @@ export const Dial: React.FC<P> = ({ s }) => {
           </div>
         </div>
       ) : null}
-      <Particles at={hit} x={540} y={1000} n={50} spread={600} seed={`d${s.from}`} />
+      <Particles at={hit} x={540} y={900} n={50} spread={600} seed={`d${s.from}`} />
       <Flash at={[hit]} strength={0.55} />
     </AbsoluteFill>
   );
@@ -421,7 +421,7 @@ export const Recap: React.FC<P> = ({ s }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const draw = interpolate(f, [4, 22], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const next = s.cues.next ?? Math.round(s.dur * 0.55);
+  const next = (s.cues.next ?? Math.round(s.dur * 0.55)) - 6;
   const nx = spring({ frame: f - next, fps, config: { damping: 13, stiffness: 150 } });
   return (
     <AbsoluteFill>
