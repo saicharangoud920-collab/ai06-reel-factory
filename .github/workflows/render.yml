@@ -15,7 +15,7 @@ on:
     types: [render]
 
 permissions:
-  contents: read
+  contents: write  # needed to save previews to the "previews" branch
 
 concurrency:
   group: render-${{ github.event.client_payload.script.id || github.run_id }}
@@ -75,6 +75,25 @@ jobs:
             out/${{ env.REEL_ID }}/report.json
           if-no-files-found: ignore
           retention-days: 7
+
+      - name: Save preview to the previews branch
+        if: success()
+        run: |
+          mkdir -p /tmp/prev
+          cp "out/$REEL_ID/reel.mp4" "/tmp/prev/$REEL_ID.mp4"
+          cp "out/$REEL_ID/thumb.jpg" "/tmp/prev/$REEL_ID.jpg"
+          cp "out/$REEL_ID/report.json" "/tmp/prev/$REEL_ID.json"
+          git config user.name "ai06-bot"
+          git config user.email "ai06-bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin previews >/dev/null; then
+            git fetch --depth 1 origin previews && git checkout -B previews FETCH_HEAD
+          else
+            git checkout --orphan previews && git rm -rf -q --cached .
+          fi
+          cp /tmp/prev/* .
+          git add "$REEL_ID.mp4" "$REEL_ID.jpg" "$REEL_ID.json"
+          git commit -q -m "Preview $REEL_ID"
+          git push -q origin previews
 
       - name: Deliver to the Micro server
         if: success()
