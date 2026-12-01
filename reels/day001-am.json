@@ -1,0 +1,53 @@
+{
+  "id": "day001-am",
+  "day": 1,
+  "slot": "am",
+  "level": "1 Basics",
+  "title": "What is AI, really?",
+  "format": "Myth buster",
+  "highlights": ["patterns", "examples", "numbers", "mango", "guesses"],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Your phone knows you're about to type, on my way... before you even do. That's not magic.",
+      "params": {"headline": "Your phone reads your mind?", "sub": "Not magic. Patterns."}
+    },
+    {
+      "template": "flow",
+      "voice": "Think about how you learned what a mango is. Nobody gave you a rulebook. You just saw hundreds of mangoes, and your brain figured out the pattern.",
+      "params": {"inputs": ["mango", "mango", "mango", "mango", "mango", "mango"], "box": "Your brain", "output": "yellow + oval + sweet"}
+    },
+    {
+      "template": "steps",
+      "voice": "AI learns the exact same way, in three steps. Step one, examples. Step two, patterns. Step three, a guess.",
+      "params": {"steps": ["Show it examples", "It finds patterns", "It makes a guess"]}
+    },
+    {
+      "template": "grid",
+      "voice": "First, we feed it thousands of photos labelled mango. But AI can't see colours like you do. Every photo becomes numbers. Millions of them.",
+      "params": {"label": "Every photo becomes numbers", "rows": 5, "cols": 5}
+    },
+    {
+      "template": "network",
+      "voice": "Then it hunts through those numbers, asking one question. Which numbers show up every single time there's a mango?",
+      "params": {"layers": [4, 6, 6, 2], "label": "Hunting for the pattern"}
+    },
+    {
+      "template": "dial",
+      "voice": "Now show it a photo it has never seen before... and it says: ninety two percent, mango.",
+      "params": {"label": "Never seen this photo", "value": 92, "verdict": "Mango!", "pause": 1.0}
+    },
+    {
+      "template": "flow",
+      "voice": "That's exactly your keyboard. Millions of messages, one pattern. After I'm leaving, people type on my way.",
+      "params": {"inputs": ["I'm leaving...", "I'm leaving...", "I'm leaving..."], "box": "Keyboard AI", "output": "on my way"}
+    },
+    {
+      "template": "recap",
+      "voice": "So AI doesn't think like you. It learns patterns from examples. Tomorrow, how it learns from its own mistakes.",
+      "params": {"text": "AI = patterns learned from examples", "next": "Tomorrow: how AI learns from mistakes"}
+    }
+  ],
+  "caption": "Day 1: What is AI, really? 🤖\n\nIt's not magic and it doesn't think like you. AI learns patterns from examples, just like you learned what a mango is.\n\nWhere did AI surprise you this week? Tell me below 👇\n\nFollow for Day 2 tonight. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": ["#ai", "#artificialintelligence", "#learnai", "#aiforbeginners", "#machinelearning", "#techexplained", "#indiatech", "#chatgpt", "#ai06", "#sss"]
+}

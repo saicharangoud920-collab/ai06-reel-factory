@@ -1,0 +1,52 @@
+"""Validate a reel script before spending render minutes on it."""
+import re
+
+REQUIRED = {
+    "hook": ["headline"],
+    "statement": ["headline"],
+    "flow": ["inputs", "box", "output"],
+    "steps": ["steps"],
+    "grid": [],
+    "network": [],
+    "dial": ["value"],
+    "compare": ["left", "right"],
+    "recap": ["text"],
+    "sss_end": [],
+}
+
+WORDS_MIN, WORDS_MAX = 150, 220
+
+
+def word_count(script):
+    return sum(len(re.findall(r"[A-Za-z0-9']+", s.get("voice", ""))) for s in script["scenes"])
+
+
+def validate(script):
+    """Returns a list of problems; empty list means the script is good to render."""
+    errs = []
+    for key in ("id", "day", "title", "scenes"):
+        if key not in script:
+            errs.append(f"missing '{key}'")
+    if errs:
+        return errs
+    if not re.fullmatch(r"[a-z0-9-]+", str(script["id"])):
+        errs.append("id must be lowercase letters, digits and dashes, e.g. day001-am")
+    scenes = script["scenes"]
+    if not 3 <= len(scenes) <= 12:
+        errs.append(f"need 3-12 scenes, got {len(scenes)}")
+    for i, s in enumerate(scenes, 1):
+        t = s.get("template")
+        if t not in REQUIRED:
+            errs.append(f"scene {i}: unknown template '{t}'")
+            continue
+        if t == "sss_end":
+            errs.append(f"scene {i}: don't add sss_end, it is appended automatically")
+        if not s.get("voice", "").strip():
+            errs.append(f"scene {i}: empty voice")
+        for k in REQUIRED[t]:
+            if k not in s.get("params", {}):
+                errs.append(f"scene {i} ({t}): missing param '{k}'")
+    n = word_count(script)
+    if not WORDS_MIN <= n <= WORDS_MAX:
+        errs.append(f"voiceover is {n} words; must be {WORDS_MIN}-{WORDS_MAX} for a 60-90 s reel")
+    return errs

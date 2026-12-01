@@ -1,0 +1,54 @@
+# ai06 reel factory
+
+Turns a reel script (JSON) into a finished Instagram reel for **@ai_engineer06**:
+animated graphics (Manim), Ryan's voice (free Edge TTS), synced captions, calm
+background music and the SSS end card — *See it. Simplify it. Solve it. That's SSS.*
+
+Runs free on GitHub Actions (4 CPU, 16 GB). The Oracle Micro server running n8n
+only sends scripts in and posts the finished videos.
+
+## How a reel is made
+
+```
+script JSON ─► validate (150-220 words, known templates)
+            ─► per scene: Ryan voice (edge-tts) + word timings
+            ─► per scene: Manim template rendered to exactly the narration length
+            ─► join scenes + narration ─► captions (amber highlights) ─► music ─► loudness
+            ─► quality gate (1080x1920, H.264, 60-90 s, <100 MB) ─► reel.mp4, thumb.jpg, report.json
+```
+
+## Animation templates (`factory/templates.py`)
+
+| template | shows | params |
+|---|---|---|
+| `hook` | Big bold headline that pops | `headline`, `sub` |
+| `statement` | Headline + up to 4 point chips | `headline`, `lines`, `accent` |
+| `flow` | Inputs fly into the AI box, an answer comes out | `inputs`, `box`, `output` |
+| `steps` | 3-4 numbered steps revealed in sync | `steps` |
+| `grid` | Things turning into numbers | `label`, `rows`, `cols` |
+| `network` | Neural network lighting up layer by layer | `layers`, `label` |
+| `dial` | Confidence meter counting up after a pause | `value`, `label`, `verdict`, `pause` |
+| `compare` | X vs Y side by side | `left{title,points}`, `right{title,points}` |
+| `recap` | ✓ one-line summary + tomorrow's teaser | `text`, `next` |
+| `sss_end` | Signature end card (added automatically) | — |
+
+Colour language: data = blue, the AI = purple, answers = amber, wrong = red, right = green.
+
+## Run it
+
+- **From GitHub:** Actions → *Render reel* → *Run workflow* → `reels/day001-am.json`.
+  The finished reel appears under the run's **Artifacts**.
+- **From n8n:** `POST https://api.github.com/repos/<you>/ai06-reel-factory/dispatches`
+  with `{"event_type":"render","client_payload":{"script":{...}}}`.
+- **Locally:** `pip install -r requirements.txt` then `python -m factory.render reels/day001-am.json`.
+
+## Secrets (Settings → Secrets and variables → Actions)
+
+| secret | what | needed for |
+|---|---|---|
+| `MICRO_HOST` | Micro server IP | copying finished reels to the server |
+| `MICRO_SSH_KEY` | private key for `ubuntu@MICRO_HOST` | same |
+| `N8N_WEBHOOK_URL` | n8n webhook that receives each report | CEO bot / Telegram updates |
+
+All three are optional for the first test: without them the reel is still rendered
+and downloadable from the run's artifacts.
