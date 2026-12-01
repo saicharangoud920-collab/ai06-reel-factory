@@ -1,0 +1,366 @@
+import React from "react";
+import { AbsoluteFill, interpolate, random, spring, useCurrentFrame, useVideoConfig, Easing } from "remotion";
+import { C, HEAVY, clamp, glow } from "./theme";
+
+/* ---------------- living background ---------------- */
+
+export const Background: React.FC = () => {
+  const f = useCurrentFrame();
+  const blobs = [
+    { c: C.violet, x: 15, y: 22, r: 1100, s: 0.011 },
+    { c: "#0EA5E9", x: 85, y: 55, r: 1000, s: 0.009 },
+    { c: C.orange, x: 45, y: 92, r: 800, s: 0.013 },
+  ];
+  return (
+    <AbsoluteFill style={{ backgroundColor: C.bg, overflow: "hidden" }}>
+      {blobs.map((b, i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: `calc(${b.x}% - ${b.r / 2}px)`,
+            top: `calc(${b.y}% - ${b.r / 2}px)`,
+            width: b.r,
+            height: b.r,
+            borderRadius: "50%",
+            background: `radial-gradient(circle, ${b.c}40 0%, ${b.c}14 35%, transparent 68%)`,
+            translate: `${Math.sin(f * b.s + i * 2) * 140}px ${Math.cos(f * b.s * 0.8 + i) * 140}px`,
+          }}
+        />
+      ))}
+      {/* perspective grid floor */}
+      <div
+        style={{
+          position: "absolute",
+          left: -700,
+          right: -700,
+          bottom: -260,
+          height: 1150,
+          transform: "perspective(650px) rotateX(64deg)",
+          transformOrigin: "50% 100%",
+          backgroundImage: `linear-gradient(${C.purple}40 2px, transparent 2px), linear-gradient(90deg, ${C.purple}40 2px, transparent 2px)`,
+          backgroundSize: "96px 96px",
+          backgroundPosition: `0px ${(f * 2.4) % 96}px`,
+          WebkitMaskImage: "linear-gradient(to top, black 5%, transparent 80%)",
+          maskImage: "linear-gradient(to top, black 5%, transparent 80%)",
+          opacity: 0.55,
+        }}
+      />
+      <Dust />
+      {/* vignette */}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 42%, transparent 45%, rgba(0,0,0,0.75) 100%)" }} />
+    </AbsoluteFill>
+  );
+};
+
+const Dust: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      {new Array(46).fill(0).map((_, i) => {
+        const x = random(`dx${i}`) * 1080;
+        const speed = 0.4 + random(`ds${i}`) * 1.2;
+        const y = (random(`dy${i}`) * 2100 - f * speed) % 2100;
+        const yy = y < -100 ? y + 2100 : y;
+        const size = 2 + random(`dz${i}`) * 5;
+        const tw = 0.35 + 0.65 * Math.abs(Math.sin(f * 0.05 + i));
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: x,
+              top: yy,
+              width: size,
+              height: size,
+              borderRadius: "50%",
+              background: i % 5 === 0 ? C.amber : C.blue,
+              opacity: 0.45 * tw,
+              boxShadow: `0 0 ${size * 3}px ${i % 5 === 0 ? C.amber : C.blue}`,
+            }}
+          />
+        );
+      })}
+    </>
+  );
+};
+
+/* ---------------- HUD: progress bar, day badge, handle ---------------- */
+
+export const Hud: React.FC<{ day: number; total: number }> = ({ day, total }) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <div style={{ position: "absolute", top: 0, left: 0, height: 10, width: "100%", background: "#ffffff14" }} />
+      <div
+        style={{
+          position: "absolute", top: 0, left: 0, height: 10,
+          width: `${interpolate(f, [0, total], [0, 100], clamp)}%`,
+          background: `linear-gradient(90deg, ${C.purple}, ${C.amber})`,
+          boxShadow: glow(C.amber, 0.5),
+        }}
+      />
+      <div
+        style={{
+          position: "absolute", top: 58, left: 56, padding: "12px 26px", borderRadius: 999,
+          border: `3px solid ${C.amber}`, color: C.amber, fontFamily: HEAVY, fontWeight: 900,
+          fontSize: 34, letterSpacing: 4, background: "#00000055",
+        }}
+      >
+        DAY {day}
+      </div>
+      <div
+        style={{
+          position: "absolute", top: 70, right: 60, color: C.text, opacity: 0.75,
+          fontFamily: HEAVY, fontWeight: 700, fontSize: 30, letterSpacing: 1,
+        }}
+      >
+        ai06 · SSS
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------------- impacts ---------------- */
+
+export const Flash: React.FC<{ at: number[]; strength?: number; color?: string }> = ({ at, strength = 0.5, color = "#fff" }) => {
+  const f = useCurrentFrame();
+  const o = Math.max(0, ...at.map((t) => interpolate(f, [t, t + 2, t + 10], [0, strength, 0], clamp)));
+  return <AbsoluteFill style={{ background: color, opacity: o, mixBlendMode: "screen" }} />;
+};
+
+export const useShake = (at: number[], amp = 18) => {
+  const f = useCurrentFrame();
+  let x = 0;
+  let y = 0;
+  for (const t of at) {
+    const k = f - t;
+    if (k >= 0 && k < 14) {
+      const decay = (14 - k) / 14;
+      x += Math.sin(k * 2.7) * amp * decay;
+      y += Math.cos(k * 3.3) * amp * 0.7 * decay;
+    }
+  }
+  return `${x}px ${y}px`;
+};
+
+export const Particles: React.FC<{ at: number; x: number; y: number; color?: string; n?: number; spread?: number; seed?: string }> = ({
+  at, x, y, color = C.amber, n = 36, spread = 420, seed = "p",
+}) => {
+  const f = useCurrentFrame();
+  const k = f - at;
+  if (k < 0 || k > 40) return null;
+  return (
+    <>
+      {new Array(n).fill(0).map((_, i) => {
+        const a = random(`${seed}a${i}`) * Math.PI * 2;
+        const d = spread * (0.35 + random(`${seed}d${i}`) * 0.65);
+        const p = interpolate(k, [0, 30], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+        const size = 6 + random(`${seed}s${i}`) * 12;
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: x + Math.cos(a) * d * p - size / 2,
+              top: y + Math.sin(a) * d * p - size / 2 + k * k * 0.12,
+              width: size,
+              height: size,
+              borderRadius: i % 3 === 0 ? 3 : "50%",
+              rotate: `${k * 12 + i * 20}deg`,
+              background: i % 4 === 0 ? "#fff" : color,
+              opacity: interpolate(k, [0, 6, 40], [0, 1, 0], clamp),
+              boxShadow: `0 0 14px ${color}`,
+            }}
+          />
+        );
+      })}
+    </>
+  );
+};
+
+/* ---------------- typography ---------------- */
+
+export const KineticText: React.FC<{
+  text: string; delay?: number; size?: number; color?: string; accent?: string[]; accentColor?: string;
+  stagger?: number; top?: number; maxWidth?: number; upper?: boolean;
+}> = ({ text, delay = 0, size = 96, color = C.text, accent = [], accentColor = C.amber, stagger = 4, top = 230, maxWidth = 960, upper = true }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const acc = accent.map((a) => a.toLowerCase());
+  const words = text.split(/\s+/).filter(Boolean);
+  return (
+    <div
+      style={{
+        position: "absolute", top, left: (1080 - maxWidth) / 2, width: maxWidth, display: "flex",
+        flexWrap: "wrap", justifyContent: "center", gap: `0 ${size * 0.28}px`, lineHeight: 1.05,
+      }}
+    >
+      {words.map((w, i) => {
+        const p = spring({ frame: f - delay - i * stagger, fps, config: { damping: 13, stiffness: 170, mass: 0.7 } });
+        const isAcc = acc.includes(w.toLowerCase().replace(/[^a-z0-9%']/g, ""));
+        const col = isAcc ? accentColor : color;
+        return (
+          <span
+            key={i}
+            style={{
+              display: "inline-block", fontFamily: HEAVY, fontWeight: 900, fontSize: size,
+              textTransform: upper ? "uppercase" : "none", color: col, letterSpacing: -1,
+              opacity: interpolate(p, [0, 0.3], [0, 1], clamp),
+              scale: String(interpolate(p, [0, 1], [2.1, 1])),
+              translate: `0px ${interpolate(p, [0, 1], [-30, 0])}px`,
+              filter: `blur(${interpolate(p, [0, 0.8], [14, 0], clamp)}px)`,
+              textShadow: isAcc ? glow(accentColor, 0.8) : "0 8px 0 rgba(0,0,0,0.45)",
+            }}
+          >
+            {w}
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
+export const Chip: React.FC<{ label: string; color?: string; size?: number; style?: React.CSSProperties }> = ({ label, color = C.blue, size = 42, style }) => (
+  <div
+    style={{
+      display: "inline-flex", alignItems: "center", justifyContent: "center", padding: `${size * 0.42}px ${size * 0.8}px`,
+      borderRadius: 999, border: `3px solid ${color}`, background: `linear-gradient(180deg, ${color}38, ${color}12)`,
+      color: C.text, fontFamily: HEAVY, fontWeight: 800, fontSize: size, whiteSpace: "nowrap",
+      boxShadow: `0 0 30px ${color}55, inset 0 0 20px ${color}30`, ...style,
+    }}
+  >
+    {label}
+  </div>
+);
+
+/* ---------------- illustrations ---------------- */
+
+export const Mango: React.FC<{ size?: number }> = ({ size = 160 }) => (
+  <svg width={size} height={size} viewBox="0 0 200 200" style={{ overflow: "visible" }}>
+    <defs>
+      <radialGradient id="mg" cx="38%" cy="35%" r="75%">
+        <stop offset="0%" stopColor="#FEF08A" />
+        <stop offset="45%" stopColor="#FBBF24" />
+        <stop offset="80%" stopColor="#F97316" />
+        <stop offset="100%" stopColor="#65A30D" />
+      </radialGradient>
+    </defs>
+    <ellipse cx="100" cy="112" rx="70" ry="82" transform="rotate(-24 100 112)" fill="url(#mg)" />
+    <ellipse cx="74" cy="82" rx="18" ry="30" transform="rotate(-30 74 82)" fill="#ffffff" opacity="0.35" />
+    <path d="M118 34 C 140 6, 178 12, 186 24 C 160 30, 140 40, 122 46 Z" fill="#22C55E" />
+    <path d="M112 44 L 120 24" stroke="#4D7C0F" strokeWidth="7" strokeLinecap="round" />
+  </svg>
+);
+
+export const AICore: React.FC<{ label: string; pulse?: number; size?: number }> = ({ label, pulse = 0, size = 380 }) => {
+  const f = useCurrentFrame();
+  const r = size / 2;
+  return (
+    <div style={{ position: "relative", width: size, height: size, scale: String(1 + pulse * 0.12) }}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ position: "absolute", overflow: "visible" }}>
+        <defs>
+          <radialGradient id="core" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#F5F3FF" stopOpacity={0.9} />
+            <stop offset="30%" stopColor={C.purple} stopOpacity={0.85} />
+            <stop offset="70%" stopColor={C.violet} stopOpacity={0.35} />
+            <stop offset="100%" stopColor={C.violet} stopOpacity={0} />
+          </radialGradient>
+        </defs>
+        <circle cx={r} cy={r} r={r * (0.62 + pulse * 0.2)} fill="url(#core)" />
+        <g style={{ transformOrigin: `${r}px ${r}px`, rotate: `${f * 1.6}deg` }}>
+          <circle cx={r} cy={r} r={r * 0.92} fill="none" stroke={C.purple} strokeWidth={5} strokeDasharray="34 22" opacity={0.9} />
+        </g>
+        <g style={{ transformOrigin: `${r}px ${r}px`, rotate: `${-f * 2.4}deg` }}>
+          <circle cx={r} cy={r} r={r * 0.78} fill="none" stroke={C.blue} strokeWidth={3} strokeDasharray="8 14" opacity={0.8} />
+        </g>
+        <g style={{ transformOrigin: `${r}px ${r}px`, rotate: `${f * 0.8}deg` }}>
+          <circle cx={r} cy={r} r={r * 1.05} fill="none" stroke={C.amber} strokeWidth={3} strokeDasharray="2 30" opacity={0.7} />
+        </g>
+      </svg>
+      <div
+        style={{
+          position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center",
+          fontFamily: HEAVY, fontWeight: 900, fontSize: size * 0.13, color: "#fff", textTransform: "uppercase",
+          textShadow: glow(C.violet, 0.8), padding: size * 0.18, lineHeight: 1.05,
+        }}
+      >
+        {label}
+      </div>
+    </div>
+  );
+};
+
+export const Phone: React.FC<{ typed: string; suggestion: string; revealAt: number }> = ({ typed, suggestion, revealAt }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const chars = Math.floor(interpolate(f, [6, 6 + typed.length * 2.2], [0, typed.length], clamp));
+  const sp = spring({ frame: f - revealAt, fps, config: { damping: 11, stiffness: 160 } });
+  const pulse = 0.5 + 0.5 * Math.sin((f - revealAt) * 0.35);
+  const cursor = Math.floor(f / 8) % 2 === 0;
+  const cells = ["okay", suggestion, "soon"];
+  return (
+    <div
+      style={{
+        position: "relative", width: 470, height: 760, borderRadius: 74, padding: 16,
+        background: "linear-gradient(160deg, #2a3150, #0b1020)", boxShadow: `0 40px 120px #000c, 0 0 0 3px #3b4466, 0 0 80px ${C.violet}40`,
+      }}
+    >
+      <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 60, overflow: "hidden", background: "linear-gradient(180deg,#0f172a,#111827)" }}>
+        <div style={{ position: "absolute", top: 18, left: "50%", translate: "-50% 0", width: 120, height: 32, borderRadius: 20, background: "#000" }} />
+        <div style={{ position: "absolute", top: 120, left: 28, padding: "18px 26px", borderRadius: 30, background: "#1f2937", color: C.text, fontFamily: HEAVY, fontWeight: 600, fontSize: 30 }}>
+          Where are you?
+        </div>
+        <div
+          style={{
+            position: "absolute", bottom: 300, right: 26, padding: "18px 26px", borderRadius: 30, background: "#2563EB",
+            color: "#fff", fontFamily: HEAVY, fontWeight: 700, fontSize: 32, minWidth: 60,
+          }}
+        >
+          {typed.slice(0, chars)}
+          <span style={{ opacity: cursor ? 1 : 0 }}>|</span>
+        </div>
+        <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 270, background: "#1e2230" }}>
+          <div style={{ display: "flex", height: 92, borderBottom: "2px solid #2d3345" }}>
+            {cells.map((c, i) => {
+              const mid = i === 1;
+              return (
+                <div
+                  key={i}
+                  style={{
+                    flex: 1, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: HEAVY, fontWeight: 800,
+                    fontSize: mid ? 30 : 26, color: mid ? C.amber : C.muted, opacity: mid ? interpolate(sp, [0, 1], [0, 1]) : 0.7,
+                    scale: mid ? String(interpolate(sp, [0, 1], [0.4, 1]) * (1 + 0.05 * pulse)) : "1",
+                    textShadow: mid ? glow(C.amber, 0.6 + 0.4 * pulse) : "none",
+                    borderLeft: i ? "2px solid #2d3345" : "none",
+                  }}
+                >
+                  {c}
+                </div>
+              );
+            })}
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(10, 1fr)", gap: 8, padding: 14 }}>
+            {new Array(30).fill(0).map((_, i) => (
+              <div key={i} style={{ height: 40, borderRadius: 8, background: "#363c50" }} />
+            ))}
+          </div>
+        </div>
+      </div>
+      {/* ring pulses around the suggestion */}
+      {[0, 12, 24].map((d, i) => {
+        const k = (f - revealAt - d) % 36;
+        if (f < revealAt + d) return null;
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute", left: "50%", bottom: 228, width: 160, height: 70, translate: "-50% 0", borderRadius: 40,
+              border: `3px solid ${C.amber}`, opacity: interpolate(k, [0, 36], [0.9, 0]), scale: String(interpolate(k, [0, 36], [1, 2.2])),
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+};

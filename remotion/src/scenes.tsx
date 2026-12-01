@@ -1,0 +1,502 @@
+import React from "react";
+import { AbsoluteFill, Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AICore, Chip, Flash, KineticText, Mango, Particles, Phone, useShake } from "./fx";
+import { C, HEAVY, clamp, glow } from "./theme";
+import { SceneData } from "./types";
+
+type P = { s: SceneData };
+
+const isMango = (l: string) => /mango/i.test(l);
+
+/* ---------- HOOK: words slam in, phone predicts the text ---------- */
+export const Hook: React.FC<P> = ({ s }) => {
+  const shake = useShake([0, 2], 20);
+  const reveal = s.cues.reveal ?? Math.round(s.dur * 0.45);
+  const p = s.params;
+  return (
+    <AbsoluteFill style={{ translate: shake }}>
+      <KineticText text={p.headline} top={200} size={p.phone ? 100 : 124} accent={p.accent || []} stagger={5} delay={2} />
+      {p.phone ? (
+        <div style={{ position: "absolute", top: 560, left: 305 }}>
+          <Phone typed={p.phone.typed} suggestion={p.phone.suggestion} revealAt={reveal} />
+        </div>
+      ) : null}
+      {p.sub ? <SubChip text={p.sub} at={s.cues.sub ?? Math.round(s.dur * 0.6)} top={p.phone ? 1340 : 760} /> : null}
+      <Flash at={[0]} strength={0.6} />
+    </AbsoluteFill>
+  );
+};
+
+const SubChip: React.FC<{ text: string; at: number; top: number }> = ({ text, at, top }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const sp = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 180 } });
+  return (
+    <div style={{ position: "absolute", top, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: sp, scale: String(interpolate(sp, [0, 1], [0.5, 1])) }}>
+      <Chip label={text} color={C.amber} size={46} />
+    </div>
+  );
+};
+
+/* ---------- STATEMENT ---------- */
+export const Statement: React.FC<P> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const lines: string[] = s.params.lines || [];
+  const color = ({ blue: C.blue, purple: C.purple, amber: C.amber, green: C.green, red: C.red } as any)[s.params.accent || "amber"] || C.amber;
+  const slot = (s.dur - 30) / Math.max(1, lines.length);
+  return (
+    <AbsoluteFill>
+      <KineticText text={s.params.headline} top={260} size={96} accent={s.params.accentWords || []} accentColor={color} />
+      <div style={{ position: "absolute", top: 640, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 34 }}>
+        {lines.map((l, i) => {
+          const sp = spring({ frame: f - 24 - i * slot, fps, config: { damping: 14, stiffness: 150 } });
+          return (
+            <div key={i} style={{ opacity: sp, translate: `${interpolate(sp, [0, 1], [260, 0])}px 0px` }}>
+              <Chip label={l} color={color} size={48} />
+            </div>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- FLOW: inputs fly into the AI core, an answer bursts out ---------- */
+export const Flow: React.FC<P> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const inputs: string[] = (s.params.inputs || []).slice(0, 8);
+  const absorb = s.cues.absorb ?? Math.round(s.dur * 0.3);
+  const out = s.cues.out ?? Math.round(s.dur * 0.62);
+  const core = { x: 540, y: 930 };
+  const absorbTimes = inputs.map((_, i) => absorb + i * 5 + 16);
+  const pulse = absorbTimes.reduce((acc, t) => acc + (f >= t ? Math.exp(-(f - t) / 5) : 0), 0);
+  const outSp = spring({ frame: f - out, fps, config: { damping: 10, stiffness: 160 } });
+  const beam = interpolate(f, [out - 8, out], [0, 1], clamp);
+  const shake = useShake([out], 16);
+  return (
+    <AbsoluteFill style={{ translate: shake }}>
+      {s.params.title ? <KineticText text={s.params.title} top={210} size={80} accent={s.params.accent || []} /> : null}
+      {/* beam from core to answer */}
+      <div
+        style={{
+          position: "absolute", left: core.x - 5, top: core.y + 160, width: 10, height: 190 * beam, borderRadius: 10,
+          background: `linear-gradient(180deg, ${C.purple}, ${C.amber})`, boxShadow: glow(C.amber, 0.7),
+        }}
+      />
+      <div style={{ position: "absolute", left: core.x - 200, top: core.y - 200 }}>
+        <AICore label={s.params.box || "AI"} pulse={Math.min(1.2, pulse)} size={400} />
+      </div>
+      {inputs.map((label, i) => {
+        const n = inputs.length;
+        const ang = Math.PI * (1.08 + (0.84 * i) / Math.max(1, n - 1));
+        const sx = core.x + Math.cos(ang) * 400;
+        const sy = core.y + Math.sin(ang) * 470;
+        const appear = spring({ frame: f - 3 - i * 4, fps, config: { damping: 12, stiffness: 150 } });
+        const t0 = absorb + i * 5;
+        const k = interpolate(f, [t0, t0 + 16], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
+        const x = interpolate(k, [0, 1], [sx, core.x]);
+        const y = interpolate(k, [0, 1], [sy, core.y]) - Math.sin(k * Math.PI) * 120;
+        const bob = Math.sin(f * 0.12 + i) * 8 * (1 - k);
+        if (k >= 1) return null;
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute", left: x, top: y + bob, translate: "-50% -50%", opacity: appear,
+              scale: String(interpolate(appear, [0, 1], [0.3, 1]) * interpolate(k, [0, 1], [1, 0.15])),
+              rotate: `${(k * 200 + (random(`r${i}`) - 0.5) * 20).toFixed(1)}deg`,
+            }}
+          >
+            {isMango(label) ? <Mango size={150} /> : <Chip label={label} color={C.blue} size={36} />}
+          </div>
+        );
+      })}
+      <div
+        style={{
+          position: "absolute", top: core.y + 360, left: 0, right: 0, display: "flex", justifyContent: "center",
+          opacity: outSp, scale: String(interpolate(outSp, [0, 1], [0.2, 1])),
+        }}
+      >
+        <div
+          style={{
+            padding: "28px 46px", borderRadius: 34, background: `linear-gradient(135deg, ${C.amber}, ${C.orange})`,
+            color: "#1a1204", fontFamily: HEAVY, fontWeight: 900, fontSize: 56, textTransform: "uppercase",
+            boxShadow: glow(C.amber, 1), maxWidth: 900, textAlign: "center",
+          }}
+        >
+          {s.params.output}
+        </div>
+      </div>
+      <Particles at={out} x={540} y={core.y + 420} seed={`f${s.from}`} />
+      <Flash at={[out]} strength={0.35} color={C.amber} />
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- STEPS: numbered cards land on the spoken cue ---------- */
+export const Steps: React.FC<P> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const steps: string[] = (s.params.steps || []).slice(0, 4);
+  const cues: number[] = s.cues.steps || steps.map((_, i) => Math.round(6 + (i * (s.dur - 20)) / steps.length));
+  const active = cues.reduce((a, t, i) => (f >= t ? i : a), -1);
+  const top0 = s.params.title ? 520 : 360;
+  return (
+    <AbsoluteFill>
+      {s.params.title ? <KineticText text={s.params.title} top={220} size={88} accent={s.params.accent || []} /> : null}
+      {/* spine */}
+      <div
+        style={{
+          position: "absolute", left: 150, top: top0 + 100, width: 8, borderRadius: 8,
+          height: interpolate(f, [cues[0] ?? 0, cues[cues.length - 1] ?? 1], [0, (steps.length - 1) * 270], clamp),
+          background: `linear-gradient(180deg, ${C.purple}, ${C.amber})`, boxShadow: glow(C.purple, 0.5),
+        }}
+      />
+      {steps.map((label, i) => {
+        const sp = spring({ frame: f - cues[i], fps, config: { damping: 13, stiffness: 160 } });
+        const isAct = i === active;
+        const done = i < active;
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute", left: 70, top: top0 + i * 270, width: 940, height: 210, display: "flex", alignItems: "center", gap: 40,
+              opacity: interpolate(sp, [0, 0.4], [0, done ? 0.5 : 1], clamp),
+              translate: `${interpolate(sp, [0, 1], [500, 0])}px 0px`,
+              scale: String(isAct ? 1.03 : done ? 0.95 : 1),
+            }}
+          >
+            <div
+              style={{
+                width: 170, height: 170, borderRadius: 40, display: "flex", alignItems: "center", justifyContent: "center",
+                background: isAct ? `linear-gradient(135deg, ${C.amber}, ${C.orange})` : `linear-gradient(135deg, ${C.violet}, ${C.purple})`,
+                boxShadow: glow(isAct ? C.amber : C.violet, 0.8), fontFamily: HEAVY, fontWeight: 900, fontSize: 96,
+                color: isAct ? "#1a1204" : "#fff",
+              }}
+            >
+              {i + 1}
+            </div>
+            <div
+              style={{
+                flex: 1, padding: "34px 38px", borderRadius: 34, background: "#0E1428cc",
+                border: `3px solid ${isAct ? C.amber : C.line}`, boxShadow: isAct ? glow(C.amber, 0.4) : "none",
+                fontFamily: HEAVY, fontWeight: 800, fontSize: 54, color: C.text, lineHeight: 1.1,
+              }}
+            >
+              {label}
+            </div>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- GRID: a photo gets scanned and dissolves into numbers ---------- */
+export const Grid: React.FC<P> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const scan = s.cues.scan ?? Math.round(s.dur * 0.18);
+  const nums = s.cues.numbers ?? Math.round(s.dur * 0.45);
+  const N = 8;
+  const cell = 92;
+  const box = { x: 540 - (N * cell) / 2, y: 560 };
+  const scanY = interpolate(f, [scan, scan + 28], [box.y - 20, box.y + N * cell + 20], clamp);
+  const scanOn = f >= scan && f <= scan + 32;
+  const mangoOut = interpolate(f, [nums, nums + 14], [1, 0], clamp);
+  return (
+    <AbsoluteFill>
+      <KineticText text={s.params.label || "Everything becomes numbers"} top={210} size={84} accent={s.params.accent || ["numbers"]} accentColor={C.blue} />
+      <div style={{ position: "absolute", left: 540 - 330, top: box.y + (N * cell) / 2 - 330, opacity: mangoOut, scale: String(1 + (1 - mangoOut) * 0.3) }}>
+        <Mango size={660} />
+      </div>
+      {scanOn ? (
+        <div
+          style={{
+            position: "absolute", left: box.x - 40, width: N * cell + 80, top: scanY, height: 8, borderRadius: 8,
+            background: C.blue, boxShadow: glow(C.blue, 1.2),
+          }}
+        />
+      ) : null}
+      {new Array(N * N).fill(0).map((_, i) => {
+        const r = Math.floor(i / N);
+        const c = i % N;
+        const dx = c - (N - 1) / 2;
+        const dy = r - (N - 1) / 2;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        const inside = (dx * dx) / 16 + (dy * dy) / 13 < 1.05;
+        const sp = spring({ frame: f - nums - dist * 2.5, fps, config: { damping: 12, stiffness: 170 } });
+        const val = Math.floor(random(`g${i}-${Math.floor(f / 3)}`) * 256);
+        const col = inside ? (dist < 1.6 ? C.amber : dist < 2.8 ? C.orange : "#84CC16") : C.blue;
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute", left: box.x + c * cell, top: box.y + r * cell, width: cell - 8, height: cell - 8, borderRadius: 14,
+              display: "flex", alignItems: "center", justifyContent: "center", fontFamily: HEAVY, fontWeight: 800, fontSize: 30,
+              color: inside ? "#fff" : C.blue, background: `${col}${inside ? "55" : "18"}`, border: `2px solid ${col}${inside ? "cc" : "40"}`,
+              opacity: sp, scale: String(interpolate(sp, [0, 1], [0.2, 1])), boxShadow: inside ? `0 0 18px ${col}66` : "none",
+            }}
+          >
+            {val}
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- NETWORK: signals race through the layers ---------- */
+export const Network: React.FC<P> = ({ s }) => {
+  const f = useCurrentFrame();
+  const sizes: number[] = (s.params.layers || [4, 6, 6, 2]).map((n: number) => Math.max(1, Math.min(7, n))).slice(0, 6);
+  const outs: string[] = s.params.outputs || [];
+  const start = s.cues.start ?? 18;
+  const gap = Math.max(10, Math.round((s.dur - start - 30) / sizes.length));
+  const xs = sizes.map((_, i) => 150 + (i * 700) / Math.max(1, sizes.length - 1));
+  const nodes = sizes.map((n, li) => new Array(n).fill(0).map((_, j) => ({ x: xs[li], y: 960 + (j - (n - 1) / 2) * 120 })));
+  const lit = (li: number) => interpolate(f, [start + li * gap, start + li * gap + 8], [0, 1], clamp);
+  return (
+    <AbsoluteFill>
+      <KineticText text={s.params.label || "Finding the pattern"} top={210} size={84} accent={s.params.accent || ["pattern"]} accentColor={C.purple} />
+      <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
+        {nodes.slice(0, -1).map((layer, li) =>
+          layer.map((a, ai) =>
+            nodes[li + 1].map((b, bi) => {
+              const t0 = start + li * gap + random(`e${li}${ai}${bi}`) * 6;
+              const k = interpolate(f, [t0, t0 + gap], [0, 1], clamp);
+              const on = lit(li + 1);
+              return (
+                <g key={`${li}-${ai}-${bi}`}>
+                  <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={on > 0.5 ? C.purple : "#334155"} strokeWidth={on > 0.5 ? 3 : 2} opacity={on > 0.5 ? 0.7 : 0.45} />
+                  {k > 0 && k < 1 ? (
+                    <circle cx={a.x + (b.x - a.x) * k} cy={a.y + (b.y - a.y) * k} r={7} fill={C.amber} style={{ filter: `drop-shadow(0 0 10px ${C.amber})` }} />
+                  ) : null}
+                </g>
+              );
+            })
+          )
+        )}
+        {nodes.map((layer, li) =>
+          layer.map((n, j) => {
+            const on = lit(li);
+            const last = li === nodes.length - 1;
+            const winner = last && j === 0;
+            const col = last ? (winner ? C.amber : C.muted) : li === 0 ? C.blue : C.purple;
+            return (
+              <circle
+                key={`n${li}-${j}`} cx={n.x} cy={n.y} r={last ? 40 : 30}
+                fill={on > 0.5 ? col : C.bg} stroke={col} strokeWidth={5}
+                style={{ filter: on > 0.5 ? `drop-shadow(0 0 ${winner ? 30 : 14}px ${col})` : "none" }}
+              />
+            );
+          })
+        )}
+      </svg>
+      {outs.map((o, j) => {
+        const n = nodes[nodes.length - 1][j];
+        if (!n) return null;
+        const on = lit(nodes.length - 1);
+        return (
+          <div
+            key={o}
+            style={{
+              position: "absolute", left: n.x + 60, top: n.y - 34, opacity: on, fontFamily: HEAVY, fontWeight: 900, fontSize: 44,
+              color: j === 0 ? C.amber : C.muted, textTransform: "uppercase", textShadow: j === 0 ? glow(C.amber, 0.6) : "none",
+            }}
+          >
+            {o}
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- DIAL: suspense, then the confidence slams in ---------- */
+export const Dial: React.FC<P> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const value = Math.max(0, Math.min(100, Number(s.params.value ?? 90)));
+  const reveal = s.cues.reveal ?? Math.round(s.dur * 0.5);
+  const hit = s.cues.hit ?? reveal + 22;
+  const v = interpolate(f, [reveal, hit], [0, value], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const R = 280;
+  const circ = 2 * Math.PI * R;
+  const beat = f < reveal ? 1 + 0.04 * Math.max(0, Math.sin(f * 0.5)) : 1;
+  const stamp = spring({ frame: f - hit, fps, config: { damping: 9, stiffness: 140 } });
+  const shake = useShake([hit], 24);
+  const cardIn = spring({ frame: f - 4, fps, config: { damping: 14 } });
+  return (
+    <AbsoluteFill style={{ translate: shake }}>
+      <KineticText text={s.params.label || "How sure is it?"} top={200} size={80} accent={s.params.accent || []} />
+      {s.params.subject ? (
+        <div style={{ position: "absolute", top: 420, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: cardIn, translate: `0px ${interpolate(cardIn, [0, 1], [60, 0])}px` }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 22, padding: "16px 30px", borderRadius: 26, background: "#0E1428dd", border: `3px dashed ${C.blue}` }}>
+            {isMango(s.params.subject) ? <Mango size={90} /> : null}
+            <span style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 38, color: C.blue }}>NEW PHOTO</span>
+          </div>
+        </div>
+      ) : null}
+      <div style={{ position: "absolute", left: 540 - R - 40, top: 1000 - R - 40, width: 2 * R + 80, height: 2 * R + 80, scale: String(beat) }}>
+        <svg width={2 * R + 80} height={2 * R + 80} style={{ overflow: "visible" }}>
+          <defs>
+            <linearGradient id="dg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor={C.amber} />
+              <stop offset="100%" stopColor={C.orange} />
+            </linearGradient>
+          </defs>
+          <circle cx={R + 40} cy={R + 40} r={R} fill="#0E1428aa" stroke={C.line} strokeWidth={34} />
+          <circle
+            cx={R + 40} cy={R + 40} r={R} fill="none" stroke="url(#dg)" strokeWidth={34} strokeLinecap="round"
+            strokeDasharray={`${(circ * v) / 100} ${circ}`} transform={`rotate(-90 ${R + 40} ${R + 40})`}
+            style={{ filter: `drop-shadow(0 0 ${12 + v * 0.3}px ${C.amber})` }}
+          />
+        </svg>
+        <div
+          style={{
+            position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center",
+            fontFamily: HEAVY, fontWeight: 900, fontSize: f < reveal ? 150 : 190, color: f < reveal ? C.muted : C.amber,
+            textShadow: f < reveal ? "none" : glow(C.amber, 1),
+          }}
+        >
+          {f < reveal ? "??" : `${Math.round(v)}%`}
+        </div>
+      </div>
+      {s.params.verdict ? (
+        <div
+          style={{
+            position: "absolute", top: 1330, left: 0, right: 0, display: "flex", justifyContent: "center",
+            opacity: interpolate(stamp, [0, 0.2], [0, 1], clamp), scale: String(interpolate(stamp, [0, 1], [3, 1])), rotate: "-6deg",
+          }}
+        >
+          <div style={{ padding: "14px 44px", border: `8px solid ${C.green}`, borderRadius: 24, color: C.green, fontFamily: HEAVY, fontWeight: 900, fontSize: 80, letterSpacing: 6, textShadow: glow(C.green, 0.6), background: "#06231a99" }}>
+            {String(s.params.verdict).toUpperCase()}
+          </div>
+        </div>
+      ) : null}
+      <Particles at={hit} x={540} y={1000} n={50} spread={600} seed={`d${s.from}`} />
+      <Flash at={[hit]} strength={0.55} />
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- COMPARE ---------- */
+export const Compare: React.FC<P> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const L = s.params.left || { title: "", points: [] };
+  const R = s.params.right || { title: "", points: [] };
+  const rows = Math.max(L.points?.length || 0, R.points?.length || 0, 1);
+  const slot = (s.dur - 30) / rows;
+  const vs = spring({ frame: f - 8, fps, config: { damping: 8, stiffness: 150 } });
+  const col = (side: any, color: string, x: number, dir: number) => (
+    <div style={{ position: "absolute", left: x, top: 330, width: 460, display: "flex", flexDirection: "column", gap: 26 }}>
+      <div style={{ fontFamily: HEAVY, fontWeight: 900, fontSize: 64, color, textAlign: "center", textTransform: "uppercase", textShadow: glow(color, 0.6) }}>{side.title}</div>
+      {(side.points || []).map((pt: string, i: number) => {
+        const sp = spring({ frame: f - 20 - i * slot, fps, config: { damping: 14 } });
+        return (
+          <div key={i} style={{ opacity: sp, translate: `${interpolate(sp, [0, 1], [dir * 200, 0])}px 0px`, padding: "24px 26px", borderRadius: 26, background: `${color}1f`, border: `3px solid ${color}88`, fontFamily: HEAVY, fontWeight: 700, fontSize: 40, color: C.text, textAlign: "center" }}>
+            {pt}
+          </div>
+        );
+      })}
+    </div>
+  );
+  return (
+    <AbsoluteFill>
+      {col(L, C.blue, 40, -1)}
+      {col(R, C.purple, 580, 1)}
+      <div style={{ position: "absolute", left: 540 - 70, top: 280, width: 140, height: 140, borderRadius: "50%", background: `linear-gradient(135deg, ${C.amber}, ${C.orange})`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: HEAVY, fontWeight: 900, fontSize: 60, color: "#1a1204", scale: String(vs), rotate: `${interpolate(vs, [0, 1], [-180, 0])}deg`, boxShadow: glow(C.amber, 0.8) }}>
+        VS
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- RECAP ---------- */
+export const Recap: React.FC<P> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const draw = interpolate(f, [4, 22], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const next = s.cues.next ?? Math.round(s.dur * 0.55);
+  const nx = spring({ frame: f - next, fps, config: { damping: 13, stiffness: 150 } });
+  return (
+    <AbsoluteFill>
+      <svg width={260} height={260} style={{ position: "absolute", left: 410, top: 220, overflow: "visible" }}>
+        <circle cx={130} cy={130} r={110} fill={`${C.green}22`} stroke={C.green} strokeWidth={10} strokeDasharray={`${691 * draw} 691`} transform="rotate(-90 130 130)" style={{ filter: `drop-shadow(0 0 20px ${C.green})` }} />
+        <path d="M80 135 L118 172 L185 95" fill="none" stroke={C.green} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${200 * interpolate(f, [14, 30], [0, 1], clamp)} 200`} />
+      </svg>
+      <KineticText text={s.params.text} top={560} size={92} delay={10} accent={s.params.accent || []} accentColor={C.green} />
+      {s.params.next ? (
+        <div style={{ position: "absolute", top: 1080, left: 70, right: 70, opacity: nx, translate: `0px ${interpolate(nx, [0, 1], [120, 0])}px` }}>
+          <div style={{ padding: "30px 40px", borderRadius: 34, background: "#0E1428e6", border: `3px solid ${C.amber}`, boxShadow: glow(C.amber, 0.4) }}>
+            <div style={{ fontFamily: HEAVY, fontWeight: 900, fontSize: 34, letterSpacing: 6, color: C.amber }}>NEXT LESSON →</div>
+            <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 50, color: C.text, marginTop: 10 }}>{s.params.next}</div>
+          </div>
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- SSS END CARD ---------- */
+export const SSSEnd: React.FC<P> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const cues: number[] = s.cues.words || [4, 16, 28, 42];
+  const lines: [string, string][] = [["SEE IT.", C.blue], ["SIMPLIFY IT.", C.purple], ["SOLVE IT.", C.amber]];
+  const ring = interpolate(f, [cues[3], cues[3] + 18], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const logo = spring({ frame: f - cues[3] - 6, fps, config: { damping: 10, stiffness: 150 } });
+  const sweep = interpolate(f, [cues[3] + 14, cues[3] + 40], [-300, 1300], clamp);
+  const shake = useShake([cues[3] + 6], 14);
+  return (
+    <AbsoluteFill style={{ translate: shake }}>
+      {lines.map(([t, c], i) => {
+        const sp = spring({ frame: f - cues[i], fps, config: { damping: 11, stiffness: 190 } });
+        return (
+          <div
+            key={t}
+            style={{
+              position: "absolute", top: 230 + i * 150, left: 0, right: 0, textAlign: "center", fontFamily: HEAVY, fontWeight: 900,
+              fontSize: 120, color: c, letterSpacing: -2, opacity: interpolate(sp, [0, 0.3], [0, 1], clamp),
+              scale: String(interpolate(sp, [0, 1], [2.4, 1])), textShadow: glow(c, 0.7),
+            }}
+          >
+            {t}
+          </div>
+        );
+      })}
+      <div style={{ position: "absolute", left: 540 - 190, top: 760, width: 380, height: 380, scale: String(interpolate(logo, [0, 1], [0.4, 1])) }}>
+        <svg width={380} height={380} style={{ overflow: "visible" }}>
+          <circle cx={190} cy={190} r={170} fill="#0E1428" stroke="#fff" strokeWidth={12} strokeDasharray={`${1068 * ring} 1068`} transform="rotate(-90 190 190)" style={{ filter: `drop-shadow(0 0 24px ${C.purple})` }} />
+        </svg>
+        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", borderRadius: "50%" }}>
+          <span style={{ fontFamily: HEAVY, fontWeight: 900, fontSize: 150, color: "#fff", opacity: logo, letterSpacing: -4, textShadow: glow(C.purple, 0.8) }}>SSS</span>
+          <div style={{ position: "absolute", top: -50, bottom: -50, width: 90, left: sweep - 540 + 190, background: "linear-gradient(90deg, transparent, #ffffffaa, transparent)", rotate: "20deg" }} />
+        </div>
+      </div>
+      <div style={{ position: "absolute", top: 1180, left: 0, right: 0, textAlign: "center", opacity: logo }}>
+        <div style={{ fontFamily: HEAVY, fontWeight: 900, fontSize: 64, color: C.text }}>THAT'S SSS.</div>
+        <div style={{ fontFamily: HEAVY, fontWeight: 700, fontSize: 36, color: C.muted, marginTop: 14 }}>@ai_engineer06 · follow for tomorrow's lesson</div>
+      </div>
+      <Particles at={cues[3] + 6} x={540} y={950} color={C.purple} n={44} spread={560} seed="sss" />
+      <Flash at={[cues[3] + 6]} strength={0.4} color={C.purple} />
+    </AbsoluteFill>
+  );
+};
+
+export const TEMPLATES: Record<string, React.FC<P>> = {
+  hook: Hook,
+  statement: Statement,
+  flow: Flow,
+  steps: Steps,
+  grid: Grid,
+  network: Network,
+  dial: Dial,
+  compare: Compare,
+  recap: Recap,
+  sss_end: SSSEnd,
+};

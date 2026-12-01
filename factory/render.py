@@ -1,14 +1,18 @@
-"""Script JSON -> finished reel.
+"""Script JSON -> finished reel (Remotion motion graphics + Ryan voice + SFX + music).
+
+Python does the timing (voice, word cues, sound-effect beats); Remotion draws every frame.
 
 Usage:
   python -m factory.render reels/day001-am.json --out out
-  python -m factory.render reels/day001-am.json --check-only   # validate, no render
+  python -m factory.render reels/day001-am.json --check-only
 """
 import argparse
-import glob
-import hashlib
 import json
+import math
 import os
+import re
+import shutil
+import subprocess
 import sys
 import time
 
@@ -16,83 +20,184 @@ from . import edit
 from .schema import validate, word_count
 from .style import SIGNATURE
 
-PAD_AFTER = 0.25  # breathing room after each scene's narration
+FPS = 30
+LEAD = 6      # frames of silence before each scene's narration
+PAD = 10      # frames after the narration ends
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REMOTION = os.path.join(ROOT, "remotion")
+PUBLIC = os.path.join(REMOTION, "public")
+NUM_WORDS = {"one", "two", "three", "four", "first", "second", "third", "fourth"}
+NUMBER_WORDS = {"ten", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred"}
 
 
-def pick_music(script_id, music_dir="assets/music"):
-    tracks = sorted(glob.glob(os.path.join(music_dir, "*.mp3")) + glob.glob(os.path.join(music_dir, "*.m4a")))
-    if not tracks:
-        return None
-    return tracks[int(hashlib.md5(script_id.encode()).hexdigest(), 16) % len(tracks)]
+def clean(w):
+    return re.sub(r"[^a-z0-9%']", "", w.lower())
 
 
-def render_scene(cls, params, seconds, day, workdir, name):
-    from manim import tempconfig
-    from .style import FRAME
-    conf = {**FRAME, "media_dir": os.path.join(workdir, "media"), "output_file": name,
-            "disable_caching": True, "progress_bar": "none", "verbosity": "WARNING"}
-    with tempconfig(conf):
-        scene = cls(params=params, duration=seconds, day=day)
-        scene.render()
-        return str(scene.renderer.file_writer.movie_file_path)
+def find_word(words, test, after=0):
+    for w in words:
+        if w["s"] >= after and test(clean(w["t"])):
+            return w["s"]
+    return None
+
+
+def cues_for(tpl, words, dur, params):
+    """Moments inside a scene (local frames) where visuals and sound should hit."""
+    if tpl == "hook":
+        reveal = find_word(words, lambda w: w in {"before", "predicts"}) or round(dur * 0.45)
+        sub = find_word(words, lambda w: w in {"not", "that's", "magic"}, after=reveal) or round(dur * 0.62)
+        return {"reveal": reveal, "sub": sub}
+    if tpl == "flow":
+        return {"absorb": round(dur * 0.22), "out": round(dur * 0.62)}
+    if tpl == "steps":
+        n = len(params.get("steps", []))
+        hits = [w["s"] for w in words if clean(w["t"]) in NUM_WORDS][:n]
+        if len(hits) < n:
+            hits = [round(6 + i * (dur - 20) / max(1, n)) for i in range(n)]
+        return {"steps": hits}
+    if tpl == "grid":
+        nums = find_word(words, lambda w: w.startswith("number")) or round(dur * 0.5)
+        return {"scan": round(dur * 0.12), "numbers": max(round(dur * 0.3), nums - 4)}
+    if tpl == "network":
+        return {"start": 14}
+    if tpl == "dial":
+        r = find_word(words, lambda w: w in NUMBER_WORDS or w.rstrip("%").isdigit())
+        reveal = (r - 3) if r else round(dur * 0.55)
+        return {"reveal": reveal, "hit": reveal + 22}
+    if tpl == "recap":
+        nxt = find_word(words, lambda w: w in {"tomorrow", "next"}) or round(dur * 0.55)
+        return {"next": nxt}
+    if tpl == "sss_end":
+        idx = [0, 2, 4, 6]
+        w = [words[i]["s"] for i in idx if i < len(words)]
+        while len(w) < 4:
+            w.append((w[-1] + 12) if w else 4)
+        return {"words": w}
+    return {}
+
+
+def sfx_for(tpl, start, dur, cues, first):
+    """Sound design: every visual hit gets a sound."""
+    S = []
+    add = lambda name, at, vol: S.append({"src": f"sfx/{name}.wav", "at": int(start + at), "vol": vol})
+    if not first:
+        add("whoosh", -5, 0.55)
+    if tpl == "hook":
+        add("impact", 0, 0.8)
+        add("pop", cues["reveal"], 0.6)
+        add("chime", cues["reveal"] + 2, 0.25)
+    elif tpl == "flow":
+        add("whoosh", cues["absorb"], 0.35)
+        add("impact", cues["out"], 0.6)
+        add("pop", cues["out"], 0.5)
+    elif tpl == "steps":
+        for t in cues["steps"]:
+            add("tick", t, 0.7)
+            add("pop", t, 0.35)
+    elif tpl == "grid":
+        add("whoosh", cues["scan"], 0.3)
+        add("glitch", cues["numbers"], 0.5)
+    elif tpl == "network":
+        add("riser", max(0, dur - 60), 0.25)
+    elif tpl == "dial":
+        add("riser", max(0, cues["reveal"] - 50), 0.55)
+        add("impact", cues["hit"], 0.95)
+        add("chime", cues["hit"] + 2, 0.35)
+    elif tpl == "recap":
+        add("pop", 8, 0.5)
+        add("whoosh", cues["next"], 0.4)
+    elif tpl == "sss_end":
+        for t in cues["words"][:3]:
+            add("pop", t, 0.6)
+        add("impact", cues["words"][3] + 6, 0.7)
+        add("chime", cues["words"][3] + 6, 0.5)
+    return S
 
 
 def build(script, out_dir):
-    from .templates import TEMPLATES
     from .tts import synthesize
 
     sid = script["id"]
-    work = os.path.join(out_dir, sid, "work")
+    work = os.path.abspath(os.path.join(out_dir, sid, "work"))
     os.makedirs(work, exist_ok=True)
-    scenes = list(script["scenes"]) + [{"template": "sss_end", "voice": SIGNATURE, "params": {}}]
-    highlights = list(script.get("highlights", []))
+    voice_dir = os.path.join(PUBLIC, "voice", sid)
+    os.makedirs(voice_dir, exist_ok=True)
+    scenes_in = list(script["scenes"]) + [{"template": "sss_end", "voice": SIGNATURE, "params": {}}]
+    highlights = {clean(h) for h in script.get("highlights", [])}
+    for sc in scenes_in:
+        highlights |= {clean(h) for h in sc.get("highlight", [])}
 
-    videos, wavs, words = [], [], []
-    t = 0.0
+    scenes, words_global, sfx = [], [], []
+    t = 0
     t0 = time.time()
-    for i, sc in enumerate(scenes, 1):
-        mp3 = os.path.join(work, f"s{i:02d}.mp3")
+    for i, sc in enumerate(scenes_in, 1):
+        mp3 = os.path.join(voice_dir, f"s{i:02d}.mp3")
         w = synthesize(sc["voice"], mp3)
         speech = edit.duration(mp3)
-        seconds = edit.LEAD_IN + speech + float(sc.get("pause_after", PAD_AFTER))
-        print(f"[{sid}] scene {i}/{len(scenes)} {sc['template']}: {seconds:.1f}s", flush=True)
-        mp4 = render_scene(TEMPLATES[sc["template"]], sc.get("params", {}), seconds,
-                           script["day"], work, f"s{i:02d}")
-        actual = edit.duration(mp4)
-        wav = os.path.join(work, f"s{i:02d}.wav")
-        edit.fit_audio(mp3, actual, wav)
-        videos.append(mp4)
-        wavs.append(wav)
-        highlights += sc.get("highlight", [])
-        for x in w:
-            words.append({"text": x["text"], "start": t + edit.LEAD_IN + x["start"],
-                          "end": t + edit.LEAD_IN + x["end"]})
-        t += actual
+        extra = int(float(sc.get("pause_after", 0)) * FPS)
+        dur = LEAD + math.ceil(speech * FPS) + PAD + extra
+        local = [{"t": x["text"], "s": LEAD + round(x["start"] * FPS), "e": LEAD + round(x["end"] * FPS),
+                  "hl": clean(x["text"]) in highlights} for x in w]
+        cues = cues_for(sc["template"], local, dur, sc.get("params", {}))
+        scenes.append({"template": sc["template"], "params": sc.get("params", {}), "from": t, "dur": dur,
+                       "audio": f"voice/{sid}/s{i:02d}.mp3", "audioFrom": LEAD, "words": local, "cues": cues})
+        words_global += [{**x, "s": x["s"] + t, "e": x["e"] + t} for x in local]
+        sfx += sfx_for(sc["template"], t, dur, cues, i == 1)
+        print(f"[{sid}] scene {i}/{len(scenes_in)} {sc['template']}: {dur / FPS:.1f}s", flush=True)
+        t += dur
 
-    video = os.path.join(work, "video.mp4")
-    narration = os.path.join(work, "narration.wav")
-    edit.concat(videos, video, work)
-    edit.concat(wavs, narration, work, reencode_audio=True)
-    ass = os.path.join(work, "captions.ass")
-    edit.write_ass(words, highlights, ass)
+    props = {"id": sid, "day": script["day"], "total": t, "scenes": scenes, "words": words_global,
+             "sfx": sfx, "music": pick_music(sid)}
+    props_path = os.path.join(work, "props.json")
+    with open(props_path, "w") as f:
+        json.dump(props, f)
+
+    raw = os.path.join(work, "raw.mp4")
+    cmd = ["npx", "remotion", "render", "src/index.ts", "Reel", raw, f"--props={props_path}",
+           "--codec=h264", "--crf=18", "--concurrency=4", "--log=warn"]
+    r = subprocess.run(cmd, cwd=REMOTION)
+    if r.returncode != 0:
+        raise RuntimeError("Remotion render failed")
 
     final_dir = os.path.join(out_dir, sid)
     reel = os.path.join(final_dir, "reel.mp4")
-    music = pick_music(sid)
-    edit.finish(video, narration, ass, reel, music=music)
-    edit.thumbnail(reel, os.path.join(final_dir, "thumb.jpg"))
+    edit.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+              "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", reel])
+    edit.thumbnail(reel, os.path.join(final_dir, "thumb.jpg"), at=1.6)
+
+    # review frames at the moments that matter (for checking the look without watching)
+    frames_dir = os.path.join(final_dir, "frames")
+    os.makedirs(frames_dir, exist_ok=True)
+    moments = []
+    for k, sc in enumerate(scenes, 1):
+        c = sc["cues"]
+        key = c.get("hit") or c.get("out") or c.get("reveal") or c.get("numbers") or (c.get("steps") or [0])[-1] \
+            or (c.get("words") or [0])[-1] or sc["dur"] // 2
+        moments.append((k, sc["template"], sc["from"] + min(sc["dur"] - 8, int(key) + 14)))
+    for k, tpl, fr in moments:
+        edit.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{fr / FPS:.2f}", "-i", reel, "-frames:v", "1",
+                  "-vf", "scale=540:-1", "-q:v", "3", os.path.join(frames_dir, f"{k:02d}-{tpl}.jpg")])
 
     problems, info = edit.check(reel)
     report = {
         "id": sid, "day": script["day"], "slot": script.get("slot"), "title": script["title"],
         "status": "ready" if not problems else "needs_review", "problems": problems,
-        "words": word_count(script), "scenes": len(scenes), "music": os.path.basename(music) if music else None,
+        "words": word_count(script), "scenes": len(scenes), "music": props["music"],
         "render_seconds": round(time.time() - t0), **info,
         "caption": script.get("caption", ""), "hashtags": script.get("hashtags", []),
     }
     with open(os.path.join(final_dir, "report.json"), "w") as f:
         json.dump(report, f, indent=2)
+    shutil.rmtree(voice_dir, ignore_errors=True)
     return report
+
+
+def pick_music(script_id):
+    d = os.path.join(PUBLIC, "music")
+    tracks = sorted(x for x in os.listdir(d) if x.endswith((".mp3", ".m4a"))) if os.path.isdir(d) else []
+    if not tracks:
+        return None
+    return "music/" + tracks[sum(map(ord, script_id)) % len(tracks)]
 
 
 def main():
@@ -106,15 +211,15 @@ def main():
     errs = validate(script)
     if errs:
         print("Script rejected:\n- " + "\n- ".join(errs))
-        os.makedirs(os.path.join(a.out, str(script.get("id", "unknown"))), exist_ok=True)
-        with open(os.path.join(a.out, str(script.get("id", "unknown")), "report.json"), "w") as f:
+        d = os.path.join(a.out, str(script.get("id", "unknown")))
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "report.json"), "w") as f:
             json.dump({"id": script.get("id"), "status": "rejected", "problems": errs}, f, indent=2)
         sys.exit(2)
     if a.check_only:
         print(f"OK: {script['id']} ({word_count(script)} words, {len(script['scenes'])} scenes)")
         return
-    report = build(script, a.out)
-    print(json.dumps(report, indent=2))
+    print(json.dumps(build(script, a.out), indent=2))
 
 
 if __name__ == "__main__":

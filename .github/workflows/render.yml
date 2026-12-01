@@ -38,8 +38,9 @@ jobs:
       - name: Install system packages
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends \
-            ffmpeg libcairo2-dev libpango1.0-dev pkg-config fonts-inter fonts-dejavu-core
+          sudo apt-get install -y -q --no-install-recommends ffmpeg fonts-noto-color-emoji \
+            libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libxrandr2 libxkbcommon-dev libxfixes3 \
+            libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2t64 libasound2t64
 
       - uses: actions/setup-python@v5
         with:
@@ -48,6 +49,14 @@ jobs:
 
       - name: Install Python packages
         run: pip install -r requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Remotion
+        working-directory: remotion
+        run: npm install --no-audit --no-fund
 
       - name: Get the script
         run: |
@@ -83,6 +92,7 @@ jobs:
           cp "out/$REEL_ID/reel.mp4" "/tmp/prev/$REEL_ID.mp4"
           cp "out/$REEL_ID/thumb.jpg" "/tmp/prev/$REEL_ID.jpg"
           cp "out/$REEL_ID/report.json" "/tmp/prev/$REEL_ID.json"
+          mkdir -p "/tmp/prev/frames-$REEL_ID" && cp out/$REEL_ID/frames/*.jpg "/tmp/prev/frames-$REEL_ID/" || true
           git config user.name "ai06-bot"
           git config user.email "ai06-bot@users.noreply.github.com"
           if git ls-remote --exit-code --heads origin previews >/dev/null; then
@@ -90,8 +100,9 @@ jobs:
           else
             git checkout --orphan previews && git rm -rf -q --cached .
           fi
-          cp /tmp/prev/* .
-          git add "$REEL_ID.mp4" "$REEL_ID.jpg" "$REEL_ID.json"
+          rm -rf "frames-$REEL_ID"
+          cp -r /tmp/prev/* .
+          git add "$REEL_ID.mp4" "$REEL_ID.jpg" "$REEL_ID.json" "frames-$REEL_ID"
           git commit -q -m "Preview $REEL_ID"
           git push -q origin previews
 
