@@ -1,0 +1,99 @@
+{
+  "id": "day003-pm",
+  "day": 3,
+  "slot": "pm",
+  "level": "1 Basics",
+  "title": "Where you already use AI every day",
+  "format": "Guess-the-answer challenge",
+  "highlights": [
+    "traffic",
+    "spam"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "I bet you used AI before breakfast today, maybe more than ten times, without noticing even once. Let's count together.",
+      "params": {
+        "headline": "You used AI today",
+        "accent": [
+          "today"
+        ],
+        "sub": "Lots of times"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Here's your morning. One, your phone unlocked with your face. Two, your keyboard guessed your next word. Three, YouTube picked the next video for you. Four, your music app built a playlist just for you.",
+      "params": {
+        "title": "Your morning AI",
+        "accent": [
+          "AI"
+        ],
+        "steps": [
+          "Face unlock",
+          "Next-word guess",
+          "YouTube picks",
+          "Your playlist"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Now a challenge for you. You open Google Maps, and the road ahead turns red. How does it know there's traffic ahead? Pause and think... It learns from the phones of many drivers moving slowly on that road, right now.",
+      "params": {
+        "title": "Guess this one",
+        "accent": [
+          "guess"
+        ],
+        "inputs": [
+          "phone",
+          "phone",
+          "phone",
+          "phone"
+        ],
+        "box": "Maps AI",
+        "output": "Traffic ahead!"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "And some AI works silently in the background. The spam filter cleaning your inbox. Your bank flagging a strange payment. Your camera brightening a dark photo at night. Your shopping app showing things you might like.",
+      "params": {
+        "headline": "The hidden AI",
+        "accentWords": [
+          "hidden"
+        ],
+        "accent": "purple",
+        "lines": [
+          "Spam filter",
+          "Fraud alerts",
+          "Night mode",
+          "Shopping picks"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, AI isn't the future. It's already in your pocket. Comment how many you used today. Tomorrow, what an algorithm really is.",
+      "params": {
+        "text": "AI is already in your pocket",
+        "accent": [
+          "pocket"
+        ],
+        "next": "Tomorrow: what is an algorithm?"
+      }
+    }
+  ],
+  "caption": "Day 3: Where you already use AI every day\n\nFace unlock, keyboard predictions, YouTube recommendations, Maps traffic, spam filters. You meet AI all day without noticing.\n\nHow many did you use today? Count and comment 👇\n\nFollow for Day 4. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#artificialintelligence",
+    "#learnai",
+    "#aiforbeginners",
+    "#machinelearning",
+    "#techexplained",
+    "#indiatech",
+    "#ai06",
+    "#sss"
+  ]
+}

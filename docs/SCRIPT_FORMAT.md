@@ -10,7 +10,7 @@ signature line or an `sss_end` scene: the factory appends "See it. Simplify it. 
 
 ## Hard rules (the validator rejects anything else)
 - Total `voice` across scenes: **150-220 words** (aim ~165; Ryan speaks ~2.4 words/s → 65-85 s).
-- 6-9 scenes; first scene `hook`, last scene `recap` with `next` = tomorrow's topic.
+- 5-9 scenes; first scene `hook`, last scene `recap` whose `next` teases the next reel: an **am** reel says "Tonight: ..." (the pm reel is the same day), a **pm** reel says "Tomorrow: ...". Same in the voice.
 - Every scene: `template`, `voice` (what Ryan says), `params`.
 - On-screen text (headline, title, label, chips) must be SHORT: titles ≤ 5 words, chips ≤ 3 words.
 - `voice` should contain the cue words the animation syncs to (see each template).

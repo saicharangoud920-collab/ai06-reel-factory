@@ -1,0 +1,107 @@
+{
+  "id": "day002-pm",
+  "day": 2,
+  "slot": "pm",
+  "level": "1 Basics",
+  "title": "What is data, and why AI is hungry for it",
+  "format": "Daily-life analogy",
+  "highlights": [
+    "data",
+    "examples",
+    "numbers",
+    "food"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Every time you scroll, like, search, or even pause on a reel, you are feeding an AI. Here's exactly what it eats.",
+      "params": {
+        "headline": "You feed AI every day",
+        "accent": [
+          "feed"
+        ],
+        "sub": "It eats data"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Data is simply recorded information. Photos, messages, prices, songs you skip, even the steps counted by your phone. All of it is data.",
+      "params": {
+        "headline": "What is data?",
+        "accentWords": [
+          "data?"
+        ],
+        "accent": "blue",
+        "lines": [
+          "Photos",
+          "Messages",
+          "Prices",
+          "Your steps"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Think of learning to cook biryani. Taste one plate, you learn a little. Taste a thousand plates from a thousand homes, and you know exactly what makes it great. AI needs examples the same way.",
+      "params": {
+        "title": "Why so hungry?",
+        "accent": [
+          "hungry?"
+        ],
+        "inputs": [
+          "plate 1",
+          "plate 2",
+          "plate 3",
+          "plate 1000"
+        ],
+        "box": "AI",
+        "output": "Perfect biryani"
+      }
+    },
+    {
+      "template": "grid",
+      "voice": "But AI can't taste or see. So every piece of data gets turned into numbers, one number for every tiny detail.",
+      "params": {
+        "label": "Everything becomes numbers",
+        "accent": [
+          "numbers"
+        ]
+      }
+    },
+    {
+      "template": "dial",
+      "voice": "Here's a simple example. A small model that has seen only a few photos might be right about half the time. Give it far more good examples, and it can climb past ninety percent.",
+      "params": {
+        "label": "Example: more good data",
+        "accent": [
+          "data"
+        ],
+        "value": 90,
+        "verdict": "Sharper!"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, data is AI's food. Better food, better AI. Tomorrow, narrow AI versus general AI. Which one do we actually have?",
+      "params": {
+        "text": "Data is AI's food",
+        "accent": [
+          "data"
+        ],
+        "next": "Tomorrow: narrow AI vs general AI"
+      }
+    }
+  ],
+  "caption": "Day 2: What is data, and why AI is hungry for it\n\nData is recorded information: photos, messages, prices, steps. AI learns from examples, so more good data usually means better guesses.\n\nWhat data did you create today without noticing? 👇\n\nFollow for Day 3. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#artificialintelligence",
+    "#learnai",
+    "#aiforbeginners",
+    "#machinelearning",
+    "#techexplained",
+    "#indiatech",
+    "#ai06",
+    "#sss"
+  ]
+}

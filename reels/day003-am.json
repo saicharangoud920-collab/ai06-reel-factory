@@ -1,0 +1,117 @@
+{
+  "id": "day003-am",
+  "day": 3,
+  "slot": "am",
+  "level": "1 Basics",
+  "title": "Narrow AI vs general AI",
+  "format": "X vs Y",
+  "highlights": [
+    "narrow",
+    "general"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "ChatGPT can write a poem, but it can't make you a cup of tea. Here's why.",
+      "params": {
+        "headline": "Is AI really smart?",
+        "accent": [
+          "smart?"
+        ],
+        "sub": "Yes. And no."
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "There are two kinds of AI. Narrow AI is brilliant at one kind of job. General AI would be good at everything, like a human. Every AI you use today is narrow.",
+      "params": {
+        "left": {
+          "title": "Narrow AI",
+          "points": [
+            "One kind of job",
+            "Exists today",
+            "Superhuman at it"
+          ]
+        },
+        "right": {
+          "title": "General AI",
+          "points": [
+            "Any job",
+            "Not built yet",
+            "Human-like"
+          ]
+        }
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Your face unlock, Google Translate, the Swiggy app guessing your delivery time, the spam filter in your Gmail. Each one is a champion at exactly one task, and useless at everything else.",
+      "params": {
+        "title": "Narrow AI everywhere",
+        "accent": [
+          "everywhere"
+        ],
+        "inputs": [
+          "Face unlock",
+          "Translate",
+          "Swiggy ETA"
+        ],
+        "box": "Narrow AI",
+        "output": "One job, done well"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Think of a master dosa chef in your street. Perfect, crispy dosas every single time, faster than anyone. Ask him to fix your bike? No chance. That's narrow AI.",
+      "params": {
+        "headline": "Like a master dosa chef",
+        "accentWords": [
+          "dosa"
+        ],
+        "accent": "amber",
+        "lines": [
+          "Perfect dosas",
+          "Cannot fix bikes"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "General AI is much harder to build. It would need three things humans do easily. One, learn any new task. Two, understand how the world works. Three, use common sense.",
+      "params": {
+        "title": "Why general AI is hard",
+        "accent": [
+          "hard"
+        ],
+        "steps": [
+          "Learn any task",
+          "Understand the world",
+          "Use common sense"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, today's AI is a team of brilliant specialists, not one genius. Tonight, the places you already use AI every day.",
+      "params": {
+        "text": "Today's AI is narrow AI",
+        "accent": [
+          "narrow"
+        ],
+        "next": "Tonight: where you already use AI"
+      }
+    }
+  ],
+  "caption": "Day 3: Narrow AI vs general AI\n\nEvery AI you use today is narrow: brilliant at one job. General AI, good at everything like a human, doesn't exist yet.\n\nWhich narrow AI do you use the most? 👇\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#artificialintelligence",
+    "#learnai",
+    "#aiforbeginners",
+    "#machinelearning",
+    "#techexplained",
+    "#indiatech",
+    "#ai06",
+    "#sss"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "day001-pm",
+  "day": 1,
+  "slot": "pm",
+  "level": "1 Basics",
+  "title": "How AI learns from its mistakes",
+  "format": "What happens when",
+  "highlights": [
+    "mistake",
+    "mistakes",
+    "adjust",
+    "weights",
+    "error"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "This morning our AI guessed mango. But what happens when it guesses wrong? That mistake is exactly how it gets smarter.",
+      "params": {
+        "headline": "AI learns from mistakes?",
+        "accent": [
+          "mistakes?"
+        ],
+        "sub": "Wrong is good"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Think of cricket practice in the nets. You swing, you miss, and your coach shouts, too early! Next ball, you adjust. You miss by less. Then you hit it clean.",
+      "params": {
+        "title": "Like cricket nets",
+        "accent": [
+          "cricket"
+        ],
+        "inputs": [
+          "miss",
+          "miss",
+          "closer",
+          "closer"
+        ],
+        "box": "Your brain",
+        "output": "Perfect timing"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "AI does the same thing, millions of times. Step one, it makes a guess. Step two, it checks the right answer and measures how wrong it was. Step three, it adjusts itself, just a tiny bit.",
+      "params": {
+        "title": "The learning loop",
+        "accent": [
+          "loop"
+        ],
+        "steps": [
+          "Make a guess",
+          "Measure the error",
+          "Adjust a little"
+        ]
+      }
+    },
+    {
+      "template": "network",
+      "voice": "Inside the AI are millions of little knobs called weights. Every mistake nudges each knob slightly, in the direction that makes the error smaller.",
+      "params": {
+        "label": "Turning tiny knobs",
+        "accent": [
+          "knobs"
+        ],
+        "layers": [
+          4,
+          6,
+          6,
+          2
+        ],
+        "outputs": [
+          "Mango",
+          "Banana"
+        ]
+      }
+    },
+    {
+      "template": "dial",
+      "voice": "First try? Pure guesswork. After many rounds of corrections, this toy example gets it right ninety six percent of the time.",
+      "params": {
+        "label": "After many corrections",
+        "accent": [
+          "corrections"
+        ],
+        "value": 96,
+        "verdict": "Learned!",
+        "subject": "mango"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Google Maps learns the same way. It predicts your arrival time, compares it with when people actually arrived, and corrects itself. That's why its estimates keep improving.",
+      "params": {
+        "title": "Your Google Maps",
+        "accent": [
+          "maps"
+        ],
+        "inputs": [
+          "predicted",
+          "actual",
+          "traffic"
+        ],
+        "box": "Maps AI",
+        "output": "Better arrival time"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, AI isn't born smart. It gets smart by being wrong and fixing it. Tomorrow, AI versus normal programming. Which one is smarter?",
+      "params": {
+        "text": "Mistakes are AI's teacher",
+        "accent": [
+          "mistakes"
+        ],
+        "next": "Tomorrow: AI vs traditional programming"
+      }
+    }
+  ],
+  "caption": "Day 1: How AI learns from its mistakes\n\nAI isn't born smart. It guesses, measures how wrong it was, and adjusts tiny knobs called weights. Millions of times.\n\nWhat's something you only learned by getting it wrong first? 👇\n\nFollow for Day 2. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#artificialintelligence",
+    "#learnai",
+    "#aiforbeginners",
+    "#machinelearning",
+    "#techexplained",
+    "#indiatech",
+    "#ai06",
+    "#sss"
+  ]
+}

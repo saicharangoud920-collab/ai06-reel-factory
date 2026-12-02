@@ -1,0 +1,120 @@
+{
+  "id": "day002-am",
+  "day": 2,
+  "slot": "am",
+  "level": "1 Basics",
+  "title": "AI vs traditional programming",
+  "format": "Build it from scratch",
+  "highlights": [
+    "rules",
+    "examples",
+    "learns"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Your calculator is not AI. But your phone camera is. So what's the difference?",
+      "params": {
+        "headline": "Is your calculator AI?",
+        "accent": [
+          "calculator"
+        ],
+        "sub": "Spoiler: no"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Normal programming is like a chai recipe. A human writes every rule. Add water, add tea, boil two minutes. AI is different. Nobody writes the rules. You show it thousands of cups, and it figures out the recipe itself.",
+      "params": {
+        "left": {
+          "title": "Programming",
+          "points": [
+            "Human writes rules",
+            "Exact steps",
+            "Same every time"
+          ]
+        },
+        "right": {
+          "title": "AI",
+          "points": [
+            "Learns from examples",
+            "Finds the rules",
+            "Improves with data"
+          ]
+        }
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "A calculator follows rules. Two plus two is always four. Fast and perfect, but it can never learn anything new.",
+      "params": {
+        "title": "Rules in, answer out",
+        "accent": [
+          "rules"
+        ],
+        "inputs": [
+          "2",
+          "+",
+          "2"
+        ],
+        "box": "Rules",
+        "output": "4, always"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Now try writing rules to recognise your best friend's face. Impossible! So instead, we show AI thousands of face photos, and it builds its own rules.",
+      "params": {
+        "title": "Examples in, rules out",
+        "accent": [
+          "examples"
+        ],
+        "inputs": [
+          "face",
+          "face",
+          "face",
+          "face"
+        ],
+        "box": "AI",
+        "output": "That's Rahul!"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "So which one wins? Number one, if you can write clear rules, use normal code. Number two, if the rules are too messy to write, like faces or voices, use AI.",
+      "params": {
+        "title": "When to use which",
+        "accent": [
+          "which"
+        ],
+        "steps": [
+          "Clear rules: code",
+          "Messy patterns: AI"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember. Code follows the rules you write. AI learns the rules from examples. Tonight, why AI is so hungry for data.",
+      "params": {
+        "text": "Code follows rules. AI learns them.",
+        "accent": [
+          "learns"
+        ],
+        "next": "Tonight: why AI is hungry for data"
+      }
+    }
+  ],
+  "caption": "Day 2: AI vs traditional programming\n\nNormal code follows rules a human writes. AI looks at examples and writes the rules itself. That's why AI can recognise faces and a calculator can't.\n\nCalculator or AI: what was the last thing you used? 👇\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#artificialintelligence",
+    "#learnai",
+    "#aiforbeginners",
+    "#machinelearning",
+    "#techexplained",
+    "#indiatech",
+    "#ai06",
+    "#sss"
+  ]
+}

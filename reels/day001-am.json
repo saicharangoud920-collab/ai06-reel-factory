@@ -126,17 +126,17 @@
     },
     {
       "template": "recap",
-      "voice": "So AI doesn't think like you. It learns patterns from examples. Tomorrow, how it learns from its own mistakes.",
+      "voice": "So AI doesn't think like you. It learns patterns from examples. Tonight, how it learns from its own mistakes.",
       "params": {
         "text": "AI = patterns learned from examples",
-        "next": "Tomorrow: how AI learns from mistakes",
+        "next": "Tonight: how AI learns from mistakes",
         "accent": [
           "patterns"
         ]
       }
     }
   ],
-  "caption": "Day 1: What is AI, really? 🤖\n\nIt's not magic and it doesn't think like you. AI learns patterns from examples, just like you learned what a mango is.\n\nWhere did AI surprise you this week? Tell me below 👇\n\nFollow for Day 2 tonight. See it. Simplify it. Solve it. That's SSS.",
+  "caption": "Day 1: What is AI, really? 🤖\n\nIt's not magic and it doesn't think like you. AI learns patterns from examples, just like you learned what a mango is.\n\nWhere did AI surprise you this week? Tell me below 👇\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
   "hashtags": [
     "#ai",
     "#artificialintelligence",
