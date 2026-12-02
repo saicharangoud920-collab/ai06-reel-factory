@@ -1,0 +1,48 @@
+# ai06 reel script format (for the weekly Claude writer)
+
+Each reel is one file: `reels/dayNNN-am.json` or `reels/dayNNN-pm.json` (NNN = 3-digit day).
+The topic, level and format for each id are fixed in `reels/curriculum.json`; never change topics
+or reuse an analogy/example already used in an earlier `reels/*.json` file.
+
+Write in the **ai06-reel-teacher** style (SSS teacher, one idea, Indian everyday analogy, real
+example, no unexplained jargon, Day N series, cliffhanger to the next reel). Do **not** add the
+signature line or an `sss_end` scene: the factory appends "See it. Simplify it. Solve it. That's SSS." itself.
+
+## Hard rules (the validator rejects anything else)
+- Total `voice` across scenes: **150-220 words** (aim ~165; Ryan speaks ~2.4 words/s → 65-85 s).
+- 6-9 scenes; first scene `hook`, last scene `recap` with `next` = tomorrow's topic.
+- Every scene: `template`, `voice` (what Ryan says), `params`.
+- On-screen text (headline, title, label, chips) must be SHORT: titles ≤ 5 words, chips ≤ 3 words.
+- `voice` should contain the cue words the animation syncs to (see each template).
+- Run `python -m factory.render reels/<id>.json --check-only` and fix until it prints OK.
+
+## Top-level fields
+```json
+{
+  "id": "day002-pm", "day": 2, "slot": "pm", "level": "1 Basics",
+  "title": "What is data, and why AI is hungry for it", "format": "Daily-life analogy",
+  "highlights": ["data", "patterns"],           // words shown in blue in captions
+  "scenes": [ ... ],
+  "caption": "Day 2: ... \n\n(3-line summary)\n\n(question for comments) 👇\n\nFollow for Day 3. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": ["#ai", "#learnai", "#aiforbeginners", "#ai06", "#sss", "... 8-12 total"]
+}
+```
+
+## Templates and params
+| template | what viewers see | params | voice cue |
+|---|---|---|---|
+| `hook` | Headline slams in; optional phone mockup predicting text; sub chip | `headline` (≤6 words, a question or shock), `accent` (words to glow), `sub` (≤4 words), optional `phone`: `{typed, suggestion}` | the word **"before"** triggers the phone suggestion |
+| `statement` | Headline + up to 4 chips sliding in | `headline`, `lines` [≤4 short], `accent`: blue/purple/amber/green/red, `accentWords` | — |
+| `flow` | Inputs fly into a glowing AI core; answer card bursts out | `title` (≤5 words), `accent`, `inputs` [3-6 short labels; use "mango" to draw a mango], `box` (core label ≤2 words), `output` (≤4 words) | answer appears ~60% through |
+| `steps` | 2-4 numbered cards landing in sync | `title`, `accent`, `steps` [≤4, each ≤4 words] | say **"one", "two", "three"** (or first/second/third) |
+| `grid` | A photo is scanned and dissolves into flickering numbers | `label` (≤5 words), `accent` | word starting **"number"** triggers the dissolve |
+| `network` | Signals race through a neural network | `label`, `accent`, `layers` e.g. [4,6,6,2], `outputs` e.g. ["Cat","Dog"] (first = winner) | — |
+| `dial` | Suspense "??", then the % counts up and a stamp slams | `label`, `accent`, `value` 0-100, `verdict` (≤2 words), `subject` (optional, "mango" draws one) | say the number as words, e.g. **"ninety two percent"** |
+| `compare` | X vs Y columns | `left`/`right`: `{title, points[≤4 short]}` | — |
+| `recap` | Check mark, one-line summary, next-lesson card | `text` (≤7 words), `accent`, `next` ("Tomorrow: ...") | word **"tomorrow"** brings the card |
+
+Optional per scene: `"highlight": ["word"]`, `"pause_after": 0.5` (seconds of extra hold).
+
+Colour language: data = blue, the AI = purple, answers = amber, right = green, wrong = red.
+
+See `reels/day001-am.json` for a complete, approved example.

@@ -1,10 +1,13 @@
 name: Render reel
 
-# Two ways to start a render:
-#  1. n8n (Content bot) sends a repository_dispatch "render" event with the script JSON
-#     in client_payload.script
-#  2. You press "Run workflow" in the Actions tab and give a script path from reels/
+# Started by the nightly planner (daily.yml), by "Run workflow" in the Actions tab,
+# or by a repository_dispatch "render" event carrying the script JSON.
 on:
+  workflow_call:
+    inputs:
+      script_path:
+        type: string
+        required: true
   workflow_dispatch:
     inputs:
       script_path:
@@ -15,11 +18,7 @@ on:
     types: [render]
 
 permissions:
-  contents: write  # needed to save previews to the "previews" branch
-
-concurrency:
-  group: render-${{ github.event.client_payload.script.id || github.run_id }}
-  cancel-in-progress: false
+  contents: write  # saves finished reels to the "previews" branch
 
 jobs:
   render:
@@ -28,9 +27,8 @@ jobs:
     env:
       SCRIPT_PATH_INPUT: ${{ inputs.script_path }}
       PAYLOAD: ${{ toJson(github.event.client_payload.script) }}
-      MICRO_HOST: ${{ secrets.MICRO_HOST }}
-      MICRO_SSH_KEY: ${{ secrets.MICRO_SSH_KEY }}
-      N8N_WEBHOOK_URL: ${{ secrets.N8N_WEBHOOK_URL }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
@@ -72,6 +70,7 @@ jobs:
           echo "REEL_ID=$ID" >> "$GITHUB_ENV"
 
       - name: Render (generator + editor)
+        id: render
         run: python -m factory.render "$SCRIPT" --out out
 
       - name: Keep the files for 7 days
@@ -86,7 +85,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-      - name: Save preview to the previews branch
+      - name: Save to the previews branch
         if: success()
         run: |
           mkdir -p /tmp/prev
@@ -94,44 +93,25 @@ jobs:
           cp "out/$REEL_ID/thumb.jpg" "/tmp/prev/$REEL_ID.jpg"
           cp "out/$REEL_ID/report.json" "/tmp/prev/$REEL_ID.json"
           mkdir -p "/tmp/prev/frames-$REEL_ID" && cp out/$REEL_ID/frames/*.jpg "/tmp/prev/frames-$REEL_ID/" || true
-          git config user.name "ai06-bot"
-          git config user.email "ai06-bot@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin previews >/dev/null; then
-            git fetch --depth 1 origin previews && git checkout -B previews FETCH_HEAD
-          else
-            git checkout --orphan previews && git rm -rf -q --cached .
-          fi
-          rm -rf "frames-$REEL_ID"
-          cp -r /tmp/prev/* .
-          git add "$REEL_ID.mp4" "$REEL_ID.jpg" "$REEL_ID.json" "frames-$REEL_ID"
-          git commit -q -m "Preview $REEL_ID"
-          git push -q origin previews
+          git config --global user.name "ai06-bot"
+          git config --global user.email "ai06-bot@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            rm -rf /tmp/pw
+            if git ls-remote --exit-code --heads origin previews >/dev/null; then
+              git fetch -q --depth 1 origin previews
+              git worktree add -f -B previews-local /tmp/pw FETCH_HEAD
+            else
+              git worktree add -f --orphan -b previews-local /tmp/pw
+            fi
+            rm -rf "/tmp/pw/frames-$REEL_ID"
+            cp -r /tmp/prev/* /tmp/pw/
+            (cd /tmp/pw && git add "$REEL_ID.mp4" "$REEL_ID.jpg" "$REEL_ID.json" "frames-$REEL_ID" && \
+              (git commit -q -m "Preview $REEL_ID" || true) && git push -q origin HEAD:previews) && break
+            git worktree remove -f /tmp/pw || true
+            git branch -D previews-local || true
+            sleep 5
+          done
 
-      - name: Deliver to the Micro server
-        if: success()
-        run: |
-          if [ -z "$MICRO_HOST" ] || [ -z "$MICRO_SSH_KEY" ]; then
-            echo "Micro secrets not set yet; skipping delivery (video is in the run's artifacts)."; exit 0
-          fi
-          install -m 600 /dev/null ~/key && printf '%s\n' "$MICRO_SSH_KEY" > ~/key
-          ssh -i ~/key -o StrictHostKeyChecking=accept-new "ubuntu@$MICRO_HOST" "mkdir -p ~/reels/$REEL_ID"
-          scp -i ~/key out/$REEL_ID/reel.mp4 out/$REEL_ID/thumb.jpg out/$REEL_ID/report.json "ubuntu@$MICRO_HOST:~/reels/$REEL_ID/"
-          rm -f ~/key
-
-      - name: Tell n8n (CEO bot)
-        if: always()
-        run: |
-          if [ -z "$N8N_WEBHOOK_URL" ]; then echo "No n8n webhook yet; skipping."; exit 0; fi
-          REPORT="out/$REEL_ID/report.json"
-          if [ -f "$REPORT" ]; then BODY=$(cat "$REPORT"); else BODY='{"status":"failed"}'; fi
-          python - "$BODY" <<'PY'
-          import json, os, sys, urllib.request
-          body = json.loads(sys.argv[1])
-          body.update({"id": os.environ.get("REEL_ID"), "run_url": os.environ["RUN_URL"],
-                       "job_status": os.environ.get("JOB_STATUS")})
-          req = urllib.request.Request(os.environ["N8N_WEBHOOK_URL"], data=json.dumps(body).encode(),
-                                       headers={"Content-Type": "application/json"})
-          urllib.request.urlopen(req, timeout=20)
-          PY
-        env:
-          JOB_STATUS: ${{ job.status }}
+      - name: Send to Telegram for review
+        if: always() && env.REEL_ID != ''
+        run: python ops/notify_render.py "$REEL_ID" "${{ steps.render.outcome }}"

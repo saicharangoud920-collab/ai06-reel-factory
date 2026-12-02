@@ -1,0 +1,965 @@
+{
+ "season": 1,
+ "reels": [
+  {
+   "id": "day001-am",
+   "day": 1,
+   "slot": "am",
+   "level": "1 Basics",
+   "title": "What is AI, really?",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day001-pm",
+   "day": 1,
+   "slot": "pm",
+   "level": "1 Basics",
+   "title": "How AI learns from its mistakes",
+   "format": "What happens when"
+  },
+  {
+   "id": "day002-am",
+   "day": 2,
+   "slot": "am",
+   "level": "1 Basics",
+   "title": "AI vs traditional programming",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day002-pm",
+   "day": 2,
+   "slot": "pm",
+   "level": "1 Basics",
+   "title": "What is data, and why AI is hungry for it",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day003-am",
+   "day": 3,
+   "slot": "am",
+   "level": "1 Basics",
+   "title": "Narrow AI vs general AI",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day003-pm",
+   "day": 3,
+   "slot": "pm",
+   "level": "1 Basics",
+   "title": "Where you already use AI every day",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day004-am",
+   "day": 4,
+   "slot": "am",
+   "level": "1 Basics",
+   "title": "What is an algorithm?",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day004-pm",
+   "day": 4,
+   "slot": "pm",
+   "level": "1 Basics",
+   "title": "Rules vs patterns: two ways to make machines smart",
+   "format": "What happens when"
+  },
+  {
+   "id": "day005-am",
+   "day": 5,
+   "slot": "am",
+   "level": "1 Basics",
+   "title": "Why AI makes confident mistakes",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day005-pm",
+   "day": 5,
+   "slot": "pm",
+   "level": "1 Basics",
+   "title": "What is a model?",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day006-am",
+   "day": 6,
+   "slot": "am",
+   "level": "1 Basics",
+   "title": "Training vs using a model (inference)",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day006-pm",
+   "day": 6,
+   "slot": "pm",
+   "level": "1 Basics",
+   "title": "What is a dataset?",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day007-am",
+   "day": 7,
+   "slot": "am",
+   "level": "1 Basics",
+   "title": "Labels: how AI knows the right answer",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day007-pm",
+   "day": 7,
+   "slot": "pm",
+   "level": "1 Basics",
+   "title": "What 'accuracy' really means",
+   "format": "What happens when"
+  },
+  {
+   "id": "day008-am",
+   "day": 8,
+   "slot": "am",
+   "level": "1 Basics",
+   "title": "Bias: when AI learns our unfairness",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day008-pm",
+   "day": 8,
+   "slot": "pm",
+   "level": "1 Basics",
+   "title": "Can AI be creative?",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day009-am",
+   "day": 9,
+   "slot": "am",
+   "level": "1 Basics",
+   "title": "The history of AI in 90 seconds",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day009-pm",
+   "day": 9,
+   "slot": "pm",
+   "level": "1 Basics",
+   "title": "Why AI exploded after 2012",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day010-am",
+   "day": 10,
+   "slot": "am",
+   "level": "1 Basics",
+   "title": "What a GPU is and why AI needs it",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day010-pm",
+   "day": 10,
+   "slot": "pm",
+   "level": "1 Basics",
+   "title": "5 AI myths, busted",
+   "format": "What happens when"
+  },
+  {
+   "id": "day011-am",
+   "day": 11,
+   "slot": "am",
+   "level": "2 Machine learning",
+   "title": "What is machine learning?",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day011-pm",
+   "day": 11,
+   "slot": "pm",
+   "level": "2 Machine learning",
+   "title": "Supervised learning",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day012-am",
+   "day": 12,
+   "slot": "am",
+   "level": "2 Machine learning",
+   "title": "Unsupervised learning",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day012-pm",
+   "day": 12,
+   "slot": "pm",
+   "level": "2 Machine learning",
+   "title": "Reinforcement learning",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day013-am",
+   "day": 13,
+   "slot": "am",
+   "level": "2 Machine learning",
+   "title": "Classification vs regression",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day013-pm",
+   "day": 13,
+   "slot": "pm",
+   "level": "2 Machine learning",
+   "title": "Linear regression: drawing the best line",
+   "format": "What happens when"
+  },
+  {
+   "id": "day014-am",
+   "day": 14,
+   "slot": "am",
+   "level": "2 Machine learning",
+   "title": "Features: what the model looks at",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day014-pm",
+   "day": 14,
+   "slot": "pm",
+   "level": "2 Machine learning",
+   "title": "Training data vs test data",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day015-am",
+   "day": 15,
+   "slot": "am",
+   "level": "2 Machine learning",
+   "title": "Overfitting: memorising instead of learning",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day015-pm",
+   "day": 15,
+   "slot": "pm",
+   "level": "2 Machine learning",
+   "title": "Underfitting: when AI learns too little",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day016-am",
+   "day": 16,
+   "slot": "am",
+   "level": "2 Machine learning",
+   "title": "Decision trees",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day016-pm",
+   "day": 16,
+   "slot": "pm",
+   "level": "2 Machine learning",
+   "title": "Random forests: wisdom of the crowd",
+   "format": "What happens when"
+  },
+  {
+   "id": "day017-am",
+   "day": 17,
+   "slot": "am",
+   "level": "2 Machine learning",
+   "title": "K-nearest neighbours",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day017-pm",
+   "day": 17,
+   "slot": "pm",
+   "level": "2 Machine learning",
+   "title": "Clustering with k-means",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day018-am",
+   "day": 18,
+   "slot": "am",
+   "level": "2 Machine learning",
+   "title": "Loss function: measuring how wrong AI is",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day018-pm",
+   "day": 18,
+   "slot": "pm",
+   "level": "2 Machine learning",
+   "title": "Gradient descent: rolling downhill",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day019-am",
+   "day": 19,
+   "slot": "am",
+   "level": "2 Machine learning",
+   "title": "Learning rate",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day019-pm",
+   "day": 19,
+   "slot": "pm",
+   "level": "2 Machine learning",
+   "title": "Precision vs recall",
+   "format": "What happens when"
+  },
+  {
+   "id": "day020-am",
+   "day": 20,
+   "slot": "am",
+   "level": "2 Machine learning",
+   "title": "How YouTube picks your next video",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day020-pm",
+   "day": 20,
+   "slot": "pm",
+   "level": "2 Machine learning",
+   "title": "How Gmail catches spam",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day021-am",
+   "day": 21,
+   "slot": "am",
+   "level": "3 Neural networks",
+   "title": "What is a neuron in AI?",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day021-pm",
+   "day": 21,
+   "slot": "pm",
+   "level": "3 Neural networks",
+   "title": "Layers: how a neural network is stacked",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day022-am",
+   "day": 22,
+   "slot": "am",
+   "level": "3 Neural networks",
+   "title": "Weights and biases",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day022-pm",
+   "day": 22,
+   "slot": "pm",
+   "level": "3 Neural networks",
+   "title": "Activation functions",
+   "format": "What happens when"
+  },
+  {
+   "id": "day023-am",
+   "day": 23,
+   "slot": "am",
+   "level": "3 Neural networks",
+   "title": "The forward pass",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day023-pm",
+   "day": 23,
+   "slot": "pm",
+   "level": "3 Neural networks",
+   "title": "Backpropagation",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day024-am",
+   "day": 24,
+   "slot": "am",
+   "level": "3 Neural networks",
+   "title": "Epochs and batches",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day024-pm",
+   "day": 24,
+   "slot": "pm",
+   "level": "3 Neural networks",
+   "title": "Deep learning: why 'deep'?",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day025-am",
+   "day": 25,
+   "slot": "am",
+   "level": "3 Neural networks",
+   "title": "How AI sees images: pixels to numbers",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day025-pm",
+   "day": 25,
+   "slot": "pm",
+   "level": "3 Neural networks",
+   "title": "Convolutional neural networks",
+   "format": "What happens when"
+  },
+  {
+   "id": "day026-am",
+   "day": 26,
+   "slot": "am",
+   "level": "3 Neural networks",
+   "title": "How face unlock works",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day026-pm",
+   "day": 26,
+   "slot": "pm",
+   "level": "3 Neural networks",
+   "title": "Recurrent neural networks",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day027-am",
+   "day": 27,
+   "slot": "am",
+   "level": "3 Neural networks",
+   "title": "Vanishing gradients",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day027-pm",
+   "day": 27,
+   "slot": "pm",
+   "level": "3 Neural networks",
+   "title": "Dropout",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day028-am",
+   "day": 28,
+   "slot": "am",
+   "level": "3 Neural networks",
+   "title": "Transfer learning",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day028-pm",
+   "day": 28,
+   "slot": "pm",
+   "level": "3 Neural networks",
+   "title": "Embeddings: words as coordinates",
+   "format": "What happens when"
+  },
+  {
+   "id": "day029-am",
+   "day": 29,
+   "slot": "am",
+   "level": "3 Neural networks",
+   "title": "King - man + woman = queen?",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day029-pm",
+   "day": 29,
+   "slot": "pm",
+   "level": "3 Neural networks",
+   "title": "GANs: AI vs AI",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day030-am",
+   "day": 30,
+   "slot": "am",
+   "level": "3 Neural networks",
+   "title": "Diffusion: how AI draws pictures",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day030-pm",
+   "day": 30,
+   "slot": "pm",
+   "level": "3 Neural networks",
+   "title": "How speech recognition works",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day031-am",
+   "day": 31,
+   "slot": "am",
+   "level": "4 LLMs",
+   "title": "What is an LLM?",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day031-pm",
+   "day": 31,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Tokens",
+   "format": "What happens when"
+  },
+  {
+   "id": "day032-am",
+   "day": 32,
+   "slot": "am",
+   "level": "4 LLMs",
+   "title": "Next-word prediction",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day032-pm",
+   "day": 32,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "The Transformer",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day033-am",
+   "day": 33,
+   "slot": "am",
+   "level": "4 LLMs",
+   "title": "Attention",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day033-pm",
+   "day": 33,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Context window",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day034-am",
+   "day": 34,
+   "slot": "am",
+   "level": "4 LLMs",
+   "title": "Pre-training",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day034-pm",
+   "day": 34,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Fine-tuning",
+   "format": "What happens when"
+  },
+  {
+   "id": "day035-am",
+   "day": 35,
+   "slot": "am",
+   "level": "4 LLMs",
+   "title": "RLHF: how chatbots learned manners",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day035-pm",
+   "day": 35,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Temperature",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day036-am",
+   "day": 36,
+   "slot": "am",
+   "level": "4 LLMs",
+   "title": "Hallucinations",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day036-pm",
+   "day": 36,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Prompt engineering basics",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day037-am",
+   "day": 37,
+   "slot": "am",
+   "level": "4 LLMs",
+   "title": "Zero-shot vs few-shot",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day037-pm",
+   "day": 37,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Chain-of-thought",
+   "format": "What happens when"
+  },
+  {
+   "id": "day038-am",
+   "day": 38,
+   "slot": "am",
+   "level": "4 LLMs",
+   "title": "System prompts",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day038-pm",
+   "day": 38,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Why LLMs struggle with maths",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day039-am",
+   "day": 39,
+   "slot": "am",
+   "level": "4 LLMs",
+   "title": "Multimodal AI",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day039-pm",
+   "day": 39,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Open vs closed models",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day040-am",
+   "day": 40,
+   "slot": "am",
+   "level": "4 LLMs",
+   "title": "Parameters: what '70 billion' means",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day040-pm",
+   "day": 40,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "What happens when you hit Enter on ChatGPT",
+   "format": "What happens when"
+  },
+  {
+   "id": "day041-am",
+   "day": 41,
+   "slot": "am",
+   "level": "5 Agents and tools",
+   "title": "What is an AI agent?",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day041-pm",
+   "day": 41,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Chatbot vs agent",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day042-am",
+   "day": 42,
+   "slot": "am",
+   "level": "5 Agents and tools",
+   "title": "Tool use: how AI presses buttons",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day042-pm",
+   "day": 42,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "APIs explained",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day043-am",
+   "day": 43,
+   "slot": "am",
+   "level": "5 Agents and tools",
+   "title": "RAG: giving AI an open-book exam",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day043-pm",
+   "day": 43,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Vector databases",
+   "format": "What happens when"
+  },
+  {
+   "id": "day044-am",
+   "day": 44,
+   "slot": "am",
+   "level": "5 Agents and tools",
+   "title": "Memory in AI agents",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day044-pm",
+   "day": 44,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Planning: how agents break down tasks",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day045-am",
+   "day": 45,
+   "slot": "am",
+   "level": "5 Agents and tools",
+   "title": "Multi-agent systems",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day045-pm",
+   "day": 45,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Automation with n8n",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day046-am",
+   "day": 46,
+   "slot": "am",
+   "level": "5 Agents and tools",
+   "title": "MCP: the USB port for AI",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day046-pm",
+   "day": 46,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "AI coding assistants",
+   "format": "What happens when"
+  },
+  {
+   "id": "day047-am",
+   "day": 47,
+   "slot": "am",
+   "level": "5 Agents and tools",
+   "title": "Computer-use agents",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day047-pm",
+   "day": 47,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Why AI agents fail",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day048-am",
+   "day": 48,
+   "slot": "am",
+   "level": "5 Agents and tools",
+   "title": "Guardrails",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day048-pm",
+   "day": 48,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Human in the loop",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day049-am",
+   "day": 49,
+   "slot": "am",
+   "level": "5 Agents and tools",
+   "title": "How to test an AI agent",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day049-pm",
+   "day": 49,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Design your first agent",
+   "format": "What happens when"
+  },
+  {
+   "id": "day050-am",
+   "day": 50,
+   "slot": "am",
+   "level": "5 Agents and tools",
+   "title": "AI agents in business",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day050-pm",
+   "day": 50,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Behind the scenes: this channel is run by AI agents",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day051-am",
+   "day": 51,
+   "slot": "am",
+   "level": "6 Pro",
+   "title": "Fine-tuning vs RAG",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day051-pm",
+   "day": 51,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "LoRA",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day052-am",
+   "day": 52,
+   "slot": "am",
+   "level": "6 Pro",
+   "title": "Quantization",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day052-pm",
+   "day": 52,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Running AI on your own laptop",
+   "format": "What happens when"
+  },
+  {
+   "id": "day053-am",
+   "day": 53,
+   "slot": "am",
+   "level": "6 Pro",
+   "title": "Embedding models deep dive",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day053-pm",
+   "day": 53,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Chunking strategies for RAG",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day054-am",
+   "day": 54,
+   "slot": "am",
+   "level": "6 Pro",
+   "title": "Evals: testing AI like an exam",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day054-pm",
+   "day": 54,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Latency and cost",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day055-am",
+   "day": 55,
+   "slot": "am",
+   "level": "6 Pro",
+   "title": "Deploying AI to production",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day055-pm",
+   "day": 55,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Monitoring AI in production",
+   "format": "What happens when"
+  },
+  {
+   "id": "day056-am",
+   "day": 56,
+   "slot": "am",
+   "level": "6 Pro",
+   "title": "Prompt injection",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day056-pm",
+   "day": 56,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "AI safety and alignment",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day057-am",
+   "day": 57,
+   "slot": "am",
+   "level": "6 Pro",
+   "title": "Mixture of experts",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day057-pm",
+   "day": 57,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Reasoning models",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day058-am",
+   "day": 58,
+   "slot": "am",
+   "level": "6 Pro",
+   "title": "Scaling laws",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day058-pm",
+   "day": 58,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Synthetic data",
+   "format": "What happens when"
+  },
+  {
+   "id": "day059-am",
+   "day": 59,
+   "slot": "am",
+   "level": "6 Pro",
+   "title": "Distillation",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day059-pm",
+   "day": 59,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Responsible AI",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day060-am",
+   "day": 60,
+   "slot": "am",
+   "level": "6 Pro",
+   "title": "What a Forward Deployed Engineer does",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day060-pm",
+   "day": 60,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Your roadmap: zero to AI pro",
+   "format": "Guess-the-answer challenge"
+  }
+ ]
+}

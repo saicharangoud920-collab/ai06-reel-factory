@@ -1,0 +1,120 @@
+"""Poster bot + Telegram command handling. Runs at 9:00 AM and 7:00 PM IST.
+
+Telegram commands (from the owner chat only):
+  /approve [id]  approve a reel (no id = all of today's)   /status   show today's plan
+  /pause /resume stop or restart posting                    /auto /manual  approval mode off/on
+Usage: python ops/post.py [am|pm|commands]
+"""
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from ops.common import Instagram, Telegram, day_number, esc, load, now_ist, reel_id, save, settings  # noqa: E402
+
+PREVIEWS = os.environ.get("PREVIEWS_DIR", "previews")
+
+
+def read_json(p):
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def handle_commands(tg, st, cfg):
+    today = [reel_id(day_number(cfg), s) for s in ("am", "pm")]
+    for u in tg.updates(st.get("tg_offset", 0)):
+        st["tg_offset"] = u["update_id"] + 1
+        m = u.get("message") or {}
+        if str((m.get("chat") or {}).get("id")) != tg.chat:
+            continue  # only the owner can command the bot
+        text = (m.get("text") or "").strip()
+        parts = text.split()
+        cmd = parts[0].lower().split("@")[0] if parts else ""
+        if cmd == "/approve":
+            ids = parts[1:] or today
+            for i in ids:
+                if i not in st["approved"]:
+                    st["approved"].append(i)
+            tg.send("✅ Approved: " + ", ".join(ids))
+        elif cmd == "/pause":
+            st["paused"] = True
+            tg.send("⏸ Posting paused. Send /resume to restart.")
+        elif cmd == "/resume":
+            st["paused"] = False
+            tg.send("▶️ Posting resumed.")
+        elif cmd == "/auto":
+            st["approval_mode"] = False
+            tg.send("🤖 Fully automatic: reels will post without asking.")
+        elif cmd == "/manual":
+            st["approval_mode"] = True
+            tg.send("🙋 Approval mode: every reel waits for /approve.")
+        elif cmd in ("/status", "/today", "/start"):
+            lines = [f"<b>ai06 status</b> · Day {day_number(cfg)}"]
+            for i in today:
+                rendered = os.path.exists(os.path.join(PREVIEWS, f"{i}.mp4"))
+                posted = i in st["posted"]
+                lines.append(f"• {i}: {'posted ✅' if posted else ('ready 🎬' if rendered else 'not rendered yet')}"
+                             f"{' · approved' if i in st['approved'] else ''}")
+            mode = "approval" if (st.get("approval_mode") if st.get("approval_mode") is not None else cfg["approval_mode"]) else "automatic"
+            paused = st.get("paused") if st.get("paused") is not None else cfg["paused"]
+            lines.append(f"Mode: {mode}{' · PAUSED' if paused else ''}")
+            lines.append(f"Total posted: {len(st['posted'])}")
+            tg.send("\n".join(lines))
+
+
+def main():
+    slot = sys.argv[1] if len(sys.argv) > 1 else ("am" if now_ist().hour < 14 else "pm")
+    tg = Telegram()
+    cfg, _ = settings()
+    st = load("state/state.json", {}) or {}
+    st.setdefault("approved", [])
+    st.setdefault("posted", {})
+    handle_commands(tg, st, cfg)
+    save("state/state.json", st)
+    if slot == "commands":
+        return
+    cfg, st = settings()
+    day = day_number(cfg)
+    if day < 1:
+        print(f"Before start date ({cfg['start_date']}); nothing to post.")
+        return
+    if cfg["paused"]:
+        tg.send(f"⏸ Paused, skipped {reel_id(day, slot)}.")
+        return
+    ig = Instagram()
+    if not ig.ok:
+        tg.send("⚠️ Instagram is not connected yet (IG_TOKEN / IG_USER_ID secrets missing). Nothing posted.")
+        return
+    # current slot, plus this morning's reel if it was approved late
+    candidates = [reel_id(day, "am")] if slot == "pm" else []
+    candidates.append(reel_id(day, slot))
+    for rid in candidates:
+        if rid in st["posted"]:
+            continue
+        video = os.path.join(PREVIEWS, f"{rid}.mp4")
+        report = read_json(os.path.join(PREVIEWS, f"{rid}.json"))
+        if not os.path.exists(video):
+            if rid == candidates[-1]:
+                tg.send(f"⚠️ {rid} was not rendered, so nothing posted. Check the nightly render in GitHub Actions.")
+            continue
+        if cfg["approval_mode"] and rid not in st["approved"]:
+            if rid == candidates[-1]:
+                tg.send(f"⏳ <b>{esc(report.get('title', rid))}</b> is waiting for you.\nReply <code>/approve {rid}</code> to post it.")
+            continue
+        caption = report.get("caption", "")
+        tags = " ".join(report.get("hashtags", []))
+        try:
+            mid, link = ig.publish_reel(video, (caption + "\n\n" + tags).strip())
+        except Exception as e:  # report and keep going
+            tg.send(f"❌ Posting {rid} failed:\n<code>{esc(str(e)[:800])}</code>")
+            raise
+        st["posted"][rid] = {"media_id": mid, "permalink": link, "at": now_ist().isoformat(timespec="minutes")}
+        save("state/state.json", st)
+        tg.send(f"📤 <b>Posted</b> ✅ {esc(report.get('title', rid))}\n{link}")
+
+
+if __name__ == "__main__":
+    main()

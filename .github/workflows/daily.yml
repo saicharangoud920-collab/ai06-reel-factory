@@ -1,0 +1,42 @@
+name: Nightly render
+
+# 2:00 AM IST every night: render today's two reels so they are ready for 9 AM and 7 PM.
+on:
+  schedule:
+    - cron: "30 20 * * *"
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Day number to render (empty = today)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      scripts: ${{ steps.plan.outputs.scripts }}
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DAY: ${{ inputs.day }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: python ops/plan.py "$DAY"
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.scripts != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        script: ${{ fromJson(needs.plan.outputs.scripts) }}
+    uses: ./.github/workflows/render.yml
+    with:
+      script_path: ${{ matrix.script }}
+    secrets: inherit

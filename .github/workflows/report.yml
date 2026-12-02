@@ -1,0 +1,35 @@
+name: CEO daily report
+
+# 9:30 PM IST: stats + tomorrow's pipeline to Telegram; stats saved for Claude's weekly review.
+on:
+  schedule:
+    - cron: "0 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ops-state
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python ops/report.py
+      - name: Save stats
+        run: |
+          git config user.name "ai06-bot"
+          git config user.email "ai06-bot@users.noreply.github.com"
+          git add stats
+          git diff --cached --quiet && exit 0
+          git commit -q -m "stats $(date -u +%F)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 4; done

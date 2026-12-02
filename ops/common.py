@@ -1,0 +1,191 @@
+"""Shared helpers for the ai06 bots: schedule, state, Telegram, Instagram."""
+import datetime as dt
+import json
+import mimetypes
+import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+GRAPH_VERSION = "v25.0"
+
+
+# ---------- files ----------
+
+def path(*p):
+    return os.path.join(ROOT, *p)
+
+
+def load(rel, default=None):
+    try:
+        with open(path(rel), encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
+
+
+def save(rel, obj):
+    os.makedirs(os.path.dirname(path(rel)), exist_ok=True)
+    with open(path(rel), "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=2, ensure_ascii=False)
+
+
+# ---------- schedule ----------
+
+def now_ist():
+    return dt.datetime.now(IST)
+
+
+def day_number(cfg, date=None):
+    date = date or now_ist().date()
+    return (date - dt.date.fromisoformat(cfg["start_date"])).days + 1
+
+
+def reel_id(day, slot):
+    return f"day{day:03d}-{slot}"
+
+
+def settings():
+    """Config file values, overridden by Telegram commands saved in state."""
+    cfg = load("config/schedule.json")
+    st = load("state/state.json", {}) or {}
+    for k in ("approval_mode", "paused"):
+        if st.get(k) is not None:
+            cfg[k] = st[k]
+    return cfg, st
+
+
+# ---------- http ----------
+
+def http(method, url, data=None, headers=None, timeout=90):
+    if isinstance(data, dict):
+        data = urllib.parse.urlencode(data).encode()
+    req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            body = r.read()
+            return json.loads(body) if body else {}
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code} from {url.split('?')[0]}: {e.read().decode(errors='replace')[:600]}")
+
+
+def multipart(fields, files):
+    boundary = uuid.uuid4().hex
+    out = bytearray()
+    for k, v in fields.items():
+        out += f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
+    for k, p in files.items():
+        ctype = mimetypes.guess_type(p)[0] or "application/octet-stream"
+        out += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"; filename=\"{os.path.basename(p)}\"\r\n"
+                f"Content-Type: {ctype}\r\n\r\n").encode()
+        with open(p, "rb") as f:
+            out += f.read()
+        out += b"\r\n"
+    out += f"--{boundary}--\r\n".encode()
+    return bytes(out), f"multipart/form-data; boundary={boundary}"
+
+
+# ---------- Telegram ----------
+
+class Telegram:
+    def __init__(self):
+        self.token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+        self.chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+        self.ok = bool(self.token and self.chat)
+
+    def _url(self, method):
+        return f"https://api.telegram.org/bot{self.token}/{method}"
+
+    def send(self, text):
+        if not self.ok:
+            print("[telegram not configured]", text)
+            return
+        for chunk in [text[i:i + 3900] for i in range(0, len(text), 3900)] or [""]:
+            http("POST", self._url("sendMessage"), {"chat_id": self.chat, "text": chunk, "parse_mode": "HTML",
+                                                     "disable_web_page_preview": "true"})
+
+    def send_video(self, video, caption, thumb=None):
+        if not self.ok:
+            print("[telegram not configured] video", video, caption)
+            return
+        files = {"video": video}
+        if thumb and os.path.exists(thumb):
+            files["thumbnail"] = thumb
+        body, ctype = multipart({"chat_id": self.chat, "caption": caption[:1000], "parse_mode": "HTML",
+                                 "supports_streaming": "true"}, files)
+        http("POST", self._url("sendVideo"), body, {"Content-Type": ctype}, timeout=300)
+
+    def updates(self, offset):
+        if not self.token:
+            return []
+        r = http("GET", self._url("getUpdates") + f"?offset={offset}&timeout=0&allowed_updates=%5B%22message%22%5D")
+        return r.get("result", [])
+
+
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+# ---------- Instagram ----------
+
+class Instagram:
+    """Instagram Graph API. Works with Facebook-style (system-user) tokens on graph.facebook.com
+    and Instagram-login tokens on graph.instagram.com; picks whichever accepts the token."""
+
+    def __init__(self):
+        self.token = os.environ.get("IG_TOKEN", "").strip()
+        self.uid = os.environ.get("IG_USER_ID", "").strip()
+        self.ok = bool(self.token and self.uid)
+        self.base = None
+
+    def _detect(self):
+        if self.base:
+            return
+        errors = []
+        for host in ("https://graph.facebook.com", "https://graph.instagram.com"):
+            base = f"{host}/{GRAPH_VERSION}"
+            try:
+                http("GET", f"{base}/{self.uid}?fields=username&access_token={urllib.parse.quote(self.token)}")
+                self.base = base
+                return
+            except RuntimeError as e:
+                errors.append(str(e))
+        raise RuntimeError("Instagram token or user id not accepted:\n" + "\n".join(errors))
+
+    def get(self, p, **params):
+        self._detect()
+        params["access_token"] = self.token
+        return http("GET", f"{self.base}/{p}?{urllib.parse.urlencode(params)}")
+
+    def post(self, p, **params):
+        self._detect()
+        params["access_token"] = self.token
+        return http("POST", f"{self.base}/{p}", params)
+
+    def publish_reel(self, video, caption, log=print):
+        size = os.path.getsize(video)
+        c = self.post(f"{self.uid}/media", media_type="REELS", upload_type="resumable",
+                      caption=caption[:2200], share_to_feed="true")
+        cid = c["id"]
+        uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GRAPH_VERSION}/{cid}"
+        log(f"container {cid}, uploading {size / 1e6:.1f} MB")
+        with open(video, "rb") as f:
+            http("POST", uri, f.read(), {"Authorization": f"OAuth {self.token}", "offset": "0",
+                                          "file_size": str(size)}, timeout=900)
+        for _ in range(90):  # up to ~15 minutes of processing
+            s = self.get(cid, fields="status_code,status")
+            code = s.get("status_code")
+            if code == "FINISHED":
+                break
+            if code in ("ERROR", "EXPIRED"):
+                raise RuntimeError(f"Instagram could not process the video: {s}")
+            time.sleep(10)
+        else:
+            raise RuntimeError("Instagram processing timed out")
+        mid = self.post(f"{self.uid}/media_publish", creation_id=cid)["id"]
+        link = self.get(mid, fields="permalink").get("permalink", "")
+        return mid, link

@@ -1,0 +1,58 @@
+name: Post to Instagram
+
+# 9:00 AM and 7:00 PM IST. Also reads your Telegram commands (/approve, /pause, /status ...).
+on:
+  schedule:
+    - cron: "30 3 * * *"
+    - cron: "30 13 * * *"
+    - cron: "0 */3 * * *"   # every 3 hours: just answer Telegram commands
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "am, pm or commands"
+        required: true
+        default: "commands"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ops-state
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PREVIEWS_DIR: previews
+      SLOT_INPUT: ${{ inputs.slot }}
+      CRON: ${{ github.event.schedule }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get finished reels
+        run: |
+          git fetch --depth 1 origin previews && git worktree add -f previews FETCH_HEAD || mkdir -p previews
+      - name: Decide what to do
+        run: |
+          case "$CRON" in
+            "30 3 * * *") echo "SLOT=am" >> "$GITHUB_ENV" ;;
+            "30 13 * * *") echo "SLOT=pm" >> "$GITHUB_ENV" ;;
+            "") echo "SLOT=${SLOT_INPUT:-commands}" >> "$GITHUB_ENV" ;;
+            *) echo "SLOT=commands" >> "$GITHUB_ENV" ;;
+          esac
+      - name: Run the Poster bot
+        run: python ops/post.py "$SLOT"
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "ai06-bot"
+          git config user.email "ai06-bot@users.noreply.github.com"
+          git add state/state.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "state: $SLOT $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 4; done

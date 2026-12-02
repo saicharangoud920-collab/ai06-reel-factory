@@ -1,0 +1,10 @@
+{
+  "start_date": "2026-12-04",
+  "timezone": "Asia/Kolkata",
+  "slots": {
+    "am": "09:00",
+    "pm": "19:00"
+  },
+  "approval_mode": true,
+  "paused": false
+}

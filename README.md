@@ -52,3 +52,20 @@ Colour language: data = blue, the AI = purple, answers = amber, wrong = red, rig
 
 All three are optional for the first test: without them the reel is still rendered
 and downloadable from the run's artifacts.
+
+## Running the channel (all automatic, all free)
+
+| When (IST) | Workflow | What happens |
+|---|---|---|
+| Sunday ~1 AM | Claude scheduled task | Writes the next 14 scripts into `reels/` (format: `docs/SCRIPT_FORMAT.md`) and a weekly `notes/strategy.md` |
+| 2:00 AM daily | `daily.yml` | Renders today's two reels; each finished reel is sent to Telegram |
+| 9:00 AM / 7:00 PM | `post.yml` | Posts the reel to Instagram (direct upload, no public hosting needed) |
+| every 3 h | `post.yml` | Answers Telegram commands |
+| 9:30 PM | `report.yml` | CEO report on Telegram; stats saved to `stats/` |
+
+Schedule and start date: `config/schedule.json`. Live state (approvals, posted reels): `state/state.json`.
+
+Telegram commands: `/approve [id]` · `/status` · `/pause` · `/resume` · `/auto` (stop asking) · `/manual` (ask again).
+Commands are read at the next run (within 3 hours, or at posting time).
+
+Secrets needed: `IG_TOKEN`, `IG_USER_ID`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
