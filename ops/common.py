@@ -3,6 +3,7 @@ import datetime as dt
 import json
 import mimetypes
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -93,8 +94,13 @@ def multipart(fields, files):
 
 class Telegram:
     def __init__(self):
-        self.token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-        self.chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+        raw = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+        m = re.search(r"\d{6,}:[A-Za-z0-9_-]{30,}", raw)  # tolerate extra text copied from BotFather
+        self.token = m.group(0) if m else raw.strip()
+        cm = re.search(r"-?\d{5,}", os.environ.get("TELEGRAM_CHAT_ID", ""))
+        self.chat = cm.group(0) if cm else ""
+        if raw.strip() and not m:
+            print("TELEGRAM_BOT_TOKEN does not look like a bot token (expected digits:letters).")
         self.ok = bool(self.token and self.chat)
 
     def _url(self, method):
