@@ -1,4 +1,4 @@
-# ai06 reel factory
+# ai06 reel factory by SSS
 
 Turns a reel script (JSON) into a finished Instagram reel for **@ai_engineer06**:
 animated graphics (Manim), Ryan's voice (free Edge TTS), synced captions, calm
