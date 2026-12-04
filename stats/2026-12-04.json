@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-04",
+  "day": 1,
+  "reels": [
+    {
+      "id": "day001-pm",
+      "title": "How AI learns from its mistakes",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/17920137177493129/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day001-am",
+      "title": "What is AI, really?",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18170993404489404/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    }
+  ],
+  "followers": 1,
+  "media_count": 2
+}
