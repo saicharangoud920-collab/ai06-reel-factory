@@ -3,7 +3,13 @@
     "day001-am",
     "day001-pm"
   ],
-  "posted": {},
+  "posted": {
+    "day001-am": {
+      "media_id": "18170993404489404",
+      "permalink": "https://www.instagram.com/reel/DggwfcFhXl-/",
+      "at": "2026-12-04T09:09+05:30"
+    }
+  },
   "tg_offset": 566492250,
   "approval_mode": null,
   "paused": null
