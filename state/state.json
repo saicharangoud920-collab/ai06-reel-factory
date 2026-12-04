@@ -1,5 +1,8 @@
 {
-  "approved": [],
+  "approved": [
+    "day001-am",
+    "day001-pm"
+  ],
   "posted": {},
   "tg_offset": 566492248,
   "approval_mode": null,
