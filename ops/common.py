@@ -172,7 +172,18 @@ class Instagram:
         params["access_token"] = self.token
         return http("POST", f"{self.base}/{p}", params)
 
-    def publish_reel(self, video, caption, log=print):
+    def _wait(self, cid, log):
+        for _ in range(90):  # up to ~15 minutes of processing
+            s = self.get(cid, fields="status_code,status")
+            code = s.get("status_code")
+            if code == "FINISHED":
+                return
+            if code in ("ERROR", "EXPIRED"):
+                raise RuntimeError(f"Instagram could not process the video: {s}")
+            time.sleep(10)
+        raise RuntimeError("Instagram processing timed out")
+
+    def _resumable(self, video, caption, log):
         size = os.path.getsize(video)
         c = self.post(f"{self.uid}/media", media_type="REELS", upload_type="resumable",
                       caption=caption[:2200], share_to_feed="true")
@@ -181,17 +192,27 @@ class Instagram:
         log(f"container {cid}, uploading {size / 1e6:.1f} MB")
         with open(video, "rb") as f:
             http("POST", uri, f.read(), {"Authorization": f"OAuth {self.token}", "offset": "0",
-                                          "file_size": str(size)}, timeout=900)
-        for _ in range(90):  # up to ~15 minutes of processing
-            s = self.get(cid, fields="status_code,status")
-            code = s.get("status_code")
-            if code == "FINISHED":
-                break
-            if code in ("ERROR", "EXPIRED"):
-                raise RuntimeError(f"Instagram could not process the video: {s}")
-            time.sleep(10)
-        else:
-            raise RuntimeError("Instagram processing timed out")
+                                          "file_size": str(size), "Content-Type": "application/octet-stream"},
+                 timeout=900)
+        return cid
+
+    def _from_url(self, url, caption, log):
+        log(f"asking Instagram to fetch {url}")
+        c = self.post(f"{self.uid}/media", media_type="REELS", video_url=url,
+                      caption=caption[:2200], share_to_feed="true")
+        return c["id"]
+
+    def publish_reel(self, video, caption, public_url=None, log=print):
+        """Direct upload first; if Meta's upload service refuses, let Instagram fetch the public URL."""
+        try:
+            cid = self._resumable(video, caption, log)
+            self._wait(cid, log)
+        except Exception as e:
+            if not public_url:
+                raise
+            log(f"direct upload failed ({str(e)[:200]}); trying the public URL")
+            cid = self._from_url(public_url, caption, log)
+            self._wait(cid, log)
         mid = self.post(f"{self.uid}/media_publish", creation_id=cid)["id"]
         link = self.get(mid, fields="permalink").get("permalink", "")
         return mid, link

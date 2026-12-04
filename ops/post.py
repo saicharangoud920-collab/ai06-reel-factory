@@ -107,7 +107,9 @@ def main():
         caption = report.get("caption", "")
         tags = " ".join(report.get("hashtags", []))
         try:
-            mid, link = ig.publish_reel(video, (caption + "\n\n" + tags).strip())
+            repo = os.environ.get("GITHUB_REPOSITORY", "saicharangoud920-collab/ai06-reel-factory")
+            url = f"https://raw.githubusercontent.com/{repo}/previews/{rid}.mp4"
+            mid, link = ig.publish_reel(video, (caption + "\n\n" + tags).strip(), public_url=url)
         except Exception as e:  # report and keep going
             tg.send(f"❌ Posting {rid} failed:\n<code>{esc(str(e)[:800])}</code>")
             raise
