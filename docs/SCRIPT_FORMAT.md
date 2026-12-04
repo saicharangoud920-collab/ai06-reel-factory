@@ -42,6 +42,10 @@ signature line or an `sss_end` scene: the factory appends "See it. Simplify it. 
 | `recap` | Check mark, one-line summary, next-lesson card | `text` (≤7 words), `accent`, `next` ("Tomorrow: ...") | word **"tomorrow"** brings the card |
 
 Optional per scene: `"highlight": ["word"]`, `"pause_after": 0.5` (seconds of extra hold).
+Optional top-level: `"first_comment": "..."`, a conversation-starting question the channel posts as its own first comment (default: the caption's question).
+
+## Growth goal
+The channel aims for 500K views per reel. Write for shares and saves: a scroll-stopping first 2 seconds, one surprising, shareable insight, and a caption with a question plus a share prompt. Honest methods only: no clickbait the reel doesn't deliver, no fake engagement.
 
 Colour language: data = blue, the AI = purple, answers = amber, right = green, wrong = red.
 

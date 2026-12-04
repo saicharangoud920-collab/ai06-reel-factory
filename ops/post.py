@@ -23,6 +23,14 @@ def read_json(p):
         return {}
 
 
+def question_from(caption):
+    for line in caption.splitlines():
+        line = line.strip().rstrip("👇").strip()
+        if line.endswith("?"):
+            return f"Quick question for you: {line} Answer below 👇 I read every comment. - SSS"
+    return ""
+
+
 def handle_commands(tg, st, cfg):
     today = [reel_id(day_number(cfg), s) for s in ("am", "pm")]
     for u in tg.updates(st.get("tg_offset", 0)):
@@ -114,8 +122,14 @@ def main():
             tg.send(f"❌ Posting {rid} failed:\n<code>{esc(str(e)[:800])}</code>")
             raise
         st["posted"][rid] = {"media_id": mid, "permalink": link, "at": now_ist().isoformat(timespec="minutes")}
+        starter = report.get("first_comment") or question_from(caption)
+        if starter:
+            try:  # a first comment that invites answers: comments are a strong reach signal
+                ig.comment(mid, starter)
+            except Exception as e:
+                print("first comment failed:", e)
         save("state/state.json", st)
-        tg.send(f"📤 <b>Posted</b> ✅ {esc(report.get('title', rid))}\n{link}")
+        tg.send(f"📤 <b>Posted</b> ✅ {esc(report.get('title', rid))}\n{link}\n🚀 Growth tip: share it to your WhatsApp status and 2-3 groups in the first hour. Early views tell Instagram to push it further.")
 
 
 if __name__ == "__main__":

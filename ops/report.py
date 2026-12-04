@@ -7,6 +7,7 @@ from ops.common import Instagram, Telegram, day_number, esc, load, now_ist, path
 
 PREVIEWS = os.environ.get("PREVIEWS_DIR", "previews")
 METRICS = ["views", "reach", "likes", "comments", "saved", "shares"]
+TARGET = 500_000  # views per reel the channel is aiming for
 
 
 def media_insights(ig, mid):
@@ -46,9 +47,19 @@ def main():
                 views = ins.get("views") or ins.get("reach") or 0
                 if best is None or (views or 0) > best[1]:
                     best = (title, views or 0)
-                lines.append(f"• {esc(title)}: 👁 {ins.get('views', '-')} · ❤️ {ins.get('likes', '-')} · 💬 {ins.get('comments', '-')} · 🔖 {ins.get('saved', '-')}")
+                v = ins.get("views") or 0
+                pct = f"{100 * v / TARGET:.1f}%" if isinstance(v, (int, float)) else "-"
+                lines.append(f"• {esc(title)}: 👁 {ins.get('views', '-')} ({pct} of 500K) · ❤️ {ins.get('likes', '-')} · 💬 {ins.get('comments', '-')} · 🔖 {ins.get('saved', '-')} · ↗️ {ins.get('shares', '-')}")
             if best:
-                lines.append(f"🏆 Best recent reel: <b>{esc(best[0])}</b>")
+                lines.append(f"🏆 Best recent reel: <b>{esc(best[0])}</b> · {best[1]:,} views")
+                views = [r.get("views") or 0 for r in stats["reels"] if isinstance(r.get("views"), (int, float))]
+                avg = sum(views) / len(views) if views else 0
+                if avg and best[1] >= 2 * avg:
+                    lines.append("🔥 It's beating your average by 2x or more. Share it again today: WhatsApp, LinkedIn, college groups.")
+                lines.append(f"🎯 Viral goal: 500K views per reel. Best so far: {100 * best[1] / TARGET:.2f}% of it.")
+            total_comments = sum((r.get("comments") or 0) for r in stats["reels"] if isinstance(r.get("comments"), (int, float)))
+            if total_comments:
+                lines.append(f"💬 {total_comments} comments on recent reels. Reply to each one yourself today; replies boost reach.")
         except Exception as e:
             lines.append(f"⚠️ Could not read Instagram stats: <code>{esc(str(e)[:300])}</code>")
     else:

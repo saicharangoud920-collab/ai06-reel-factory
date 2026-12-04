@@ -186,7 +186,7 @@ class Instagram:
     def _resumable(self, video, caption, log):
         size = os.path.getsize(video)
         c = self.post(f"{self.uid}/media", media_type="REELS", upload_type="resumable",
-                      caption=caption[:2200], share_to_feed="true")
+                      caption=caption[:2200], share_to_feed="true", thumb_offset="1500")
         cid = c["id"]
         uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GRAPH_VERSION}/{cid}"
         log(f"container {cid}, uploading {size / 1e6:.1f} MB")
@@ -199,7 +199,7 @@ class Instagram:
     def _from_url(self, url, caption, log):
         log(f"asking Instagram to fetch {url}")
         c = self.post(f"{self.uid}/media", media_type="REELS", video_url=url,
-                      caption=caption[:2200], share_to_feed="true")
+                      caption=caption[:2200], share_to_feed="true", thumb_offset="1500")
         return c["id"]
 
     def publish_reel(self, video, caption, public_url=None, log=print):
@@ -214,5 +214,10 @@ class Instagram:
             cid = self._from_url(public_url, caption, log)
             self._wait(cid, log)
         mid = self.post(f"{self.uid}/media_publish", creation_id=cid)["id"]
+        self.last_id = mid
         link = self.get(mid, fields="permalink").get("permalink", "")
         return mid, link
+
+    def comment(self, media_id, text):
+        """Post a comment from the channel itself (a conversation starter under the reel)."""
+        return self.post(f"{media_id}/comments", message=text[:300])
