@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       slot:
-        description: "am, pm or commands"
+        description: "auto (by the clock), am, pm or commands"
         required: true
-        default: "commands"
+        default: "auto"
 
 permissions:
   contents: write
@@ -40,12 +40,11 @@ jobs:
           git fetch --depth 1 origin previews && git worktree add -f previews FETCH_HEAD || mkdir -p previews
       - name: Decide what to do
         run: |
-          case "$CRON" in
-            "30 3 * * *") echo "SLOT=am" >> "$GITHUB_ENV" ;;
-            "30 13 * * *") echo "SLOT=pm" >> "$GITHUB_ENV" ;;
-            "") echo "SLOT=${SLOT_INPUT:-commands}" >> "$GITHUB_ENV" ;;
-            *) echo "SLOT=commands" >> "$GITHUB_ENV" ;;
-          esac
+          if [ -n "$CRON" ]; then
+            echo "SLOT=auto" >> "$GITHUB_ENV"   # GitHub timers can run hours late: decide by the real clock
+          else
+            echo "SLOT=${SLOT_INPUT:-auto}" >> "$GITHUB_ENV"
+          fi
       - name: Run the Poster bot
         run: python ops/post.py "$SLOT"
       - name: Save state

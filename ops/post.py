@@ -74,7 +74,12 @@ def handle_commands(tg, st, cfg):
 
 
 def main():
-    slot = sys.argv[1] if len(sys.argv) > 1 else ("am" if now_ist().hour < 14 else "pm")
+    slot = sys.argv[1] if len(sys.argv) > 1 else "auto"
+    if slot == "auto":
+        # Never post before a reel's time; any run after its time posts it if it is still waiting.
+        h = now_ist().hour
+        slot = "pm" if h >= 19 else ("am" if h >= 9 else "commands")
+        print(f"auto slot by IST clock ({now_ist():%H:%M}): {slot}")
     tg = Telegram()
     cfg, _ = settings()
     st = load("state/state.json", {}) or {}
