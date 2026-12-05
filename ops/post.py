@@ -23,6 +23,16 @@ def read_json(p):
         return {}
 
 
+def missed_post_alarm(tg, day, slot):
+    """From the second try on (10 AM / 8 PM), an approved reel that is still not live raises an alarm."""
+    cfg, st = settings()
+    late = now_ist().hour >= (10 if slot == "am" else 20)
+    rid = reel_id(day, slot)
+    approved = (not cfg["approval_mode"]) or rid in st.get("approved", [])
+    if late and approved and rid not in st.get("posted", {}):
+        tg.send(f"🚨 <b>Missed post</b>: {rid} should be live but is not. Claude is checking; you can also ask in the ai06 project.")
+
+
 def question_from(caption):
     for line in caption.splitlines():
         line = line.strip().rstrip("👇").strip()
@@ -135,6 +145,7 @@ def main():
                 print("first comment failed:", e)
         save("state/state.json", st)
         tg.send(f"📤 <b>Posted</b> ✅ {esc(report.get('title', rid))}\n{link}\n🚀 Growth tip: share it to your WhatsApp status and 2-3 groups in the first hour. Early views tell Instagram to push it further.")
+    missed_post_alarm(tg, day, slot)
 
 
 if __name__ == "__main__":
