@@ -3,6 +3,16 @@
   "day": 2,
   "reels": [
     {
+      "id": "day002-pm",
+      "title": "What is data, and why AI is hungry for it",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/17957579088325995/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day002-am",
+      "title": "AI vs traditional programming",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/17914776903579172/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
       "id": "day001-pm",
       "title": "How AI learns from its mistakes",
       "error": "HTTP 400 from https://graph.facebook.com/v25.0/17920137177493129/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
@@ -13,6 +23,6 @@
       "error": "HTTP 400 from https://graph.facebook.com/v25.0/18170993404489404/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
     }
   ],
-  "followers": 1,
-  "media_count": 2
+  "followers": 2,
+  "media_count": 4
 }
