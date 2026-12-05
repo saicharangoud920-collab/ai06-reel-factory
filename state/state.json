@@ -1,7 +1,9 @@
 {
   "approved": [
     "day001-am",
-    "day001-pm"
+    "day001-pm",
+    "day002-am",
+    "day002-pm"
   ],
   "posted": {
     "day001-am": {
@@ -15,7 +17,7 @@
       "at": "2026-12-04T13:53+05:30"
     }
   },
-  "tg_offset": 566492250,
+  "tg_offset": 566492251,
   "approval_mode": null,
   "paused": null
 }
