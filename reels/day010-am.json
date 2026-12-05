@@ -1,0 +1,134 @@
+{
+  "id": "day010-am",
+  "day": 10,
+  "slot": "am",
+  "level": "1 Basics",
+  "title": "What a GPU is and why AI needs it",
+  "format": "Myth buster",
+  "highlights": [
+    "GPU",
+    "CPU",
+    "parallel",
+    "cores"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "A chip made for video games now powers almost every big AI on Earth. And there's probably one in your pocket.",
+      "params": {
+        "headline": "A gaming chip runs AI?",
+        "accent": [
+          "gaming"
+        ],
+        "sub": "Yes, really"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "The myth? A GPU is just for gaming. GPU means graphics processing unit. And it's secretly the engine of modern AI.",
+      "params": {
+        "headline": "Myth: GPUs are for games",
+        "accent": "red",
+        "accentWords": [
+          "games"
+        ],
+        "lines": [
+          "Graphics processing unit",
+          "AI's real engine"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Your computer has two brains. The CPU, a few very smart cores doing tasks one after another. The GPU, thousands of small cores working at the same time.",
+      "params": {
+        "left": {
+          "title": "CPU",
+          "points": [
+            "Few strong cores",
+            "One by one",
+            "Complex tasks"
+          ]
+        },
+        "right": {
+          "title": "GPU",
+          "points": [
+            "Thousands of cores",
+            "All at once",
+            "Simple maths"
+          ]
+        }
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Picture ten thousand simple sums. One brilliant maths professor solves them one by one. Or a whole school of kids each solves one sum, all at once. The school finishes first.",
+      "params": {
+        "title": "Professor vs a school",
+        "accent": [
+          "school"
+        ],
+        "inputs": [
+          "sum",
+          "sum",
+          "sum",
+          "sum",
+          "sum"
+        ],
+        "box": "1000 kids",
+        "output": "Done first!"
+      }
+    },
+    {
+      "template": "grid",
+      "voice": "And AI is mostly simple sums. Every image, every word, becomes numbers, multiplied and added millions of times over. Perfect work for a GPU.",
+      "params": {
+        "label": "AI = millions of small sums",
+        "accent": [
+          "sums"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "The same trick draws every frame in the mobile games you play. That demand is why Nvidia, a gaming chip maker, became one of the world's most valuable companies.",
+      "params": {
+        "headline": "Gaming chip to AI giant",
+        "accent": "amber",
+        "accentWords": [
+          "giant"
+        ],
+        "lines": [
+          "Draws game frames",
+          "Trains AI models"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, a GPU wins by doing many simple things at once. Tonight, five AI myths, busted in one go.",
+      "params": {
+        "text": "GPU = many small brains at once",
+        "accent": [
+          "once"
+        ],
+        "next": "Tonight: 5 AI myths, busted"
+      }
+    }
+  ],
+  "caption": "Day 10: What a GPU is and why AI needs it\nA chip made for video games now powers almost every big AI. 🎮\n\nA CPU has a few strong cores working one by one.\nA GPU has thousands of small cores working all at once.\nAI is millions of simple sums, so GPUs are perfect for it.\n\nWhich game on your phone pushes its GPU the hardest? 👇\n\nSend this to the gamer friend who says gaming is a waste of time 😎\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#learnai",
+    "#artificialintelligence",
+    "#aiforbeginners",
+    "#techexplained",
+    "#indiatech",
+    "#gpu",
+    "#nvidia",
+    "#deeplearning",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "PC gamer or mobile gamer? Tell me your setup 👇"
+}

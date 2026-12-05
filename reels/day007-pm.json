@@ -1,0 +1,130 @@
+{
+  "id": "day007-pm",
+  "day": 7,
+  "slot": "pm",
+  "level": "1 Basics",
+  "title": "What 'accuracy' really means",
+  "format": "What happens when",
+  "highlights": [
+    "accuracy",
+    "useless",
+    "misses"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "An AI can be ninety nine percent accurate and completely useless. Sounds impossible? Watch.",
+      "params": {
+        "headline": "99% accurate. 100% useless.",
+        "accent": [
+          "useless."
+        ],
+        "sub": "Watch this"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Accuracy is simple. Out of all the answers, how many were right? Ninety right out of a hundred means ninety percent.",
+      "params": {
+        "headline": "What is accuracy?",
+        "accent": "green",
+        "accentWords": [
+          "accuracy?"
+        ],
+        "lines": [
+          "Right answers",
+          "Divided by all"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Now meet our building's watchman. His rule is easy. Let everyone in. Most visitors are genuine, so he's almost always right. Until the one thief walks straight in.",
+      "params": {
+        "headline": "The lazy watchman",
+        "accent": "red",
+        "accentWords": [
+          "watchman"
+        ],
+        "lines": [
+          "Lets everyone in",
+          "Usually right",
+          "Misses the thief"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Now the same with AI. One, a rare illness affects a single person in a hundred. Two, a lazy AI just says healthy, to everyone. Three, count its score.",
+      "params": {
+        "title": "What happens when",
+        "accent": [
+          "when"
+        ],
+        "steps": [
+          "1 in 100 is sick",
+          "AI says healthy",
+          "Count the score"
+        ]
+      }
+    },
+    {
+      "template": "dial",
+      "voice": "It's right for ninety nine people. Accuracy, ninety nine percent. But it missed the only person who actually needed help.",
+      "params": {
+        "label": "The lazy AI's accuracy",
+        "accent": [
+          "lazy"
+        ],
+        "value": 99,
+        "verdict": "Useless!"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "So experts ask two extra questions. Of the sick people, how many did we catch? And when we raise an alarm, how often are we right?",
+      "params": {
+        "left": {
+          "title": "Accuracy",
+          "points": [
+            "Overall right",
+            "Can mislead"
+          ]
+        },
+        "right": {
+          "title": "Also ask",
+          "points": [
+            "Did we catch them?",
+            "Are alarms right?"
+          ]
+        }
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, high accuracy can hide big misses. Always ask, right about what? Tomorrow, bias. When AI learns our unfairness.",
+      "params": {
+        "text": "Accuracy can hide misses",
+        "accent": [
+          "misses"
+        ],
+        "next": "Tomorrow: bias in AI"
+      }
+    }
+  ],
+  "caption": "Day 7: What 'accuracy' really means\nAn AI can be 99% accurate and completely useless. 🎯\n\nAccuracy = right answers out of all answers.\nIf 1 in 100 is sick, saying 'healthy' to everyone scores 99%.\nSo always ask: did it catch the cases that matter?\n\nWould you trust a 99% accurate AI doctor now? 👇\n\nSend this to the friend who gets impressed by every '99% accurate' ad.\n\nFollow for Day 8. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#learnai",
+    "#artificialintelligence",
+    "#aiforbeginners",
+    "#techexplained",
+    "#indiatech",
+    "#datascience",
+    "#machinelearning",
+    "#accuracy",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "Where have you seen a '99% accurate' claim that felt suspicious?"
+}

@@ -1,0 +1,128 @@
+{
+  "id": "day005-pm",
+  "day": 5,
+  "slot": "pm",
+  "level": "1 Basics",
+  "title": "What is a model?",
+  "format": "Daily-life analogy",
+  "highlights": [
+    "model",
+    "experience",
+    "numbers"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Your mom never measures salt. One pinch, perfect every time. That pinch is exactly what an AI model is.",
+      "params": {
+        "headline": "Mom's pinch of salt = AI",
+        "accent": [
+          "salt"
+        ],
+        "sub": "Meet the model"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "How does she do it? Years of cooking. Too salty, too bland, just right. Thousands of meals, squeezed into one instinct she carries everywhere.",
+      "params": {
+        "title": "Years in one pinch",
+        "accent": [
+          "pinch"
+        ],
+        "inputs": [
+          "too salty",
+          "too bland",
+          "just right",
+          "1000 meals"
+        ],
+        "box": "Mom's instinct",
+        "output": "Perfect pinch"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "A model is that instinct, for a computer. It's what's left after AI learns from data. The data goes away. The lesson stays.",
+      "params": {
+        "headline": "What is a model?",
+        "accent": "purple",
+        "accentWords": [
+          "model?"
+        ],
+        "lines": [
+          "Learned lesson",
+          "Data goes",
+          "Lesson stays"
+        ]
+      }
+    },
+    {
+      "template": "grid",
+      "voice": "But a computer can't store a feeling. So the lesson is saved as numbers, millions of tuned numbers, packed into one file.",
+      "params": {
+        "label": "A model is saved numbers",
+        "accent": [
+          "numbers"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Using a model has three parts. One, something goes in. Two, the model does its maths. Three, a prediction comes out.",
+      "params": {
+        "title": "How a model works",
+        "accent": [
+          "model"
+        ],
+        "steps": [
+          "Input goes in",
+          "Model does maths",
+          "Prediction out"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Your weather app's chance of rain comes from models like this. Temperature, humidity and wind go in. Out comes, seventy percent chance of rain. Carry an umbrella.",
+      "params": {
+        "title": "Your weather app",
+        "accent": [
+          "weather"
+        ],
+        "inputs": [
+          "temperature",
+          "humidity",
+          "wind"
+        ],
+        "box": "Model",
+        "output": "70% rain"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, a model is experience, packed into numbers. Tomorrow, training versus using a model. They're totally different.",
+      "params": {
+        "text": "Model = experience in numbers",
+        "accent": [
+          "experience"
+        ],
+        "next": "Tomorrow: training vs using a model"
+      }
+    }
+  ],
+  "caption": "Day 5: What is a model?\nYour mom's pinch of salt explains AI better than any textbook. 🧂\n\nA model is what's left after AI learns from data.\nThe lessons are saved as millions of numbers in one file.\nInput goes in, maths happens, a prediction comes out.\n\nWhat does your mom (or dad) cook perfectly without measuring? 👇\n\nShare this with someone who still thinks 'model' means a fashion model 😄\n\nFollow for Day 6. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#learnai",
+    "#artificialintelligence",
+    "#aiforbeginners",
+    "#techexplained",
+    "#indiatech",
+    "#aimodel",
+    "#machinelearning",
+    "#deeplearning",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "Which family recipe is pure 'model', no measuring at all?"
+}

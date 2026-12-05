@@ -1,0 +1,120 @@
+{
+  "id": "day011-am",
+  "day": 11,
+  "slot": "am",
+  "level": "2 Machine learning",
+  "title": "What is machine learning?",
+  "format": "Build it from scratch",
+  "highlights": [
+    "machine",
+    "learning",
+    "pattern",
+    "feed"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Level two starts now. Instagram knows which reel you'll watch next, and nobody wrote a rule for you. That's machine learning.",
+      "params": {
+        "headline": "Level 2: Machine learning",
+        "accent": [
+          "learning"
+        ],
+        "sub": "Nobody wrote rules"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Machine learning is a way of building AI where the computer learns patterns from data, instead of following rules a human wrote.",
+      "params": {
+        "headline": "What is machine learning?",
+        "accent": "purple",
+        "accentWords": [
+          "learning?"
+        ],
+        "lines": [
+          "Learns from data",
+          "No hand-written rules"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Think of your local kirana uncle. You buy milk and bread every morning. By the third week, he packs it before you even ask. Nobody taught him. He learned from your visits.",
+      "params": {
+        "title": "The kirana uncle",
+        "accent": [
+          "kirana"
+        ],
+        "inputs": [
+          "Mon: milk",
+          "Tue: milk",
+          "Wed: milk"
+        ],
+        "box": "Uncle",
+        "output": "Milk ready!"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Let's build a tiny reel recommender. Step one, collect data. Which reels did you finish, which did you skip? Step two, find the pattern. Cooking, finished. Gym, skipped. Step three, predict. Next, a cooking reel.",
+      "params": {
+        "title": "Build a tiny recommender",
+        "accent": [
+          "recommender"
+        ],
+        "steps": [
+          "Collect: watch or skip",
+          "Find the pattern",
+          "Predict next reel"
+        ]
+      }
+    },
+    {
+      "template": "network",
+      "voice": "Real recommenders, like the one choosing your Instagram feed, work the same way. Just much bigger. Millions of people, billions of watches, thousands of signals, all learned, not programmed.",
+      "params": {
+        "label": "Same idea, much bigger",
+        "accent": [
+          "bigger"
+        ],
+        "layers": [
+          5,
+          8,
+          8,
+          2
+        ],
+        "outputs": [
+          "Show it",
+          "Skip it"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, machine learning means learning from data, not rules. Tonight, supervised learning. Learning with a teacher.",
+      "params": {
+        "text": "ML = learning from data",
+        "accent": [
+          "data"
+        ],
+        "next": "Tonight: supervised learning"
+      }
+    }
+  ],
+  "caption": "Day 11: What is machine learning?\nLevel 2 starts now. Instagram knows your next reel and nobody wrote a rule for you. 📲\n\nMachine learning: computers learn patterns from data instead of following hand-written rules.\nLike the kirana uncle who packs your milk before you ask.\nCollect data, find the pattern, predict.\n\nWhat's something an app predicted about you that felt scary accurate? 👇\n\nSend this to the friend who wants to learn ML but doesn't know where to start.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#learnai",
+    "#artificialintelligence",
+    "#aiforbeginners",
+    "#techexplained",
+    "#indiatech",
+    "#machinelearning",
+    "#ml",
+    "#datascience",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "Day 11 and Level 2! What do you want to understand by Day 30?"
+}

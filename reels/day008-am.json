@@ -1,0 +1,135 @@
+{
+  "id": "day008-am",
+  "day": 8,
+  "slot": "am",
+  "level": "1 Basics",
+  "title": "Bias: when AI learns our unfairness",
+  "format": "Build it from scratch",
+  "highlights": [
+    "bias",
+    "unfair",
+    "data",
+    "past"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Nobody told this AI to be unfair. It learned to be unfair, all by itself. Let's build it and see how.",
+      "params": {
+        "headline": "AI learned to be unfair",
+        "accent": [
+          "unfair"
+        ],
+        "sub": "Nobody told it"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Imagine a new cook who learned only from one Gujarati family. Every dal was a little sweet. Now he believes all dal must be sweet. He isn't mean. He just saw one kind of example.",
+      "params": {
+        "title": "The sweet dal cook",
+        "accent": [
+          "dal"
+        ],
+        "inputs": [
+          "sweet dal",
+          "sweet dal",
+          "sweet dal"
+        ],
+        "box": "New cook",
+        "output": "All dal is sweet"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Let's build a hiring AI. One, feed it ten years of past hiring decisions. Two, in that past, mostly men were hired. Three, ask it to score new resumes.",
+      "params": {
+        "title": "Build a hiring AI",
+        "accent": [
+          "hiring"
+        ],
+        "steps": [
+          "Past hiring data",
+          "Mostly men hired",
+          "Score new resumes"
+        ]
+      }
+    },
+    {
+      "template": "network",
+      "voice": "The AI hunts for patterns that match past hires. And it finds one. Signs of being a woman showed up less in the hired pile.",
+      "params": {
+        "label": "Copying the past",
+        "accent": [
+          "past"
+        ],
+        "layers": [
+          4,
+          6,
+          6,
+          2
+        ],
+        "outputs": [
+          "Lower score",
+          "Higher score"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "This really happened. Reuters reported in 2018 that Amazon scrapped an experimental hiring tool after it marked down resumes containing the word women's.",
+      "params": {
+        "headline": "It really happened",
+        "accent": "red",
+        "accentWords": [
+          "really"
+        ],
+        "lines": [
+          "Amazon, 2018",
+          "Tool scrapped"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "So how do we fix it? One, check the data for missing groups. Two, test results for every group. Three, keep humans in charge of big decisions.",
+      "params": {
+        "title": "How to fix bias",
+        "accent": [
+          "fix"
+        ],
+        "steps": [
+          "Check the data",
+          "Test every group",
+          "Humans decide"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, AI is a mirror of its data. Unfair past, unfair AI. Tonight, can AI really be creative?",
+      "params": {
+        "text": "Biased data, biased AI",
+        "accent": [
+          "biased"
+        ],
+        "next": "Tonight: can AI be creative?"
+      }
+    }
+  ],
+  "caption": "Day 8: Bias: when AI learns our unfairness\nNobody told this AI to be unfair. It learned it anyway. ⚖️\n\nAI copies patterns from past data, including our unfair ones.\nAmazon scrapped an experimental hiring tool that marked down resumes with 'women's' (Reuters, 2018).\nFix: check the data, test every group, keep humans in charge.\n\nWhere do you think AI bias could hurt people most in India? 👇\n\nShare this with someone who thinks computers are always neutral.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#learnai",
+    "#artificialintelligence",
+    "#aiforbeginners",
+    "#techexplained",
+    "#indiatech",
+    "#aibias",
+    "#aiethics",
+    "#responsibleai",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "Should AI ever make hiring decisions on its own? Yes or no, and why?"
+}

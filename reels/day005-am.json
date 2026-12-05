@@ -1,0 +1,131 @@
+{
+  "id": "day005-am",
+  "day": 5,
+  "slot": "am",
+  "level": "1 Basics",
+  "title": "Why AI makes confident mistakes",
+  "format": "Build it from scratch",
+  "highlights": [
+    "confident",
+    "wrong",
+    "options"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "AI can be completely wrong, and still sound ninety nine percent sure. Let's build one and watch it happen.",
+      "params": {
+        "headline": "Wrong, and 99% sure",
+        "accent": [
+          "99%"
+        ],
+        "sub": "Let's build it"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Remember that classmate who mugged up the guidebook? Any question, he writes a full page, confidently. Even when the question wasn't in the guide.",
+      "params": {
+        "headline": "The mugger in your class",
+        "accent": "red",
+        "accentWords": [
+          "mugger"
+        ],
+        "lines": [
+          "Learned by heart",
+          "Always writes",
+          "Never says unsure"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Let's build a tiny AI. Step one, train it only on cats and dogs. Step two, give it only a pair of answers, cat or dog. Step three, show it a fox.",
+      "params": {
+        "title": "Build it from scratch",
+        "accent": [
+          "scratch"
+        ],
+        "steps": [
+          "Train: cats, dogs",
+          "Two answers only",
+          "Show it a fox"
+        ]
+      }
+    },
+    {
+      "template": "network",
+      "voice": "It has no option for I don't know. So the fox's pointy ears and fur push it towards the closest thing it has ever seen.",
+      "params": {
+        "label": "No 'I don't know' button",
+        "accent": [
+          "know'"
+        ],
+        "layers": [
+          4,
+          6,
+          6,
+          2
+        ],
+        "outputs": [
+          "Dog",
+          "Cat"
+        ]
+      }
+    },
+    {
+      "template": "dial",
+      "voice": "And it says, ninety eight percent, dog. That number isn't truth. It only means dog fits better than cat.",
+      "params": {
+        "label": "Showing it a fox",
+        "accent": [
+          "fox"
+        ],
+        "value": 98,
+        "verdict": "Dog?!"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Chatbots like ChatGPT can do this too. Ask about something it barely saw, and it may invent a book or a fact, in perfect confident English. That's called a hallucination.",
+      "params": {
+        "headline": "Chatbots do it too",
+        "accent": "red",
+        "accentWords": [
+          "too"
+        ],
+        "lines": [
+          "Made-up facts",
+          "Perfect grammar",
+          "Zero doubt"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, confidence is not correctness. Always double check. Tonight, what a model actually is.",
+      "params": {
+        "text": "Confidence is not correctness",
+        "accent": [
+          "correctness"
+        ],
+        "next": "Tonight: what is a model?"
+      }
+    }
+  ],
+  "caption": "Day 5: Why AI makes confident mistakes\nAI can be 98% sure and 100% wrong. 🦊\n\nAn AI only picks from the answers it knows.\nShow a cat-or-dog model a fox and it still says 'dog', confidently.\nChatbots can do the same with facts. It's called a hallucination.\n\nHas ChatGPT ever confidently told you something wrong? What was it? 👇\n\nSend this to the friend who trusts every chatbot answer blindly.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#learnai",
+    "#artificialintelligence",
+    "#aiforbeginners",
+    "#techexplained",
+    "#indiatech",
+    "#chatgpt",
+    "#aihallucination",
+    "#machinelearning",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "Drop the funniest wrong answer an AI has given you 😂"
+}

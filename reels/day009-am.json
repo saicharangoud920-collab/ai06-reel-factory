@@ -1,0 +1,124 @@
+{
+  "id": "day009-am",
+  "day": 9,
+  "slot": "am",
+  "level": "1 Basics",
+  "title": "The history of AI in 90 seconds",
+  "format": "X vs Y",
+  "highlights": [
+    "rules",
+    "data",
+    "history",
+    "winters"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "AI isn't new. The name was coined in 1956, before most of our grandparents owned a TV. So why does it feel new?",
+      "params": {
+        "headline": "AI is 70 years old",
+        "accent": [
+          "70"
+        ],
+        "sub": "Wait, what?"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "AI's story is a race between two ideas. Old AI, where humans hand-wrote the rules. New AI, where machines learn rules from data.",
+      "params": {
+        "left": {
+          "title": "Old AI",
+          "points": [
+            "Hand-written rules",
+            "Brittle",
+            "1950s to 1990s"
+          ]
+        },
+        "right": {
+          "title": "New AI",
+          "points": [
+            "Learns from data",
+            "Flexible",
+            "2010s onwards"
+          ]
+        }
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "It's like Indian Railways. Steam engines first, then diesel, then electric, now Vande Bharat. Same goal, carrying people from place to place, but a faster, stronger engine in every era.",
+      "params": {
+        "title": "Like Indian Railways",
+        "accent": [
+          "Railways"
+        ],
+        "inputs": [
+          "steam",
+          "diesel",
+          "electric"
+        ],
+        "box": "Railways",
+        "output": "Vande Bharat"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Four big stations. One, 1956, scientists at Dartmouth name the field. Two, 1997, IBM's Deep Blue beats chess champion Kasparov. Three, 2012, a neural network crushes an image contest. Four, 2022, ChatGPT launches.",
+      "params": {
+        "title": "Four big stations",
+        "accent": [
+          "stations"
+        ],
+        "steps": [
+          "1956: AI named",
+          "1997: chess win",
+          "2012: image win",
+          "2022: ChatGPT"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "But the train also stopped. Twice. In the seventies and late eighties, promises failed, money dried up, and people called them AI winters.",
+      "params": {
+        "headline": "The AI winters",
+        "accent": "blue",
+        "accentWords": [
+          "winters"
+        ],
+        "lines": [
+          "Big promises",
+          "Funding cut",
+          "Twice"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, AI is seventy years old. It just got a much faster engine. Tonight, what exactly happened in 2012?",
+      "params": {
+        "text": "Old idea, new engine",
+        "accent": [
+          "engine"
+        ],
+        "next": "Tonight: why AI exploded after 2012"
+      }
+    }
+  ],
+  "caption": "Day 9: The history of AI in 90 seconds\nAI is about 70 years old. So why does it feel brand new? 🚂\n\n1956: the name. 1997: Deep Blue beats Kasparov. 2012: deep learning wins. 2022: ChatGPT.\nAI went from hand-written rules to learning from data.\nIt even stalled twice, in the 'AI winters'.\n\nWhich year surprised you the most? 👇\n\nSend this to the friend who thinks AI was invented in 2022.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#learnai",
+    "#artificialintelligence",
+    "#aiforbeginners",
+    "#techexplained",
+    "#indiatech",
+    "#aihistory",
+    "#techhistory",
+    "#chatgpt",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "When did YOU first hear the word AI? Movie, news or class?"
+}

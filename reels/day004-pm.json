@@ -1,0 +1,134 @@
+{
+  "id": "day004-pm",
+  "day": 4,
+  "slot": "pm",
+  "level": "1 Basics",
+  "title": "Rules vs patterns: two ways to make machines smart",
+  "format": "What happens when",
+  "highlights": [
+    "rules",
+    "patterns",
+    "handwriting"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Your pharmacist can read a doctor's terrible handwriting. A computer with a million rules can't. What happens when rules meet real life?",
+      "params": {
+        "headline": "Why rules fail at handwriting",
+        "accent": [
+          "fail"
+        ],
+        "sub": "Rules vs patterns"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "There are two ways to make a machine smart. Way one, write rules. Way two, show it examples and let it find patterns.",
+      "params": {
+        "headline": "Two ways to be smart",
+        "accent": "purple",
+        "accentWords": [
+          "smart"
+        ],
+        "lines": [
+          "Write rules",
+          "Learn patterns"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Let's try rules for the letter A. First, a pair of slanted lines. Second, they meet at the top. Third, a bar across the middle. Easy, right?",
+      "params": {
+        "title": "Rules for letter A",
+        "accent": [
+          "rules"
+        ],
+        "steps": [
+          "Two slanted lines",
+          "Meet at top",
+          "Bar across middle"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Now a doctor writes A in a hurry. Lines don't meet. The bar is missing. Rule broken, so the machine says, not an A.",
+      "params": {
+        "title": "What happens now?",
+        "accent": [
+          "now?"
+        ],
+        "inputs": [
+          "no top",
+          "no bar",
+          "tilted"
+        ],
+        "box": "Rules",
+        "output": "Not an A!"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Your pharmacist never memorised rules. She has seen thousands of messy prescriptions, so she recognises the pattern, even when it's ugly.",
+      "params": {
+        "title": "The pharmacist's secret",
+        "accent": [
+          "secret"
+        ],
+        "inputs": [
+          "scribble",
+          "scribble",
+          "scribble",
+          "scribble"
+        ],
+        "box": "Patterns",
+        "output": "Paracetamol!"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "That's how Google Lens reads handwritten notes. It learned from huge numbers of handwriting examples, not a rulebook.",
+      "params": {
+        "title": "Google Lens does it",
+        "accent": [
+          "Lens"
+        ],
+        "inputs": [
+          "notes",
+          "letters",
+          "boards"
+        ],
+        "box": "Pattern AI",
+        "output": "Readable text"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, rules break on messy life. Patterns bend. Tomorrow, why AI makes mistakes with total confidence.",
+      "params": {
+        "text": "Rules break. Patterns bend.",
+        "accent": [
+          "patterns"
+        ],
+        "next": "Tomorrow: confident AI mistakes"
+      }
+    }
+  ],
+  "caption": "Day 4: Rules vs patterns: two ways to make machines smart\nHow does your pharmacist read THAT handwriting? 💊\n\nRules work when life is neat. Real life is messy.\nPatterns learned from thousands of examples bend instead of breaking.\nThat's how Google Lens reads handwritten notes.\n\nWorst handwriting you've ever had to read: doctor, teacher or yourself? 👇\n\nTag the friend whose handwriting even AI can't read.\n\nFollow for Day 5. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#learnai",
+    "#artificialintelligence",
+    "#aiforbeginners",
+    "#techexplained",
+    "#indiatech",
+    "#machinelearning",
+    "#patternrecognition",
+    "#googlelens",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "Could you write rules for YOUR handwriting? Try one letter."
+}

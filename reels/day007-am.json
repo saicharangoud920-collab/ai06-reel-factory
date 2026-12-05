@@ -1,0 +1,132 @@
+{
+  "id": "day007-am",
+  "day": 7,
+  "slot": "am",
+  "level": "1 Basics",
+  "title": "Labels: how AI knows the right answer",
+  "format": "Myth buster",
+  "highlights": [
+    "labels",
+    "label",
+    "traffic"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Those annoying, select all the traffic lights puzzles? You may have been helping teach AI for free.",
+      "params": {
+        "headline": "You've been teaching AI",
+        "accent": [
+          "teaching"
+        ],
+        "sub": "For free"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "The myth? AI figures out the right answer all by itself. The truth? For most AI, humans first wrote the right answers down. Those answers are called labels.",
+      "params": {
+        "headline": "Myth: AI just knows",
+        "accent": "red",
+        "accentWords": [
+          "knows"
+        ],
+        "lines": [
+          "Humans wrote answers",
+          "Called labels"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Think of the answer key at the back of your maths book. You solve, you check the key, you learn. Without the key, you'd never know if you were right.",
+      "params": {
+        "title": "The answer key",
+        "accent": [
+          "key"
+        ],
+        "inputs": [
+          "question",
+          "your answer",
+          "answer key"
+        ],
+        "box": "You check",
+        "output": "Right or wrong"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Labels work the same way. One, a person tags a photo, traffic light. Two, the AI guesses on its own. Three, it compares its guess to the label, and corrects itself.",
+      "params": {
+        "title": "How labels teach",
+        "accent": [
+          "labels"
+        ],
+        "steps": [
+          "Human tags photo",
+          "AI guesses",
+          "Compare and correct"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "And those puzzles? Google has said reCAPTCHA answers help improve its machine learning datasets, like spotting street signs and traffic lights in photos.",
+      "params": {
+        "title": "Your CAPTCHA clicks",
+        "accent": [
+          "CAPTCHA"
+        ],
+        "inputs": [
+          "traffic light",
+          "bus",
+          "crosswalk",
+          "bicycle"
+        ],
+        "box": "Labels",
+        "output": "Smarter AI"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Real AI teams also pay thousands of people to label data. Sometimes millions of labels for one project. Bad labels? Then the AI learns the wrong answers.",
+      "params": {
+        "headline": "Labels are expensive",
+        "accent": "amber",
+        "accentWords": [
+          "expensive"
+        ],
+        "lines": [
+          "Thousands of people",
+          "Bad label, bad AI"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, behind most smart AI are humans writing the answer key. Tonight, what accuracy really means. It can fool you.",
+      "params": {
+        "text": "Labels are AI's answer key",
+        "accent": [
+          "labels"
+        ],
+        "next": "Tonight: what accuracy really means"
+      }
+    }
+  ],
+  "caption": "Day 7: Labels: how AI knows the right answer\nThose 'select all traffic lights' puzzles? You were helping teach AI. 🚦\n\nMost AI learns from labels: right answers humans wrote down first.\nLike the answer key at the back of your maths book.\nGoogle has said reCAPTCHA answers help improve its ML datasets.\n\nHow many CAPTCHAs do you think you've solved in your life? 👇\n\nSend this to the friend who fails every CAPTCHA 😅\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#learnai",
+    "#artificialintelligence",
+    "#aiforbeginners",
+    "#techexplained",
+    "#indiatech",
+    "#datalabeling",
+    "#captcha",
+    "#machinelearning",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "Ever failed a CAPTCHA 3 times in a row? Confess 👇"
+}

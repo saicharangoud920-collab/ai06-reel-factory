@@ -1,0 +1,135 @@
+{
+  "id": "day009-pm",
+  "day": 9,
+  "slot": "pm",
+  "level": "1 Basics",
+  "title": "Why AI exploded after 2012",
+  "format": "Guess-the-answer challenge",
+  "highlights": [
+    "data",
+    "GPUs",
+    "algorithms",
+    "2012"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "In 2012, AI suddenly got shockingly good. Was it genius scientists, or three boring ingredients? Guess before I reveal.",
+      "params": {
+        "headline": "What happened in 2012?",
+        "accent": [
+          "2012?"
+        ],
+        "sub": "Guess first"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Think of lighting a chulha. You need three things. Wood, air and a spark. Miss one, no fire. AI was the same. The ideas existed for decades, but it never caught fire.",
+      "params": {
+        "title": "Lighting the chulha",
+        "accent": [
+          "chulha"
+        ],
+        "inputs": [
+          "wood",
+          "air",
+          "spark"
+        ],
+        "box": "Chulha",
+        "output": "Fire!"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Here's the answer. One, data. The internet gave us millions of labelled photos. Two, GPUs. Gaming chips turned out perfect for AI maths. Three, better algorithms, deep neural networks.",
+      "params": {
+        "title": "The three ingredients",
+        "accent": [
+          "three"
+        ],
+        "steps": [
+          "Big data",
+          "Gaming GPUs",
+          "Deep networks"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "In 2012, a network called AlexNet, trained on two gaming GPUs, entered the ImageNet contest, and beat every rival by a huge margin.",
+      "params": {
+        "headline": "Enter AlexNet",
+        "accent": "purple",
+        "accentWords": [
+          "AlexNet"
+        ],
+        "lines": [
+          "Two gaming GPUs",
+          "ImageNet contest"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Its error rate was about fifteen percent. The next best team was around twenty six. In that contest, that gap was massive.",
+      "params": {
+        "left": {
+          "title": "AlexNet",
+          "points": [
+            "About 15% errors",
+            "Deep network"
+          ]
+        },
+        "right": {
+          "title": "Next best",
+          "points": [
+            "About 26% errors",
+            "Older methods"
+          ]
+        }
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "After that, every big tech company rushed into deep learning. Your face unlock, voice search and photo search all grew from that spark.",
+      "params": {
+        "headline": "The fire spread",
+        "accent": "amber",
+        "accentWords": [
+          "spread"
+        ],
+        "lines": [
+          "Big tech rushed in",
+          "Deep learning everywhere"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, AI exploded when data, chips and algorithms came together. Did you guess right? Tomorrow, the GPU. The chip powering all of it.",
+      "params": {
+        "text": "Data + chips + algorithms",
+        "accent": [
+          "chips"
+        ],
+        "next": "Tomorrow: what a GPU is"
+      }
+    }
+  ],
+  "caption": "Day 9: Why AI exploded after 2012\nIn 2012, AI suddenly got shockingly good. Here's the secret recipe. 🔥\n\nThree ingredients finally came together: big data, gaming GPUs and deep neural networks.\nAlexNet won the 2012 ImageNet contest with about 15% errors vs about 26% for the next team.\nThat spark lit today's AI boom.\n\nDid you guess it right? Genius scientists or boring ingredients? 👇\n\nSend this to your gamer friend. Their graphics card helped start the AI boom 🎮\n\nFollow for Day 10. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#learnai",
+    "#artificialintelligence",
+    "#aiforbeginners",
+    "#techexplained",
+    "#indiatech",
+    "#deeplearning",
+    "#alexnet",
+    "#aihistory",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "Which of the 3 ingredients do you think mattered MOST: data, GPUs or algorithms?"
+}

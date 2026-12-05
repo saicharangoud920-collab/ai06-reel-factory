@@ -1,0 +1,139 @@
+{
+  "id": "day006-am",
+  "day": 6,
+  "slot": "am",
+  "level": "1 Basics",
+  "title": "Training vs using a model (inference)",
+  "format": "X vs Y",
+  "highlights": [
+    "training",
+    "inference",
+    "learning"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Here's a surprise. ChatGPT is usually not learning from you while you chat. Here's why.",
+      "params": {
+        "headline": "ChatGPT isn't learning from you",
+        "accent": [
+          "isn't"
+        ],
+        "sub": "Not right now"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Every AI lives two lives. Training is when it learns, slowly and expensively. Inference is when it uses what it learned, in seconds.",
+      "params": {
+        "left": {
+          "title": "Training",
+          "points": [
+            "Learning phase",
+            "Weeks or months",
+            "Huge computers"
+          ]
+        },
+        "right": {
+          "title": "Inference",
+          "points": [
+            "Using phase",
+            "Seconds",
+            "Every question"
+          ]
+        }
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Think of learning to ride a scooter. Weeks of wobbling, falling, your uncle running behind you. That's training. Hard, slow, and done once.",
+      "params": {
+        "title": "Learning the scooter",
+        "accent": [
+          "learning"
+        ],
+        "inputs": [
+          "wobble",
+          "fall",
+          "try again",
+          "balance"
+        ],
+        "box": "Training",
+        "output": "You can ride!"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Now riding to college every day? You don't relearn balance. You just ride. That's inference. Quick, cheap, and done millions of times.",
+      "params": {
+        "title": "Riding every day",
+        "accent": [
+          "every"
+        ],
+        "inputs": [
+          "home",
+          "signal",
+          "turn"
+        ],
+        "box": "Inference",
+        "output": "At college"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Now ChatGPT. One, it was trained on huge amounts of text, using thousands of powerful chips. Two, that learning was frozen into a model. Three, when you type a question, it only runs inference.",
+      "params": {
+        "title": "ChatGPT's two lives",
+        "accent": [
+          "two"
+        ],
+        "steps": [
+          "Trained on text",
+          "Learning frozen",
+          "You ask: inference"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Your chats might be used to train a future version, depending on settings. But the model answering you right now isn't changing itself mid chat.",
+      "params": {
+        "headline": "Not learning mid-chat",
+        "accent": "amber",
+        "accentWords": [
+          "mid-chat"
+        ],
+        "lines": [
+          "Future versions: maybe",
+          "Right now: no"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, training is learning. Inference is using. Tonight, a guessing game. What exactly is a dataset?",
+      "params": {
+        "text": "Training learns. Inference uses.",
+        "accent": [
+          "inference"
+        ],
+        "next": "Tonight: what is a dataset?"
+      }
+    }
+  ],
+  "caption": "Day 6: Training vs using a model (inference)\nChatGPT isn't learning from you while you chat. Here's why. 🛵\n\nTraining is when AI learns: slow, costly, done once.\nInference is when it uses what it learned: fast, every question.\nThe model answering you isn't rewiring itself mid-chat.\n\nDid you think ChatGPT learned from your chats? Yes or no? 👇\n\nSend this to the friend who says 'I taught ChatGPT this yesterday'.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#learnai",
+    "#artificialintelligence",
+    "#aiforbeginners",
+    "#techexplained",
+    "#indiatech",
+    "#chatgpt",
+    "#machinelearning",
+    "#aitraining",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "Honest answer: did you think ChatGPT remembers and learns from every chat?"
+}
