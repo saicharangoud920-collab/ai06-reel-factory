@@ -1,0 +1,26 @@
+{
+  "id": "day003-pm",
+  "day": 3,
+  "slot": "pm",
+  "title": "Where you already use AI every day",
+  "status": "ready",
+  "problems": [],
+  "words": 154,
+  "scenes": 6,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 217,
+  "duration": 73.0,
+  "size_mb": 17.7,
+  "caption": "Day 3: Where you already use AI every day\n\nFace unlock, keyboard predictions, YouTube recommendations, Maps traffic, spam filters. You meet AI all day without noticing.\n\nHow many did you use today? Count and comment \ud83d\udc47\n\nFollow for Day 4. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#artificialintelligence",
+    "#learnai",
+    "#aiforbeginners",
+    "#machinelearning",
+    "#techexplained",
+    "#indiatech",
+    "#ai06",
+    "#sss"
+  ]
+}
