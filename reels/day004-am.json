@@ -63,7 +63,7 @@
     },
     {
       "template": "steps",
-      "voice": "So what happened? One, while testing unreleased models, OpenAI and Anthropic found weaknesses in some of that maths. Two, they kept the method secret and told the US government. Three, they are moving to new locks, called post-quantum, by mid twenty twenty seven.",
+      "voice": "So what happened? One, while testing unreleased models, OpenAI, the company behind ChatGPT, and Anthropic found weaknesses in some of that maths. Two, they kept the method secret and told the US government. Three, they are moving to new, stronger locks, called post-quantum, by mid twenty twenty seven.",
       "params": {
         "title": "What happened",
         "accent": [
