@@ -1,7 +1,7 @@
 {
-  "id": "day009-am",
-  "day": 9,
-  "slot": "am",
+  "id": "day014-pm",
+  "day": 14,
+  "slot": "pm",
   "level": "1 Basics",
   "title": "The history of AI in 90 seconds",
   "format": "X vs Y",
@@ -96,17 +96,17 @@
     },
     {
       "template": "recap",
-      "voice": "So remember, AI is seventy years old. It just got a much faster engine. Tonight, what exactly happened in 2012?",
+      "voice": "So remember, AI is seventy years old. It just got a much faster engine. Tomorrow, what exactly happened in 2012?",
       "params": {
         "text": "Old idea, new engine",
         "accent": [
           "engine"
         ],
-        "next": "Tonight: why AI exploded after 2012"
+        "next": "Tomorrow: why AI exploded after 2012"
       }
     }
   ],
-  "caption": "Day 9: The history of AI in 90 seconds\nAI is about 70 years old. So why does it feel brand new? 🚂\n\n1956: the name. 1997: Deep Blue beats Kasparov. 2012: deep learning wins. 2022: ChatGPT.\nAI went from hand-written rules to learning from data.\nIt even stalled twice, in the 'AI winters'.\n\nWhich year surprised you the most? 👇\n\nSend this to the friend who thinks AI was invented in 2022.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "caption": "Day 14: The history of AI in 90 seconds\nAI is about 70 years old. So why does it feel brand new? 🚂\n\n1956: the name. 1997: Deep Blue beats Kasparov. 2012: deep learning wins. 2022: ChatGPT.\nAI went from hand-written rules to learning from data.\nIt even stalled twice, in the 'AI winters'.\n\nWhich year surprised you the most? 👇\n\nSend this to the friend who thinks AI was invented in 2022.\n\nFollow for Day 15. See it. Simplify it. Solve it. That's SSS.",
   "hashtags": [
     "#ai",
     "#learnai",

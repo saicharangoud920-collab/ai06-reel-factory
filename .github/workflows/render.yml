@@ -32,6 +32,8 @@ jobs:
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Install FFmpeg
         id: ffmpeg

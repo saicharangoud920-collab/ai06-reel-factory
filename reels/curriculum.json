@@ -53,913 +53,1826 @@
    "id": "day004-am",
    "day": 4,
    "slot": "am",
-   "level": "1 Basics",
-   "title": "What is an algorithm?",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day004-pm",
    "day": 4,
    "slot": "pm",
    "level": "1 Basics",
-   "title": "Rules vs patterns: two ways to make machines smart",
-   "format": "What happens when"
+   "title": "What is an algorithm?",
+   "format": "Myth buster"
   },
   {
    "id": "day005-am",
    "day": 5,
    "slot": "am",
-   "level": "1 Basics",
-   "title": "Why AI makes confident mistakes",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day005-pm",
    "day": 5,
    "slot": "pm",
    "level": "1 Basics",
-   "title": "What is a model?",
-   "format": "Daily-life analogy"
+   "title": "Rules vs patterns: two ways to make machines smart",
+   "format": "What happens when"
   },
   {
    "id": "day006-am",
    "day": 6,
    "slot": "am",
-   "level": "1 Basics",
-   "title": "Training vs using a model (inference)",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day006-pm",
    "day": 6,
    "slot": "pm",
    "level": "1 Basics",
-   "title": "What is a dataset?",
-   "format": "Guess-the-answer challenge"
+   "title": "Why AI makes confident mistakes",
+   "format": "Build it from scratch"
   },
   {
    "id": "day007-am",
    "day": 7,
    "slot": "am",
-   "level": "1 Basics",
-   "title": "Labels: how AI knows the right answer",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day007-pm",
    "day": 7,
    "slot": "pm",
    "level": "1 Basics",
-   "title": "What 'accuracy' really means",
-   "format": "What happens when"
+   "title": "What is a model?",
+   "format": "Daily-life analogy"
   },
   {
    "id": "day008-am",
    "day": 8,
    "slot": "am",
-   "level": "1 Basics",
-   "title": "Bias: when AI learns our unfairness",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day008-pm",
    "day": 8,
    "slot": "pm",
    "level": "1 Basics",
-   "title": "Can AI be creative?",
-   "format": "Daily-life analogy"
+   "title": "Training vs using a model (inference)",
+   "format": "X vs Y"
   },
   {
    "id": "day009-am",
    "day": 9,
    "slot": "am",
-   "level": "1 Basics",
-   "title": "The history of AI in 90 seconds",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day009-pm",
    "day": 9,
    "slot": "pm",
    "level": "1 Basics",
-   "title": "Why AI exploded after 2012",
+   "title": "What is a dataset?",
    "format": "Guess-the-answer challenge"
   },
   {
    "id": "day010-am",
    "day": 10,
    "slot": "am",
-   "level": "1 Basics",
-   "title": "What a GPU is and why AI needs it",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day010-pm",
    "day": 10,
    "slot": "pm",
    "level": "1 Basics",
-   "title": "5 AI myths, busted",
-   "format": "What happens when"
+   "title": "Labels: how AI knows the right answer",
+   "format": "Myth buster"
   },
   {
    "id": "day011-am",
    "day": 11,
    "slot": "am",
-   "level": "2 Machine learning",
-   "title": "What is machine learning?",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day011-pm",
    "day": 11,
    "slot": "pm",
-   "level": "2 Machine learning",
-   "title": "Supervised learning",
-   "format": "Daily-life analogy"
+   "level": "1 Basics",
+   "title": "What 'accuracy' really means",
+   "format": "What happens when"
   },
   {
    "id": "day012-am",
    "day": 12,
    "slot": "am",
-   "level": "2 Machine learning",
-   "title": "Unsupervised learning",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day012-pm",
    "day": 12,
    "slot": "pm",
-   "level": "2 Machine learning",
-   "title": "Reinforcement learning",
-   "format": "Guess-the-answer challenge"
+   "level": "1 Basics",
+   "title": "Bias: when AI learns our unfairness",
+   "format": "Build it from scratch"
   },
   {
    "id": "day013-am",
    "day": 13,
    "slot": "am",
-   "level": "2 Machine learning",
-   "title": "Classification vs regression",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day013-pm",
    "day": 13,
    "slot": "pm",
-   "level": "2 Machine learning",
-   "title": "Linear regression: drawing the best line",
-   "format": "What happens when"
+   "level": "1 Basics",
+   "title": "Can AI be creative?",
+   "format": "Daily-life analogy"
   },
   {
    "id": "day014-am",
    "day": 14,
    "slot": "am",
-   "level": "2 Machine learning",
-   "title": "Features: what the model looks at",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day014-pm",
    "day": 14,
    "slot": "pm",
-   "level": "2 Machine learning",
-   "title": "Training data vs test data",
-   "format": "Daily-life analogy"
+   "level": "1 Basics",
+   "title": "The history of AI in 90 seconds",
+   "format": "X vs Y"
   },
   {
    "id": "day015-am",
    "day": 15,
    "slot": "am",
-   "level": "2 Machine learning",
-   "title": "Overfitting: memorising instead of learning",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day015-pm",
    "day": 15,
    "slot": "pm",
-   "level": "2 Machine learning",
-   "title": "Underfitting: when AI learns too little",
+   "level": "1 Basics",
+   "title": "Why AI exploded after 2012",
    "format": "Guess-the-answer challenge"
   },
   {
    "id": "day016-am",
    "day": 16,
    "slot": "am",
-   "level": "2 Machine learning",
-   "title": "Decision trees",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day016-pm",
    "day": 16,
    "slot": "pm",
-   "level": "2 Machine learning",
-   "title": "Random forests: wisdom of the crowd",
-   "format": "What happens when"
+   "level": "1 Basics",
+   "title": "What a GPU is and why AI needs it",
+   "format": "Myth buster"
   },
   {
    "id": "day017-am",
    "day": 17,
    "slot": "am",
-   "level": "2 Machine learning",
-   "title": "K-nearest neighbours",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day017-pm",
    "day": 17,
    "slot": "pm",
-   "level": "2 Machine learning",
-   "title": "Clustering with k-means",
-   "format": "Daily-life analogy"
+   "level": "1 Basics",
+   "title": "5 AI myths, busted",
+   "format": "What happens when"
   },
   {
    "id": "day018-am",
    "day": 18,
    "slot": "am",
-   "level": "2 Machine learning",
-   "title": "Loss function: measuring how wrong AI is",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day018-pm",
    "day": 18,
    "slot": "pm",
    "level": "2 Machine learning",
-   "title": "Gradient descent: rolling downhill",
-   "format": "Guess-the-answer challenge"
+   "title": "What is machine learning?",
+   "format": "Build it from scratch"
   },
   {
    "id": "day019-am",
    "day": 19,
    "slot": "am",
-   "level": "2 Machine learning",
-   "title": "Learning rate",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day019-pm",
    "day": 19,
    "slot": "pm",
    "level": "2 Machine learning",
-   "title": "Precision vs recall",
-   "format": "What happens when"
+   "title": "Supervised learning",
+   "format": "Daily-life analogy"
   },
   {
    "id": "day020-am",
    "day": 20,
    "slot": "am",
-   "level": "2 Machine learning",
-   "title": "How YouTube picks your next video",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day020-pm",
    "day": 20,
    "slot": "pm",
    "level": "2 Machine learning",
-   "title": "How Gmail catches spam",
-   "format": "Daily-life analogy"
+   "title": "Unsupervised learning",
+   "format": "X vs Y"
   },
   {
    "id": "day021-am",
    "day": 21,
    "slot": "am",
-   "level": "3 Neural networks",
-   "title": "What is a neuron in AI?",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day021-pm",
    "day": 21,
    "slot": "pm",
-   "level": "3 Neural networks",
-   "title": "Layers: how a neural network is stacked",
+   "level": "2 Machine learning",
+   "title": "Reinforcement learning",
    "format": "Guess-the-answer challenge"
   },
   {
    "id": "day022-am",
    "day": 22,
    "slot": "am",
-   "level": "3 Neural networks",
-   "title": "Weights and biases",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day022-pm",
    "day": 22,
    "slot": "pm",
-   "level": "3 Neural networks",
-   "title": "Activation functions",
-   "format": "What happens when"
+   "level": "2 Machine learning",
+   "title": "Classification vs regression",
+   "format": "Myth buster"
   },
   {
    "id": "day023-am",
    "day": 23,
    "slot": "am",
-   "level": "3 Neural networks",
-   "title": "The forward pass",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day023-pm",
    "day": 23,
    "slot": "pm",
-   "level": "3 Neural networks",
-   "title": "Backpropagation",
-   "format": "Daily-life analogy"
+   "level": "2 Machine learning",
+   "title": "Linear regression: drawing the best line",
+   "format": "What happens when"
   },
   {
    "id": "day024-am",
    "day": 24,
    "slot": "am",
-   "level": "3 Neural networks",
-   "title": "Epochs and batches",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day024-pm",
    "day": 24,
    "slot": "pm",
-   "level": "3 Neural networks",
-   "title": "Deep learning: why 'deep'?",
-   "format": "Guess-the-answer challenge"
+   "level": "2 Machine learning",
+   "title": "Features: what the model looks at",
+   "format": "Build it from scratch"
   },
   {
    "id": "day025-am",
    "day": 25,
    "slot": "am",
-   "level": "3 Neural networks",
-   "title": "How AI sees images: pixels to numbers",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day025-pm",
    "day": 25,
    "slot": "pm",
-   "level": "3 Neural networks",
-   "title": "Convolutional neural networks",
-   "format": "What happens when"
+   "level": "2 Machine learning",
+   "title": "Training data vs test data",
+   "format": "Daily-life analogy"
   },
   {
    "id": "day026-am",
    "day": 26,
    "slot": "am",
-   "level": "3 Neural networks",
-   "title": "How face unlock works",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day026-pm",
    "day": 26,
    "slot": "pm",
-   "level": "3 Neural networks",
-   "title": "Recurrent neural networks",
-   "format": "Daily-life analogy"
+   "level": "2 Machine learning",
+   "title": "Overfitting: memorising instead of learning",
+   "format": "X vs Y"
   },
   {
    "id": "day027-am",
    "day": 27,
    "slot": "am",
-   "level": "3 Neural networks",
-   "title": "Vanishing gradients",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day027-pm",
    "day": 27,
    "slot": "pm",
-   "level": "3 Neural networks",
-   "title": "Dropout",
+   "level": "2 Machine learning",
+   "title": "Underfitting: when AI learns too little",
    "format": "Guess-the-answer challenge"
   },
   {
    "id": "day028-am",
    "day": 28,
    "slot": "am",
-   "level": "3 Neural networks",
-   "title": "Transfer learning",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day028-pm",
    "day": 28,
    "slot": "pm",
-   "level": "3 Neural networks",
-   "title": "Embeddings: words as coordinates",
-   "format": "What happens when"
+   "level": "2 Machine learning",
+   "title": "Decision trees",
+   "format": "Myth buster"
   },
   {
    "id": "day029-am",
    "day": 29,
    "slot": "am",
-   "level": "3 Neural networks",
-   "title": "King - man + woman = queen?",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day029-pm",
    "day": 29,
    "slot": "pm",
-   "level": "3 Neural networks",
-   "title": "GANs: AI vs AI",
-   "format": "Daily-life analogy"
+   "level": "2 Machine learning",
+   "title": "Random forests: wisdom of the crowd",
+   "format": "What happens when"
   },
   {
    "id": "day030-am",
    "day": 30,
    "slot": "am",
-   "level": "3 Neural networks",
-   "title": "Diffusion: how AI draws pictures",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day030-pm",
    "day": 30,
    "slot": "pm",
-   "level": "3 Neural networks",
-   "title": "How speech recognition works",
-   "format": "Guess-the-answer challenge"
+   "level": "2 Machine learning",
+   "title": "K-nearest neighbours",
+   "format": "Build it from scratch"
   },
   {
    "id": "day031-am",
    "day": 31,
    "slot": "am",
-   "level": "4 LLMs",
-   "title": "What is an LLM?",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day031-pm",
    "day": 31,
    "slot": "pm",
-   "level": "4 LLMs",
-   "title": "Tokens",
-   "format": "What happens when"
+   "level": "2 Machine learning",
+   "title": "Clustering with k-means",
+   "format": "Daily-life analogy"
   },
   {
    "id": "day032-am",
    "day": 32,
    "slot": "am",
-   "level": "4 LLMs",
-   "title": "Next-word prediction",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day032-pm",
    "day": 32,
    "slot": "pm",
-   "level": "4 LLMs",
-   "title": "The Transformer",
-   "format": "Daily-life analogy"
+   "level": "2 Machine learning",
+   "title": "Loss function: measuring how wrong AI is",
+   "format": "X vs Y"
   },
   {
    "id": "day033-am",
    "day": 33,
    "slot": "am",
-   "level": "4 LLMs",
-   "title": "Attention",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day033-pm",
    "day": 33,
    "slot": "pm",
-   "level": "4 LLMs",
-   "title": "Context window",
+   "level": "2 Machine learning",
+   "title": "Gradient descent: rolling downhill",
    "format": "Guess-the-answer challenge"
   },
   {
    "id": "day034-am",
    "day": 34,
    "slot": "am",
-   "level": "4 LLMs",
-   "title": "Pre-training",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day034-pm",
    "day": 34,
    "slot": "pm",
-   "level": "4 LLMs",
-   "title": "Fine-tuning",
-   "format": "What happens when"
+   "level": "2 Machine learning",
+   "title": "Learning rate",
+   "format": "Myth buster"
   },
   {
    "id": "day035-am",
    "day": 35,
    "slot": "am",
-   "level": "4 LLMs",
-   "title": "RLHF: how chatbots learned manners",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day035-pm",
    "day": 35,
    "slot": "pm",
-   "level": "4 LLMs",
-   "title": "Temperature",
-   "format": "Daily-life analogy"
+   "level": "2 Machine learning",
+   "title": "Precision vs recall",
+   "format": "What happens when"
   },
   {
    "id": "day036-am",
    "day": 36,
    "slot": "am",
-   "level": "4 LLMs",
-   "title": "Hallucinations",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day036-pm",
    "day": 36,
    "slot": "pm",
-   "level": "4 LLMs",
-   "title": "Prompt engineering basics",
-   "format": "Guess-the-answer challenge"
+   "level": "2 Machine learning",
+   "title": "How YouTube picks your next video",
+   "format": "Build it from scratch"
   },
   {
    "id": "day037-am",
    "day": 37,
    "slot": "am",
-   "level": "4 LLMs",
-   "title": "Zero-shot vs few-shot",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day037-pm",
    "day": 37,
    "slot": "pm",
-   "level": "4 LLMs",
-   "title": "Chain-of-thought",
-   "format": "What happens when"
+   "level": "2 Machine learning",
+   "title": "How Gmail catches spam",
+   "format": "Daily-life analogy"
   },
   {
    "id": "day038-am",
    "day": 38,
    "slot": "am",
-   "level": "4 LLMs",
-   "title": "System prompts",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day038-pm",
    "day": 38,
    "slot": "pm",
-   "level": "4 LLMs",
-   "title": "Why LLMs struggle with maths",
-   "format": "Daily-life analogy"
+   "level": "3 Neural networks",
+   "title": "What is a neuron in AI?",
+   "format": "X vs Y"
   },
   {
    "id": "day039-am",
    "day": 39,
    "slot": "am",
-   "level": "4 LLMs",
-   "title": "Multimodal AI",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day039-pm",
    "day": 39,
    "slot": "pm",
-   "level": "4 LLMs",
-   "title": "Open vs closed models",
+   "level": "3 Neural networks",
+   "title": "Layers: how a neural network is stacked",
    "format": "Guess-the-answer challenge"
   },
   {
    "id": "day040-am",
    "day": 40,
    "slot": "am",
-   "level": "4 LLMs",
-   "title": "Parameters: what '70 billion' means",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day040-pm",
    "day": 40,
    "slot": "pm",
-   "level": "4 LLMs",
-   "title": "What happens when you hit Enter on ChatGPT",
-   "format": "What happens when"
+   "level": "3 Neural networks",
+   "title": "Weights and biases",
+   "format": "Myth buster"
   },
   {
    "id": "day041-am",
    "day": 41,
    "slot": "am",
-   "level": "5 Agents and tools",
-   "title": "What is an AI agent?",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day041-pm",
    "day": 41,
    "slot": "pm",
-   "level": "5 Agents and tools",
-   "title": "Chatbot vs agent",
-   "format": "Daily-life analogy"
+   "level": "3 Neural networks",
+   "title": "Activation functions",
+   "format": "What happens when"
   },
   {
    "id": "day042-am",
    "day": 42,
    "slot": "am",
-   "level": "5 Agents and tools",
-   "title": "Tool use: how AI presses buttons",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day042-pm",
    "day": 42,
    "slot": "pm",
-   "level": "5 Agents and tools",
-   "title": "APIs explained",
-   "format": "Guess-the-answer challenge"
+   "level": "3 Neural networks",
+   "title": "The forward pass",
+   "format": "Build it from scratch"
   },
   {
    "id": "day043-am",
    "day": 43,
    "slot": "am",
-   "level": "5 Agents and tools",
-   "title": "RAG: giving AI an open-book exam",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day043-pm",
    "day": 43,
    "slot": "pm",
-   "level": "5 Agents and tools",
-   "title": "Vector databases",
-   "format": "What happens when"
+   "level": "3 Neural networks",
+   "title": "Backpropagation",
+   "format": "Daily-life analogy"
   },
   {
    "id": "day044-am",
    "day": 44,
    "slot": "am",
-   "level": "5 Agents and tools",
-   "title": "Memory in AI agents",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day044-pm",
    "day": 44,
    "slot": "pm",
-   "level": "5 Agents and tools",
-   "title": "Planning: how agents break down tasks",
-   "format": "Daily-life analogy"
+   "level": "3 Neural networks",
+   "title": "Epochs and batches",
+   "format": "X vs Y"
   },
   {
    "id": "day045-am",
    "day": 45,
    "slot": "am",
-   "level": "5 Agents and tools",
-   "title": "Multi-agent systems",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day045-pm",
    "day": 45,
    "slot": "pm",
-   "level": "5 Agents and tools",
-   "title": "Automation with n8n",
+   "level": "3 Neural networks",
+   "title": "Deep learning: why 'deep'?",
    "format": "Guess-the-answer challenge"
   },
   {
    "id": "day046-am",
    "day": 46,
    "slot": "am",
-   "level": "5 Agents and tools",
-   "title": "MCP: the USB port for AI",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day046-pm",
    "day": 46,
    "slot": "pm",
-   "level": "5 Agents and tools",
-   "title": "AI coding assistants",
-   "format": "What happens when"
+   "level": "3 Neural networks",
+   "title": "How AI sees images: pixels to numbers",
+   "format": "Myth buster"
   },
   {
    "id": "day047-am",
    "day": 47,
    "slot": "am",
-   "level": "5 Agents and tools",
-   "title": "Computer-use agents",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day047-pm",
    "day": 47,
    "slot": "pm",
-   "level": "5 Agents and tools",
-   "title": "Why AI agents fail",
-   "format": "Daily-life analogy"
+   "level": "3 Neural networks",
+   "title": "Convolutional neural networks",
+   "format": "What happens when"
   },
   {
    "id": "day048-am",
    "day": 48,
    "slot": "am",
-   "level": "5 Agents and tools",
-   "title": "Guardrails",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day048-pm",
    "day": 48,
    "slot": "pm",
-   "level": "5 Agents and tools",
-   "title": "Human in the loop",
-   "format": "Guess-the-answer challenge"
+   "level": "3 Neural networks",
+   "title": "How face unlock works",
+   "format": "Build it from scratch"
   },
   {
    "id": "day049-am",
    "day": 49,
    "slot": "am",
-   "level": "5 Agents and tools",
-   "title": "How to test an AI agent",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day049-pm",
    "day": 49,
    "slot": "pm",
-   "level": "5 Agents and tools",
-   "title": "Design your first agent",
-   "format": "What happens when"
+   "level": "3 Neural networks",
+   "title": "Recurrent neural networks",
+   "format": "Daily-life analogy"
   },
   {
    "id": "day050-am",
    "day": 50,
    "slot": "am",
-   "level": "5 Agents and tools",
-   "title": "AI agents in business",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day050-pm",
    "day": 50,
    "slot": "pm",
-   "level": "5 Agents and tools",
-   "title": "Behind the scenes: this channel is run by AI agents",
-   "format": "Daily-life analogy"
+   "level": "3 Neural networks",
+   "title": "Vanishing gradients",
+   "format": "X vs Y"
   },
   {
    "id": "day051-am",
    "day": 51,
    "slot": "am",
-   "level": "6 Pro",
-   "title": "Fine-tuning vs RAG",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day051-pm",
    "day": 51,
    "slot": "pm",
-   "level": "6 Pro",
-   "title": "LoRA",
+   "level": "3 Neural networks",
+   "title": "Dropout",
    "format": "Guess-the-answer challenge"
   },
   {
    "id": "day052-am",
    "day": 52,
    "slot": "am",
-   "level": "6 Pro",
-   "title": "Quantization",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day052-pm",
    "day": 52,
    "slot": "pm",
-   "level": "6 Pro",
-   "title": "Running AI on your own laptop",
-   "format": "What happens when"
+   "level": "3 Neural networks",
+   "title": "Transfer learning",
+   "format": "Myth buster"
   },
   {
    "id": "day053-am",
    "day": 53,
    "slot": "am",
-   "level": "6 Pro",
-   "title": "Embedding models deep dive",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day053-pm",
    "day": 53,
    "slot": "pm",
-   "level": "6 Pro",
-   "title": "Chunking strategies for RAG",
-   "format": "Daily-life analogy"
+   "level": "3 Neural networks",
+   "title": "Embeddings: words as coordinates",
+   "format": "What happens when"
   },
   {
    "id": "day054-am",
    "day": 54,
    "slot": "am",
-   "level": "6 Pro",
-   "title": "Evals: testing AI like an exam",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day054-pm",
    "day": 54,
    "slot": "pm",
-   "level": "6 Pro",
-   "title": "Latency and cost",
-   "format": "Guess-the-answer challenge"
+   "level": "3 Neural networks",
+   "title": "King - man + woman = queen?",
+   "format": "Build it from scratch"
   },
   {
    "id": "day055-am",
    "day": 55,
    "slot": "am",
-   "level": "6 Pro",
-   "title": "Deploying AI to production",
-   "format": "Myth buster"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day055-pm",
    "day": 55,
    "slot": "pm",
-   "level": "6 Pro",
-   "title": "Monitoring AI in production",
-   "format": "What happens when"
+   "level": "3 Neural networks",
+   "title": "GANs: AI vs AI",
+   "format": "Daily-life analogy"
   },
   {
    "id": "day056-am",
    "day": 56,
    "slot": "am",
-   "level": "6 Pro",
-   "title": "Prompt injection",
-   "format": "Build it from scratch"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day056-pm",
    "day": 56,
    "slot": "pm",
-   "level": "6 Pro",
-   "title": "AI safety and alignment",
-   "format": "Daily-life analogy"
+   "level": "3 Neural networks",
+   "title": "Diffusion: how AI draws pictures",
+   "format": "X vs Y"
   },
   {
    "id": "day057-am",
    "day": 57,
    "slot": "am",
-   "level": "6 Pro",
-   "title": "Mixture of experts",
-   "format": "X vs Y"
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
   },
   {
    "id": "day057-pm",
    "day": 57,
    "slot": "pm",
-   "level": "6 Pro",
-   "title": "Reasoning models",
+   "level": "3 Neural networks",
+   "title": "How speech recognition works",
    "format": "Guess-the-answer challenge"
   },
   {
    "id": "day058-am",
    "day": 58,
    "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day058-pm",
+   "day": 58,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "What is an LLM?",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day059-am",
+   "day": 59,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day059-pm",
+   "day": 59,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Tokens",
+   "format": "What happens when"
+  },
+  {
+   "id": "day060-am",
+   "day": 60,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day060-pm",
+   "day": 60,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Next-word prediction",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day061-am",
+   "day": 61,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day061-pm",
+   "day": 61,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "The Transformer",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day062-am",
+   "day": 62,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day062-pm",
+   "day": 62,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Attention",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day063-am",
+   "day": 63,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day063-pm",
+   "day": 63,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Context window",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day064-am",
+   "day": 64,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day064-pm",
+   "day": 64,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Pre-training",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day065-am",
+   "day": 65,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day065-pm",
+   "day": 65,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Fine-tuning",
+   "format": "What happens when"
+  },
+  {
+   "id": "day066-am",
+   "day": 66,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day066-pm",
+   "day": 66,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "RLHF: how chatbots learned manners",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day067-am",
+   "day": 67,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day067-pm",
+   "day": 67,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Temperature",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day068-am",
+   "day": 68,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day068-pm",
+   "day": 68,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Hallucinations",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day069-am",
+   "day": 69,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day069-pm",
+   "day": 69,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Prompt engineering basics",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day070-am",
+   "day": 70,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day070-pm",
+   "day": 70,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Zero-shot vs few-shot",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day071-am",
+   "day": 71,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day071-pm",
+   "day": 71,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Chain-of-thought",
+   "format": "What happens when"
+  },
+  {
+   "id": "day072-am",
+   "day": 72,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day072-pm",
+   "day": 72,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "System prompts",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day073-am",
+   "day": 73,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day073-pm",
+   "day": 73,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Why LLMs struggle with maths",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day074-am",
+   "day": 74,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day074-pm",
+   "day": 74,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Multimodal AI",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day075-am",
+   "day": 75,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day075-pm",
+   "day": 75,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Open vs closed models",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day076-am",
+   "day": 76,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day076-pm",
+   "day": 76,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "Parameters: what '70 billion' means",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day077-am",
+   "day": 77,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day077-pm",
+   "day": 77,
+   "slot": "pm",
+   "level": "4 LLMs",
+   "title": "What happens when you hit Enter on ChatGPT",
+   "format": "What happens when"
+  },
+  {
+   "id": "day078-am",
+   "day": 78,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day078-pm",
+   "day": 78,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "What is an AI agent?",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day079-am",
+   "day": 79,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day079-pm",
+   "day": 79,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Chatbot vs agent",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day080-am",
+   "day": 80,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day080-pm",
+   "day": 80,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Tool use: how AI presses buttons",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day081-am",
+   "day": 81,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day081-pm",
+   "day": 81,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "APIs explained",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day082-am",
+   "day": 82,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day082-pm",
+   "day": 82,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "RAG: giving AI an open-book exam",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day083-am",
+   "day": 83,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day083-pm",
+   "day": 83,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Vector databases",
+   "format": "What happens when"
+  },
+  {
+   "id": "day084-am",
+   "day": 84,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day084-pm",
+   "day": 84,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Memory in AI agents",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day085-am",
+   "day": 85,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day085-pm",
+   "day": 85,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Planning: how agents break down tasks",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day086-am",
+   "day": 86,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day086-pm",
+   "day": 86,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Multi-agent systems",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day087-am",
+   "day": 87,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day087-pm",
+   "day": 87,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Automation with n8n",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day088-am",
+   "day": 88,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day088-pm",
+   "day": 88,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "MCP: the USB port for AI",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day089-am",
+   "day": 89,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day089-pm",
+   "day": 89,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "AI coding assistants",
+   "format": "What happens when"
+  },
+  {
+   "id": "day090-am",
+   "day": 90,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day090-pm",
+   "day": 90,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Computer-use agents",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day091-am",
+   "day": 91,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day091-pm",
+   "day": 91,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Why AI agents fail",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day092-am",
+   "day": 92,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day092-pm",
+   "day": 92,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Guardrails",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day093-am",
+   "day": 93,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day093-pm",
+   "day": 93,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Human in the loop",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day094-am",
+   "day": 94,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day094-pm",
+   "day": 94,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "How to test an AI agent",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day095-am",
+   "day": 95,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day095-pm",
+   "day": 95,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Design your first agent",
+   "format": "What happens when"
+  },
+  {
+   "id": "day096-am",
+   "day": 96,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day096-pm",
+   "day": 96,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "AI agents in business",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day097-am",
+   "day": 97,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day097-pm",
+   "day": 97,
+   "slot": "pm",
+   "level": "5 Agents and tools",
+   "title": "Behind the scenes: this channel is run by AI agents",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day098-am",
+   "day": 98,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day098-pm",
+   "day": 98,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Fine-tuning vs RAG",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day099-am",
+   "day": 99,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day099-pm",
+   "day": 99,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "LoRA",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day100-am",
+   "day": 100,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day100-pm",
+   "day": 100,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Quantization",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day101-am",
+   "day": 101,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day101-pm",
+   "day": 101,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Running AI on your own laptop",
+   "format": "What happens when"
+  },
+  {
+   "id": "day102-am",
+   "day": 102,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day102-pm",
+   "day": 102,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Embedding models deep dive",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day103-am",
+   "day": 103,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day103-pm",
+   "day": 103,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Chunking strategies for RAG",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day104-am",
+   "day": 104,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day104-pm",
+   "day": 104,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Evals: testing AI like an exam",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day105-am",
+   "day": 105,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day105-pm",
+   "day": 105,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Latency and cost",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day106-am",
+   "day": 106,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day106-pm",
+   "day": 106,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Deploying AI to production",
+   "format": "Myth buster"
+  },
+  {
+   "id": "day107-am",
+   "day": 107,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day107-pm",
+   "day": 107,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Monitoring AI in production",
+   "format": "What happens when"
+  },
+  {
+   "id": "day108-am",
+   "day": 108,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day108-pm",
+   "day": 108,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Prompt injection",
+   "format": "Build it from scratch"
+  },
+  {
+   "id": "day109-am",
+   "day": 109,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day109-pm",
+   "day": 109,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "AI safety and alignment",
+   "format": "Daily-life analogy"
+  },
+  {
+   "id": "day110-am",
+   "day": 110,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day110-pm",
+   "day": 110,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Mixture of experts",
+   "format": "X vs Y"
+  },
+  {
+   "id": "day111-am",
+   "day": 111,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day111-pm",
+   "day": 111,
+   "slot": "pm",
+   "level": "6 Pro",
+   "title": "Reasoning models",
+   "format": "Guess-the-answer challenge"
+  },
+  {
+   "id": "day112-am",
+   "day": 112,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day112-pm",
+   "day": 112,
+   "slot": "pm",
    "level": "6 Pro",
    "title": "Scaling laws",
    "format": "Myth buster"
   },
   {
-   "id": "day058-pm",
-   "day": 58,
+   "id": "day113-am",
+   "day": 113,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day113-pm",
+   "day": 113,
    "slot": "pm",
    "level": "6 Pro",
    "title": "Synthetic data",
    "format": "What happens when"
   },
   {
-   "id": "day059-am",
-   "day": 59,
+   "id": "day114-am",
+   "day": 114,
    "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day114-pm",
+   "day": 114,
+   "slot": "pm",
    "level": "6 Pro",
    "title": "Distillation",
    "format": "Build it from scratch"
   },
   {
-   "id": "day059-pm",
-   "day": 59,
+   "id": "day115-am",
+   "day": 115,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day115-pm",
+   "day": 115,
    "slot": "pm",
    "level": "6 Pro",
    "title": "Responsible AI",
    "format": "Daily-life analogy"
   },
   {
-   "id": "day060-am",
-   "day": 60,
+   "id": "day116-am",
+   "day": 116,
    "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day116-pm",
+   "day": 116,
+   "slot": "pm",
    "level": "6 Pro",
    "title": "What a Forward Deployed Engineer does",
    "format": "X vs Y"
   },
   {
-   "id": "day060-pm",
-   "day": 60,
+   "id": "day117-am",
+   "day": 117,
+   "slot": "am",
+   "level": "Trending",
+   "title": "Researcher picks a trending AI topic",
+   "format": "Trending explained"
+  },
+  {
+   "id": "day117-pm",
+   "day": 117,
    "slot": "pm",
    "level": "6 Pro",
    "title": "Your roadmap: zero to AI pro",
    "format": "Guess-the-answer challenge"
   }
- ]
+ ],
+ "note": "From Day 4: am = trending (written nightly by the Researcher), pm = the learning series in order."
 }

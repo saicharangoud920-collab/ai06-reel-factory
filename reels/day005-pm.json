@@ -3,114 +3,120 @@
   "day": 5,
   "slot": "pm",
   "level": "1 Basics",
-  "title": "What is a model?",
-  "format": "Daily-life analogy",
+  "title": "Rules vs patterns: two ways to make machines smart",
+  "format": "What happens when",
   "highlights": [
-    "model",
-    "experience",
-    "numbers"
+    "rules",
+    "patterns",
+    "handwriting"
   ],
   "scenes": [
     {
       "template": "hook",
-      "voice": "Your mom never measures salt. One pinch, perfect every time. That pinch is exactly what an AI model is.",
+      "voice": "Your pharmacist can read a doctor's terrible handwriting. A computer with a million rules can't. What happens when rules meet real life?",
       "params": {
-        "headline": "Mom's pinch of salt = AI",
+        "headline": "Why rules fail at handwriting",
         "accent": [
-          "salt"
+          "fail"
         ],
-        "sub": "Meet the model"
-      }
-    },
-    {
-      "template": "flow",
-      "voice": "How does she do it? Years of cooking. Too salty, too bland, just right. Thousands of meals, squeezed into one instinct she carries everywhere.",
-      "params": {
-        "title": "Years in one pinch",
-        "accent": [
-          "pinch"
-        ],
-        "inputs": [
-          "too salty",
-          "too bland",
-          "just right",
-          "1000 meals"
-        ],
-        "box": "Mom's instinct",
-        "output": "Perfect pinch"
+        "sub": "Rules vs patterns"
       }
     },
     {
       "template": "statement",
-      "voice": "A model is that instinct, for a computer. It's what's left after AI learns from data. The data goes away. The lesson stays.",
+      "voice": "There are two ways to make a machine smart. Way one, write rules. Way two, show it examples and let it find patterns.",
       "params": {
-        "headline": "What is a model?",
+        "headline": "Two ways to be smart",
         "accent": "purple",
         "accentWords": [
-          "model?"
+          "smart"
         ],
         "lines": [
-          "Learned lesson",
-          "Data goes",
-          "Lesson stays"
-        ]
-      }
-    },
-    {
-      "template": "grid",
-      "voice": "But a computer can't store a feeling. So the lesson is saved as numbers, millions of tuned numbers, packed into one file.",
-      "params": {
-        "label": "A model is saved numbers",
-        "accent": [
-          "numbers"
+          "Write rules",
+          "Learn patterns"
         ]
       }
     },
     {
       "template": "steps",
-      "voice": "Using a model has three parts. One, something goes in. Two, the model does its maths. Three, a prediction comes out.",
+      "voice": "Let's try rules for the letter A. First, a pair of slanted lines. Second, they meet at the top. Third, a bar across the middle. Easy, right?",
       "params": {
-        "title": "How a model works",
+        "title": "Rules for letter A",
         "accent": [
-          "model"
+          "rules"
         ],
         "steps": [
-          "Input goes in",
-          "Model does maths",
-          "Prediction out"
+          "Two slanted lines",
+          "Meet at top",
+          "Bar across middle"
         ]
       }
     },
     {
       "template": "flow",
-      "voice": "Your weather app's chance of rain comes from models like this. Temperature, humidity and wind go in. Out comes, seventy percent chance of rain. Carry an umbrella.",
+      "voice": "Now a doctor writes A in a hurry. Lines don't meet. The bar is missing. Rule broken, so the machine says, not an A.",
       "params": {
-        "title": "Your weather app",
+        "title": "What happens now?",
         "accent": [
-          "weather"
+          "now?"
         ],
         "inputs": [
-          "temperature",
-          "humidity",
-          "wind"
+          "no top",
+          "no bar",
+          "tilted"
         ],
-        "box": "Model",
-        "output": "70% rain"
+        "box": "Rules",
+        "output": "Not an A!"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Your pharmacist never memorised rules. She has seen thousands of messy prescriptions, so she recognises the pattern, even when it's ugly.",
+      "params": {
+        "title": "The pharmacist's secret",
+        "accent": [
+          "secret"
+        ],
+        "inputs": [
+          "scribble",
+          "scribble",
+          "scribble",
+          "scribble"
+        ],
+        "box": "Patterns",
+        "output": "Paracetamol!"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "That's how Google Lens reads handwritten notes. It learned from huge numbers of handwriting examples, not a rulebook.",
+      "params": {
+        "title": "Google Lens does it",
+        "accent": [
+          "Lens"
+        ],
+        "inputs": [
+          "notes",
+          "letters",
+          "boards"
+        ],
+        "box": "Pattern AI",
+        "output": "Readable text"
       }
     },
     {
       "template": "recap",
-      "voice": "So remember, a model is experience, packed into numbers. Tomorrow, training versus using a model. They're totally different.",
+      "voice": "So remember, rules break on messy life. Patterns bend. Tomorrow, why AI makes mistakes with total confidence.",
       "params": {
-        "text": "Model = experience in numbers",
+        "text": "Rules break. Patterns bend.",
         "accent": [
-          "experience"
+          "patterns"
         ],
-        "next": "Tomorrow: training vs using a model"
+        "next": "Tomorrow: confident AI mistakes"
       }
     }
   ],
-  "caption": "Day 5: What is a model?\nYour mom's pinch of salt explains AI better than any textbook. 🧂\n\nA model is what's left after AI learns from data.\nThe lessons are saved as millions of numbers in one file.\nInput goes in, maths happens, a prediction comes out.\n\nWhat does your mom (or dad) cook perfectly without measuring? 👇\n\nShare this with someone who still thinks 'model' means a fashion model 😄\n\nFollow for Day 6. See it. Simplify it. Solve it. That's SSS.",
+  "caption": "Day 5: Rules vs patterns: two ways to make machines smart\nHow does your pharmacist read THAT handwriting? 💊\n\nRules work when life is neat. Real life is messy.\nPatterns learned from thousands of examples bend instead of breaking.\nThat's how Google Lens reads handwritten notes.\n\nWorst handwriting you've ever had to read: doctor, teacher or yourself? 👇\n\nTag the friend whose handwriting even AI can't read.\n\nFollow for Day 6. See it. Simplify it. Solve it. That's SSS.",
   "hashtags": [
     "#ai",
     "#learnai",
@@ -118,11 +124,11 @@
     "#aiforbeginners",
     "#techexplained",
     "#indiatech",
-    "#aimodel",
     "#machinelearning",
-    "#deeplearning",
+    "#patternrecognition",
+    "#googlelens",
     "#ai06",
     "#sss"
   ],
-  "first_comment": "Which family recipe is pure 'model', no measuring at all?"
+  "first_comment": "Could you write rules for YOUR handwriting? Try one letter."
 }

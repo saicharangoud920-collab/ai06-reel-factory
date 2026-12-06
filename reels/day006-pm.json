@@ -3,112 +3,117 @@
   "day": 6,
   "slot": "pm",
   "level": "1 Basics",
-  "title": "What is a dataset?",
-  "format": "Guess-the-answer challenge",
+  "title": "Why AI makes confident mistakes",
+  "format": "Build it from scratch",
   "highlights": [
-    "dataset",
-    "rows",
-    "columns",
-    "millions"
+    "confident",
+    "wrong",
+    "options"
   ],
   "scenes": [
     {
       "template": "hook",
-      "voice": "Quick challenge. How many photos did it take to teach computers to recognise everyday objects? A thousand, a lakh, or over a crore? Guess before the end.",
+      "voice": "AI can be completely wrong, and still sound ninety nine percent sure. Let's build one and watch it happen.",
       "params": {
-        "headline": "Guess the number",
+        "headline": "Wrong, and 99% sure",
         "accent": [
-          "number"
+          "99%"
         ],
-        "sub": "Lock your answer"
+        "sub": "Let's build it"
       }
     },
     {
       "template": "statement",
-      "voice": "First, what's a dataset? It's an organised collection of examples, stored in rows and columns, so a machine can learn from it.",
+      "voice": "Remember that classmate who mugged up the guidebook? Any question, he writes a full page, confidently. Even when the question wasn't in the guide.",
       "params": {
-        "headline": "What is a dataset?",
-        "accent": "blue",
+        "headline": "The mugger in your class",
+        "accent": "red",
         "accentWords": [
-          "dataset?"
+          "mugger"
         ],
         "lines": [
-          "Many examples",
-          "Rows",
-          "Columns"
+          "Learned by heart",
+          "Always writes",
+          "Never says unsure"
         ]
-      }
-    },
-    {
-      "template": "flow",
-      "voice": "You've seen one. The attendance register in school. Every row is a student. Every column is a day. Present, absent. That's a dataset.",
-      "params": {
-        "title": "Your attendance register",
-        "accent": [
-          "register"
-        ],
-        "inputs": [
-          "Row: student",
-          "Column: date",
-          "P or A"
-        ],
-        "box": "Dataset",
-        "output": "Who bunks most"
       }
     },
     {
       "template": "steps",
-      "voice": "A good dataset needs three things. One, lots of examples. Two, variety, so it sees every kind of case. Three, clean, correct entries.",
+      "voice": "Let's build a tiny AI. Step one, train it only on cats and dogs. Step two, give it only a pair of answers, cat or dog. Step three, show it a fox.",
       "params": {
-        "title": "A good dataset",
+        "title": "Build it from scratch",
         "accent": [
-          "good"
+          "scratch"
         ],
         "steps": [
-          "Lots of examples",
-          "Lots of variety",
-          "Clean entries"
+          "Train: cats, dogs",
+          "Two answers only",
+          "Show it a fox"
         ]
       }
     },
     {
-      "template": "grid",
-      "voice": "So, the answer. A dataset called ImageNet has over fourteen million photos, sorted into thousands of categories. Every photo became numbers for the machine.",
+      "template": "network",
+      "voice": "It has no option for I don't know. So the fox's pointy ears and fur push it towards the closest thing it has ever seen.",
       "params": {
-        "label": "ImageNet: 14 million photos",
+        "label": "No 'I don't know' button",
         "accent": [
-          "14"
+          "know'"
+        ],
+        "layers": [
+          4,
+          6,
+          6,
+          2
+        ],
+        "outputs": [
+          "Dog",
+          "Cat"
         ]
+      }
+    },
+    {
+      "template": "dial",
+      "voice": "And it says, ninety eight percent, dog. That number isn't truth. It only means dog fits better than cat.",
+      "params": {
+        "label": "Showing it a fox",
+        "accent": [
+          "fox"
+        ],
+        "value": 98,
+        "verdict": "Dog?!"
       }
     },
     {
       "template": "statement",
-      "voice": "Over a crore! And that one dataset helped kick off the modern AI boom. Your UPI history? Also a dataset, rows of date, amount and shop.",
+      "voice": "Chatbots like ChatGPT can do this too. Ask about something it barely saw, and it may invent a book or a fact, in perfect confident English. That's called a hallucination.",
       "params": {
-        "headline": "Over a crore!",
-        "accent": "amber",
+        "headline": "Chatbots do it too",
+        "accent": "red",
         "accentWords": [
-          "crore!"
+          "too"
         ],
         "lines": [
-          "14+ million photos",
-          "Started the boom"
+          "Made-up facts",
+          "Perfect grammar",
+          "Zero doubt"
         ]
       }
     },
     {
       "template": "recap",
-      "voice": "So remember, a dataset is AI's textbook, organised into rows and columns. Comment if you guessed right. Tomorrow, labels. How AI knows the right answer.",
+      "voice": "So remember, confidence is not correctness. Always double check. Tomorrow, what a model actually is.",
       "params": {
-        "text": "Dataset = AI's organised textbook",
+        "text": "Confidence is not correctness",
         "accent": [
-          "dataset"
+          "correctness"
         ],
-        "next": "Tomorrow: labels, the right answers"
+        "next": "Tomorrow: what is a model?"
       }
     }
   ],
-  "caption": "Day 6: What is a dataset?\nGuess: how many photos did it take to teach computers to see? 📸\n\nA dataset is an organised collection of examples: rows and columns.\nYour school attendance register is one.\nImageNet has over 14 million labelled photos and helped start the AI boom.\n\nWhat was your guess: a thousand, a lakh or a crore? Be honest 👇\n\nSend this to the friend who never marked their own attendance 😉\n\nFollow for Day 7. See it. Simplify it. Solve it. That's SSS.",
+  "caption": "Day 6: Why AI makes confident mistakes\nAI can be 98% sure and 100% wrong. 🦊\n\nAn AI only picks from the answers it knows.\nShow a cat-or-dog model a fox and it still says 'dog', confidently.\nChatbots can do the same with facts. It's called a hallucination.\n\nHas ChatGPT ever confidently told you something wrong? What was it? 👇\n\nSend this to the friend who trusts every chatbot answer blindly.\n\nFollow for Day 7. See it. Simplify it. Solve it. That's SSS.",
   "hashtags": [
     "#ai",
     "#learnai",
@@ -116,11 +121,11 @@
     "#aiforbeginners",
     "#techexplained",
     "#indiatech",
-    "#dataset",
-    "#datascience",
-    "#imagenet",
+    "#chatgpt",
+    "#aihallucination",
+    "#machinelearning",
     "#ai06",
     "#sss"
   ],
-  "first_comment": "Comment your guess BEFORE watching the answer. Thousand, lakh or crore?"
+  "first_comment": "Drop the funniest wrong answer an AI has given you 😂"
 }

@@ -3,121 +3,112 @@
   "day": 9,
   "slot": "pm",
   "level": "1 Basics",
-  "title": "Why AI exploded after 2012",
+  "title": "What is a dataset?",
   "format": "Guess-the-answer challenge",
   "highlights": [
-    "data",
-    "GPUs",
-    "algorithms",
-    "2012"
+    "dataset",
+    "rows",
+    "columns",
+    "millions"
   ],
   "scenes": [
     {
       "template": "hook",
-      "voice": "In 2012, AI suddenly got shockingly good. Was it genius scientists, or three boring ingredients? Guess before I reveal.",
+      "voice": "Quick challenge. How many photos did it take to teach computers to recognise everyday objects? A thousand, a lakh, or over a crore? Guess before the end.",
       "params": {
-        "headline": "What happened in 2012?",
+        "headline": "Guess the number",
         "accent": [
-          "2012?"
+          "number"
         ],
-        "sub": "Guess first"
+        "sub": "Lock your answer"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "First, what's a dataset? It's an organised collection of examples, stored in rows and columns, so a machine can learn from it.",
+      "params": {
+        "headline": "What is a dataset?",
+        "accent": "blue",
+        "accentWords": [
+          "dataset?"
+        ],
+        "lines": [
+          "Many examples",
+          "Rows",
+          "Columns"
+        ]
       }
     },
     {
       "template": "flow",
-      "voice": "Think of lighting a chulha. You need three things. Wood, air and a spark. Miss one, no fire. AI was the same. The ideas existed for decades, but it never caught fire.",
+      "voice": "You've seen one. The attendance register in school. Every row is a student. Every column is a day. Present, absent. That's a dataset.",
       "params": {
-        "title": "Lighting the chulha",
+        "title": "Your attendance register",
         "accent": [
-          "chulha"
+          "register"
         ],
         "inputs": [
-          "wood",
-          "air",
-          "spark"
+          "Row: student",
+          "Column: date",
+          "P or A"
         ],
-        "box": "Chulha",
-        "output": "Fire!"
+        "box": "Dataset",
+        "output": "Who bunks most"
       }
     },
     {
       "template": "steps",
-      "voice": "Here's the answer. One, data. The internet gave us millions of labelled photos. Two, GPUs. Gaming chips turned out perfect for AI maths. Three, better algorithms, deep neural networks.",
+      "voice": "A good dataset needs three things. One, lots of examples. Two, variety, so it sees every kind of case. Three, clean, correct entries.",
       "params": {
-        "title": "The three ingredients",
+        "title": "A good dataset",
         "accent": [
-          "three"
+          "good"
         ],
         "steps": [
-          "Big data",
-          "Gaming GPUs",
-          "Deep networks"
+          "Lots of examples",
+          "Lots of variety",
+          "Clean entries"
+        ]
+      }
+    },
+    {
+      "template": "grid",
+      "voice": "So, the answer. A dataset called ImageNet has over fourteen million photos, sorted into thousands of categories. Every photo became numbers for the machine.",
+      "params": {
+        "label": "ImageNet: 14 million photos",
+        "accent": [
+          "14"
         ]
       }
     },
     {
       "template": "statement",
-      "voice": "In 2012, a network called AlexNet, trained on two gaming GPUs, entered the ImageNet contest, and beat every rival by a huge margin.",
+      "voice": "Over a crore! And that one dataset helped kick off the modern AI boom. Your UPI history? Also a dataset, rows of date, amount and shop.",
       "params": {
-        "headline": "Enter AlexNet",
-        "accent": "purple",
-        "accentWords": [
-          "AlexNet"
-        ],
-        "lines": [
-          "Two gaming GPUs",
-          "ImageNet contest"
-        ]
-      }
-    },
-    {
-      "template": "compare",
-      "voice": "Its error rate was about fifteen percent. The next best team was around twenty six. In that contest, that gap was massive.",
-      "params": {
-        "left": {
-          "title": "AlexNet",
-          "points": [
-            "About 15% errors",
-            "Deep network"
-          ]
-        },
-        "right": {
-          "title": "Next best",
-          "points": [
-            "About 26% errors",
-            "Older methods"
-          ]
-        }
-      }
-    },
-    {
-      "template": "statement",
-      "voice": "After that, every big tech company rushed into deep learning. Your face unlock, voice search and photo search all grew from that spark.",
-      "params": {
-        "headline": "The fire spread",
+        "headline": "Over a crore!",
         "accent": "amber",
         "accentWords": [
-          "spread"
+          "crore!"
         ],
         "lines": [
-          "Big tech rushed in",
-          "Deep learning everywhere"
+          "14+ million photos",
+          "Started the boom"
         ]
       }
     },
     {
       "template": "recap",
-      "voice": "So remember, AI exploded when data, chips and algorithms came together. Did you guess right? Tomorrow, the GPU. The chip powering all of it.",
+      "voice": "So remember, a dataset is AI's textbook, organised into rows and columns. Comment if you guessed right. Tomorrow, labels. How AI knows the right answer.",
       "params": {
-        "text": "Data + chips + algorithms",
+        "text": "Dataset = AI's organised textbook",
         "accent": [
-          "chips"
+          "dataset"
         ],
-        "next": "Tomorrow: what a GPU is"
+        "next": "Tomorrow: labels, the right answers"
       }
     }
   ],
-  "caption": "Day 9: Why AI exploded after 2012\nIn 2012, AI suddenly got shockingly good. Here's the secret recipe. 🔥\n\nThree ingredients finally came together: big data, gaming GPUs and deep neural networks.\nAlexNet won the 2012 ImageNet contest with about 15% errors vs about 26% for the next team.\nThat spark lit today's AI boom.\n\nDid you guess it right? Genius scientists or boring ingredients? 👇\n\nSend this to your gamer friend. Their graphics card helped start the AI boom 🎮\n\nFollow for Day 10. See it. Simplify it. Solve it. That's SSS.",
+  "caption": "Day 9: What is a dataset?\nGuess: how many photos did it take to teach computers to see? 📸\n\nA dataset is an organised collection of examples: rows and columns.\nYour school attendance register is one.\nImageNet has over 14 million labelled photos and helped start the AI boom.\n\nWhat was your guess: a thousand, a lakh or a crore? Be honest 👇\n\nSend this to the friend who never marked their own attendance 😉\n\nFollow for Day 10. See it. Simplify it. Solve it. That's SSS.",
   "hashtags": [
     "#ai",
     "#learnai",
@@ -125,11 +116,11 @@
     "#aiforbeginners",
     "#techexplained",
     "#indiatech",
-    "#deeplearning",
-    "#alexnet",
-    "#aihistory",
+    "#dataset",
+    "#datascience",
+    "#imagenet",
     "#ai06",
     "#sss"
   ],
-  "first_comment": "Which of the 3 ingredients do you think mattered MOST: data, GPUs or algorithms?"
+  "first_comment": "Comment your guess BEFORE watching the answer. Thousand, lakh or crore?"
 }

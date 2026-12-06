@@ -2,119 +2,117 @@
   "id": "day011-pm",
   "day": 11,
   "slot": "pm",
-  "level": "2 Machine learning",
-  "title": "Supervised learning",
-  "format": "Daily-life analogy",
+  "level": "1 Basics",
+  "title": "What 'accuracy' really means",
+  "format": "What happens when",
   "highlights": [
-    "supervised",
-    "labelled",
-    "answers"
+    "accuracy",
+    "useless",
+    "misses"
   ],
   "scenes": [
     {
       "template": "hook",
-      "voice": "Type beach into your phone's photo search, and it finds your beach photos. You never tagged a single one. So how?",
+      "voice": "An AI can be ninety nine percent accurate and completely useless. Sounds impossible? Watch.",
       "params": {
-        "headline": "How does it find 'beach'?",
+        "headline": "99% accurate. 100% useless.",
         "accent": [
-          "beach'?"
+          "useless."
         ],
-        "sub": "You never tagged it"
-      }
-    },
-    {
-      "template": "flow",
-      "voice": "Remember learning money as a kid? Your parents held up notes. This is ten. This is a hundred. This is five hundred. After a few rounds, you could name any note yourself.",
-      "params": {
-        "title": "Learning your notes",
-        "accent": [
-          "notes"
-        ],
-        "inputs": [
-          "₹10",
-          "₹100",
-          "₹500"
-        ],
-        "box": "Little you",
-        "output": "That's ₹200!"
+        "sub": "Watch this"
       }
     },
     {
       "template": "statement",
-      "voice": "That's supervised learning. Learning from examples that come with the right answer attached. A teacher, supervising.",
+      "voice": "Accuracy is simple. Out of all the answers, how many were right? Ninety right out of a hundred means ninety percent.",
       "params": {
-        "headline": "Supervised learning",
+        "headline": "What is accuracy?",
         "accent": "green",
         "accentWords": [
-          "Supervised"
+          "accuracy?"
         ],
         "lines": [
-          "Example + answer",
-          "Like a teacher"
+          "Right answers",
+          "Divided by all"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Now meet our building's watchman. His rule is easy. Let everyone in. Most visitors are genuine, so he's almost always right. Until the one thief walks straight in.",
+      "params": {
+        "headline": "The lazy watchman",
+        "accent": "red",
+        "accentWords": [
+          "watchman"
+        ],
+        "lines": [
+          "Lets everyone in",
+          "Usually right",
+          "Misses the thief"
         ]
       }
     },
     {
       "template": "steps",
-      "voice": "Here's how it works. One, collect examples with answers, like photos tagged beach. Two, the model guesses, and checks against the answer. Three, after enough practice, it labels new photos on its own.",
+      "voice": "Now the same with AI. One, a rare illness affects a single person in a hundred. Two, a lazy AI just says healthy, to everyone. Three, count its score.",
       "params": {
-        "title": "Three steps",
+        "title": "What happens when",
         "accent": [
-          "steps"
+          "when"
         ],
         "steps": [
-          "Examples with answers",
-          "Guess and check",
-          "Label new ones"
+          "1 in 100 is sick",
+          "AI says healthy",
+          "Count the score"
         ]
       }
     },
     {
-      "template": "flow",
-      "voice": "That's your photo search. It learned from huge numbers of tagged photos, so now it recognises beach, food, or a dog in yours.",
+      "template": "dial",
+      "voice": "It's right for ninety nine people. Accuracy, ninety nine percent. But it missed the only person who actually needed help.",
       "params": {
-        "title": "Your photo search",
+        "label": "The lazy AI's accuracy",
         "accent": [
-          "photo"
+          "lazy"
         ],
-        "inputs": [
-          "beach",
-          "food",
-          "dog",
-          "sunset"
-        ],
-        "box": "Model",
-        "output": "Beach photos found"
+        "value": 99,
+        "verdict": "Useless!"
       }
     },
     {
-      "template": "statement",
-      "voice": "It powers predictions with numbers too, like a house's price from its size, or tomorrow's temperature. Answers given, pattern learned.",
+      "template": "compare",
+      "voice": "So experts ask two extra questions. Of the sick people, how many did we catch? And when we raise an alarm, how often are we right?",
       "params": {
-        "headline": "Words or numbers",
-        "accent": "amber",
-        "accentWords": [
-          "numbers"
-        ],
-        "lines": [
-          "Is it a beach?",
-          "What price?"
-        ]
+        "left": {
+          "title": "Accuracy",
+          "points": [
+            "Overall right",
+            "Can mislead"
+          ]
+        },
+        "right": {
+          "title": "Also ask",
+          "points": [
+            "Did we catch them?",
+            "Are alarms right?"
+          ]
+        }
       }
     },
     {
       "template": "recap",
-      "voice": "So remember, supervised learning means learning with the answers given. Tomorrow, unsupervised learning. What if there are no answers at all?",
+      "voice": "So remember, high accuracy can hide big misses. Always ask, right about what? Tomorrow, bias. When AI learns our unfairness.",
       "params": {
-        "text": "Supervised = learning with answers",
+        "text": "Accuracy can hide misses",
         "accent": [
-          "answers"
+          "misses"
         ],
-        "next": "Tomorrow: unsupervised learning"
+        "next": "Tomorrow: bias in AI"
       }
     }
   ],
-  "caption": "Day 11: Supervised learning\nYour phone finds your beach photos. You never tagged one. Here's how. 🏖️\n\nSupervised learning = learning from examples with the right answer attached.\nJust like your parents teaching you currency notes.\nThat's how photo search finds 'beach' in your gallery.\n\nTry it now: search 'food' in your photo gallery. What came up? 😂 👇\n\nSend this to a friend who's starting machine learning.\n\nFollow for Day 12. See it. Simplify it. Solve it. That's SSS.",
+  "caption": "Day 11: What 'accuracy' really means\nAn AI can be 99% accurate and completely useless. 🎯\n\nAccuracy = right answers out of all answers.\nIf 1 in 100 is sick, saying 'healthy' to everyone scores 99%.\nSo always ask: did it catch the cases that matter?\n\nWould you trust a 99% accurate AI doctor now? 👇\n\nSend this to the friend who gets impressed by every '99% accurate' ad.\n\nFollow for Day 12. See it. Simplify it. Solve it. That's SSS.",
   "hashtags": [
     "#ai",
     "#learnai",
@@ -122,11 +120,11 @@
     "#aiforbeginners",
     "#techexplained",
     "#indiatech",
-    "#supervisedlearning",
-    "#machinelearning",
     "#datascience",
+    "#machinelearning",
+    "#accuracy",
     "#ai06",
     "#sss"
   ],
-  "first_comment": "Search 'dog' in your gallery right now. Did it get it right?"
+  "first_comment": "Where have you seen a '99% accurate' claim that felt suspicious?"
 }

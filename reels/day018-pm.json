@@ -1,7 +1,7 @@
 {
-  "id": "day011-am",
-  "day": 11,
-  "slot": "am",
+  "id": "day018-pm",
+  "day": 18,
+  "slot": "pm",
   "level": "2 Machine learning",
   "title": "What is machine learning?",
   "format": "Build it from scratch",
@@ -92,17 +92,17 @@
     },
     {
       "template": "recap",
-      "voice": "So remember, machine learning means learning from data, not rules. Tonight, supervised learning. Learning with a teacher.",
+      "voice": "So remember, machine learning means learning from data, not rules. Tomorrow, supervised learning. Learning with a teacher.",
       "params": {
         "text": "ML = learning from data",
         "accent": [
           "data"
         ],
-        "next": "Tonight: supervised learning"
+        "next": "Tomorrow: supervised learning"
       }
     }
   ],
-  "caption": "Day 11: What is machine learning?\nLevel 2 starts now. Instagram knows your next reel and nobody wrote a rule for you. 📲\n\nMachine learning: computers learn patterns from data instead of following hand-written rules.\nLike the kirana uncle who packs your milk before you ask.\nCollect data, find the pattern, predict.\n\nWhat's something an app predicted about you that felt scary accurate? 👇\n\nSend this to the friend who wants to learn ML but doesn't know where to start.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "caption": "Day 18: What is machine learning?\nLevel 2 starts now. Instagram knows your next reel and nobody wrote a rule for you. 📲\n\nMachine learning: computers learn patterns from data instead of following hand-written rules.\nLike the kirana uncle who packs your milk before you ask.\nCollect data, find the pattern, predict.\n\nWhat's something an app predicted about you that felt scary accurate? 👇\n\nSend this to the friend who wants to learn ML but doesn't know where to start.\n\nFollow for Day 19. See it. Simplify it. Solve it. That's SSS.",
   "hashtags": [
     "#ai",
     "#learnai",

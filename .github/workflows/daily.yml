@@ -28,6 +28,12 @@ jobs:
       - uses: actions/checkout@v4
       - id: plan
         run: python ops/plan.py "$DAY"
+      - name: Save a promoted spare script
+        run: |
+          if [ -n "$(git status --porcelain reels)" ]; then
+            git config user.name "ai06-bot"; git config user.email "ai06-bot@users.noreply.github.com"
+            git add -A reels && git commit -m "Promote a spare script for tonight" && git pull --rebase -q && git push -q
+          fi
 
   render:
     needs: plan

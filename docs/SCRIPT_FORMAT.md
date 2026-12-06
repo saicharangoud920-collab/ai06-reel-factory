@@ -8,6 +8,20 @@ Write in the **ai06-reel-teacher** style (SSS teacher, one idea, Indian everyday
 example, no unexplained jargon, Day N series, cliffhanger to the next reel). Do **not** add the
 signature line or an `sss_end` scene: the factory appends "See it. Simplify it. Solve it. That's SSS." itself.
 
+## Two kinds of reel (from Day 4)
+- **pm = the learning series.** Topics come from `reels/curriculum.json` in order; never change them.
+  Written weekly by the Sunday task.
+- **am = trending / AI news, written nightly by the Researcher.** It picks the best AI story or trend of the
+  last 24-48 h and explains it in the same SSS style (what happened, how it works, why it matters to an
+  ordinary Indian viewer). Level `"Trending"`, format `"Trending explained"`. Its recap says
+  "Tonight: <that day's pm topic>". It adds a `research` object:
+  `{"trend": "...", "why": "one line shown on Telegram", "sources": ["primary URL", ...]}`.
+  Facts must come from a primary or reputable source fetched that night; no rumours, no fear-mongering,
+  say "not confirmed" when it isn't.
+- **Spares:** `reels/spare/*.json` hold 2-3 evergreen am scripts (e.g. "an AI tool you should know").
+  If no am script exists at 2 AM, the planner promotes the oldest spare. Their recap `next` is
+  "Tonight: the next lesson". The Researcher keeps at least 2 spares.
+
 ## Hard rules (the validator rejects anything else)
 - Total `voice` across scenes: **150-220 words** (aim ~165; Ryan speaks ~2.4 words/s → 65-85 s).
 - 5-9 scenes; first scene `hook`, last scene `recap` whose `next` teases the next reel: an **am** reel says "Tonight: ..." (the pm reel is the same day), a **pm** reel says "Tomorrow: ...". Same in the voice.

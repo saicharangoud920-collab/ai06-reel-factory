@@ -18,6 +18,12 @@ def main():
         return
     cfg, _ = settings()
     cap = [f"🎬 <b>{esc(rep.get('title', rid))}</b>", f"{rid} · {rep.get('duration')} s"]
+    try:
+        why = json.load(open(f"reels/{rid}.json")).get("research", {}).get("why")
+    except Exception:
+        why = None
+    if why:
+        cap.append("🔎 Researcher: " + esc(why))
     if rep.get("problems"):
         cap.append("⚠️ " + esc("; ".join(rep["problems"])))
     if cfg["approval_mode"]:

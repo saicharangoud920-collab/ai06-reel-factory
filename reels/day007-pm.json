@@ -3,116 +3,114 @@
   "day": 7,
   "slot": "pm",
   "level": "1 Basics",
-  "title": "What 'accuracy' really means",
-  "format": "What happens when",
+  "title": "What is a model?",
+  "format": "Daily-life analogy",
   "highlights": [
-    "accuracy",
-    "useless",
-    "misses"
+    "model",
+    "experience",
+    "numbers"
   ],
   "scenes": [
     {
       "template": "hook",
-      "voice": "An AI can be ninety nine percent accurate and completely useless. Sounds impossible? Watch.",
+      "voice": "Your mom never measures salt. One pinch, perfect every time. That pinch is exactly what an AI model is.",
       "params": {
-        "headline": "99% accurate. 100% useless.",
+        "headline": "Mom's pinch of salt = AI",
         "accent": [
-          "useless."
+          "salt"
         ],
-        "sub": "Watch this"
+        "sub": "Meet the model"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "How does she do it? Years of cooking. Too salty, too bland, just right. Thousands of meals, squeezed into one instinct she carries everywhere.",
+      "params": {
+        "title": "Years in one pinch",
+        "accent": [
+          "pinch"
+        ],
+        "inputs": [
+          "too salty",
+          "too bland",
+          "just right",
+          "1000 meals"
+        ],
+        "box": "Mom's instinct",
+        "output": "Perfect pinch"
       }
     },
     {
       "template": "statement",
-      "voice": "Accuracy is simple. Out of all the answers, how many were right? Ninety right out of a hundred means ninety percent.",
+      "voice": "A model is that instinct, for a computer. It's what's left after AI learns from data. The data goes away. The lesson stays.",
       "params": {
-        "headline": "What is accuracy?",
-        "accent": "green",
+        "headline": "What is a model?",
+        "accent": "purple",
         "accentWords": [
-          "accuracy?"
+          "model?"
         ],
         "lines": [
-          "Right answers",
-          "Divided by all"
+          "Learned lesson",
+          "Data goes",
+          "Lesson stays"
         ]
       }
     },
     {
-      "template": "statement",
-      "voice": "Now meet our building's watchman. His rule is easy. Let everyone in. Most visitors are genuine, so he's almost always right. Until the one thief walks straight in.",
+      "template": "grid",
+      "voice": "But a computer can't store a feeling. So the lesson is saved as numbers, millions of tuned numbers, packed into one file.",
       "params": {
-        "headline": "The lazy watchman",
-        "accent": "red",
-        "accentWords": [
-          "watchman"
-        ],
-        "lines": [
-          "Lets everyone in",
-          "Usually right",
-          "Misses the thief"
+        "label": "A model is saved numbers",
+        "accent": [
+          "numbers"
         ]
       }
     },
     {
       "template": "steps",
-      "voice": "Now the same with AI. One, a rare illness affects a single person in a hundred. Two, a lazy AI just says healthy, to everyone. Three, count its score.",
+      "voice": "Using a model has three parts. One, something goes in. Two, the model does its maths. Three, a prediction comes out.",
       "params": {
-        "title": "What happens when",
+        "title": "How a model works",
         "accent": [
-          "when"
+          "model"
         ],
         "steps": [
-          "1 in 100 is sick",
-          "AI says healthy",
-          "Count the score"
+          "Input goes in",
+          "Model does maths",
+          "Prediction out"
         ]
       }
     },
     {
-      "template": "dial",
-      "voice": "It's right for ninety nine people. Accuracy, ninety nine percent. But it missed the only person who actually needed help.",
+      "template": "flow",
+      "voice": "Your weather app's chance of rain comes from models like this. Temperature, humidity and wind go in. Out comes, seventy percent chance of rain. Carry an umbrella.",
       "params": {
-        "label": "The lazy AI's accuracy",
+        "title": "Your weather app",
         "accent": [
-          "lazy"
+          "weather"
         ],
-        "value": 99,
-        "verdict": "Useless!"
-      }
-    },
-    {
-      "template": "compare",
-      "voice": "So experts ask two extra questions. Of the sick people, how many did we catch? And when we raise an alarm, how often are we right?",
-      "params": {
-        "left": {
-          "title": "Accuracy",
-          "points": [
-            "Overall right",
-            "Can mislead"
-          ]
-        },
-        "right": {
-          "title": "Also ask",
-          "points": [
-            "Did we catch them?",
-            "Are alarms right?"
-          ]
-        }
+        "inputs": [
+          "temperature",
+          "humidity",
+          "wind"
+        ],
+        "box": "Model",
+        "output": "70% rain"
       }
     },
     {
       "template": "recap",
-      "voice": "So remember, high accuracy can hide big misses. Always ask, right about what? Tomorrow, bias. When AI learns our unfairness.",
+      "voice": "So remember, a model is experience, packed into numbers. Tomorrow, training versus using a model. They're totally different.",
       "params": {
-        "text": "Accuracy can hide misses",
+        "text": "Model = experience in numbers",
         "accent": [
-          "misses"
+          "experience"
         ],
-        "next": "Tomorrow: bias in AI"
+        "next": "Tomorrow: training vs using a model"
       }
     }
   ],
-  "caption": "Day 7: What 'accuracy' really means\nAn AI can be 99% accurate and completely useless. 🎯\n\nAccuracy = right answers out of all answers.\nIf 1 in 100 is sick, saying 'healthy' to everyone scores 99%.\nSo always ask: did it catch the cases that matter?\n\nWould you trust a 99% accurate AI doctor now? 👇\n\nSend this to the friend who gets impressed by every '99% accurate' ad.\n\nFollow for Day 8. See it. Simplify it. Solve it. That's SSS.",
+  "caption": "Day 7: What is a model?\nYour mom's pinch of salt explains AI better than any textbook. 🧂\n\nA model is what's left after AI learns from data.\nThe lessons are saved as millions of numbers in one file.\nInput goes in, maths happens, a prediction comes out.\n\nWhat does your mom (or dad) cook perfectly without measuring? 👇\n\nShare this with someone who still thinks 'model' means a fashion model 😄\n\nFollow for Day 8. See it. Simplify it. Solve it. That's SSS.",
   "hashtags": [
     "#ai",
     "#learnai",
@@ -120,11 +118,11 @@
     "#aiforbeginners",
     "#techexplained",
     "#indiatech",
-    "#datascience",
+    "#aimodel",
     "#machinelearning",
-    "#accuracy",
+    "#deeplearning",
     "#ai06",
     "#sss"
   ],
-  "first_comment": "Where have you seen a '99% accurate' claim that felt suspicious?"
+  "first_comment": "Which family recipe is pure 'model', no measuring at all?"
 }

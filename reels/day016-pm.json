@@ -1,7 +1,7 @@
 {
-  "id": "day010-am",
-  "day": 10,
-  "slot": "am",
+  "id": "day016-pm",
+  "day": 16,
+  "slot": "pm",
   "level": "1 Basics",
   "title": "What a GPU is and why AI needs it",
   "format": "Myth buster",
@@ -106,17 +106,17 @@
     },
     {
       "template": "recap",
-      "voice": "So remember, a GPU wins by doing many simple things at once. Tonight, five AI myths, busted in one go.",
+      "voice": "So remember, a GPU wins by doing many simple things at once. Tomorrow, five AI myths, busted in one go.",
       "params": {
         "text": "GPU = many small brains at once",
         "accent": [
           "once"
         ],
-        "next": "Tonight: 5 AI myths, busted"
+        "next": "Tomorrow: 5 AI myths, busted"
       }
     }
   ],
-  "caption": "Day 10: What a GPU is and why AI needs it\nA chip made for video games now powers almost every big AI. 🎮\n\nA CPU has a few strong cores working one by one.\nA GPU has thousands of small cores working all at once.\nAI is millions of simple sums, so GPUs are perfect for it.\n\nWhich game on your phone pushes its GPU the hardest? 👇\n\nSend this to the gamer friend who says gaming is a waste of time 😎\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "caption": "Day 16: What a GPU is and why AI needs it\nA chip made for video games now powers almost every big AI. 🎮\n\nA CPU has a few strong cores working one by one.\nA GPU has thousands of small cores working all at once.\nAI is millions of simple sums, so GPUs are perfect for it.\n\nWhich game on your phone pushes its GPU the hardest? 👇\n\nSend this to the gamer friend who says gaming is a waste of time 😎\n\nFollow for Day 17. See it. Simplify it. Solve it. That's SSS.",
   "hashtags": [
     "#ai",
     "#learnai",

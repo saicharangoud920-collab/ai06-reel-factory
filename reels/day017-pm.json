@@ -1,0 +1,116 @@
+{
+  "id": "day017-pm",
+  "day": 17,
+  "slot": "pm",
+  "level": "1 Basics",
+  "title": "5 AI myths, busted",
+  "format": "What happens when",
+  "highlights": [
+    "myth",
+    "myths",
+    "patterns",
+    "busted"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "You've probably forwarded at least one of these AI myths. Five myths, busted in about a minute. Count how many you believed.",
+      "params": {
+        "headline": "5 AI myths, busted",
+        "accent": [
+          "busted"
+        ],
+        "sub": "Count yours"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "AI myths spread like a family WhatsApp forward. Sounds true, nobody checks, everyone shares. Let's check.",
+      "params": {
+        "headline": "The WhatsApp forward",
+        "accent": "red",
+        "accentWords": [
+          "forward"
+        ],
+        "lines": [
+          "Sounds true",
+          "Nobody checks",
+          "Everyone shares"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Myth one, AI understands like we do. No, it finds patterns in data. Myth two, AI is always right. No, it can be confidently wrong. Myth three, ChatGPT learns from you mid chat. No, the model is frozen while it answers.",
+      "params": {
+        "title": "Myths 1 to 3",
+        "accent": [
+          "Myths"
+        ],
+        "steps": [
+          "Understands? No",
+          "Always right? No",
+          "Learns mid-chat? No"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Myth four, AI is one giant robot brain. No, today's AI is narrow specialists. Myth five, AI will replace everyone tomorrow. No, it changes tasks, and people who understand it gain the edge.",
+      "params": {
+        "left": {
+          "title": "Myth",
+          "points": [
+            "One robot brain",
+            "Replaces everyone"
+          ]
+        },
+        "right": {
+          "title": "Truth",
+          "points": [
+            "Narrow specialists",
+            "Changes tasks"
+          ]
+        }
+      }
+    },
+    {
+      "template": "dial",
+      "voice": "So what happens when you know these five? You're ahead of most people who use AI every day, without knowing how it works. Score yourself. Hopefully, one hundred percent.",
+      "params": {
+        "label": "Your AI myth score",
+        "accent": [
+          "score"
+        ],
+        "value": 100,
+        "verdict": "Myth-proof!"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, check before you forward, even about AI. Tomorrow, level two begins. What is machine learning?",
+      "params": {
+        "text": "Check before you forward",
+        "accent": [
+          "check"
+        ],
+        "next": "Tomorrow: what is machine learning?"
+      }
+    }
+  ],
+  "caption": "Day 17: 5 AI myths, busted\n5 AI myths you've probably believed. How many did you get? 🧠\n\nAI finds patterns, it doesn't understand like us. It can be confidently wrong.\nThe model doesn't learn mid-chat, and today's AI is narrow specialists.\nIt changes tasks; people who understand it gain the edge.\n\nHow many of the 5 did you believe? Be honest 👇\n\nForward this to your family WhatsApp group. It's the one forward that's actually true 😄\n\nFollow for Day 18. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#learnai",
+    "#artificialintelligence",
+    "#aiforbeginners",
+    "#techexplained",
+    "#indiatech",
+    "#aimyths",
+    "#chatgpt",
+    "#machinelearning",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "Which AI myth have you heard the most in your family group?"
+}

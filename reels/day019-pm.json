@@ -1,0 +1,132 @@
+{
+  "id": "day019-pm",
+  "day": 19,
+  "slot": "pm",
+  "level": "2 Machine learning",
+  "title": "Supervised learning",
+  "format": "Daily-life analogy",
+  "highlights": [
+    "supervised",
+    "labelled",
+    "answers"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Type beach into your phone's photo search, and it finds your beach photos. You never tagged a single one. So how?",
+      "params": {
+        "headline": "How does it find 'beach'?",
+        "accent": [
+          "beach'?"
+        ],
+        "sub": "You never tagged it"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Remember learning money as a kid? Your parents held up notes. This is ten. This is a hundred. This is five hundred. After a few rounds, you could name any note yourself.",
+      "params": {
+        "title": "Learning your notes",
+        "accent": [
+          "notes"
+        ],
+        "inputs": [
+          "₹10",
+          "₹100",
+          "₹500"
+        ],
+        "box": "Little you",
+        "output": "That's ₹200!"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "That's supervised learning. Learning from examples that come with the right answer attached. A teacher, supervising.",
+      "params": {
+        "headline": "Supervised learning",
+        "accent": "green",
+        "accentWords": [
+          "Supervised"
+        ],
+        "lines": [
+          "Example + answer",
+          "Like a teacher"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Here's how it works. One, collect examples with answers, like photos tagged beach. Two, the model guesses, and checks against the answer. Three, after enough practice, it labels new photos on its own.",
+      "params": {
+        "title": "Three steps",
+        "accent": [
+          "steps"
+        ],
+        "steps": [
+          "Examples with answers",
+          "Guess and check",
+          "Label new ones"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "That's your photo search. It learned from huge numbers of tagged photos, so now it recognises beach, food, or a dog in yours.",
+      "params": {
+        "title": "Your photo search",
+        "accent": [
+          "photo"
+        ],
+        "inputs": [
+          "beach",
+          "food",
+          "dog",
+          "sunset"
+        ],
+        "box": "Model",
+        "output": "Beach photos found"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "It powers predictions with numbers too, like a house's price from its size, or tomorrow's temperature. Answers given, pattern learned.",
+      "params": {
+        "headline": "Words or numbers",
+        "accent": "amber",
+        "accentWords": [
+          "numbers"
+        ],
+        "lines": [
+          "Is it a beach?",
+          "What price?"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, supervised learning means learning with the answers given. Tomorrow, unsupervised learning. What if there are no answers at all?",
+      "params": {
+        "text": "Supervised = learning with answers",
+        "accent": [
+          "answers"
+        ],
+        "next": "Tomorrow: unsupervised learning"
+      }
+    }
+  ],
+  "caption": "Day 19: Supervised learning\nYour phone finds your beach photos. You never tagged one. Here's how. 🏖️\n\nSupervised learning = learning from examples with the right answer attached.\nJust like your parents teaching you currency notes.\nThat's how photo search finds 'beach' in your gallery.\n\nTry it now: search 'food' in your photo gallery. What came up? 😂 👇\n\nSend this to a friend who's starting machine learning.\n\nFollow for Day 20. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#learnai",
+    "#artificialintelligence",
+    "#aiforbeginners",
+    "#techexplained",
+    "#indiatech",
+    "#supervisedlearning",
+    "#machinelearning",
+    "#datascience",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "Search 'dog' in your gallery right now. Did it get it right?"
+}

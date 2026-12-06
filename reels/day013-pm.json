@@ -1,0 +1,117 @@
+{
+  "id": "day013-pm",
+  "day": 13,
+  "slot": "pm",
+  "level": "1 Basics",
+  "title": "Can AI be creative?",
+  "format": "Daily-life analogy",
+  "highlights": [
+    "creative",
+    "remix",
+    "patterns",
+    "rangoli"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "AI can make a song in seconds. But is that real creativity, or just very clever copying? The answer is somewhere in between.",
+      "params": {
+        "headline": "Is AI actually creative?",
+        "accent": [
+          "creative?"
+        ],
+        "sub": "Yes and no"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Think of the aunty who draws a brand new rangoli every Diwali. She has seen thousands of dots, curves and flower patterns. Her new design is a fresh mix of all of them.",
+      "params": {
+        "title": "The rangoli artist",
+        "accent": [
+          "rangoli"
+        ],
+        "inputs": [
+          "dots",
+          "curves",
+          "flowers",
+          "peacocks"
+        ],
+        "box": "Her memory",
+        "output": "New rangoli!"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "AI image and music tools do something similar. One, they learn patterns from millions of examples. Two, they start from random noise. Three, they shape it, step by step, into something that fits your request.",
+      "params": {
+        "title": "How AI makes art",
+        "accent": [
+          "art"
+        ],
+        "steps": [
+          "Learn patterns",
+          "Start from noise",
+          "Shape it, step by step"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "So the result is genuinely new. That exact picture never existed before. That's one kind of creativity. Combining old patterns in new ways.",
+      "params": {
+        "headline": "Something genuinely new",
+        "accent": "green",
+        "accentWords": [
+          "new"
+        ],
+        "lines": [
+          "Never existed",
+          "New combinations"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "But here's what's missing. The aunty draws for her family, her festival, her joy. AI has no memories, no feelings, and no reason to create. You give it the reason.",
+      "params": {
+        "headline": "What AI is missing",
+        "accent": "red",
+        "accentWords": [
+          "missing"
+        ],
+        "lines": [
+          "No life story",
+          "No feelings",
+          "No own reason"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, AI remixes brilliantly. Meaning still comes from humans. Tomorrow, the whole history of AI, in ninety seconds.",
+      "params": {
+        "text": "AI remixes. Humans give meaning.",
+        "accent": [
+          "meaning"
+        ],
+        "next": "Tomorrow: AI history in 90 seconds"
+      }
+    }
+  ],
+  "caption": "Day 13: Can AI be creative?\nIs AI creative, or just copying very cleverly? 🎨\n\nAI learns patterns from millions of examples, then mixes them into something new.\nLike a rangoli artist remixing every design she's ever seen.\nWhat it lacks: feelings, memories and its own reason to create.\n\nCreative or copying? Pick a side and defend it 👇\n\nSend this to the artist friend who's worried about AI art.\n\nFollow for Day 14. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#learnai",
+    "#artificialintelligence",
+    "#aiforbeginners",
+    "#techexplained",
+    "#indiatech",
+    "#aiart",
+    "#generativeai",
+    "#creativity",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "Team 'AI is creative' or Team 'AI just copies'? Fight it out 👇"
+}
