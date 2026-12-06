@@ -9,6 +9,9 @@ from ops.common import Telegram, esc, settings  # noqa: E402
 
 def main():
     rid, status = sys.argv[1], sys.argv[2]
+    if rid.startswith("draft-"):
+        print("draft render: not sent to Telegram")
+        return
     tg = Telegram()
     run = os.environ.get("RUN_URL", "")
     rep_path = f"out/{rid}/report.json"

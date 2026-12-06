@@ -1,0 +1,109 @@
+{
+  "id": "draft-class",
+  "day": 4,
+  "slot": "pm",
+  "level": "1 Basics",
+  "title": "What is an algorithm?",
+  "format": "Myth buster",
+  "highlights": [
+    "algorithm",
+    "steps",
+    "decision"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Everyone blames the algorithm. But here's the twist. You ran an algorithm this morning, before you even brushed your teeth.",
+      "params": {
+        "headline": "You ran an algorithm today",
+        "accent": [
+          "algorithm"
+        ],
+        "sub": "Before breakfast"
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "The myth? An algorithm is some secret robot brain. The truth is boring, and powerful. An algorithm is just a list of steps that solves a problem.",
+      "params": {
+        "myth": "A secret robot brain",
+        "fact": "Just clear steps that solve a problem"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Think about catching the 8:10 local train. One, check the time. Two, if you're late, grab an auto. Three, if not, walk to the station.",
+      "params": {
+        "title": "Your train algorithm",
+        "accent": [
+          "train"
+        ],
+        "steps": [
+          "Check the time",
+          "Late? Take auto",
+          "Else, walk"
+        ]
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "See that if? That's a decision. Steps plus decisions, in the right order. That's every algorithm on the planet, from a train timetable to a rocket launch.",
+      "params": {
+        "title": "Steps + decisions",
+        "accent": [
+          "decisions"
+        ],
+        "messages": [
+          {
+            "from": "user",
+            "text": "Am I late for the 8:10?"
+          },
+          {
+            "from": "ai",
+            "text": "If yes, take an auto."
+          },
+          {
+            "from": "ai",
+            "text": "If no, walk. Same steps, every day."
+          }
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "So what is the Instagram algorithm? A set of steps that looks at what you watched, liked and shared, scores every reel, and picks the next one for you.",
+      "params": {
+        "title": "The Instagram algorithm",
+        "accent": [
+          "Instagram"
+        ],
+        "inputs": [
+          "watched",
+          "liked",
+          "shared",
+          "skipped"
+        ],
+        "box": "Algorithm",
+        "output": "Your next reel"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, an algorithm isn't magic. It's a recipe for solving a problem. Tomorrow, rules versus patterns. Two ways to make machines smart.",
+      "params": {
+        "text": "Algorithm = steps + decisions",
+        "accent": [
+          "steps"
+        ],
+        "next": "Tomorrow: rules vs patterns"
+      }
+    }
+  ],
+  "caption": "Day 4: What is an algorithm?\nEveryone blames 'the algorithm'. You ran one this morning. 🚆\n\nAn algorithm is just a list of steps plus decisions, in the right order.\nYour route to the train is one. A rocket launch is one.\nThe Instagram algorithm is steps that score reels and pick your next one.\n\nWhat's one algorithm you follow every morning? 👇\n\nSend this to the friend who always says 'the algorithm hates me'.\n\nFollow for Day 5. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#algorithm",
+    "#learnai"
+  ],
+  "first_comment": "Write your morning routine as an algorithm in 3 steps. Go!"
+}

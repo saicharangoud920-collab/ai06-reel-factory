@@ -1,0 +1,121 @@
+{
+  "id": "draft-news",
+  "day": 4,
+  "slot": "am",
+  "level": "Trending",
+  "title": "AI found cracks in the internet's locks",
+  "format": "Trending explained",
+  "research": {
+    "trend": "OpenAI and Anthropic say unreleased AI models found weaknesses in some internet cryptography (joint statement, 5 Dec 2026)",
+    "why": "Biggest AI story of the week, everyone uses UPI and WhatsApp, and it teaches how encryption works",
+    "sources": [
+      "https://openai.com/index/joint-statement-recent-advances-cryptography"
+    ]
+  },
+  "highlights": [
+    "maths",
+    "padlock",
+    "post-quantum"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Two AI labs just found cracks in the kind of maths that locks your UPI. Here's what that really means.",
+      "params": {
+        "headline": "AI cracked the internet's lock?",
+        "accent": [
+          "lock?"
+        ],
+        "sub": "This week's big story"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Think of a padlock. Anyone can snap it shut, but only your key opens it. On the internet, that padlock is made of maths. Easy to do one way, almost impossible to undo.",
+      "params": {
+        "headline": "The internet's padlock",
+        "accentWords": [
+          "padlock"
+        ],
+        "accent": "purple",
+        "lines": [
+          "Easy to lock",
+          "Hard to break"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Your UPI payment, your WhatsApp chat, your password. They all go in, get scrambled by that maths, and come out as gibberish only the right person can read.",
+      "params": {
+        "title": "How encryption works",
+        "accent": [
+          "encryption"
+        ],
+        "inputs": [
+          "UPI payment",
+          "WhatsApp chat",
+          "Password"
+        ],
+        "box": "Encryption",
+        "output": "Unreadable gibberish"
+      }
+    },
+    {
+      "template": "timeline",
+      "voice": "So what happened? While testing unreleased models, OpenAI and Anthropic found weaknesses in some of that maths. On December fifth they said so publicly, kept the method secret, and told the US government. And by the first half of twenty twenty seven, they move their own systems to new locks called post-quantum.",
+      "params": {
+        "title": "What happened",
+        "accent": [
+          "happened"
+        ],
+        "events": [
+          {
+            "year": "Tests",
+            "label": "AI finds weak maths"
+          },
+          {
+            "year": "5 Dec",
+            "label": "Labs go public"
+          },
+          {
+            "year": "Now",
+            "label": "Method kept secret"
+          },
+          {
+            "year": "2027",
+            "label": "New post-quantum locks"
+          }
+        ]
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Should you panic? No. The companies say it is not an immediate threat to the public. The truth is, the weakness was always hiding in the maths. AI just spotted it first.",
+      "params": {
+        "myth": "Your UPI is hacked now",
+        "fact": "Not an immediate threat, say the labs"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, AI can now find cracks that hid from humans for years. That's why AI safety matters. Tonight, what an algorithm really is.",
+      "params": {
+        "text": "AI found cracks humans missed",
+        "accent": [
+          "cracks"
+        ],
+        "next": "Tonight: what is an algorithm?"
+      }
+    }
+  ],
+  "caption": "Day 4: AI just found cracks in the internet's locks 🔐\nEvery UPI payment and WhatsApp chat is locked with maths.\n\nThis week OpenAI and Anthropic said their unreleased AI models found weaknesses in some of that maths.\nThey kept the method secret, told the US government, and are moving to new 'post-quantum' locks by mid-2027.\nThey say it's not an immediate threat to the public.\n\nShould AI companies tell the world how they found it, or keep it secret? 👇\n\nSend this to the friend who uses one password for everything 😅\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#cybersecurity",
+    "#encryption",
+    "#upi",
+    "#ainews"
+  ],
+  "first_comment": "Keep it secret or tell everyone? Which side are you on?"
+}
