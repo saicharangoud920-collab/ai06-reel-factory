@@ -1,0 +1,114 @@
+{
+  "id": "day999-am",
+  "day": 999,
+  "slot": "am",
+  "level": "Trending",
+  "format": "Trending explained",
+  "title": "How Google Lens knows what you're looking at",
+  "research": {
+    "trend": "Evergreen spare: Google Lens / visual search",
+    "why": "Spare evergreen reel (the Researcher missed a night): everyone has Lens on their phone",
+    "sources": [
+      "https://lens.google/"
+    ]
+  },
+  "highlights": [
+    "pixels",
+    "numbers",
+    "patterns"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "You point your phone at a flower, and before you can blink, Google Lens tells you its name. How?",
+      "params": {
+        "headline": "How does Lens know?",
+        "accent": [
+          "know?"
+        ],
+        "sub": "Point. Snap. Answer."
+      }
+    },
+    {
+      "template": "grid",
+      "voice": "First, your phone doesn't see a flower. It sees a grid of tiny dots called pixels, and every pixel is just a number for its colour. A normal phone photo has millions of them.",
+      "params": {
+        "label": "A photo is numbers",
+        "accent": "blue"
+      }
+    },
+    {
+      "template": "network",
+      "voice": "Those numbers flow through a neural network, layer after layer. Early layers spot edges, middle layers spot shapes like petals, and the last layer decides: hibiscus.",
+      "params": {
+        "label": "Edges, shapes, answer",
+        "accent": "purple",
+        "layers": [
+          4,
+          6,
+          6,
+          3
+        ],
+        "outputs": [
+          "Hibiscus",
+          "Rose",
+          "Lotus"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "It's like how you recognise your friend in a crowd at Charminar. You don't measure their face. You just know the pattern, because you've seen it so many times.",
+      "params": {
+        "headline": "Like spotting a friend",
+        "accentWords": [
+          "friend"
+        ],
+        "accent": "amber",
+        "lines": [
+          "Seen it before",
+          "Knows the pattern"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "So Lens does three things. One, turns the photo into numbers. Two, finds the patterns. Three, matches them with millions of photos it learnt from. All of it happens in about a second.",
+      "params": {
+        "title": "Lens in 3 steps",
+        "accent": [
+          "3"
+        ],
+        "steps": [
+          "Photo to numbers",
+          "Find patterns",
+          "Match and answer"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, to AI every photo is just numbers with patterns. Tonight, the next lesson in our series.",
+      "params": {
+        "text": "Photos are numbers to AI",
+        "accent": [
+          "numbers"
+        ],
+        "next": "Tonight: the next lesson"
+      }
+    }
+  ],
+  "caption": "Day 0: How Google Lens knows what you're looking at 📸\nYour phone never sees a flower. It sees numbers.\n\nEvery photo is a grid of pixels, and every pixel is a number.\nA neural network finds patterns in those numbers: edges, shapes, objects.\nThen it matches them with millions of photos it learnt from.\n\nWhat's the weirdest thing you've ever searched with Lens? 👇\n\nSend this to the friend who Googles every plant they see 🌺\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#googlelens",
+    "#computervision",
+    "#learnai",
+    "#techexplained",
+    "#aiforbeginners",
+    "#indiatech",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "Try it now: point Lens at something on your desk. Did it get it right?"
+}

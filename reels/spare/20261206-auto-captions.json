@@ -1,0 +1,99 @@
+{
+  "id": "day999-am",
+  "day": 999,
+  "slot": "am",
+  "level": "Trending",
+  "format": "Trending explained",
+  "title": "How YouTube writes captions while people talk",
+  "research": {
+    "trend": "Evergreen spare: speech recognition / auto-captions",
+    "why": "Spare evergreen reel (the Researcher missed a night): everyone sees auto-captions",
+    "sources": [
+      "https://support.google.com/youtube/answer/6373554"
+    ]
+  },
+  "highlights": [
+    "sound",
+    "waves",
+    "words"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Turn on captions on any YouTube video, and words appear as people talk. Nobody typed them. So who did?",
+      "params": {
+        "headline": "Who typed these captions?",
+        "accent": [
+          "captions?"
+        ],
+        "sub": "Nobody did"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "AI did. Your voice goes in as sound waves, the AI chops it into tiny slices, guesses the sounds in each slice, and words come out. Each slice is only a few hundredths of a second long, so a single sentence becomes hundreds of slices.",
+      "params": {
+        "title": "Speech to text",
+        "accent": [
+          "text"
+        ],
+        "inputs": [
+          "Sound waves",
+          "Tiny slices",
+          "Sounds"
+        ],
+        "box": "Speech AI",
+        "output": "Words on screen"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "It's like your mom understanding you shouting from the other room. She doesn't hear every sound clearly, but she guesses the words that make sense. The AI does the same thing, millions of times faster, and it learnt by listening to huge amounts of speech with the right words written next to it.",
+      "params": {
+        "headline": "Like mom from the kitchen",
+        "accentWords": [
+          "mom"
+        ],
+        "accent": "amber",
+        "lines": [
+          "Hears some sounds",
+          "Guesses the rest"
+        ]
+      }
+    },
+    {
+      "template": "dial",
+      "voice": "That's why the AI also checks which words usually come together. Is it ice cream, or I scream? Context decides, and it picks ice cream with ninety percent confidence.",
+      "params": {
+        "label": "Ice cream or I scream?",
+        "accent": "green",
+        "value": 90,
+        "verdict": "Ice cream"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, speech AI turns sound into slices, slices into sounds, and sounds into words using context. Tonight, the next lesson in our series.",
+      "params": {
+        "text": "Sound becomes words with context",
+        "accent": [
+          "context"
+        ],
+        "next": "Tonight: the next lesson"
+      }
+    }
+  ],
+  "caption": "Day 0: How YouTube writes captions while people talk 🎙️\nNobody types auto-captions. AI listens.\n\nYour voice is turned into sound waves, cut into tiny slices.\nThe AI guesses the sounds in each slice.\nThen it uses context to pick the words that make sense.\n\nWhat's the funniest wrong caption you've ever seen? 👇\n\nSend this to the friend who watches everything with subtitles 😄\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#speechrecognition",
+    "#youtube",
+    "#learnai",
+    "#techexplained",
+    "#aiforbeginners",
+    "#indiatech",
+    "#ai06",
+    "#sss"
+  ],
+  "first_comment": "Do you watch reels with captions on or off?"
+}
