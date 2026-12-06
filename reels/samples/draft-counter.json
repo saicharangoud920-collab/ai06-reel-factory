@@ -71,7 +71,7 @@
     },
     {
       "template": "counter",
-      "voice": "Test scene. The counter should race up and land on one lakh twenty thousand with a hit, right here, and then the chip appears.",
+      "voice": "Test scene. The counter should race up and land on one lakh twenty thousand with a hit, right here, and then the chip appears. This is only a test of the new counter animation and its sound.",
       "params": {
         "label": "Test counter",
         "value": 120000,
