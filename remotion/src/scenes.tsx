@@ -552,7 +552,7 @@ export const Counter: React.FC<P> = ({ s }) => {
   const value = Number(s.params.value ?? 100);
   const start = s.cues.start ?? Math.round(s.dur * 0.25);
   const hit = s.cues.hit ?? start + 30;
-  const v = interpolate(f, [start, hit], [0, value], { ...clamp, easing: Easing.out(Easing.exp) });
+  const v = f >= hit ? value : interpolate(f, [start, hit], [0, value], { ...clamp, easing: Easing.out(Easing.cubic) });
   const land = spring({ frame: f - hit, fps, config: { damping: 8, stiffness: 160 } });
   const shake = useShake([hit], 22);
   const col = look === "news" ? C.news : C.amber;
@@ -561,23 +561,23 @@ export const Counter: React.FC<P> = ({ s }) => {
   return (
     <AbsoluteFill style={{ translate: shake }}>
       <KineticText text={s.params.label || "The number"} top={340} size={74} accent={s.params.accent || []} />
-      <svg width={1080} height={700} style={{ position: "absolute", top: 480, left: 0 }}>
+      <svg width={1080} height={700} style={{ position: "absolute", top: 450, left: 0 }}>
         {ticks.map((_, i) => {
-          const a = (i / ticks.length) * Math.PI * 2 + f * 0.01;
-          const on = i / ticks.length <= v / Math.max(1, value);
-          return <line key={i} x1={540 + Math.cos(a) * 300} y1={330 + Math.sin(a) * 300} x2={540 + Math.cos(a) * 340} y2={330 + Math.sin(a) * 340} stroke={on ? col : "#ffffff22"} strokeWidth={10} strokeLinecap="round" />;
+          const a = (i / ticks.length) * Math.PI * 2 - Math.PI / 2;
+          const on = i / ticks.length < v / Math.max(1, value);
+          return <line key={i} x1={540 + Math.cos(a) * 270} y1={340 + Math.sin(a) * 270} x2={540 + Math.cos(a) * 310} y2={340 + Math.sin(a) * 310} stroke={on ? col : "#ffffff22"} strokeWidth={10} strokeLinecap="round" />;
         })}
       </svg>
-      <div style={{ position: "absolute", top: 690, left: 0, right: 0, textAlign: "center", fontFamily: HEAVY, fontWeight: 900, fontSize: String(fmt(value)).length > 7 ? 130 : 170, color: "#fff", letterSpacing: -4, textShadow: glow(col, 0.4 + land * 0.6), scale: String(1 + 0.12 * Math.max(0, 1 - land) * (f >= hit ? 1 : 0)) }}>
+      <div style={{ position: "absolute", top: 790 - Math.min(170, 880 / Math.max(1, `${s.params.prefix || ""}${fmt(value)}${s.params.suffix || ""}`.length)) * 0.62, left: 0, right: 0, textAlign: "center", fontFamily: HEAVY, fontWeight: 900, fontSize: Math.min(170, 880 / Math.max(1, `${s.params.prefix || ""}${fmt(value)}${s.params.suffix || ""}`.length)), color: "#fff", letterSpacing: -4, textShadow: glow(col, 0.4 + land * 0.6), scale: String(1 + 0.12 * Math.max(0, 1 - land) * (f >= hit ? 1 : 0)) }}>
         {s.params.prefix || ""}{fmt(v)}{s.params.suffix || ""}
       </div>
       {s.params.sub ? (
-        <div style={{ position: "absolute", top: 1040, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: subIn, translate: `0px ${interpolate(subIn, [0, 1], [40, 0])}px` }}>
-          <Chip label={s.params.sub} color={col} size={42} />
+        <div style={{ position: "absolute", top: 880, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: subIn, translate: `0px ${interpolate(subIn, [0, 1], [40, 0])}px` }}>
+          <Chip label={s.params.sub} color={col} size={36} />
         </div>
       ) : null}
-      <Particles at={hit} x={540} y={810} n={46} spread={520} color={col} seed={`c${s.from}`} />
-      <Flash at={[hit]} strength={0.45} color={col} />
+      <Particles at={hit} x={540} y={790} n={46} spread={520} color={col} seed={`c${s.from}`} />
+      <Flash at={[hit]} strength={0.22} color={col} />
     </AbsoluteFill>
   );
 };
@@ -644,7 +644,8 @@ export const MythFact: React.FC<P> = ({ s }) => {
           <div style={{ fontFamily: HEAVY, fontWeight: 900, fontSize: 34, letterSpacing: 6, color: C.red }}>MYTH</div>
           <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 64, color: C.text, marginTop: 10, lineHeight: 1.1 }}>{s.params.myth}</div>
         </div>
-        <div style={{ position: "absolute", right: 10, bottom: -54, opacity: interpolate(stamp, [0, 0.2], [0, 1], clamp), scale: String(interpolate(stamp, [0, 1], [3, 1])), rotate: "-10deg", padding: "8px 28px", border: `7px solid ${C.red}`, borderRadius: 18, color: C.red, fontFamily: HEAVY, fontWeight: 900, fontSize: 60, letterSpacing: 5, background: "#2a0a0acc", textShadow: glow(C.red, 0.5) }}>
+        <div style={{ position: "absolute", right: 16, bottom: -112,
+ opacity: interpolate(stamp, [0, 0.2], [0, 1], clamp), scale: String(interpolate(stamp, [0, 1], [3, 1])), rotate: "-10deg", padding: "8px 28px", border: `7px solid ${C.red}`, borderRadius: 18, color: C.red, fontFamily: HEAVY, fontWeight: 900, fontSize: 60, letterSpacing: 5, background: "#2a0a0acc", textShadow: glow(C.red, 0.5) }}>
           BUSTED
         </div>
       </div>
@@ -655,7 +656,7 @@ export const MythFact: React.FC<P> = ({ s }) => {
 
         </div>
       </div>
-      <Flash at={[bust]} strength={0.4} color={C.red} />
+      <Flash at={[bust]} strength={0.22} color={C.red} />
     </AbsoluteFill>
   );
 };

@@ -42,6 +42,12 @@ signature line or an `sss_end` scene: the factory appends "See it. Simplify it. 
 }
 ```
 
+## Visual variety (editing v2)
+- Never use the same template in two scenes in a row (the checker warns).
+- Use at least 4 different templates per reel; reach for the newer ones (timeline, counter, chat, mythfact) when they fit the idea.
+- Trending reels (level "Trending") get the news look automatically (red AI NEWS badge, BREAKING strap with the source domain from `research.sources[0]`, broadcast backdrop).
+- On-screen text sits in the safe zone automatically; keep labels short so nothing wraps into 4+ lines.
+
 ## Templates and params
 | template | what viewers see | params | voice cue |
 |---|---|---|---|
@@ -53,6 +59,10 @@ signature line or an `sss_end` scene: the factory appends "See it. Simplify it. 
 | `network` | Signals race through a neural network | `label`, `accent`, `layers` e.g. [4,6,6,2], `outputs` e.g. ["Cat","Dog"] (first = winner) | — |
 | `dial` | Suspense "??", then the % counts up and a stamp slams | `label`, `accent`, `value` 0-100, `verdict` (≤2 words), `subject` (optional, "mango" draws one) | say the number as words, e.g. **"ninety two percent"** |
 | `compare` | X vs Y columns | `left`/`right`: `{title, points[≤4 short]}` | — |
+| `timeline` | Years light up along a glowing rail | `title`, `accent`, `events` [≤4 `{year, label}`; year ≤6 chars, label ≤4 words] | spread evenly across the scene |
+| `counter` | A giant number races up and lands with a hit | `label` (≤5 words), `value` (number), optional `prefix`/`suffix` (e.g. "₹", "%", "+"), `sub` (≤4 words) | say the number, e.g. **"one lakh"**, "ninety", "2 crore" |
+| `chat` | A chat with the AI: bubbles, typing dots | optional `title`, `messages` [≤4 `{from: "user"|"ai", text ≤8 words}`] | spread evenly |
+| `mythfact` | MYTH card gets stamped BUSTED, FACT card slides in | `myth` (≤6 words), `fact` (≤8 words) | say **"actually"**, "truth", "fact" or "but" when the fact lands |
 | `recap` | Check mark, one-line summary, next-lesson card | `text` (≤7 words), `accent`, `next` ("Tomorrow: ...") | word **"tomorrow"** brings the card |
 
 Optional per scene: `"highlight": ["word"]`, `"pause_after": 0.5` (seconds of extra hold).
