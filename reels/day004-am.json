@@ -46,19 +46,19 @@
     },
     {
       "template": "flow",
-      "voice": "Your UPI payment, your WhatsApp chat, your password. They all go in, get scrambled by that maths, and come out as gibberish only the right person can read.",
+      "voice": "Here's a real example. You pay twenty rupees for chai on UPI. Your phone locks that payment with maths, so anyone snooping on the way sees only gibberish. Only your bank has the key to unlock it.",
       "params": {
-        "title": "How encryption works",
+        "title": "Your chai payment",
         "accent": [
-          "encryption"
+          "chai"
         ],
         "inputs": [
-          "UPI payment",
-          "WhatsApp chat",
-          "Password"
+          "Rs 20",
+          "To: Raju Tea Stall",
+          "From: you"
         ],
-        "box": "Encryption",
-        "output": "Unreadable gibberish"
+        "box": "Lock",
+        "output": "x7#kQ9!pZ@"
       }
     },
     {

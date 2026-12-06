@@ -58,6 +58,15 @@ signature line or an `sss_end` scene: the factory appends "See it. Simplify it. 
 Optional per scene: `"highlight": ["word"]`, `"pause_after": 0.5` (seconds of extra hold).
 Optional top-level: `"first_comment": "..."`, a conversation-starting question the channel posts as its own first comment (default: the caption's question).
 
+## Plain words + a real example (mandatory)
+- Every reel SHOWS one concrete everyday example on screen, not just mentions it: e.g. "you pay Rs 20 for chai on UPI"
+  drawn as a flow (Rs 20 -> lock -> gibberish), with a real-feeling name or place. If the hook mentions something
+  (UPI, WhatsApp, a phone feature), a scene must show it working.
+- No jargon: explain every technical word in plain words in the same sentence, or replace it
+  ("post-quantum locks, meaning stronger new locks"). Say "the company behind ChatGPT" before "OpenAI".
+- Mom test: before saving, reread every line as a non-tech viewer and rewrite anything they wouldn't get.
+- Write "Rs" in on-screen text, not the rupee symbol (the font may not have it).
+
 ## Growth toolkit (tools/ig, MIT, from instagram-agent-skill) - use on every script
 1. **Hook:** read `tools/ig/hooks.json` (26 formulas). Write 3 hook lines from 3 DIFFERENT formulas,
    one per line in a temp file, and run `python3 -I tools/ig/hookscore.py <file>`. Use the top one as the
