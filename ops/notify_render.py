@@ -9,6 +9,9 @@ from ops.common import Telegram, esc, settings  # noqa: E402
 
 def main():
     rid, status = sys.argv[1], sys.argv[2]
+    if rid.startswith("draft-"):
+        print("draft render: not sent to Telegram")
+        return
     tg = Telegram()
     run = os.environ.get("RUN_URL", "")
     rep_path = f"out/{rid}/report.json"
@@ -26,7 +29,9 @@ def main():
         cap.append("🔎 Researcher: " + esc(why))
     if rep.get("problems"):
         cap.append("⚠️ " + esc("; ".join(rep["problems"])))
-    if cfg["approval_mode"]:
+    if rid.startswith("sample"):
+        cap.append("🧪 New-editing sample for your approval. This one will NOT be posted.")
+    elif cfg["approval_mode"]:
         cap.append(f"Reply <code>/approve {rid}</code> to post it at its time.")
     else:
         cap.append("It will post automatically at its time.")

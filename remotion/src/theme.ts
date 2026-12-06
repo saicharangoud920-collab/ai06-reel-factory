@@ -19,9 +19,19 @@ export const C = {
   orange: "#F59E0B",
   green: "#34D399",
   red: "#F87171",
+  news: "#EF4444",
 };
+
+// Instagram covers the top bar, the caption/username strip and the right action rail.
+// Everything important lives inside SAFE; captions live in the CAPTION band.
+export const SAFE = { top: 240, contentBottom: 1150, bottom: 1430, left: 60, right: 850 };
+export const CAPTION = { top: 1190, bottom: 1420, left: 60, right: 850 };
+
+export type Look = "class" | "news";
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 export const glow = (color: string, a = 1) =>
   `0 0 ${18 * a}px ${color}cc, 0 0 ${48 * a}px ${color}66, 0 0 ${96 * a}px ${color}33`;
+
+export const ACCENTS: Record<string, string> = { blue: C.blue, purple: C.purple, amber: C.amber, green: C.green, red: C.red };

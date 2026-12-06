@@ -1,18 +1,25 @@
 import React from "react";
-import { AbsoluteFill, interpolate, random, spring, useCurrentFrame, useVideoConfig, Easing } from "remotion";
-import { C, HEAVY, clamp, glow } from "./theme";
+import { AbsoluteFill, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
+import { C, HEAVY, Look, clamp, glow } from "./theme";
 
 /* ---------------- living background ---------------- */
 
-export const Background: React.FC = () => {
+export const Background: React.FC<{ look?: Look }> = ({ look = "class" }) => {
   const f = useCurrentFrame();
-  const blobs = [
-    { c: C.violet, x: 15, y: 22, r: 1100, s: 0.011 },
-    { c: "#0EA5E9", x: 85, y: 55, r: 1000, s: 0.009 },
-    { c: C.orange, x: 45, y: 92, r: 800, s: 0.013 },
-  ];
+  const news = look === "news";
+  const blobs = news
+    ? [
+        { c: C.news, x: 12, y: 18, r: 1000, s: 0.012 },
+        { c: "#2563EB", x: 88, y: 48, r: 1100, s: 0.009 },
+        { c: C.amber, x: 40, y: 95, r: 700, s: 0.014 },
+      ]
+    : [
+        { c: C.violet, x: 15, y: 22, r: 1100, s: 0.011 },
+        { c: "#0EA5E9", x: 85, y: 55, r: 1000, s: 0.009 },
+        { c: C.orange, x: 45, y: 92, r: 800, s: 0.013 },
+      ];
   return (
-    <AbsoluteFill style={{ backgroundColor: C.bg, overflow: "hidden" }}>
+    <AbsoluteFill style={{ backgroundColor: news ? "#07080F" : C.bg, overflow: "hidden" }}>
       {blobs.map((b, i) => (
         <div
           key={i}
@@ -23,32 +30,85 @@ export const Background: React.FC = () => {
             width: b.r,
             height: b.r,
             borderRadius: "50%",
-            background: `radial-gradient(circle, ${b.c}40 0%, ${b.c}14 35%, transparent 68%)`,
+            background: `radial-gradient(circle, ${b.c}${news ? "33" : "40"} 0%, ${b.c}14 35%, transparent 68%)`,
             translate: `${Math.sin(f * b.s + i * 2) * 140}px ${Math.cos(f * b.s * 0.8 + i) * 140}px`,
           }}
         />
       ))}
-      {/* perspective grid floor */}
-      <div
-        style={{
-          position: "absolute",
-          left: -700,
-          right: -700,
-          bottom: -260,
-          height: 1150,
-          transform: "perspective(650px) rotateX(64deg)",
-          transformOrigin: "50% 100%",
-          backgroundImage: `linear-gradient(${C.purple}40 2px, transparent 2px), linear-gradient(90deg, ${C.purple}40 2px, transparent 2px)`,
-          backgroundSize: "96px 96px",
-          backgroundPosition: `0px ${(f * 2.4) % 96}px`,
-          WebkitMaskImage: "linear-gradient(to top, black 5%, transparent 80%)",
-          maskImage: "linear-gradient(to top, black 5%, transparent 80%)",
-          opacity: 0.55,
-        }}
-      />
+      {news ? <NewsBackdrop /> : (
+        <div
+          style={{
+            position: "absolute", left: -700, right: -700, bottom: -260, height: 1150,
+            transform: "perspective(650px) rotateX(64deg)", transformOrigin: "50% 100%",
+            backgroundImage: `linear-gradient(${C.purple}40 2px, transparent 2px), linear-gradient(90deg, ${C.purple}40 2px, transparent 2px)`,
+            backgroundSize: "96px 96px", backgroundPosition: `0px ${(f * 2.4) % 96}px`,
+            WebkitMaskImage: "linear-gradient(to top, black 5%, transparent 80%)",
+            maskImage: "linear-gradient(to top, black 5%, transparent 80%)", opacity: 0.55,
+          }}
+        />
+      )}
       <Dust />
-      {/* vignette */}
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 42%, transparent 45%, rgba(0,0,0,0.75) 100%)" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(0,0,0,0.78) 100%)" }} />
+    </AbsoluteFill>
+  );
+};
+
+/* broadcast look: a slowly turning dotted globe, scanlines and a sweeping light bar */
+const NewsBackdrop: React.FC = () => {
+  const f = useCurrentFrame();
+  const dots: React.ReactNode[] = [];
+  const R = 620;
+  for (let lat = -70; lat <= 70; lat += 10) {
+    for (let lon = 0; lon < 360; lon += 9) {
+      const a = ((lon + f * 0.35) * Math.PI) / 180;
+      const phi = (lat * Math.PI) / 180;
+      const z = Math.cos(phi) * Math.cos(a);
+      if (z < 0) continue;
+      const x = 540 + R * Math.cos(phi) * Math.sin(a);
+      const y = 860 - R * Math.sin(phi);
+      dots.push(<circle key={`${lat}_${lon}`} cx={x} cy={y} r={2.2 + z * 2.4} fill={lat % 20 === 0 ? C.news : "#60A5FA"} opacity={0.12 + z * 0.35} />);
+    }
+  }
+  const sweep = ((f * 9) % 2600) - 400;
+  return (
+    <AbsoluteFill>
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>{dots}</svg>
+      <AbsoluteFill style={{ backgroundImage: "repeating-linear-gradient(0deg, #ffffff07 0px, #ffffff07 2px, transparent 2px, transparent 6px)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: sweep, height: 260, background: "linear-gradient(180deg, transparent, #ffffff0d, transparent)" }} />
+    </AbsoluteFill>
+  );
+};
+
+/* film grain + subtle light leak: the "shot on a camera" finish */
+export const Grain: React.FC = () => {
+  const f = useCurrentFrame();
+  const ox = Math.floor(random(`gx${f}`) * 256);
+  const oy = Math.floor(random(`gy${f}`) * 256);
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundImage: `url(${staticFile("grain.png")})`, backgroundSize: "256px 256px", backgroundPosition: `${ox}px ${oy}px`,
+        opacity: 0.07, mixBlendMode: "overlay", pointerEvents: "none",
+      }}
+    />
+  );
+};
+
+export const LightLeak: React.FC<{ at: number[]; color?: string }> = ({ at, color = C.amber }) => {
+  const f = useCurrentFrame();
+  let o = 0;
+  let x = 0;
+  for (const t of at) {
+    const k = f - t;
+    if (k >= -6 && k < 22) {
+      o = Math.max(o, interpolate(k, [-6, 2, 22], [0, 0.55, 0], clamp));
+      x = interpolate(k, [-6, 22], [-500, 1300]);
+    }
+  }
+  if (o <= 0) return null;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "screen", opacity: o }}>
+      <div style={{ position: "absolute", left: x - 450, top: -200, width: 900, height: 2400, rotate: "18deg", background: `radial-gradient(ellipse at center, ${color}cc 0%, #F472B655 35%, transparent 70%)`, filter: "blur(40px)" }} />
     </AbsoluteFill>
   );
 };
@@ -87,8 +147,10 @@ const Dust: React.FC = () => {
 
 /* ---------------- HUD: progress bar, day badge, handle ---------------- */
 
-export const Hud: React.FC<{ day: number; total: number }> = ({ day, total }) => {
+export const Hud: React.FC<{ day: number; total: number; look?: Look }> = ({ day, total, look = "class" }) => {
   const f = useCurrentFrame();
+  const news = look === "news";
+  const live = 0.4 + 0.6 * Math.abs(Math.sin(f * 0.12));
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <div style={{ position: "absolute", top: 0, left: 0, height: 10, width: "100%", background: "#ffffff14" }} />
@@ -96,25 +158,34 @@ export const Hud: React.FC<{ day: number; total: number }> = ({ day, total }) =>
         style={{
           position: "absolute", top: 0, left: 0, height: 10,
           width: `${interpolate(f, [0, total], [0, 100], clamp)}%`,
-          background: `linear-gradient(90deg, ${C.purple}, ${C.amber})`,
-          boxShadow: glow(C.amber, 0.5),
+          background: news ? `linear-gradient(90deg, ${C.news}, ${C.amber})` : `linear-gradient(90deg, ${C.purple}, ${C.amber})`,
+          boxShadow: glow(news ? C.news : C.amber, 0.5),
         }}
       />
-      <div
-        style={{
-          position: "absolute", top: 58, left: 56, padding: "12px 26px", borderRadius: 999,
-          border: `3px solid ${C.amber}`, color: C.amber, fontFamily: HEAVY, fontWeight: 900,
-          fontSize: 34, letterSpacing: 4, background: "#00000055",
-        }}
-      >
-        DAY {day}
-      </div>
-      <div
-        style={{
-          position: "absolute", top: 70, right: 60, color: C.text, opacity: 0.75,
-          fontFamily: HEAVY, fontWeight: 700, fontSize: 30, letterSpacing: 1,
-        }}
-      >
+      {news ? (
+        <div
+          style={{
+            position: "absolute", top: 248, left: 60, display: "flex", alignItems: "center", gap: 14, padding: "10px 24px 10px 18px",
+            borderRadius: 12, background: C.news, color: "#fff", fontFamily: HEAVY, fontWeight: 900, fontSize: 30, letterSpacing: 3,
+            boxShadow: `0 10px 30px ${C.news}66`,
+          }}
+        >
+          <div style={{ width: 16, height: 16, borderRadius: "50%", background: "#fff", opacity: live }} />
+          AI NEWS
+          <span style={{ fontWeight: 700, opacity: 0.8, letterSpacing: 1, marginLeft: 6 }}>· DAY {day}</span>
+        </div>
+      ) : (
+        <div
+          style={{
+            position: "absolute", top: 248, left: 60, padding: "10px 24px", borderRadius: 999,
+            border: `3px solid ${C.amber}`, color: C.amber, fontFamily: HEAVY, fontWeight: 900,
+            fontSize: 30, letterSpacing: 4, background: "#00000066",
+          }}
+        >
+          DAY {day} · LESSON
+        </div>
+      )}
+      <div style={{ position: "absolute", top: 260, right: 250, color: C.text, opacity: 0.7, fontFamily: HEAVY, fontWeight: 700, fontSize: 28, letterSpacing: 1 }}>
         ai06 · SSS
       </div>
     </AbsoluteFill>
@@ -183,37 +254,66 @@ export const Particles: React.FC<{ at: number; x: number; y: number; color?: str
 
 export const KineticText: React.FC<{
   text: string; delay?: number; size?: number; color?: string; accent?: string[]; accentColor?: string;
-  stagger?: number; top?: number; maxWidth?: number; upper?: boolean;
-}> = ({ text, delay = 0, size = 96, color = C.text, accent = [], accentColor = C.amber, stagger = 4, top = 230, maxWidth = 960, upper = true }) => {
+  stagger?: number; top?: number; maxWidth?: number; upper?: boolean; mode?: "slam" | "rise";
+}> = ({ text, delay = 0, size = 96, color = C.text, accent = [], accentColor = C.amber, stagger = 4, top = 330, maxWidth = 960, upper = true, mode = "rise" }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const acc = accent.map((a) => a.toLowerCase());
-  const words = text.split(/\s+/).filter(Boolean);
+  const acc = accent.map((a) => a.toLowerCase().replace(/[^a-z0-9%']/g, ""));
+  const words = (text || "").split(/\s+/).filter(Boolean);
   return (
     <div
       style={{
         position: "absolute", top, left: (1080 - maxWidth) / 2, width: maxWidth, display: "flex",
-        flexWrap: "wrap", justifyContent: "center", gap: `0 ${size * 0.28}px`, lineHeight: 1.05,
+        flexWrap: "wrap", justifyContent: "center", gap: `${size * 0.08}px ${size * 0.26}px`, lineHeight: 1.08,
       }}
     >
       {words.map((w, i) => {
-        const p = spring({ frame: f - delay - i * stagger, fps, config: { damping: 13, stiffness: 170, mass: 0.7 } });
         const isAcc = acc.includes(w.toLowerCase().replace(/[^a-z0-9%']/g, ""));
-        const col = isAcc ? accentColor : color;
+        if (mode === "slam") {
+          const p = spring({ frame: f - delay - i * stagger, fps, config: { damping: 13, stiffness: 170, mass: 0.7 } });
+          const col = isAcc ? accentColor : color;
+          return (
+            <span
+              key={i}
+              style={{
+                display: "inline-block", fontFamily: HEAVY, fontWeight: 900, fontSize: size,
+                textTransform: upper ? "uppercase" : "none", color: col, letterSpacing: -1,
+                opacity: interpolate(p, [0, 0.3], [0, 1], clamp),
+                scale: String(interpolate(p, [0, 1], [2.1, 1])),
+                translate: `0px ${interpolate(p, [0, 1], [-30, 0])}px`,
+                filter: `blur(${interpolate(p, [0, 0.8], [14, 0], clamp)}px)`,
+                textShadow: isAcc ? glow(accentColor, 0.8) : "0 8px 0 rgba(0,0,0,0.45)",
+              }}
+            >
+              {w}
+            </span>
+          );
+        }
+        // "rise": each word slides up out of a mask; key words get a marker swipe behind them
+        const t0 = delay + i * stagger;
+        const p = spring({ frame: f - t0, fps, config: { damping: 16, stiffness: 140, mass: 0.8 } });
+        const mk = isAcc ? interpolate(f, [t0 + 8, t0 + 18], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) : 0;
         return (
-          <span
-            key={i}
-            style={{
-              display: "inline-block", fontFamily: HEAVY, fontWeight: 900, fontSize: size,
-              textTransform: upper ? "uppercase" : "none", color: col, letterSpacing: -1,
-              opacity: interpolate(p, [0, 0.3], [0, 1], clamp),
-              scale: String(interpolate(p, [0, 1], [2.1, 1])),
-              translate: `0px ${interpolate(p, [0, 1], [-30, 0])}px`,
-              filter: `blur(${interpolate(p, [0, 0.8], [14, 0], clamp)}px)`,
-              textShadow: isAcc ? glow(accentColor, 0.8) : "0 8px 0 rgba(0,0,0,0.45)",
-            }}
-          >
-            {w}
+          <span key={i} style={{ position: "relative", display: "inline-block", overflow: "hidden", padding: `0 ${size * 0.08}px`, margin: `0 -${size * 0.08}px` }}>
+            {isAcc ? (
+              <span
+                style={{
+                  position: "absolute", left: 0, right: 0, top: "12%", bottom: "8%", borderRadius: size * 0.12,
+                  background: accentColor, transformOrigin: "0% 50%", scale: `${mk} 1`, boxShadow: `0 0 40px ${accentColor}66`,
+                }}
+              />
+            ) : null}
+            <span
+              style={{
+                position: "relative", display: "inline-block", fontFamily: HEAVY, fontWeight: 900, fontSize: size,
+                textTransform: upper ? "uppercase" : "none", letterSpacing: -1,
+                color: isAcc && mk > 0.5 ? "#0B0B12" : color,
+                translate: `0px ${interpolate(p, [0, 1], [size * 1.15, 0])}px`,
+                textShadow: isAcc && mk > 0.5 ? "none" : "0 6px 0 rgba(0,0,0,0.45)",
+              }}
+            >
+              {w}
+            </span>
           </span>
         );
       })}
