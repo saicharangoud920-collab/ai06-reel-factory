@@ -3,6 +3,16 @@
   "day": 3,
   "reels": [
     {
+      "id": "day003-pm",
+      "title": "Where you already use AI every day",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/17868786063692998/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day003-am",
+      "title": "Narrow AI vs general AI",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18099203804249763/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
       "id": "day002-pm",
       "title": "What is data, and why AI is hungry for it",
       "error": "HTTP 400 from https://graph.facebook.com/v25.0/17957579088325995/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
@@ -24,5 +34,5 @@
     }
   ],
   "followers": 2,
-  "media_count": 4
+  "media_count": 6
 }
