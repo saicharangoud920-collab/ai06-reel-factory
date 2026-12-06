@@ -3,7 +3,9 @@
     "day001-am",
     "day001-pm",
     "day002-am",
-    "day002-pm"
+    "day002-pm",
+    "day003-am",
+    "day003-pm"
   ],
   "posted": {
     "day001-am": {
@@ -28,6 +30,6 @@
     }
   },
   "tg_offset": 566492251,
-  "approval_mode": null,
+  "approval_mode": false,
   "paused": null
 }
