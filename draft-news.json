@@ -1,0 +1,22 @@
+{
+  "id": "draft-news",
+  "day": 4,
+  "slot": "am",
+  "title": "AI found cracks in the internet's locks",
+  "status": "ready",
+  "problems": [],
+  "words": 190,
+  "scenes": 7,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 207,
+  "duration": 82.8,
+  "size_mb": 32.3,
+  "caption": "Day 4: AI just found cracks in the internet's locks \ud83d\udd10\nEvery UPI payment and WhatsApp chat is locked with maths.\n\nThis week OpenAI and Anthropic said their unreleased AI models found weaknesses in some of that maths.\nThey kept the method secret, told the US government, and are moving to new 'post-quantum' locks by mid-2027.\nThey say it's not an immediate threat to the public.\n\nShould AI companies tell the world how they found it, or keep it secret? \ud83d\udc47\n\nSend this to the friend who uses one password for everything \ud83d\ude05\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#cybersecurity",
+    "#encryption",
+    "#upi",
+    "#ainews"
+  ]
+}
