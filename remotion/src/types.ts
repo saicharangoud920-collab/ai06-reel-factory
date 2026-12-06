@@ -22,4 +22,6 @@ export type ReelProps = {
   words: Word[]; // global timeline, for captions + music ducking
   sfx: Sfx[];
   music: string | null;
+  look?: "class" | "news";
+  source?: string; // e.g. "openai.com", shown on news reels
 };

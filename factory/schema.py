@@ -12,6 +12,10 @@ REQUIRED = {
     "compare": ["left", "right"],
     "recap": ["text"],
     "sss_end": [],
+    "timeline": ["events"],
+    "counter": ["value", "label"],
+    "chat": ["messages"],
+    "mythfact": ["myth", "fact"],
 }
 
 WORDS_MIN, WORDS_MAX = 150, 220
@@ -55,3 +59,13 @@ def validate(script):
     if not WORDS_MIN <= n <= WORDS_MAX:
         errs.append(f"voiceover is {n} words; must be {WORDS_MIN}-{WORDS_MAX} for a 60-90 s reel")
     return errs
+
+
+def warnings(script):
+    """Style advice that doesn't block a render."""
+    out = []
+    sc = script.get("scenes", [])
+    for i in range(1, len(sc)):
+        if sc[i].get("template") == sc[i - 1].get("template"):
+            out.append(f"scenes {i} and {i + 1} both use '{sc[i]['template']}'; vary the visuals (new scripts must)")
+    return out

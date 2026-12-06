@@ -1,24 +1,42 @@
 import React, { useMemo } from "react";
-import { AbsoluteFill, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
-import { Background, Hud } from "./fx";
-import { TEMPLATES } from "./scenes";
-import { C, HEAVY, clamp, glow } from "./theme";
+import { Background, Grain, Hud, LightLeak } from "./fx";
+import { ReelCtx, TEMPLATES } from "./scenes";
+import { C, CAPTION, HEAVY, clamp } from "./theme";
 import { ReelProps, SceneData, Word } from "./types";
 
-/* Each scene zooms/blurs in and out, so cuts feel like camera moves. */
-const SceneShell: React.FC<{ dur: number; first: boolean; children: React.ReactNode }> = ({ dur, first, children }) => {
+/* Every cut is a camera move, and the moves vary so no two reels feel the same. */
+const MOVES = ["push", "whip", "rise", "zoomThrough", "tilt"] as const;
+type Move = (typeof MOVES)[number];
+
+const SceneShell: React.FC<{ dur: number; first: boolean; move: Move; children: React.ReactNode }> = ({ dur, first, move, children }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const inP = first ? 1 : spring({ frame: f, fps, config: { damping: 18, stiffness: 150 } });
-  const out = interpolate(f, [dur - 7, dur], [0, 1], clamp);
-  const push = interpolate(f, [0, dur], [1, 1.045]);
+  const inP = first ? 1 : spring({ frame: f, fps, config: { damping: 19, stiffness: 170, mass: 0.9 } });
+  const out = interpolate(f, [dur - 6, dur], [0, 1], clamp);
+  const drift = interpolate(f, [0, dur], [1, 1.04]); // slow dolly-in while the scene holds
+  const e = 1 - inP;
+  let tr = "0px 0px";
+  let sc = 1;
+  let rot = 0;
+  let blur = 0;
+  let skew = 0;
+  if (move === "push") { sc = interpolate(inP, [0, 1], [1.3, 1]); blur = e * 14; }
+  if (move === "whip") { tr = `${e * 900}px 0px`; skew = -e * 12; blur = e * 22; }
+  if (move === "rise") { tr = `0px ${e * 700}px`; blur = e * 10; }
+  if (move === "zoomThrough") { sc = interpolate(inP, [0, 1], [0.55, 1]); blur = e * 8; }
+  if (move === "tilt") { rot = e * -9; sc = interpolate(inP, [0, 1], [1.15, 1]); tr = `${e * -260}px ${e * 120}px`; blur = e * 12; }
+  // exits: a quick zoom-and-blur away
+  sc *= drift * interpolate(out, [0, 1], [1, move === "zoomThrough" ? 1.6 : 0.86]);
+  blur += out * 14;
   return (
     <AbsoluteFill
       style={{
-        opacity: Math.min(1, inP * 1.4) * (1 - out),
-        scale: String(interpolate(inP, [0, 1], [1.35, 1]) * push * interpolate(out, [0, 1], [1, 0.82])),
-        filter: `blur(${(1 - inP) * 16 + out * 12}px)`,
+        opacity: Math.min(1, inP * 1.5) * (1 - out),
+        translate: tr, scale: String(sc), rotate: `${rot}deg`,
+        transform: skew ? `skewX(${skew}deg)` : undefined,
+        filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined,
       }}
     >
       {children}
@@ -31,7 +49,7 @@ const Scene: React.FC<{ s: SceneData }> = ({ s }) => {
   return T ? <T s={s} /> : null;
 };
 
-/* Word-by-word captions: active word pops in amber, keywords glow. */
+/* Captions: bold, in the safe band, the spoken word lights up on an amber pill. */
 type Chunk = { words: Word[]; s: number; end: number };
 
 const chunkWords = (words: Word[]): Chunk[] => {
@@ -52,33 +70,44 @@ const chunkWords = (words: Word[]): Chunk[] => {
   return out;
 };
 
-const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
+const Captions: React.FC<{ words: Word[]; hideFrom: number; look: string }> = ({ words, hideFrom, look }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const chunks = useMemo(() => chunkWords(words), [words]);
+  if (f >= hideFrom) return null;
   const c = chunks.find((ch) => f >= ch.s && f < ch.end);
   if (!c) return null;
-  const pop = spring({ frame: f - c.s, fps, config: { damping: 13, stiffness: 220 } });
+  const pop = spring({ frame: f - c.s, fps, config: { damping: 14, stiffness: 240 } });
+  const pill = look === "news" ? C.news : C.amber;
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 300 }}>
+    <div
+      style={{
+        position: "absolute", left: CAPTION.left, width: CAPTION.right - CAPTION.left, top: CAPTION.top, height: CAPTION.bottom - CAPTION.top,
+        display: "flex", alignItems: "center", justifyContent: "center",
+      }}
+    >
       <div
         style={{
-          display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px 36px", maxWidth: 880,
-          scale: String(interpolate(pop, [0, 1], [0.7, 1])), opacity: interpolate(pop, [0, 0.4], [0, 1], clamp),
+          display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "4px 18px",
+          scale: String(interpolate(pop, [0, 1], [0.82, 1])), opacity: interpolate(pop, [0, 0.35], [0, 1], clamp),
+          translate: `0px ${interpolate(pop, [0, 1], [24, 0])}px`,
         }}
       >
         {c.words.map((w, i) => {
           const nextS = i + 1 < c.words.length ? c.words[i + 1].s : c.end;
           const active = f >= w.s && f < nextS;
-          const color = active ? C.amber : w.hl ? C.blue : C.text;
+          const color = active ? (look === "news" ? "#fff" : "#140F02") : w.hl ? C.blue : C.text;
           return (
             <span
               key={i}
               style={{
-                display: "inline-block", fontFamily: HEAVY, fontWeight: 900, fontSize: 80, textTransform: "uppercase", color,
-                WebkitTextStroke: "3px #000", paintOrder: "stroke fill", letterSpacing: -0.5,
-                textShadow: active ? `${glow(C.amber, 0.5)}, 0 8px 0 #000` : "0 8px 0 #000",
-                scale: active ? "1.07" : "1", translate: active ? "0px -6px" : "0px 0px",
+                display: "inline-block", fontFamily: HEAVY, fontWeight: 900, fontSize: 70, textTransform: "uppercase", color,
+                padding: "2px 16px", borderRadius: 16, background: active ? pill : "transparent",
+                boxShadow: active ? `0 8px 0 #000, 0 0 30px ${pill}88` : "none",
+                WebkitTextStroke: active ? "0px" : "3px #000", paintOrder: "stroke fill", letterSpacing: -0.5,
+                textShadow: active ? "none" : "0 7px 0 #000",
+                rotate: active ? `${(random(`c${w.s}`) - 0.5) * 4}deg` : "0deg",
+                scale: active ? "1.06" : "1",
               }}
             >
               {w.t.replace(/[.,!?;:]$/, "")}
@@ -86,7 +115,7 @@ const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
           );
         })}
       </div>
-    </AbsoluteFill>
+    </div>
   );
 };
 
@@ -100,33 +129,50 @@ const Music: React.FC<{ src: string; words: Word[]; total: number }> = ({ src, w
 };
 
 export const Reel: React.FC<ReelProps> = (p) => {
+  const look = p.look || "class";
+  // pick a varied sequence of camera moves, never the same twice in a row
+  const moves = useMemo(() => {
+    const out: Move[] = [];
+    p.scenes.forEach((_, i) => {
+      let m = MOVES[Math.floor(random(`${p.id}-m${i}`) * MOVES.length)];
+      if (i > 0 && m === out[i - 1]) m = MOVES[(MOVES.indexOf(m) + 1) % MOVES.length];
+      out.push(m);
+    });
+    return out;
+  }, [p.id, p.scenes]);
+  const cuts = p.scenes.slice(1).map((s) => s.from);
+  const end = p.scenes.find((s) => s.template === "sss_end");
   return (
-    <AbsoluteFill style={{ backgroundColor: C.bg, fontFamily: HEAVY }}>
-      <Background />
-      {p.scenes.map((s, i) => (
-        <Sequence key={`s${i}`} from={s.from} durationInFrames={s.dur} name={`${i + 1}. ${s.template}`}>
-          <SceneShell dur={s.dur} first={i === 0}>
-            <Scene s={s} />
-          </SceneShell>
-        </Sequence>
-      ))}
-      <Captions words={p.words} />
-      <Hud day={p.day} total={p.total} />
-      {p.scenes.map((s, i) => (
-        <Sequence key={`v${i}`} from={s.from + s.audioFrom} name={`voice ${i + 1}`}>
-          <Audio src={staticFile(s.audio)} volume={1} />
-        </Sequence>
-      ))}
-      {p.sfx.map((x, i) => (
-        <Sequence key={`x${i}`} from={Math.max(0, x.at)} name={`sfx ${x.src}`}>
-          <Audio src={staticFile(x.src)} volume={x.vol} />
-        </Sequence>
-      ))}
-      {p.music ? (
-        <Sequence from={0} durationInFrames={p.total} name="music">
-          <Music src={p.music} words={p.words} total={p.total} />
-        </Sequence>
-      ) : null}
-    </AbsoluteFill>
+    <ReelCtx.Provider value={{ look, source: p.source }}>
+      <AbsoluteFill style={{ backgroundColor: C.bg, fontFamily: HEAVY }}>
+        <Background look={look} />
+        {p.scenes.map((s, i) => (
+          <Sequence key={`s${i}`} from={s.from} durationInFrames={s.dur} name={`${i + 1}. ${s.template}`}>
+            <SceneShell dur={s.dur} first={i === 0} move={moves[i]}>
+              <Scene s={s} />
+            </SceneShell>
+          </Sequence>
+        ))}
+        <LightLeak at={cuts.filter((_, i) => i % 2 === 0)} color={look === "news" ? C.news : C.amber} />
+        <Captions words={p.words} hideFrom={end ? end.from : p.total} look={look} />
+        <Hud day={p.day} total={p.total} look={look} />
+        <Grain />
+        {p.scenes.map((s, i) => (
+          <Sequence key={`v${i}`} from={s.from + s.audioFrom} name={`voice ${i + 1}`}>
+            <Audio src={staticFile(s.audio)} volume={1} />
+          </Sequence>
+        ))}
+        {p.sfx.map((x, i) => (
+          <Sequence key={`x${i}`} from={Math.max(0, x.at)} name={`sfx ${x.src}`}>
+            <Audio src={staticFile(x.src)} volume={x.vol} />
+          </Sequence>
+        ))}
+        {p.music ? (
+          <Sequence from={0} durationInFrames={p.total} name="music">
+            <Music src={p.music} words={p.words} total={p.total} />
+          </Sequence>
+        ) : null}
+      </AbsoluteFill>
+    </ReelCtx.Provider>
   );
 };

@@ -17,7 +17,7 @@ import sys
 import time
 
 from . import edit
-from .schema import validate, word_count
+from .schema import validate, warnings, word_count
 from .style import SIGNATURE
 
 FPS = 30
@@ -84,6 +84,20 @@ def cues_for(tpl, words, dur, params):
     if tpl == "recap":
         nxt = find_word(words, lambda w: w in {"tomorrow", "next"}) or round(dur * 0.55)
         return {"next": nxt}
+    if tpl == "timeline":
+        n = len(params.get("events", []))
+        return {"events": [round(10 + i * (dur - 30) / max(1, n)) for i in range(n)]}
+    if tpl == "counter":
+        r = find_word(words, lambda w: w in NUMBER_WORDS or w.replace(",", "").rstrip("%").isdigit()
+                      or w in {"lakh", "crore", "million", "billion", "thousand"})
+        hit = r if r else round(dur * 0.5)
+        return {"start": max(4, hit - 30), "hit": hit}
+    if tpl == "chat":
+        n = len(params.get("messages", []))
+        return {"msgs": [round(8 + i * (dur - 30) / max(1, n)) for i in range(n)]}
+    if tpl == "mythfact":
+        b = find_word(words, lambda w: w in {"actually", "truth", "fact", "reality", "but", "wrong"}, after=round(dur * 0.2))
+        return {"bust": b or round(dur * 0.45)}
     if tpl == "sss_end":
         idx = [0, 2, 4, 6]
         w = [words[i]["s"] for i in idx if i < len(words)]
@@ -123,6 +137,20 @@ def sfx_for(tpl, start, dur, cues, first):
     elif tpl == "recap":
         add("pop", 8, 0.5)
         add("whoosh", cues["next"], 0.4)
+    elif tpl == "timeline":
+        for t in cues["events"]:
+            add("tick", t, 0.7)
+    elif tpl == "counter":
+        add("riser", max(0, cues["hit"] - 45), 0.5)
+        add("impact", cues["hit"], 0.9)
+        add("chime", cues["hit"] + 2, 0.3)
+    elif tpl == "chat":
+        for t in cues["msgs"]:
+            add("pop", t, 0.55)
+    elif tpl == "mythfact":
+        add("glitch", cues["bust"] - 2, 0.5)
+        add("impact", cues["bust"], 0.85)
+        add("whoosh", cues["bust"] + 10, 0.4)
     elif tpl == "sss_end":
         for t in cues["words"][:3]:
             add("pop", t, 0.6)
@@ -164,8 +192,11 @@ def build(script, out_dir):
         print(f"[{sid}] scene {i}/{len(scenes_in)} {sc['template']}: {dur / FPS:.1f}s", flush=True)
         t += dur
 
+    look = "news" if str(script.get("level", "")).lower() == "trending" else "class"
+    src = ((script.get("research") or {}).get("sources") or [None])[0]
+    source = re.sub(r"^https?://(www\.)?", "", src).split("/")[0] if src else None
     props = {"id": sid, "day": script["day"], "total": t, "scenes": scenes, "words": words_global,
-             "sfx": sfx, "music": pick_music(sid)}
+             "sfx": sfx, "music": pick_music(sid), "look": look, "source": source}
     props_path = os.path.join(work, "props.json")
     with open(props_path, "w") as f:
         json.dump(props, f)
@@ -189,7 +220,8 @@ def build(script, out_dir):
     moments = []
     for k, sc in enumerate(scenes, 1):
         c = sc["cues"]
-        key = c.get("hit") or c.get("out") or c.get("reveal") or c.get("numbers") or (c.get("steps") or [0])[-1] \
+        key = c.get("hit") or c.get("out") or c.get("reveal") or c.get("numbers") or c.get("bust") \
+            or (c.get("steps") or c.get("events") or c.get("msgs") or [0])[-1] \
             or (c.get("words") or [0])[-1] or sc["dur"] // 2
         moments.append((k, sc["template"], sc["from"] + min(sc["dur"] - 8, int(key) + 14)))
     for k, tpl, fr in moments:
@@ -234,6 +266,8 @@ def main():
         with open(os.path.join(d, "report.json"), "w") as f:
             json.dump({"id": script.get("id"), "status": "rejected", "problems": errs}, f, indent=2)
         sys.exit(2)
+    for w in warnings(script):
+        print("WARN: " + w)
     if a.check_only:
         print(f"OK: {script['id']} ({word_count(script)} words, {len(script['scenes'])} scenes)")
         return
