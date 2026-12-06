@@ -23,15 +23,15 @@ export const Hook: React.FC<P> = ({ s }) => {
   const strap = spring({ frame: f - 14, fps, config: { damping: 16, stiffness: 150 } });
   return (
     <AbsoluteFill style={{ translate: shake }}>
-      <KineticText text={p.headline} top={340} size={p.phone ? 92 : 118} accent={p.accent || []} accentColor={news ? C.news : C.amber} stagger={5} delay={2} mode="slam" />
+      <KineticText text={p.headline} top={340} size={p.phone ? 92 : String(p.headline || "").split(/\s+/).length > 4 ? 100 : 118} accent={p.accent || []} accentColor={news ? C.news : C.amber} stagger={5} delay={2} mode="slam" />
       {p.phone ? (
         <div style={{ position: "absolute", top: 640, left: 305, scale: "0.6", transformOrigin: "50% 0%" }}>
           <Phone typed={p.phone.typed} suggestion={p.phone.suggestion} revealAt={reveal} />
         </div>
       ) : null}
-      {p.sub ? <SubChip text={p.sub} at={s.cues.sub ?? Math.round(s.dur * 0.6)} top={p.phone ? 1100 : 800} color={news ? C.news : C.amber} /> : null}
+      {p.sub ? <SubChip text={p.sub} at={s.cues.sub ?? Math.round(s.dur * 0.6)} top={p.phone ? 1100 : 840} color={news ? C.news : C.amber} /> : null}
       {news && !p.phone ? (
-        <div style={{ position: "absolute", top: 930, left: 60, right: 230, opacity: strap, translate: `${interpolate(strap, [0, 1], [-900, 0])}px 0px` }}>
+        <div style={{ position: "absolute", top: 990, left: 60, right: 230, opacity: strap, translate: `${interpolate(strap, [0, 1], [-900, 0])}px 0px` }}>
           <div style={{ display: "flex", alignItems: "stretch", borderRadius: 14, overflow: "hidden", boxShadow: "0 20px 60px #000a" }}>
             <div style={{ background: C.news, color: "#fff", fontFamily: HEAVY, fontWeight: 900, fontSize: 34, letterSpacing: 4, padding: "18px 22px", display: "flex", alignItems: "center" }}>BREAKING</div>
             <div style={{ flex: 1, background: "#F8FAFC", color: "#0B0B12", fontFamily: HEAVY, fontWeight: 800, fontSize: 30, padding: "18px 22px", display: "flex", alignItems: "center", lineHeight: 1.15 }}>
@@ -71,7 +71,7 @@ export const Statement: React.FC<P> = ({ s }) => {
           const sp = spring({ frame: f - 24 - i * slot, fps, config: { damping: 14, stiffness: 150 } });
           return (
             <div key={i} style={{ opacity: sp, translate: `${interpolate(sp, [0, 1], [260, 0])}px 0px` }}>
-              <Chip label={l} color={color} size={48} />
+              <Chip label={l} color={color} size={56} />
             </div>
           );
         })}
@@ -129,7 +129,7 @@ export const Flow: React.FC<P> = ({ s }) => {
               rotate: `${(k * 200 + (random(`r${i}`) - 0.5) * 20).toFixed(1)}deg`,
             }}
           >
-            {isMango(label) ? <Mango size={140} /> : <Chip label={label} color={C.blue} size={34} />}
+            {isMango(label) ? <Mango size={150} /> : <Chip label={label} color={C.blue} size={42} />}
           </div>
         );
       })}
@@ -516,14 +516,14 @@ export const Timeline: React.FC<P> = ({ s }) => {
   const { fps } = useVideoConfig();
   const ev: { year: string; label: string }[] = (s.params.events || []).slice(0, 4);
   const cues: number[] = s.cues.events || ev.map((_, i) => Math.round(10 + (i * (s.dur - 30)) / Math.max(1, ev.length)));
-  const top0 = 560;
-  const gap = ev.length > 1 ? 520 / (ev.length - 1) : 0;
+  const top0 = 600;
+  const gap = ev.length > 1 ? 480 / (ev.length - 1) : 0;
   const rail = interpolate(f, [cues[0] ?? 0, (cues[cues.length - 1] ?? 0) + 10], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   return (
     <AbsoluteFill>
       <KineticText text={s.params.title || "How we got here"} top={340} size={76} accent={s.params.accent || []} />
-      <div style={{ position: "absolute", left: 196, top: top0, width: 8, height: 520, borderRadius: 8, background: "#ffffff14" }} />
-      <div style={{ position: "absolute", left: 196, top: top0, width: 8, height: 520 * rail, borderRadius: 8, background: `linear-gradient(180deg, ${C.blue}, ${C.purple}, ${C.amber})`, boxShadow: glow(C.purple, 0.6) }} />
+      <div style={{ position: "absolute", left: 196, top: top0, width: 8, height: 480, borderRadius: 8, background: "#ffffff14" }} />
+      <div style={{ position: "absolute", left: 196, top: top0, width: 8, height: 480 * rail, borderRadius: 8, background: `linear-gradient(180deg, ${C.blue}, ${C.purple}, ${C.amber})`, boxShadow: glow(C.purple, 0.6) }} />
       {ev.map((e, i) => {
         const sp = spring({ frame: f - cues[i], fps, config: { damping: 13, stiffness: 170 } });
         const last = i === ev.length - 1;
@@ -532,9 +532,9 @@ export const Timeline: React.FC<P> = ({ s }) => {
         return (
           <React.Fragment key={i}>
             <div style={{ position: "absolute", left: 200 - 26, top: y - 26, width: 52, height: 52, borderRadius: "50%", background: sp > 0.5 ? col : C.bg, border: `6px solid ${col}`, boxShadow: sp > 0.5 ? glow(col, 0.9) : "none", scale: String(0.6 + 0.4 * sp) }} />
-            <div style={{ position: "absolute", left: 60, top: y - 22, width: 110, textAlign: "right", fontFamily: HEAVY, fontWeight: 900, fontSize: 38, color: col, opacity: sp }}>{e.year}</div>
-            <div style={{ position: "absolute", left: 250, top: y - 40, width: 600, opacity: sp, translate: `${interpolate(sp, [0, 1], [120, 0])}px 0px` }}>
-              <div style={{ display: "inline-block", padding: "16px 26px", borderRadius: 22, background: last ? `${C.amber}22` : "#0E1428cc", border: `3px solid ${last ? C.amber : C.line}`, fontFamily: HEAVY, fontWeight: 800, fontSize: 40, color: C.text, lineHeight: 1.1 }}>{e.label}</div>
+            <div style={{ position: "absolute", left: 20, top: y - 24, width: 150, textAlign: "right", whiteSpace: "nowrap", fontFamily: HEAVY, fontWeight: 900, fontSize: 40, color: col, opacity: sp }}>{e.year}</div>
+            <div style={{ position: "absolute", left: 250, top: y - 46, width: 620, opacity: sp, translate: `${interpolate(sp, [0, 1], [120, 0])}px 0px` }}>
+              <div style={{ display: "inline-block", padding: "18px 28px", borderRadius: 24, background: last ? `${C.amber}22` : "#0E1428cc", border: `3px solid ${last ? C.amber : C.line}`, fontFamily: HEAVY, fontWeight: 800, fontSize: 48, color: C.text, lineHeight: 1.1 }}>{e.label}</div>
             </div>
           </React.Fragment>
         );
@@ -588,7 +588,7 @@ export const Chat: React.FC<P> = ({ s }) => {
   const { fps } = useVideoConfig();
   const msgs: { from: string; text: string }[] = (s.params.messages || []).slice(0, 4);
   const cues: number[] = s.cues.msgs || msgs.map((_, i) => Math.round(8 + (i * (s.dur - 30)) / Math.max(1, msgs.length)));
-  let y = s.params.title ? 560 : 400;
+  let y = s.params.title ? 570 : 400;
   return (
     <AbsoluteFill>
       {s.params.title ? <KineticText text={s.params.title} top={340} size={72} accent={s.params.accent || []} /> : null}
@@ -597,10 +597,10 @@ export const Chat: React.FC<P> = ({ s }) => {
         const typing = ai && f >= cues[i] - 16 && f < cues[i];
         const sp = spring({ frame: f - cues[i], fps, config: { damping: 14, stiffness: 190 } });
         const top = y;
-        const lines = Math.ceil(m.text.length / 26);
-        y += 70 + lines * 52;
+        const lines = Math.ceil(m.text.length / 24);
+        y += 64 + lines * 62;
         return (
-          <div key={i} style={{ position: "absolute", top, left: ai ? 70 : 250, width: 600, display: "flex", justifyContent: ai ? "flex-start" : "flex-end" }}>
+          <div key={i} style={{ position: "absolute", top, left: ai ? 60 : 130, width: 720, display: "flex", justifyContent: ai ? "flex-start" : "flex-end" }}>
             {typing ? (
               <div style={{ display: "flex", gap: 12, padding: "24px 30px", borderRadius: 30, background: "#1E293B" }}>
                 {[0, 1, 2].map((d) => (
@@ -610,9 +610,9 @@ export const Chat: React.FC<P> = ({ s }) => {
             ) : f >= cues[i] ? (
               <div
                 style={{
-                  maxWidth: 600, padding: "22px 30px", borderRadius: 30, borderBottomLeftRadius: ai ? 8 : 30, borderBottomRightRadius: ai ? 30 : 8,
+                  maxWidth: 720, padding: "22px 32px", borderRadius: 32, borderBottomLeftRadius: ai ? 8 : 32, borderBottomRightRadius: ai ? 32 : 8,
                   background: ai ? `linear-gradient(135deg, ${C.violet}, ${C.purple})` : "#2563EB", color: "#fff",
-                  fontFamily: HEAVY, fontWeight: 700, fontSize: 40, lineHeight: 1.2, boxShadow: ai ? glow(C.violet, 0.5) : "0 10px 30px #0008",
+                  fontFamily: HEAVY, fontWeight: 700, fontSize: 48, lineHeight: 1.18, boxShadow: ai ? glow(C.violet, 0.5) : "0 10px 30px #0008",
                   opacity: sp, scale: String(interpolate(sp, [0, 1], [0.6, 1])), transformOrigin: ai ? "0% 100%" : "100% 100%",
                 }}
               >
@@ -639,19 +639,20 @@ export const MythFact: React.FC<P> = ({ s }) => {
   const glitch = f >= bust - 3 && f < bust + 3 ? (random(`gl${f}`) - 0.5) * 30 : 0;
   return (
     <AbsoluteFill style={{ translate: shake }}>
-      <div style={{ position: "absolute", top: 360, left: 70, right: 70, opacity: inMyth * interpolate(fact, [0, 1], [1, 0.55]), translate: `${glitch}px ${interpolate(inMyth, [0, 1], [80, 0])}px`, scale: String(interpolate(fact, [0, 1], [1, 0.92])) }}>
+      <div style={{ position: "absolute", top: 380, left: 70, right: 70, opacity: inMyth * interpolate(fact, [0, 1], [1, 0.55]), translate: `${glitch}px ${interpolate(inMyth, [0, 1], [80, 0])}px`, scale: String(interpolate(fact, [0, 1], [1, 0.92])) }}>
         <div style={{ padding: "30px 36px", borderRadius: 30, background: `${C.red}1c`, border: `4px solid ${C.red}` }}>
           <div style={{ fontFamily: HEAVY, fontWeight: 900, fontSize: 34, letterSpacing: 6, color: C.red }}>MYTH</div>
-          <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 52, color: C.text, marginTop: 10, lineHeight: 1.12 }}>{s.params.myth}</div>
+          <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 64, color: C.text, marginTop: 10, lineHeight: 1.1 }}>{s.params.myth}</div>
         </div>
-        <div style={{ position: "absolute", right: 30, top: 40, opacity: interpolate(stamp, [0, 0.2], [0, 1], clamp), scale: String(interpolate(stamp, [0, 1], [3, 1])), rotate: "-10deg", padding: "8px 28px", border: `7px solid ${C.red}`, borderRadius: 18, color: C.red, fontFamily: HEAVY, fontWeight: 900, fontSize: 60, letterSpacing: 5, background: "#2a0a0acc", textShadow: glow(C.red, 0.5) }}>
+        <div style={{ position: "absolute", right: 10, bottom: -54, opacity: interpolate(stamp, [0, 0.2], [0, 1], clamp), scale: String(interpolate(stamp, [0, 1], [3, 1])), rotate: "-10deg", padding: "8px 28px", border: `7px solid ${C.red}`, borderRadius: 18, color: C.red, fontFamily: HEAVY, fontWeight: 900, fontSize: 60, letterSpacing: 5, background: "#2a0a0acc", textShadow: glow(C.red, 0.5) }}>
           BUSTED
         </div>
       </div>
-      <div style={{ position: "absolute", top: 760, left: 70, right: 70, opacity: fact, translate: `0px ${interpolate(fact, [0, 1], [160, 0])}px` }}>
+      <div style={{ position: "absolute", top: 800, left: 70, right: 70, opacity: fact, translate: `0px ${interpolate(fact, [0, 1], [160, 0])}px` }}>
         <div style={{ padding: "30px 36px", borderRadius: 30, background: `${C.green}1f`, border: `4px solid ${C.green}`, boxShadow: glow(C.green, 0.4) }}>
           <div style={{ fontFamily: HEAVY, fontWeight: 900, fontSize: 34, letterSpacing: 6, color: C.green }}>FACT</div>
-          <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 52, color: C.text, marginTop: 10, lineHeight: 1.12 }}>{s.params.fact}</div>
+          <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 64, color: C.text, marginTop: 10, lineHeight: 1.1 }}>{s.params.fact}</div>
+
         </div>
       </div>
       <Flash at={[bust]} strength={0.4} color={C.red} />
