@@ -38,7 +38,7 @@ signature line or an `sss_end` scene: the factory appends "See it. Simplify it. 
   "highlights": ["data", "patterns"],           // words shown in blue in captions
   "scenes": [ ... ],
   "caption": "Day 2: ... \n\n(3-line summary)\n\n(question for comments) 👇\n\nFollow for Day 3. See it. Simplify it. Solve it. That's SSS.",
-  "hashtags": ["#ai", "#learnai", "#aiforbeginners", "#ai06", "#sss", "... 8-12 total"]
+  "hashtags": ["#ai", "#topic1", "#topic2", "#learnai"]   // 3-5 total
 }
 ```
 
@@ -57,6 +57,20 @@ signature line or an `sss_end` scene: the factory appends "See it. Simplify it. 
 
 Optional per scene: `"highlight": ["word"]`, `"pause_after": 0.5` (seconds of extra hold).
 Optional top-level: `"first_comment": "..."`, a conversation-starting question the channel posts as its own first comment (default: the caption's question).
+
+## Growth toolkit (tools/ig, MIT, from instagram-agent-skill) - use on every script
+1. **Hook:** read `tools/ig/hooks.json` (26 formulas). Write 3 hook lines from 3 DIFFERENT formulas,
+   one per line in a temp file, and run `python3 -I tools/ig/hookscore.py <file>`. Use the top one as the
+   first sentence of the hook scene's voice. It must score **50 or more**; if none does, write 3 more.
+   Concrete beats vague: a number or a name, and a stake for the viewer. Never invent facts to score higher.
+2. **Loop:** the last line echoes one word from the hook.
+3. **Caption:** line 1 (first 125 characters) carries the topic in words people would search
+   (e.g. "AI news", "machine learning"), no emoji as the first character. One ask only
+   (the comment question; "Follow for ..." at the end is fine). No links.
+4. **Hashtags: 3-5 specific topic labels** (Instagram counts at most 5 since Dec 2025); no #viral/#fyp.
+5. Run `python3 -I tools/ig/humanize.py --json -` on the caption and keep the cleaned text, then
+   `python3 -I tools/ig/caption.py <caption+hashtags file> --keywords "<2 search terms>"` until VERDICT READY.
+6. On-screen text and captions stay inside Instagram's safe zone (1080x1920: y 230-1440, right 230 px clear).
 
 ## Growth goal
 The channel aims for 500K views per reel. Write for shares and saves: a scroll-stopping first 2 seconds, one surprising, shareable insight, and a caption with a question plus a share prompt. Honest methods only: no clickbait the reel doesn't deliver, no fake engagement.

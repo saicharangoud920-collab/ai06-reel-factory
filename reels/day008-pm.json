@@ -124,16 +124,10 @@
   "caption": "Day 8: Training vs using a model (inference)\nChatGPT isn't learning from you while you chat. Here's why. 🛵\n\nTraining is when AI learns: slow, costly, done once.\nInference is when it uses what it learned: fast, every question.\nThe model answering you isn't rewiring itself mid-chat.\n\nDid you think ChatGPT learned from your chats? Yes or no? 👇\n\nSend this to the friend who says 'I taught ChatGPT this yesterday'.\n\nFollow for Day 9. See it. Simplify it. Solve it. That's SSS.",
   "hashtags": [
     "#ai",
-    "#learnai",
-    "#artificialintelligence",
-    "#aiforbeginners",
-    "#techexplained",
-    "#indiatech",
     "#chatgpt",
     "#machinelearning",
     "#aitraining",
-    "#ai06",
-    "#sss"
+    "#learnai"
   ],
   "first_comment": "Honest answer: did you think ChatGPT remembers and learns from every chat?"
 }

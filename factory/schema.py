@@ -46,6 +46,11 @@ def validate(script):
         for k in REQUIRED[t]:
             if k not in s.get("params", {}):
                 errs.append(f"scene {i} ({t}): missing param '{k}'")
+    tags = script.get("hashtags", [])
+    if len(tags) > 5:
+        errs.append(f"{len(tags)} hashtags; Instagram counts at most 5 (use 3-5 specific topic tags)")
+    if any(t.lower() in ("#viral", "#fyp", "#foryou", "#explorepage") for t in tags):
+        errs.append("drop empty hashtags like #viral/#fyp; use topic labels")
     n = word_count(script)
     if not WORDS_MIN <= n <= WORDS_MAX:
         errs.append(f"voiceover is {n} words; must be {WORDS_MIN}-{WORDS_MAX} for a 60-90 s reel")

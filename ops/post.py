@@ -128,7 +128,7 @@ def main():
                 tg.send(f"⏳ <b>{esc(report.get('title', rid))}</b> is waiting for you.\nReply <code>/approve {rid}</code> to post it.")
             continue
         caption = report.get("caption", "")
-        tags = " ".join(report.get("hashtags", []))
+        tags = " ".join(report.get("hashtags", [])[:5])  # Instagram counts at most 5 hashtags
         try:
             repo = os.environ.get("GITHUB_REPOSITORY", "saicharangoud920-collab/ai06-reel-factory")
             url = f"https://raw.githubusercontent.com/{repo}/previews/{rid}.mp4"

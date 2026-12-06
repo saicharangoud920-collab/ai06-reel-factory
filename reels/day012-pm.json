@@ -117,19 +117,13 @@
       }
     }
   ],
-  "caption": "Day 12: Bias: when AI learns our unfairness\nNobody told this AI to be unfair. It learned it anyway. ⚖️\n\nAI copies patterns from past data, including our unfair ones.\nAmazon scrapped an experimental hiring tool that marked down resumes with 'women's' (Reuters, 2018).\nFix: check the data, test every group, keep humans in charge.\n\nWhere do you think AI bias could hurt people most in India? 👇\n\nShare this with someone who thinks computers are always neutral.\n\nFollow for Day 13. See it. Simplify it. Solve it. That's SSS.",
+  "caption": "Day 12: Bias: when AI learns our unfairness\nNobody told this AI to be unfair. It learned it anyway. ⚖️\n\nAI copies patterns from past data, including our unfair ones.\nAmazon scrapped an experimental hiring tool that marked down resumes with 'women's' (Reuters, 2018).\nFix: check the data, test every group, keep humans in charge.\n\nWhere do you think AI bias could hurt people most in India? 👇\n\nFollow for Day 13. See it. Simplify it. Solve it. That's SSS.",
   "hashtags": [
     "#ai",
-    "#learnai",
-    "#artificialintelligence",
-    "#aiforbeginners",
-    "#techexplained",
-    "#indiatech",
     "#aibias",
     "#aiethics",
     "#responsibleai",
-    "#ai06",
-    "#sss"
+    "#learnai"
   ],
   "first_comment": "Should AI ever make hiring decisions on its own? Yes or no, and why?"
 }
