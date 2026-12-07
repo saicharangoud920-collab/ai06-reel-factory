@@ -1,0 +1,24 @@
+{
+  "id": "day005-am",
+  "day": 5,
+  "slot": "am",
+  "title": "The free font AI can't read",
+  "status": "needs_review",
+  "problems": [
+    "length 91.0s, must be 60-90s"
+  ],
+  "words": 215,
+  "scenes": 7,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 228,
+  "duration": 91.0,
+  "size_mb": 35.4,
+  "caption": "Day 5: The free font AI can't read. AI news: Sans AI hides your writing from AI scraping bots, but you still read it fine.\n\nYour phone never stores letters. It stores numbers, and the font draws each one as a letter.\nSans AI swaps every letter for a random hidden number. Only the document's own font turns them back.\nSo people see normal words, and copy-paste bots get gibberish. A screenshot can still be read, so it's not magic.\n\nWould you use a font like this on your own posts? Yes or no? \ud83d\udc47\n\nSend this to the friend who writes poems online \u270d\ufe0f\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#aiscraping",
+    "#fonts",
+    "#typography",
+    "#learnai"
+  ]
+}
