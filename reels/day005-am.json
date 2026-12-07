@@ -1,0 +1,110 @@
+{
+  "id": "day005-am",
+  "day": 5,
+  "slot": "am",
+  "level": "Trending",
+  "title": "The free font AI can't read",
+  "format": "Trending explained",
+  "research": {
+    "trend": "Sans AI: a free 'machine resistant' font shared by RMIT University that looks normal to people but gives copy-paste bots gibberish (covered 2-6 Dec 2026)",
+    "why": "Very shareable 'you can read it, AI can't' story that teaches how computers really store letters as numbers",
+    "sources": [
+      "https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai",
+      "https://www.pcgamer.com/hardware/if-you-can-read-this-text-you-arent-an-ai/"
+    ]
+  },
+  "highlights": [
+    "numbers",
+    "font",
+    "gibberish"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Nobody tells you this: your phone never stores the letter A, it stores the number 65. And a free new font just turned that into a shield against AI.",
+      "params": {
+        "headline": "The letter A is 65?",
+        "accent": [
+          "65?"
+        ],
+        "sub": "New anti-AI font"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Think of your call log. Your phone saves a number, but you see Mom, because your contact list matches number to name. Text is the same: the file saves numbers, and the font is the contact list that draws each one as a letter.",
+      "params": {
+        "headline": "Numbers in, letters out",
+        "accent": "blue",
+        "accentWords": [
+          "letters"
+        ],
+        "lines": [
+          "Saves a number",
+          "Shows a name",
+          "Font = contact list"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "This week, RMIT University in Australia shared a free font called Sans AI. One, every letter you type is swapped for a random hidden number. Two, your document carries its own private font that draws those numbers back as the right letters. Three, a bot that copies the text grabs only the random numbers.",
+      "params": {
+        "title": "How Sans AI works",
+        "accent": [
+          "Sans"
+        ],
+        "steps": [
+          "Swap to random codes",
+          "Private font decodes",
+          "Bots copy numbers"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Real example. Priya posts her poem, Chai at five. You read Chai at five. A bot scraping it for AI training gets gibberish. One reporter pasted such a file into ChatGPT, and it couldn't read it.",
+      "params": {
+        "title": "What the bot copies",
+        "accent": [
+          "bot"
+        ],
+        "inputs": [
+          "Chai at 5",
+          "Random codes",
+          "Scraper bot"
+        ],
+        "box": "Sans AI",
+        "output": "q7#Lm9!x"
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Is it magic? Actually, no. The makers say AI that reads images can still read a screenshot, and words already copied stay copied. It stops mass copying bots, not one determined person.",
+      "params": {
+        "myth": "AI can never read it",
+        "fact": "Screenshots can still be read"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember: computers store numbers, the font draws each letter. Tonight, rules versus patterns, two ways to make AI smart.",
+      "params": {
+        "text": "Shuffle numbers, bots read gibberish",
+        "accent": [
+          "gibberish"
+        ],
+        "next": "Tonight: rules vs patterns"
+      }
+    }
+  ],
+  "caption": "Day 5: The free font AI can't read. AI news: Sans AI hides your writing from AI scraping bots, but you still read it fine.\n\nYour phone never stores letters. It stores numbers, and the font draws each one as a letter.\nSans AI swaps every letter for a random hidden number. Only the document's own font turns them back.\nSo people see normal words, and copy-paste bots get gibberish. A screenshot can still be read, so it's not magic.\n\nWould you use a font like this on your own posts? Yes or no? 👇\n\nSend this to the friend who writes poems online ✍️\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#aiscraping",
+    "#fonts",
+    "#typography",
+    "#learnai"
+  ],
+  "first_comment": "Would you use a font like this on your own posts? Yes or no?"
+}
