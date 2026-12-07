@@ -7,6 +7,9 @@ on:
         description: base64 JSON script
         required: true
 
+permissions:
+  contents: write  # saves the video to the previews branch
+
 jobs:
   banter:
     runs-on: ubuntu-latest
@@ -62,8 +65,15 @@ jobs:
           BANTER_B64: ${{ inputs.script_b64 }}
         run: python ops/banter.py
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: side-video
-          path: out/banter.mp4
-          retention-days: 1
+      - name: Save to the previews branch (owner asked to see it in chat)
+        run: |
+          git config --global user.name "ai06-bot"
+          git config --global user.email "ai06-bot@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            rm -rf /tmp/pw
+            git fetch -q --depth 1 origin previews
+            git worktree add -f -B previews-local /tmp/pw FETCH_HEAD
+            cp out/banter.mp4 /tmp/pw/side-banter.mp4
+            (cd /tmp/pw && git add side-banter.mp4 && (git commit -q -m "Side video (not posted)" || true) && git push -q origin HEAD:previews) && break
+            sleep 5
+          done
