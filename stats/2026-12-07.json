@@ -3,6 +3,16 @@
   "day": 4,
   "reels": [
     {
+      "id": "day004-pm",
+      "title": "What is an algorithm?",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/17909599119352771/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day004-am",
+      "title": "Researcher picks a trending AI topic",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18119798297157210/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
       "id": "day003-pm",
       "title": "Where you already use AI every day",
       "error": "HTTP 400 from https://graph.facebook.com/v25.0/17868786063692998/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
@@ -21,18 +31,8 @@
       "id": "day002-am",
       "title": "AI vs traditional programming",
       "error": "HTTP 400 from https://graph.facebook.com/v25.0/17914776903579172/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
-    },
-    {
-      "id": "day001-pm",
-      "title": "How AI learns from its mistakes",
-      "error": "HTTP 400 from https://graph.facebook.com/v25.0/17920137177493129/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
-    },
-    {
-      "id": "day001-am",
-      "title": "What is AI, really?",
-      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18170993404489404/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
     }
   ],
   "followers": 2,
-  "media_count": 6
+  "media_count": 8
 }
