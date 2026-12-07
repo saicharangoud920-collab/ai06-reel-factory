@@ -63,7 +63,7 @@ jobs:
       - name: Render
         env:
           BANTER_B64: ${{ inputs.script_b64 }}
-        run: python ops/banter.py
+        run: pip install -q numpy && python ops/banter.py
 
       - name: Save to the previews branch (owner asked to see it in chat)
         run: |
