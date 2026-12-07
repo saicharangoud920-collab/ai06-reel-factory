@@ -192,9 +192,9 @@ export const Banter2: React.FC<B2Props> = (p) => {
   const nowLine = lastIdx >= 0 ? p.lines[lastIdx] : undefined;
   const a = shotFor(prevLine, lastIdx - 1);
   const b = shotFor(nowLine, lastIdx);
-  const k = nowLine ? interpolate(f - nowLine.from, [0, 9], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) }) : 1;
+  const k = nowLine ? interpolate(f - nowLine.from, [0, 6], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) }) : 1;
   const end = p.lines.length ? p.lines[p.lines.length - 1].from + p.lines[p.lines.length - 1].dur : 0;
-  const outro = interpolate(f, [end + 10, end + 60], [0, 1], clamp);
+  const outro = interpolate(f, [end + 4, end + 34], [0, 1], clamp);
   let s = a.s + (b.s - a.s) * k;
   let cx = a.x + (b.x - a.x) * k;
   let cy = a.y + (b.y - a.y) * k;
@@ -208,8 +208,8 @@ export const Banter2: React.FC<B2Props> = (p) => {
   const close = Math.max(0, (s - 1.1) / 0.8);
   // listener laughs right after a punchline
   const laughFor = (who: 0 | 1) => {
-    const l = [...p.lines].reverse().find((x) => x.punch && x.who !== who && f >= x.from + x.dur - 6 && f < x.from + x.dur + 40);
-    return l ? interpolate(f - (l.from + l.dur - 6), [0, 6, 34, 46], [0, 1, 1, 0], clamp) : 0;
+    const l = [...p.lines].reverse().find((x) => x.punch && x.who !== who && f >= x.from + x.dur - 6 && f < x.from + x.dur + 22);
+    return l ? interpolate(f - (l.from + l.dur - 6), [0, 4, 18, 26], [0, 1, 1, 0], clamp) : 0;
   };
   const open0 = cur && cur.who === 0 ? level(cur, f) : 0;
   const open1 = cur && cur.who === 1 ? level(cur, f) : 0;

@@ -15,8 +15,8 @@ import wave
 
 FPS = 30
 VOICES = [  # (voice, rate, pitch) for friend 0 and friend 1
-    ("te-IN-MohanNeural", "+4%", "+18Hz"),
-    ("te-IN-MohanNeural", "-6%", "-14Hz"),
+    ("te-IN-MohanNeural", "+22%", "+18Hz"),
+    ("te-IN-MohanNeural", "+14%", "-14Hz"),
 ]
 
 
@@ -88,11 +88,18 @@ def main():
             except Exception:
                 if attempt == 2:
                     raise
-        d = round(dur(mp3) * FPS) + 8
+        # cut the silence the voice adds at the start and end, so lines land back to back
+        tight = mp3.replace(".mp3", "t.mp3")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-af",
+                        "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,"
+                        "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse",
+                        tight], check=True)
+        os.replace(tight, mp3)
+        d = round(dur(mp3) * FPS) + 2
         lines.append({"who": ln["who"], "text": ln["text"], "audio": f"banter/l{i:02d}.mp3", "from": t, "dur": d,
                       "punch": bool(ln.get("punch")), "env": envelope(mp3, d)})
-        t += d + (34 if ln.get("punch") else 8)
-    total = t + 75
+        t += d + (16 if ln.get("punch") else 1)
+    total = t + 45
     ambience("remotion/public/banter/amb.wav", total / FPS + 1)
     props = {"total": total, "title": s.get("title", ""), "names": s.get("names", ["", ""]), "lines": lines,
              "music": "music/ai06-ambient-1.mp3", "outro": s.get("outro", ""), "ambience": "banter/amb.wav"}
