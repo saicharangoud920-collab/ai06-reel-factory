@@ -1,0 +1,22 @@
+{
+  "id": "day005-pm",
+  "day": 5,
+  "slot": "pm",
+  "title": "Rules vs patterns: two ways to make machines smart",
+  "status": "ready",
+  "problems": [],
+  "words": 152,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 230,
+  "duration": 77.6,
+  "size_mb": 29.6,
+  "caption": "Day 5: Rules vs patterns: two ways to make machines smart\nHow does your pharmacist read THAT handwriting? \ud83d\udc8a\n\nRules work when life is neat. Real life is messy.\nPatterns learned from thousands of examples bend instead of breaking.\nThat's how Google Lens reads handwritten notes.\n\nWorst handwriting you've ever had to read: doctor, teacher or yourself? \ud83d\udc47\n\nTag the friend whose handwriting even AI can't read.\n\nFollow for Day 6. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#machinelearning",
+    "#patternrecognition",
+    "#googlelens",
+    "#learnai"
+  ]
+}
