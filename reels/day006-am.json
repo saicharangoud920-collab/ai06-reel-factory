@@ -1,0 +1,132 @@
+{
+  "id": "day006-am",
+  "day": 6,
+  "slot": "am",
+  "level": "Trending",
+  "title": "WhatsApp's new AI scam alarm",
+  "format": "Trending explained",
+  "research": {
+    "trend": "WhatsApp Scam Alert: opt-in on-device AI that pauses suspicious chats from unknown senders, launched with SEBI in Mumbai on 8 Dec 2026",
+    "why": "Brand-new India launch every viewer can switch on today, and it teaches how AI spots patterns without reading your chats on a server",
+    "sources": [
+      "https://theprint.in/tech/sebi-meta-launch-whatsapp-scam-alert-how-it-will-flag-users-about-fraud-messages/3120946/",
+      "https://www.businesstoday.in/technology/news/story/meta-and-sebi-join-forces-to-tackle-investment-scams-in-india-know-about-new-scam-alert-feature-on-whatsapp-571835-2026-12-08",
+      "https://bleepingcomputer.com/news/security/whatsapp-rolls-out-new-feature-that-flags-potential-scam-messages"
+    ]
+  },
+  "highlights": [
+    "pattern",
+    "pause",
+    "phone"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop replying to \"double your money in 30 days\" strangers. WhatsApp's AI now pauses that chat. Yesterday, WhatsApp and SEBI, India's market watchdog, launched Scam Alert, to warn you before you reply.",
+      "params": {
+        "headline": "Double your money? Paused.",
+        "accent": [
+          "Paused."
+        ],
+        "sub": "WhatsApp + SEBI",
+        "phone": {
+          "typed": "Double your money in 30 days",
+          "suggestion": "Scam Alert: chat paused"
+        }
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Think of your dadi. A stranger calls: you won a lottery, just pay a fee. She doesn't check his ID. She hears the pattern: stranger, hurry, pay first, too good. Phone down.",
+      "params": {
+        "headline": "Dadi's scam radar",
+        "accent": "amber",
+        "accentWords": [
+          "radar"
+        ],
+        "lines": [
+          "Stranger",
+          "Hurry up",
+          "Pay first",
+          "Too good"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Scam Alert works the same way. One, its model learned from scam chats people reported. Two, it checks only messages from numbers not in your contacts. Three, if it spots the pattern, it pauses the chat and shows the sender's location.",
+      "params": {
+        "title": "How Scam Alert works",
+        "accent": [
+          "Scam"
+        ],
+        "steps": [
+          "Learned reported scams",
+          "Checks unknown senders",
+          "Pauses, shows sender"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Real example. Rohit gets a message from an unknown number: join my VIP group, guaranteed forty percent returns. His phone's model matches stranger, guarantee, quick money. Chat paused.",
+      "params": {
+        "title": "Rohit's unknown message",
+        "accent": [
+          "unknown"
+        ],
+        "inputs": [
+          "Unknown number",
+          "Guaranteed 40%",
+          "Join VIP group"
+        ],
+        "box": "On-phone AI",
+        "output": "Chat paused"
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Is WhatsApp reading your chats now? Actually, no. WhatsApp says the check runs on your phone, and messages aren't sent to WhatsApp or Meta.",
+      "params": {
+        "myth": "WhatsApp reads my chats now",
+        "fact": "The check runs on your phone"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "It's not magic. It can't verify investments, and it can sometimes flag a genuine chat. It's off by default and may not reach every phone yet. Look in Settings, Account, Scam Alert.",
+      "params": {
+        "headline": "Switch it on",
+        "accent": "green",
+        "accentWords": [
+          "on"
+        ],
+        "lines": [
+          "Settings",
+          "Account",
+          "Scam Alert"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember: the AI spots the pattern, you make the call. Tonight, why AI makes confident mistakes, and why even this alarm needs your pause.",
+      "params": {
+        "text": "AI spots it, you decide",
+        "accent": [
+          "decide"
+        ],
+        "next": "Tonight: why AI is confidently wrong"
+      }
+    }
+  ],
+  "caption": "Day 6: WhatsApp's new AI scam alarm. AI news: WhatsApp Scam Alert, launched with SEBI, pauses \"double your money\" chats.\n\nIt works like your dadi's scam radar: stranger, hurry, pay first, too good.\nA model on your phone checks messages from unknown numbers for those patterns, then pauses the chat and shows the sender's location.\nWhatsApp says your messages aren't sent to WhatsApp or Meta. It can't verify investments and can make mistakes. Turn it on: Settings > Account > Scam Alert.\n\nHave you ever got a \"double your money\" message on WhatsApp? Yes or no? 👇\n\nSend this to the family group that forwards stock tips 📲\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#whatsapp",
+    "#scamalert",
+    "#ainews",
+    "#cybersafety",
+    "#learnai"
+  ],
+  "first_comment": "Have you ever got a 'double your money' message on WhatsApp? Yes or no?"
+}
