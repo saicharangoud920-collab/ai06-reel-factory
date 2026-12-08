@@ -3,6 +3,11 @@
   "day": 5,
   "reels": [
     {
+      "id": "day005-pm",
+      "title": "Rules vs patterns: two ways to make machines smart",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/17919455373491781/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
       "id": "day005-am",
       "title": "Researcher picks a trending AI topic",
       "error": "HTTP 400 from https://graph.facebook.com/v25.0/18105599789453040/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
@@ -26,13 +31,8 @@
       "id": "day003-am",
       "title": "Narrow AI vs general AI",
       "error": "HTTP 400 from https://graph.facebook.com/v25.0/18099203804249763/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
-    },
-    {
-      "id": "day002-pm",
-      "title": "What is data, and why AI is hungry for it",
-      "error": "HTTP 400 from https://graph.facebook.com/v25.0/17957579088325995/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
     }
   ],
-  "followers": 2,
-  "media_count": 9
+  "followers": 3,
+  "media_count": 10
 }
