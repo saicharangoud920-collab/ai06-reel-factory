@@ -1,0 +1,131 @@
+{
+  "id": "day007-am",
+  "day": 7,
+  "slot": "am",
+  "level": "Trending",
+  "title": "Google's AI splits your photo",
+  "format": "Trending explained",
+  "research": {
+    "trend": "Google Nano Banana 3 (launched 8 Dec 2026): new Gemini image model that selects single objects, splits a flat photo into background/object/text layers and fills in what was hidden; all Gemini users 18+ get it, limits by plan; outputs carry SynthID + C2PA",
+    "why": "Nano Banana is the image AI Indian Instagram already loves; this teaches how AI 'erases' things: find edges, then guess the hidden part from patterns",
+    "sources": [
+      "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "https://9to5google.com/2026/12/08/nano-banana-3-launch/"
+    ]
+  },
+  "highlights": [
+    "edges",
+    "layers",
+    "guess"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Tap a stranger in your photo. Gone. Free, in Gemini. This week, Google launched Nano Banana 3, its new image AI. But how does it know what was there before?",
+      "params": {
+        "headline": "Tap him. Gone.",
+        "accent": [
+          "Gone."
+        ],
+        "sub": "Nano Banana 3",
+        "phone": {
+          "typed": "Remove the man behind me",
+          "suggestion": "Done. Sea filled in."
+        }
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Think of your school annual day. A painted backdrop, kids on stage, a banner on top. Click a photo, and they flatten into one sheet of tiny dots.",
+      "params": {
+        "headline": "Annual day stage",
+        "accent": "purple",
+        "accentWords": [
+          "stage"
+        ],
+        "lines": [
+          "Backdrop",
+          "Kids",
+          "Banner",
+          "One flat photo"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Nano Banana 3 un-flattens it. One, you tap or doodle on the thing you want. Two, the AI finds its exact edges, dot by dot. Three, it splits the photo into layers: background, objects and text.",
+      "params": {
+        "title": "How it un-flattens",
+        "accent": [
+          "layers"
+        ],
+        "steps": [
+          "Tap or doodle",
+          "Finds exact edges",
+          "Splits into layers"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Real example. Priya's selfie at Marine Drive has a stranger behind her. She taps him. The AI cuts him out, studies the waves and railing around him, and paints the gap. Clean photo.",
+      "params": {
+        "title": "Priya's Marine Drive selfie",
+        "accent": [
+          "Marine"
+        ],
+        "inputs": [
+          "Priya's selfie",
+          "Stranger tapped",
+          "Waves around him"
+        ],
+        "box": "Gemini AI",
+        "output": "Clean selfie"
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "So did the AI see what was behind him? Actually, no. It makes a smart guess from the patterns around the gap, like you guessing the backdrop behind a kid.",
+      "params": {
+        "myth": "AI saw what was hidden",
+        "fact": "It guesses from nearby patterns"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Can anyone fake photos now? Google says every image it makes or edits carries an invisible watermark, SynthID, so you can check in Gemini if AI touched it.",
+      "params": {
+        "headline": "Hidden AI stamp",
+        "accent": "green",
+        "accentWords": [
+          "stamp"
+        ],
+        "lines": [
+          "Invisible watermark",
+          "Check in Gemini"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember: AI cuts by edges and fills by guessing. Tonight, what an AI model really is. Then try it: tap a stranger, and spot the guess.",
+      "params": {
+        "text": "Cut by edges, fill by guessing",
+        "accent": [
+          "guessing"
+        ],
+        "next": "Tonight: What is a model?"
+      }
+    }
+  ],
+  "caption": "Day 7: Google's AI splits your photo. AI news: Nano Banana 3, Gemini's new AI photo editing, erases a stranger in one tap.\n\nThink of your school annual day: backdrop, kids, banner. A photo flattens them into one sheet of dots.\nNano Banana 3 finds an object's exact edges, splits the photo into layers, then guesses what was hidden from the patterns around it.\nIt never saw what was behind the stranger. It guesses. Google says every image it makes or edits carries an invisible SynthID watermark you can check in Gemini.\n\nWould you erase a stranger from your photo, or keep it real? Erase or keep? 👇\n\nSend this to the friend whose photos always have a photobomber 📸\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#nanobanana",
+    "#geminiai",
+    "#aiphotoediting",
+    "#ainews",
+    "#learnai"
+  ],
+  "first_comment": "Would you erase a stranger from your photo, or keep it real? Erase or keep?"
+}
