@@ -1,0 +1,22 @@
+{
+  "id": "day007-pm",
+  "day": 7,
+  "slot": "pm",
+  "title": "What is a model?",
+  "status": "ready",
+  "problems": [],
+  "words": 154,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 273,
+  "duration": 80.8,
+  "size_mb": 31.5,
+  "caption": "Day 7: What is a model?\nYour mom's pinch of salt explains AI better than any textbook. \ud83e\uddc2\n\nA model is what's left after AI learns from data.\nThe lessons are saved as millions of numbers in one file.\nInput goes in, maths happens, a prediction comes out.\n\nWhat does your mom (or dad) cook perfectly without measuring? \ud83d\udc47\n\nFollow for Day 8. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#aimodel",
+    "#machinelearning",
+    "#deeplearning",
+    "#learnai"
+  ]
+}
