@@ -8,7 +8,7 @@
   "words": 164,
   "scenes": 8,
   "music": "music/ai06-ambient-1.mp3",
-  "render_seconds": 287,
+  "render_seconds": 217,
   "duration": 76.4,
   "size_mb": 28.2,
   "caption": "Day 6: Why AI makes confident mistakes\nAI can be 98% sure and 100% wrong. \ud83e\udd8a\n\nAn AI only picks from the answers it knows.\nShow a cat-or-dog model a fox and it still says 'dog', confidently.\nChatbots can do the same with facts. It's called a hallucination.\n\nHas ChatGPT ever confidently told you something wrong? What was it? \ud83d\udc47\n\nSend this to the friend who trusts every chatbot answer blindly.\n\nFollow for Day 7. See it. Simplify it. Solve it. That's SSS.",
