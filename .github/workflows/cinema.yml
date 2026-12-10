@@ -53,7 +53,11 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python packages
-        run: pip install -q -r tools/cinematic/requirements.txt edge-tts
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive timeout 400 apt-get install -y -q --no-install-recommends libegl1 libgl1 libfontconfig1 \
+            || (sudo timeout 200 apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive timeout 400 apt-get install -y -q --no-install-recommends libegl1 libgl1 libfontconfig1)
+          pip install -q -r tools/cinematic/requirements.txt edge-tts
+          python -c "import skia; print('skia', skia.__version__)"
 
       - name: Fonts, photos, voice
         run: |
