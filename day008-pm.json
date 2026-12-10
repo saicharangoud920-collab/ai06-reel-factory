@@ -1,0 +1,22 @@
+{
+  "id": "day008-pm",
+  "day": 8,
+  "slot": "pm",
+  "title": "Training vs using a model (inference)",
+  "status": "ready",
+  "problems": [],
+  "words": 159,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 277,
+  "duration": 83.3,
+  "size_mb": 30.9,
+  "caption": "Day 8: Training vs using a model (inference)\nChatGPT isn't learning from you while you chat. Here's why. \ud83d\udef5\n\nTraining is when AI learns: slow, costly, done once.\nInference is when it uses what it learned: fast, every question.\nThe model answering you isn't rewiring itself mid-chat.\n\nDid you think ChatGPT learned from your chats? Yes or no? \ud83d\udc47\n\nSend this to the friend who says 'I taught ChatGPT this yesterday'.\n\nFollow for Day 9. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#chatgpt",
+    "#machinelearning",
+    "#aitraining",
+    "#learnai"
+  ]
+}
