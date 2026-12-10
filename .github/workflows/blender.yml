@@ -149,7 +149,7 @@ jobs:
           S=$(( ${{ matrix.part }} * K + 1 ))
           E=$(( S + K - 1 )); [ $E -gt $N ] && E=$N
           echo "frames $S..$E of $N"
-          /tmp/blender/blender -b -P $FILM/scene.py -- --timing $FILM/build/timing.json --out /tmp/f/f_ --res 1080x1920 --samples 20 --start $S --end $E
+          /tmp/blender/blender -b -P $FILM/scene.py -- --timing $FILM/build/timing.json --out /tmp/f/f_ --res 1080x1920 --samples 16 --start $S --end $E
           mkdir -p /tmp/chunk
           ffmpeg -y -v error -framerate 24 -start_number $S -i /tmp/f/f_%04d.png -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p /tmp/chunk/part_$(printf %02d ${{ matrix.part }}).mp4
       - uses: actions/upload-artifact@v4
