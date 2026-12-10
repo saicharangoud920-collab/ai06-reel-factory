@@ -1,0 +1,97 @@
+name: Cinematic film (not posted)
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: film folder, e.g. films/three-gorges-hi
+        required: true
+      name:
+        description: output name on the previews branch
+        required: true
+
+permissions:
+  contents: write  # saves the film to the previews branch
+
+jobs:
+  film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      P: ${{ inputs.project }}
+      NAME: ${{ inputs.name }}
+      E: tools/cinematic
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        id: ffmpeg
+        continue-on-error: true
+        uses: FedericoCarboni/setup-ffmpeg@v3
+        with:
+          ffmpeg-version: release
+
+      - name: Install FFmpeg (fallback)
+        if: steps.ffmpeg.outcome != 'success'
+        run: |
+          set +e
+          mkdir -p /tmp/ff
+          curl -fsSL --retry 3 -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz \
+            && tar -xf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1 && sudo cp /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/
+          if ! command -v ffmpeg >/dev/null; then
+            curl -fsSL --retry 3 -o /tmp/ff2.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz \
+              && mkdir -p /tmp/ff2 && tar -xf /tmp/ff2.tar.xz -C /tmp/ff2 --strip-components=1 && sudo cp /tmp/ff2/ffmpeg /tmp/ff2/ffprobe /usr/local/bin/
+          fi
+          if ! command -v ffmpeg >/dev/null; then
+            sudo DEBIAN_FRONTEND=noninteractive timeout 300 apt-get install -y -q --no-install-recommends ffmpeg
+          fi
+          set -e
+          ffmpeg -version | head -1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python packages
+        run: pip install -q -r tools/cinematic/requirements.txt edge-tts
+
+      - name: Fonts, photos, voice
+        run: |
+          python $E/get_fonts.py --project $P
+          python ops/film_prep.py $P
+          python $E/fetch_commons.py get --project $P
+          python $E/fetch_commons.py credits --project $P
+          python $E/build_narration.py --project $P --lead 0.5 --tail 2.5
+          python $E/prep_assets.py --project $P
+
+      - name: Review stills
+        run: |
+          T=$(python -c "import json;t=json.load(open('$P/audio/timing.json'));print(','.join(str(round((s['start']+s['end'])/2,2)) for s in t['segments']))")
+          python $E/render.py --project $P --size 540x960 --probe "$T"
+
+      - name: Sound
+        run: |
+          python $E/render.py --project $P --cues
+          python $E/build_sfx.py --project $P
+          python $E/mix_soundtrack.py --project $P --music $GITHUB_WORKSPACE/remotion/public/music/ai06-ambient-1.mp3 --music-db -14
+
+      - name: Render 1080x1920
+        run: python $E/render.py --project $P --size 1080x1920 --out out/film.mp4 --audio audio/mix.m4a
+
+      - name: Save to the previews branch
+        run: |
+          mkdir -p /tmp/prev/frames-$NAME
+          cp $P/out/film.mp4 /tmp/prev/$NAME.mp4
+          cp $P/out/probe/*.png /tmp/prev/frames-$NAME/ || true
+          cp $P/credits.md /tmp/prev/$NAME-credits.md || true
+          git config --global user.name "ai06-bot"
+          git config --global user.email "ai06-bot@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            rm -rf /tmp/pw
+            git fetch -q --depth 1 origin previews
+            git worktree add -f -B previews-local /tmp/pw FETCH_HEAD
+            rm -rf /tmp/pw/frames-$NAME
+            cp -r /tmp/prev/* /tmp/pw/
+            (cd /tmp/pw && git add -A "$NAME.mp4" "frames-$NAME" "$NAME-credits.md" && (git commit -q -m "Film $NAME (not posted)" || true) && git push -q origin HEAD:previews) && break
+            sleep 5
+          done

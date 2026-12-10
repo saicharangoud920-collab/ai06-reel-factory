@@ -1,0 +1,38 @@
+{
+ "title": "How the world's biggest dam was built",
+ "lang": "hi",
+ "takes": [
+  {"take": "T01_open", "lines": [
+   {"id": 1, "text": "ये है दुनिया का सबसे बड़ा बाँध, थ्री गॉर्जेस।", "spoken": "ये है दुनिया का सबसे बड़ा बाँध, थ्री गॉर्जेस।", "hero": "dam photo + title"},
+   {"id": 2, "text": "सवा दो किलोमीटर लंबा, एक सौ पचासी मीटर ऊँचा।", "spoken": "सवा दो किलोमीटर लंबा, एक सौ पचासी मीटर ऊँचा।", "hero": "two counters"},
+   {"id": 3, "text": "पर एक उफनती नदी के बीच, ये बना कैसे?", "spoken": "पर एक उफनती नदी के बीच, ये बना कैसे?", "hero": "HOW? stamp"}
+  ]},
+  {"take": "T02_divert", "lines": [
+   {"id": 4, "text": "1994. पहला काम: नदी को नया रास्ता देना।", "spoken": "उन्नीस सौ चौरानवे। पहला काम: नदी को नया रास्ता देना।", "hero": "1994 + step 1 card"},
+   {"id": 5, "text": "बीच के टापू को लंबी कंक्रीट दीवार बनाया, और बगल में 300 मीटर चौड़ी नहर खोदी।", "spoken": "बीच के टापू को लंबी कंक्रीट दीवार बनाया, और बगल में तीन सौ मीटर चौड़ी नहर खोदी।", "hero": "300 M counter"},
+   {"id": 6, "text": "नवंबर 1997: पत्थर डाल-डालकर, नदी की मुख्य धारा बंद कर दी गई।", "spoken": "नवंबर उन्नीस सौ सत्तानवे: पत्थर डाल डालकर, नदी की मुख्य धारा बंद कर दी गई।", "hero": "river photo + CLOSED stamp"}
+  ]},
+  {"take": "T03_dry", "lines": [
+   {"id": 7, "text": "फिर नदी के बीच दो विशाल अस्थायी दीवारें बनीं: कॉफ़रडैम।", "spoken": "फिर नदी के बीच दो विशाल अस्थायी दीवारें बनीं: कॉफ़रडैम।", "hero": "step 2 card"},
+   {"id": 8, "text": "अंदर का पानी पंप से निकाला, और नदी की तली सूखी ज़मीन बन गई।", "spoken": "अंदर का पानी पंप से निकाला, और नदी की तली सूखी ज़मीन बन गई।", "hero": "DRY stamp"}
+  ]},
+  {"take": "T04_pour", "lines": [
+   {"id": 9, "text": "अब उस सूखी ज़मीन पर, कन्वेयर बेल्ट वाली टावर क्रेनें दिन-रात कंक्रीट डालती रहीं।", "spoken": "अब उस सूखी ज़मीन पर, कन्वेयर बेल्ट वाली टावर क्रेनें दिन रात कंक्रीट डालती रहीं।", "hero": "construction photo"},
+   {"id": 10, "text": "ब्लॉक पर ब्लॉक: कुल 2 करोड़ 72 लाख घन मीटर।", "spoken": "ब्लॉक पर ब्लॉक: कुल दो करोड़ बहत्तर लाख घन मीटर।", "hero": "concrete counter"},
+   {"id": 11, "text": "और साथ में, 4 लाख 63 हज़ार टन स्टील।", "spoken": "और साथ में, चार लाख तिरसठ हज़ार टन स्टील।", "hero": "steel counter"}
+  ]},
+  {"take": "T05_finish", "lines": [
+   {"id": 12, "text": "2006 में दीवार पूरी हुई, और अस्थायी दीवार को धमाके से उड़ा दिया गया।", "spoken": "दो हज़ार छह में दीवार पूरी हुई, और अस्थायी दीवार को धमाके से उड़ा दिया गया।", "hero": "2006 + BLASTED stamp"},
+   {"id": 13, "text": "पानी भरता गया, और 2012 तक 32 विशाल टरबाइन चालू हो गए।", "spoken": "पानी भरता गया, और दो हज़ार बारह तक बत्तीस विशाल टरबाइन चालू हो गए।", "hero": "turbine counters"},
+   {"id": 14, "text": "अठारह साल, एक नदी, और इंसान की ज़िद। ऐसे बना दुनिया का सबसे बड़ा बाँध।", "spoken": "अठारह साल, एक नदी, और इंसान की ज़िद। ऐसे बना दुनिया का सबसे बड़ा बाँध।", "hero": "pull back: the whole board"}
+  ]}
+ ],
+ "fact_notes": [
+  "Crest length 2,335 m, height 185 m (crest level), concrete 27.2 million m3, steel 463,000 t, 32 x 700 MW turbines, all running by 2012: en.wikipedia.org/wiki/Three_Gorges_Dam",
+  "Construction began Dec 1994; river closure Nov 1997: engineering.org.cn/en/article/16564/detail",
+  "Island Zhongbaodao lengthened into a longitudinal concrete wall; channel widened to 300 m: nsenergybusiness.com feature 'How do they do that'",
+  "Stage II transverse cofferdams upstream and downstream, earth and rock fill, dry pit: waterpowermagazine.com 'A milestone for the Three Gorges'",
+  "Tower belt cranes for concrete placement: engineering.org.cn; nsenergybusiness.com",
+  "Dam body completed 2006; stage III cofferdam demolished by blasting in 2006"
+ ]
+}

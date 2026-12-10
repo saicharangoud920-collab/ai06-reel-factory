@@ -1,0 +1,9 @@
+{
+ "grade": "natural",
+ "photos": [
+  {"id": "P01", "what": "Three Gorges Dam, overview", "kind": "photo", "query": "Three Gorges Dam", "must": ["dam"]},
+  {"id": "P02", "what": "The Yangtze in the Three Gorges", "kind": "photo", "query": "Yangtze River Three Gorges", "must": ["yangtze"]},
+  {"id": "P03", "what": "Three Gorges Dam under construction", "kind": "photo", "query": "Three Gorges Dam construction", "must": ["construction"]}
+ ],
+ "recreations": []
+}
