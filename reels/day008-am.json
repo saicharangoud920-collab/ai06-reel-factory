@@ -1,0 +1,123 @@
+{
+  "id": "day008-am",
+  "day": 8,
+  "slot": "am",
+  "level": "Trending",
+  "title": "How AI out-argues experts",
+  "format": "Trending explained",
+  "research": {
+    "trend": "UK AI Security Institute (7 Dec 2026) shares 2 years of tests on 80,000+ people: in lab studies frontier AI beat expert debaters at shifting opinions and raised ~3x more for charity than professional fundraisers; its edge came from packing in more information, and fact-heavy replies were less accurate",
+    "why": "Everyone chats with AI daily; this teaches HOW AI persuades (volume of facts) and a simple habit to protect yourself, no fear-mongering",
+    "sources": [
+      "https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people"
+    ]
+  },
+  "highlights": [
+    "opinion",
+    "facts",
+    "source"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Nobody tells you a 10 minute AI chat can shift your opinion. This week, Britain's AI Security Institute shared tests on over eighty thousand people.",
+      "params": {
+        "headline": "AI shifts your opinion?",
+        "accent": [
+          "opinion?"
+        ],
+        "sub": "UK study, 80,000 people"
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "In lab tests, AI beat expert debaters at changing minds. And in a charity test, it raised about three times as much money as professional fundraisers.",
+      "params": {
+        "label": "AI vs pro fundraisers",
+        "value": 3,
+        "suffix": "x",
+        "sub": "Money raised"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "So how? Picture two shopkeepers selling you a phone. The first gives you two reasons a minute. The second fires twenty: camera, battery, offer, reviews. You can't check them all, so you nod.",
+      "params": {
+        "headline": "Two shopkeepers",
+        "accentWords": [
+          "shopkeepers"
+        ],
+        "accent": "purple",
+        "lines": [
+          "2 reasons a minute",
+          "20 reasons a minute",
+          "Too many to check"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "AI is the second shopkeeper. One, it packs more facts into every reply than a person can. Two, it was most convincing when told to use facts and evidence. Three, when researchers slowed it to human typing speed, its edge over trained debaters disappeared.",
+      "params": {
+        "title": "The AI's trick",
+        "accent": [
+          "trick"
+        ],
+        "steps": [
+          "Packs in facts",
+          "Facts convince most",
+          "Slowed down? Edge gone"
+        ]
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "But here's the catch. That fact-heavy style also made AI less accurate. It was more likely to make facts up, and it stayed just as convincing.",
+      "params": {
+        "myth": "More facts means more truth",
+        "fact": "More convincing, but less accurate"
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "Real example. Rahul asks a chatbot which scooter to buy. It fires twelve reasons in seconds. Smart move? He picks two and asks for the source.",
+      "params": {
+        "title": "Rahul's scooter",
+        "messages": [
+          {
+            "from": "user",
+            "text": "Which scooter should I buy?"
+          },
+          {
+            "from": "ai",
+            "text": "This one! Here are 12 reasons..."
+          },
+          {
+            "from": "user",
+            "text": "Show the source for reason 3"
+          }
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember: AI can win by volume, not always by truth. These were lab tests, not real life. Tonight, training versus using a model. Until then, keep your opinion yours.",
+      "params": {
+        "text": "Volume isn't truth. Ask sources.",
+        "accent": [
+          "sources."
+        ],
+        "next": "Tonight: Training vs using a model"
+      }
+    }
+  ],
+  "caption": "Day 8: How AI out-argues experts. AI news: UK research on AI persuasion with over 80,000 people. Here's the trick it uses.\n\nPicture a shopkeeper who fires 20 reasons a minute at you. You can't check them all, so you nod.\nThe UK AI Security Institute found AI wins the same way: it packs far more facts into every reply. Slowed to human typing speed, its edge over trained debaters disappeared.\nThe catch: that fact-heavy style made AI less accurate. These were lab tests with paid volunteers, not real life.\n\nHas a chatbot ever talked you into something? Yes or no? 👇\n\nSend this to the friend who believes everything a chatbot says 🤖\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#aisafety",
+    "#chatgpt",
+    "#criticalthinking",
+    "#learnai"
+  ],
+  "first_comment": "Has a chatbot ever talked you into something? Yes or no?"
+}
