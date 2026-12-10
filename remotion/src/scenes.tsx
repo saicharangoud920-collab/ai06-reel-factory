@@ -689,6 +689,153 @@ export const Photo: React.FC<P> = ({ s }) => {
   );
 };
 
+/* ---------- DAM PLAN: top-down view of how a river is tamed, stage by stage ---------- */
+// stage 1: island wall + new channel · 2: main river closed · 3: cofferdams, pit drained · 5: dam done, water returns
+const Note: React.FC<{ text?: string; at: number; color?: string }> = ({ text, at, color = C.doc }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (!text) return null;
+  const sp = spring({ frame: f - at, fps, config: { damping: 14, stiffness: 160 } });
+  return (
+    <div style={{ position: "absolute", top: 470, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: sp, translate: `0px ${interpolate(sp, [0, 1], [30, 0])}px` }}>
+      <Chip label={text} color={color} size={40} />
+    </div>
+  );
+};
+
+export const DamPlan: React.FC<P> = ({ s }) => {
+  const f = useCurrentFrame();
+  const st = Number(s.params.stage || 1);
+  const p = interpolate(f, [12, s.dur - 20], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const W = 1080;
+  const water = "#1E6FB8";
+  const land = "#3A2E21";
+  const wall = interpolate(st === 1 ? p : 1, [0, 1], [0, 1]);
+  const closeUp = st === 2 ? interpolate(p, [0, 0.8], [0, 1], clamp) : st > 2 ? 1 : 0;
+  const closeDn = st === 3 ? interpolate(p, [0, 0.45], [0, 1], clamp) : st > 3 ? 1 : 0;
+  const dry = st === 3 ? interpolate(p, [0.45, 1], [0, 1], clamp) : st > 3 ? 1 : 0;
+  const blast = st === 5 ? interpolate(f, [14, 20, 40], [0, 1, 0], clamp) : 0;
+  const refill = st === 5 ? interpolate(p, [0.15, 0.7], [0, 1], clamp) : 0;
+  const glow = st === 5 ? interpolate(p, [0.6, 1], [0, 1], clamp) : 0;
+  const mainFlows = closeUp < 1;
+  const flow = (x0: number, x1: number, y0: number, y1: number, key: string) =>
+    new Array(Math.floor((x1 - x0) / 60)).fill(0).map((_, i) => {
+      const x = x0 + 30 + i * 60;
+      const y = y0 + ((f * 6 + i * 47) % (y1 - y0));
+      return <path key={`${key}${i}`} d={`M${x} ${y} l0 34`} stroke="#BFE3FF" strokeWidth={5} strokeLinecap="round" opacity={0.55} />;
+    });
+  const pitColor = dry > 0 ? `rgb(${Math.round(30 + dry * 98)}, ${Math.round(111 - dry * 25)}, ${Math.round(184 - dry * 130)})` : water;
+  return (
+    <AbsoluteFill>
+      {s.params.title ? <KineticText text={s.params.title} top={330} size={70} accent={s.params.accent || []} accentColor={C.doc} /> : null}
+      <Note text={s.params.note} at={Math.round(s.dur * 0.35)} />
+      <svg viewBox={`0 0 ${W} 760`} width={900} height={633} style={{ position: "absolute", left: 90, top: 540, borderRadius: 30, overflow: "hidden" }}>
+        <rect x={0} y={0} width={W} height={760} fill={land} />
+        <path d="M0 0 L180 0 L150 760 L0 760 Z M900 0 L1080 0 L1080 760 L930 760 Z" fill="#2F6B3A" opacity={0.55} />
+        {/* the river */}
+        <rect x={170} y={0} width={750} height={760} fill={water} />
+        {/* upstream reservoir rises in the last stage */}
+        {st === 5 ? <rect x={170} y={0} width={750} height={430} fill="#0D4A85" opacity={0.6 + refill * 0.4} /> : null}
+        {/* the drained pit between the cofferdams */}
+        {st >= 3 ? <rect x={170} y={240} width={520} height={420} fill={st === 5 ? (refill > 0.5 ? "#0D4A85" : pitColor) : pitColor} /> : null}
+        {st === 5 ? <rect x={170} y={470} width={520} height={190} fill={water} opacity={refill} /> : null}
+        {/* flowing water */}
+        {mainFlows && st < 3 ? flow(170, 680, 0, 760, "m") : null}
+        {flow(700, 920, 0, 760, "c")}
+        {st === 5 ? flow(170, 690, 470, 760, "d").map((x, i) => <g key={`dd${i}`} opacity={glow}>{x}</g>) : null}
+        {/* channel deepened */}
+        <rect x={700} y={0} width={220} height={760} fill="#0A2F5C" opacity={st === 1 ? p * 0.55 : 0.55} />
+        {/* island -> long concrete wall */}
+        <ellipse cx={690} cy={380} rx={34} ry={110} fill="#6B5B45" />
+        <rect x={680} y={380 - 380 * wall} width={20} height={760 * wall} fill="#CBD5E1" />
+        {/* stage II cofferdams: upstream and downstream rock walls */}
+        <rect x={170} y={210} width={520 * closeUp} height={34} fill="#8A7A62" opacity={st === 5 ? 1 - interpolate(f, [16, 22], [0, 1], clamp) : 1} />
+        <rect x={170} y={656} width={520 * closeDn} height={34} fill="#8A7A62" />
+        {/* dump trucks while closing */}
+        {st === 2 && closeUp < 1
+          ? [0, 1, 2].map((i) => {
+              const tx = 170 + 520 * closeUp - 10 - ((f * 5 + i * 70) % 200);
+              return tx > 160 ? <rect key={`t${i}`} x={tx} y={186} width={34} height={18} rx={4} fill={C.amber} /> : null;
+            })
+          : null}
+        {/* pumps draining the pit */}
+        {st === 3 && dry > 0 && dry < 1 ? [300, 520].map((x) => <circle key={x} cx={x} cy={450} r={14 + Math.sin(f * 0.5) * 3} fill={C.amber} />) : null}
+        {/* the dam itself */}
+        {st === 5 ? (
+          <g>
+            <rect x={170} y={428} width={750} height={44} fill="#E2E8F0" />
+            {new Array(16).fill(0).map((_, i) => (
+              <rect key={i} x={190 + i * 45} y={438} width={24} height={24} rx={4} fill={C.doc} opacity={glow * (0.6 + 0.4 * Math.abs(Math.sin(f * 0.2 + i)))} />
+            ))}
+          </g>
+        ) : null}
+        {blast > 0 ? <circle cx={430} cy={227} r={60 + blast * 160} fill="#FDE68A" opacity={blast * 0.8} /> : null}
+        <text x={1040} y={60} fill="#ffffff99" fontSize={28} fontWeight={800} textAnchor="end">N ↑</text>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- DAM RISE: side view, concrete climbs block by block ---------- */
+export const DamRise: React.FC<P> = ({ s }) => {
+  const f = useCurrentFrame();
+  const p = interpolate(f, [10, s.dur - 18], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const H = Number(s.params.height || 185);
+  const top = 600 - p * 480;
+  const waterY = 600 - Math.max(0, p - 0.35) / 0.65 * 0.85 * 480;
+  const rows = 16;
+  const belt = (f * 4) % 40;
+  return (
+    <AbsoluteFill>
+      {s.params.title ? <KineticText text={s.params.title} top={330} size={70} accent={s.params.accent || []} accentColor={C.doc} /> : null}
+      <svg viewBox="0 0 1080 700" width={1000} height={648} style={{ position: "absolute", left: 40, top: 500, overflow: "visible" }}>
+        <defs>
+          <clipPath id="rise">
+            <rect x={0} y={top} width={1080} height={700} />
+          </clipPath>
+        </defs>
+        {/* reservoir water behind the dam */}
+        <rect x={0} y={waterY} width={548} height={600 - waterY} fill="#1E6FB8" opacity={0.85} />
+        {/* bedrock */}
+        <rect x={0} y={600} width={1080} height={100} fill="#4A3B2C" />
+        {new Array(14).fill(0).map((_, i) => <path key={i} d={`M${i * 80} ${620 + (i % 3) * 20} l40 12`} stroke="#6B5640" strokeWidth={4} />)}
+        {/* ghost outline of the finished dam */}
+        <path d="M540 600 L548 120 L640 120 L790 600 Z" fill="none" stroke="#ffffff33" strokeWidth={3} strokeDasharray="10 8" />
+        {/* concrete, rising block by block */}
+        <g clipPath="url(#rise)">
+          <path d="M540 600 L548 120 L640 120 L790 600 Z" fill="#CBD5E1" />
+          {new Array(rows).fill(0).map((_, r) => {
+            const y = 600 - (r + 1) * 30;
+            return (
+              <g key={r}>
+                <path d={`M530 ${y} L800 ${y}`} stroke="#94A3B8" strokeWidth={3} />
+                {[0, 1, 2, 3].map((c) => <path key={c} d={`M${560 + c * 55 + (r % 2) * 25} ${y} l0 30`} stroke="#94A3B8" strokeWidth={3} />)}
+              </g>
+            );
+          })}
+          {/* turbines inside the dam (penstocks) */}
+          <path d="M560 470 Q640 500 700 580" stroke="#1E293B" strokeWidth={18} fill="none" opacity={0.5} />
+        </g>
+        {/* fresh pour on top */}
+        <rect x={548 + (1 - p) * 0} y={top - 8} width={Math.max(92, 250 * (1 - p) + 92)} height={10} fill={C.doc} opacity={p < 0.99 ? 0.9 : 0} />
+        {/* tower belt crane + conveyor */}
+        <g>
+          <rect x={900} y={100} width={22} height={500} fill="#F59E0B" />
+          {new Array(12).fill(0).map((_, i) => <path key={i} d={`M900 ${120 + i * 40} l22 30`} stroke="#92400E" strokeWidth={3} />)}
+          <path d={`M911 110 L${660} ${top - 30}`} stroke="#FCD34D" strokeWidth={10} />
+          <path d={`M911 110 L${660} ${top - 30}`} stroke="#78350F" strokeWidth={4} strokeDasharray="14 26" strokeDashoffset={-belt} />
+          <rect x={880} y={84} width={62} height={30} rx={6} fill="#B45309" />
+        </g>
+        {/* height gauge */}
+        <path d="M980 600 L980 120" stroke="#ffffff55" strokeWidth={4} />
+        <path d={`M970 ${top} L990 ${top}`} stroke={C.doc} strokeWidth={8} />
+        <text x={960} y={top - 14} fill="#fff" fontSize={44} fontWeight={900} textAnchor="end">{Math.round(p * H)} m</text>
+      </svg>
+      <Note text={s.params.note} at={Math.round(s.dur * 0.3)} />
+    </AbsoluteFill>
+  );
+};
+
 export const TEMPLATES: Record<string, React.FC<P>> = {
   hook: Hook,
   statement: Statement,
@@ -705,4 +852,6 @@ export const TEMPLATES: Record<string, React.FC<P>> = {
   chat: Chat,
   mythfact: MythFact,
   photo: Photo,
+  damplan: DamPlan,
+  damrise: DamRise,
 };

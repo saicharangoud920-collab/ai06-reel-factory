@@ -84,7 +84,9 @@ def cues_for(tpl, words, dur, params):
     if tpl == "recap":
         nxt = find_word(words, lambda w: w in {"tomorrow", "next"}) or round(dur * 0.55)
         return {"next": nxt}
-    if tpl == "photo":
+    if tpl == "damplan":
+        return {"in": 0, "blast": 16 if int(params.get("stage", 1)) == 5 else None}
+    if tpl in ("photo", "damrise"):
         return {"in": 0}
     if tpl == "timeline":
         n = len(params.get("events", []))
@@ -141,6 +143,13 @@ def sfx_for(tpl, start, dur, cues, first):
         add("whoosh", cues["next"], 0.4)
     elif tpl == "photo":
         add("whoosh", 2, 0.5)
+    elif tpl == "damplan":
+        add("riser", max(0, dur - 70), 0.35)
+        if cues.get("blast"):
+            add("impact", cues["blast"], 0.9)
+    elif tpl == "damrise":
+        add("riser", 10, 0.4)
+        add("impact", dur - 18, 0.7)
     elif tpl == "timeline":
         for t in cues["events"]:
             add("tick", t, 0.7)

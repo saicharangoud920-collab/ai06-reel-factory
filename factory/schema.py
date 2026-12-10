@@ -14,6 +14,8 @@ REQUIRED = {
     "sss_end": [],
     "timeline": ["events"],
     "photo": ["query"],
+    "damplan": ["stage"],
+    "damrise": [],
     "counter": ["value", "label"],
     "chat": ["messages"],
     "mythfact": ["myth", "fact"],
