@@ -6,12 +6,19 @@ import edge_tts
 from .style import VOICE, VOICE_PITCH, VOICE_RATE
 
 
-async def _synth(text, mp3_path):
+# per-language narrators (free Edge voices)
+VOICES = {
+    "en": (VOICE, VOICE_RATE, VOICE_PITCH),
+    "hi": ("hi-IN-MadhurNeural", "+6%", "+0Hz"),
+}
+
+
+async def _synth(text, mp3_path, lang="en"):
+    voice, rate, pitch = VOICES.get(lang, VOICES["en"])
     try:
-        comm = edge_tts.Communicate(text, VOICE, rate=VOICE_RATE, pitch=VOICE_PITCH,
-                                    boundary="WordBoundary")
+        comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
     except TypeError:  # older edge-tts versions emit word boundaries by default
-        comm = edge_tts.Communicate(text, VOICE, rate=VOICE_RATE, pitch=VOICE_PITCH)
+        comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
     words = []
     with open(mp3_path, "wb") as f:
         async for chunk in comm.stream():
@@ -24,11 +31,11 @@ async def _synth(text, mp3_path):
     return words
 
 
-def synthesize(text, mp3_path, retries=3):
+def synthesize(text, mp3_path, retries=3, lang="en"):
     last = None
     for attempt in range(retries):
         try:
-            return asyncio.run(_synth(text, mp3_path))
+            return asyncio.run(_synth(text, mp3_path, lang))
         except Exception as e:  # network hiccups happen; retry
             last = e
     raise RuntimeError(f"TTS failed after {retries} tries: {last}")

@@ -1,5 +1,5 @@
 import React, { createContext, useContext } from "react";
-import { AbsoluteFill, Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { AICore, Chip, Flash, KineticText, Mango, Particles, Phone, useShake } from "./fx";
 import { ACCENTS, C, HEAVY, Look, clamp, glow } from "./theme";
 import { SceneData } from "./types";
@@ -661,6 +661,34 @@ export const MythFact: React.FC<P> = ({ s }) => {
   );
 };
 
+/* ---------- PHOTO: a real, freely licensed photo with a slow documentary camera move ---------- */
+export const Photo: React.FC<P> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = s.params;
+  const dir = random(`ph${s.from}`) > 0.5 ? 1 : -1;
+  const zoom = interpolate(f, [0, s.dur], [1.12, 1.28]);
+  const pan = interpolate(f, [0, s.dur], [-40, 40]) * dir;
+  const card = spring({ frame: f - 8, fps, config: { damping: 16, stiffness: 140 } });
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ overflow: "hidden" }}>
+        {p.src ? <Img src={staticFile(p.src)} style={{ width: "100%", height: "100%", objectFit: "cover", scale: String(zoom), translate: `${pan}px 0px` }} /> : null}
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,9,19,0.85) 0%, rgba(6,9,19,0.15) 30%, rgba(6,9,19,0.1) 55%, rgba(6,9,19,0.9) 82%)" }} />
+      {p.label ? <KineticText text={p.label} top={330} size={78} accent={p.accent || []} accentColor={C.doc} /> : null}
+      {p.stat ? (
+        <div style={{ position: "absolute", top: 960, left: 60, opacity: card, translate: `${interpolate(card, [0, 1], [-200, 0])}px 0px` }}>
+          <div style={{ display: "inline-block", padding: "16px 28px", borderRadius: 18, background: C.doc, color: "#1A1205", fontFamily: HEAVY, fontWeight: 900, fontSize: 50 }}>{p.stat}</div>
+        </div>
+      ) : null}
+      {p.credit ? (
+        <div style={{ position: "absolute", top: 1080, left: 60, right: 240, fontFamily: HEAVY, fontWeight: 600, fontSize: 20, color: "#ffffffaa", textShadow: "0 2px 4px #000" }}>{p.credit}</div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
 export const TEMPLATES: Record<string, React.FC<P>> = {
   hook: Hook,
   statement: Statement,
@@ -676,4 +704,5 @@ export const TEMPLATES: Record<string, React.FC<P>> = {
   counter: Counter,
   chat: Chat,
   mythfact: MythFact,
+  photo: Photo,
 };

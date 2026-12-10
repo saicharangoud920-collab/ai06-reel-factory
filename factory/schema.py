@@ -13,6 +13,7 @@ REQUIRED = {
     "recap": ["text"],
     "sss_end": [],
     "timeline": ["events"],
+    "photo": ["query"],
     "counter": ["value", "label"],
     "chat": ["messages"],
     "mythfact": ["myth", "fact"],
@@ -22,7 +23,7 @@ WORDS_MIN, WORDS_MAX = 150, 220
 
 
 def word_count(script):
-    return sum(len(re.findall(r"[A-Za-z0-9']+", s.get("voice", ""))) for s in script["scenes"])
+    return sum(len(re.findall(r"[A-Za-z0-9'\u0900-\u097F]+", s.get("voice", ""))) for s in script["scenes"])
 
 
 def validate(script):

@@ -1,9 +1,13 @@
 import { loadFont } from "@remotion/google-fonts/Montserrat";
+import { loadFont as loadDeva } from "@remotion/google-fonts/NotoSansDevanagari";
 
-export const { fontFamily: HEAVY } = loadFont("normal", {
+const { fontFamily: MONT } = loadFont("normal", {
   weights: ["600", "700", "800", "900"],
   subsets: ["latin"],
 });
+const { fontFamily: DEVA } = loadDeva("normal", { weights: ["700", "800", "900"], subsets: ["devanagari"] });
+// Latin text uses Montserrat; Hindi letters fall back to Noto Sans Devanagari
+export const HEAVY = `${MONT}, ${DEVA}`;
 
 // ai06 colour language: data = blue, the AI = purple, answers = amber, right = green, wrong = red
 export const C = {
@@ -20,6 +24,8 @@ export const C = {
   green: "#34D399",
   red: "#F87171",
   news: "#EF4444",
+  doc: "#F5B841",
+  blueprint: "#0B2545",
 };
 
 // Instagram covers the top bar, the caption/username strip and the right action rail.
@@ -27,7 +33,7 @@ export const C = {
 export const SAFE = { top: 240, contentBottom: 1150, bottom: 1430, left: 60, right: 850 };
 export const CAPTION = { top: 1190, bottom: 1420, left: 60, right: 850 };
 
-export type Look = "class" | "news";
+export type Look = "class" | "news" | "doc";
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 

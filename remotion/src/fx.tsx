@@ -7,6 +7,7 @@ import { C, HEAVY, Look, clamp, glow } from "./theme";
 export const Background: React.FC<{ look?: Look }> = ({ look = "class" }) => {
   const f = useCurrentFrame();
   const news = look === "news";
+  if (look === "doc") return <Blueprint />;
   const blobs = news
     ? [
         { c: C.news, x: 12, y: 18, r: 1000, s: 0.012 },
@@ -49,6 +50,29 @@ export const Background: React.FC<{ look?: Look }> = ({ look = "class" }) => {
       )}
       <Dust />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(0,0,0,0.78) 100%)" }} />
+    </AbsoluteFill>
+  );
+};
+
+/* documentary look: an engineer's blueprint, slowly drifting */
+const Blueprint: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ backgroundColor: C.blueprint, overflow: "hidden" }}>
+      <AbsoluteFill
+        style={{
+          backgroundImage: "linear-gradient(#ffffff10 1px, transparent 1px), linear-gradient(90deg, #ffffff10 1px, transparent 1px), linear-gradient(#ffffff22 2px, transparent 2px), linear-gradient(90deg, #ffffff22 2px, transparent 2px)",
+          backgroundSize: "30px 30px, 30px 30px, 150px 150px, 150px 150px",
+          backgroundPosition: `${(f * 0.6) % 150}px ${(f * 0.4) % 150}px`,
+        }}
+      />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: 0.16 }}>
+        <circle cx={880} cy={420} r={260 + Math.sin(f * 0.02) * 10} stroke="#fff" strokeWidth={2} fill="none" strokeDasharray="12 10" />
+        <path d={`M60 ${1500 - (f % 300)} L1020 ${1500 - (f % 300)}`} stroke={C.doc} strokeWidth={2} />
+        <path d="M120 1700 L400 1350 L700 1700" stroke="#fff" strokeWidth={2} fill="none" />
+      </svg>
+      <Dust />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0,0,0,0.7) 100%)" }} />
     </AbsoluteFill>
   );
 };
@@ -158,11 +182,20 @@ export const Hud: React.FC<{ day: number; total: number; look?: Look }> = ({ day
         style={{
           position: "absolute", top: 0, left: 0, height: 10,
           width: `${interpolate(f, [0, total], [0, 100], clamp)}%`,
-          background: news ? `linear-gradient(90deg, ${C.news}, ${C.amber})` : `linear-gradient(90deg, ${C.purple}, ${C.amber})`,
+          background: look === "doc" ? `linear-gradient(90deg, #60A5FA, ${C.doc})` : news ? `linear-gradient(90deg, ${C.news}, ${C.amber})` : `linear-gradient(90deg, ${C.purple}, ${C.amber})`,
           boxShadow: glow(news ? C.news : C.amber, 0.5),
         }}
       />
-      {news ? (
+      {look === "doc" ? (
+        <div
+          style={{
+            position: "absolute", top: 248, left: 60, padding: "10px 24px", borderRadius: 10, background: C.doc, color: "#1A1205",
+            fontFamily: HEAVY, fontWeight: 900, fontSize: 30, letterSpacing: 2,
+          }}
+        >
+          कैसे बना? · DAY {day}
+        </div>
+      ) : news ? (
         <div
           style={{
             position: "absolute", top: 248, left: 60, display: "flex", alignItems: "center", gap: 14, padding: "10px 24px 10px 18px",
@@ -258,7 +291,7 @@ export const KineticText: React.FC<{
 }> = ({ text, delay = 0, size = 96, color = C.text, accent = [], accentColor = C.amber, stagger = 4, top = 330, maxWidth = 960, upper = true, mode = "rise" }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const acc = accent.map((a) => a.toLowerCase().replace(/[^a-z0-9%']/g, ""));
+  const acc = accent.map((a) => a.toLowerCase().replace(/[^\p{L}\p{M}\p{N}%']/gu, ""));
   const words = (text || "").split(/\s+/).filter(Boolean);
   return (
     <div
@@ -268,7 +301,7 @@ export const KineticText: React.FC<{
       }}
     >
       {words.map((w, i) => {
-        const isAcc = acc.includes(w.toLowerCase().replace(/[^a-z0-9%']/g, ""));
+        const isAcc = acc.includes(w.toLowerCase().replace(/[^\p{L}\p{M}\p{N}%']/gu, ""));
         if (mode === "slam") {
           const p = spring({ frame: f - delay - i * stagger, fps, config: { damping: 13, stiffness: 170, mass: 0.7 } });
           const col = isAcc ? accentColor : color;

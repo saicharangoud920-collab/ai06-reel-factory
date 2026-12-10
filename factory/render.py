@@ -31,7 +31,7 @@ NUMBER_WORDS = {"ten", "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
 
 
 def clean(w):
-    return re.sub(r"[^a-z0-9%']", "", w.lower())
+    return re.sub(r"[^\w%'\u0900-\u097F]", "", w.lower())
 
 
 def find_word(words, test, after=0):
@@ -84,6 +84,8 @@ def cues_for(tpl, words, dur, params):
     if tpl == "recap":
         nxt = find_word(words, lambda w: w in {"tomorrow", "next"}) or round(dur * 0.55)
         return {"next": nxt}
+    if tpl == "photo":
+        return {"in": 0}
     if tpl == "timeline":
         n = len(params.get("events", []))
         return {"events": [round(10 + i * (dur - 30) / max(1, n)) for i in range(n)]}
@@ -137,6 +139,8 @@ def sfx_for(tpl, start, dur, cues, first):
     elif tpl == "recap":
         add("pop", 8, 0.5)
         add("whoosh", cues["next"], 0.4)
+    elif tpl == "photo":
+        add("whoosh", 2, 0.5)
     elif tpl == "timeline":
         for t in cues["events"]:
             add("tick", t, 0.7)
@@ -159,8 +163,43 @@ def sfx_for(tpl, start, dur, cues, first):
     return S
 
 
+PHOTO_LICENSES = ("cc0", "public domain", "pd", "cc by", "cc-by", "cc by-sa", "cc-by-sa")
+
+
+def fetch_photo(query, dest, used):
+    """Find a freely licensed photo on Wikimedia Commons, save a 1600px copy, return its credit line."""
+    import html
+    import urllib.parse
+    import urllib.request
+    q = urllib.parse.urlencode({
+        "action": "query", "generator": "search", "gsrsearch": f"{query} filetype:bitmap", "gsrnamespace": 6,
+        "gsrlimit": 20, "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1600,
+        "iiextmetadatafilter": "LicenseShortName|Artist", "format": "json"})
+    req = urllib.request.Request(f"https://commons.wikimedia.org/w/api.php?{q}",
+                                 headers={"User-Agent": "ai06-reel-factory/1.0 (github.com/saicharangoud920-collab)"})
+    data = json.load(urllib.request.urlopen(req, timeout=30))
+    pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    for pg in pages:
+        ii = (pg.get("imageinfo") or [{}])[0]
+        meta = ii.get("extmetadata") or {}
+        lic = (meta.get("LicenseShortName") or {}).get("value", "")
+        title = pg.get("title", "")
+        if title in used or ii.get("width", 0) < 1200 or not lic.lower().startswith(PHOTO_LICENSES):
+            continue
+        if re.search(r"(?i)map|logo|diagram|\.svg|\.gif", title):
+            continue
+        img = urllib.request.Request(ii["thumburl"], headers={"User-Agent": "ai06-reel-factory/1.0"})
+        with open(dest, "wb") as f:
+            f.write(urllib.request.urlopen(img, timeout=60).read())
+        artist = re.sub(r"<[^>]+>", "", html.unescape((meta.get("Artist") or {}).get("value", "unknown"))).strip()
+        used.add(title)
+        return f"Photo: {artist[:40]} / {lic} / Wikimedia Commons"
+    raise RuntimeError(f"no free photo found for '{query}'")
+
+
 def build(script, out_dir):
     from .tts import synthesize
+    lang = script.get("lang", "en")
 
     sid = script["id"]
     work = os.path.abspath(os.path.join(out_dir, sid, "work"))
@@ -172,12 +211,23 @@ def build(script, out_dir):
     for sc in scenes_in:
         highlights |= {clean(h) for h in sc.get("highlight", [])}
 
+    # real photos for "photo" scenes (free licences only; credit shown on screen)
+    photo_dir = os.path.join(PUBLIC, "photos", sid)
+    used = set()
+    for i, sc in enumerate(scenes_in, 1):
+        if sc["template"] == "photo":
+            os.makedirs(photo_dir, exist_ok=True)
+            dest = os.path.join(photo_dir, f"p{i:02d}.jpg")
+            credit = fetch_photo(sc["params"]["query"], dest, used)
+            sc = scenes_in[i - 1] = {**sc, "params": {**sc["params"], "src": f"photos/{sid}/p{i:02d}.jpg", "credit": credit}}
+            print(f"[{sid}] photo {i}: {credit}", flush=True)
+
     scenes, words_global, sfx = [], [], []
     t = 0
     t0 = time.time()
     for i, sc in enumerate(scenes_in, 1):
         mp3 = os.path.join(voice_dir, f"s{i:02d}.mp3")
-        w = synthesize(sc["voice"], mp3)
+        w = synthesize(sc["voice"], mp3, lang=lang)
         speech = edit.duration(mp3)
         extra = int(float(sc.get("pause_after", 0)) * FPS)
         dur = LEAD + math.ceil(speech * FPS) + PAD + extra
@@ -192,7 +242,7 @@ def build(script, out_dir):
         print(f"[{sid}] scene {i}/{len(scenes_in)} {sc['template']}: {dur / FPS:.1f}s", flush=True)
         t += dur
 
-    look = "news" if str(script.get("level", "")).lower() == "trending" else "class"
+    look = script.get("look") or ("news" if str(script.get("level", "")).lower() == "trending" else "class")
     src = ((script.get("research") or {}).get("sources") or [None])[0]
     source = re.sub(r"^https?://(www\.)?", "", src).split("/")[0] if src else None
     props = {"id": sid, "day": script["day"], "total": t, "scenes": scenes, "words": words_global,
