@@ -66,7 +66,9 @@ sc.frame_start = 1
 sc.frame_end = T["frames"]
 sc.render.image_settings.file_format = "PNG"
 sc.render.film_transparent = False
+sc.render.use_persistent_data = True
 try:
+    sc.view_settings.exposure = -0.6
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"
 except Exception:
@@ -84,14 +86,15 @@ try:
     sky.sun_elevation = math.radians(28)
     sky.sun_rotation = math.radians(210)
     sky.altitude = 200
+    sky.sun_disc = False          # the sun lamp lights the scene; a sky sun disc overexposes everything
     world.node_tree.links.new(sky.outputs["Color"], bg.inputs["Color"])
-    bg.inputs["Strength"].default_value = 0.35
+    bg.inputs["Strength"].default_value = 0.22
 except Exception:
     bg.inputs["Color"].default_value = (0.45, 0.6, 0.85, 1)
     bg.inputs["Strength"].default_value = 0.8
 
 sun_data = bpy.data.lights.new("Sun", "SUN")
-sun_data.energy = 3.2
+sun_data.energy = 2.2
 sun_data.angle = math.radians(2.0)
 sun_data.color = (1.0, 0.95, 0.86)
 sun = bpy.data.objects.new("Sun", sun_data)
@@ -134,7 +137,7 @@ def water_mat(name):
     m.use_nodes = True
     nt = m.node_tree
     p = nt.nodes["Principled BSDF"]
-    p.inputs["Base Color"].default_value = (0.03, 0.16, 0.2, 1)
+    p.inputs["Base Color"].default_value = (0.01, 0.06, 0.09, 1)
     p.inputs["Roughness"].default_value = 0.06
     coord = nt.nodes.new("ShaderNodeTexCoord")
     mapn = nt.nodes.new("ShaderNodeMapping")
@@ -202,12 +205,12 @@ def key(ob, prop, frames_vals):
 
 
 # ------------------------------------------------------------------ materials
-M_GRASS = mat("grass", (0.09, 0.17, 0.06), 0.9, noise=((0.2, 0.22, 0.1), 0.05), bump=0.3)
-M_ROCK = mat("rock", (0.32, 0.29, 0.25), 0.85, noise=((0.45, 0.42, 0.38), 0.4), bump=0.5)
-M_BED = mat("riverbed", (0.24, 0.17, 0.1), 0.95, noise=((0.33, 0.25, 0.15), 0.3), bump=0.4)
-M_CONC = mat("concrete", (0.72, 0.71, 0.68), 0.7, noise=((0.62, 0.61, 0.58), 0.8))
-M_FRESH = mat("fresh", (0.86, 0.84, 0.78), 0.6)
-M_FILL = mat("fill", (0.45, 0.38, 0.3), 0.95, noise=((0.55, 0.48, 0.38), 0.6), bump=0.6)
+M_GRASS = mat("grass", (0.05, 0.11, 0.03), 0.9, noise=((0.12, 0.15, 0.05), 0.08), bump=0.3)
+M_ROCK = mat("rock", (0.16, 0.14, 0.12), 0.85, noise=((0.26, 0.23, 0.2), 0.4), bump=0.5)
+M_BED = mat("riverbed", (0.14, 0.09, 0.05), 0.95, noise=((0.2, 0.14, 0.08), 0.3), bump=0.4)
+M_CONC = mat("concrete", (0.5, 0.49, 0.46), 0.7, noise=((0.42, 0.41, 0.39), 0.8))
+M_FRESH = mat("fresh", (0.62, 0.6, 0.55), 0.6)
+M_FILL = mat("fill", (0.25, 0.2, 0.15), 0.95, noise=((0.33, 0.27, 0.2), 0.6), bump=0.6)
 M_STEEL = mat("crane", (0.95, 0.62, 0.08), 0.45, metal=0.3)
 M_TRUCK = mat("truck", (0.95, 0.75, 0.1), 0.5)
 M_GLOW = mat("turbine", (0.2, 0.2, 0.22), 0.4, emit=(0.4, 0.85, 1.0))
@@ -232,14 +235,14 @@ def ground(x, y):
     return -2 + min(d, 6) * 0.5 + max(0, d - 6) * 1.4 + (n * 1.5 if d > 6 else 0)
 
 
-NX, NY = 150, 170
-X0, X1, Y0, Y1 = -75.0, 80.0, -90.0, 90.0
+NX, NY = 190, 230
+X0, X1, Y0, Y1 = -170.0, 180.0, -230.0, 230.0
 verts, faces = [], []
 for j in range(NY):
     for i in range(NX):
         x = X0 + (X1 - X0) * i / (NX - 1)
         y = Y0 + (Y1 - Y0) * j / (NY - 1)
-        verts.append((x, y, min(ground(x, y), 34)))
+        verts.append((x, y, min(ground(x, y), 38 + 4 * math.sin(x * 0.05 + y * 0.04))))
 for j in range(NY - 1):
     for i in range(NX - 1):
         a = j * NX + i
@@ -411,10 +414,10 @@ con.track_axis = "TRACK_NEGATIVE_Z"
 con.up_axis = "UP_Y"
 
 SHOTS = [  # (time, camera position, look-at)
-    (S("S0", 0.0), (-95, -120, 70), (0, 0, 0)),
-    (S("S0", 1.0), (-55, -70, 38), (2, 0, 0)),
-    (S("S1", 0.15), (52, -42, 30), (16, 0, -1)),
-    (S("S1", 1.0), (46, 10, 24), (16, 0, -1)),
+    (S("S0", 0.0), (3, -150, 80), (3, -10, 0)),
+    (S("S0", 1.0), (3, -75, 42), (3, 0, 0)),
+    (S("S1", 0.15), (28, -40, 26), (16, -5, -1)),
+    (S("S1", 1.0), (30, 5, 22), (16, 8, -1)),
     (S("S2", 0.1), (-38, -36, 20), (-4, -9, 0)),
     (S("S2", 1.0), (-22, -40, 26), (0, -9, 0)),
     (S("S3", 0.1), (-34, 30, 24), (-2, 4, -1)),
@@ -426,10 +429,16 @@ SHOTS = [  # (time, camera position, look-at)
     (S("S5", 0.55), (-26, -70, 44), (0, 0, 8)),
     (S("S5", 1.0), (18, 46, 22), (-2, 2, 5)),
     (S("S6", 0.0), (30, 60, 34), (0, 0, 6)),
-    (S("S6", 1.0), (90, 110, 95), (0, -10, 0)),
+    (S("S6", 1.0), (5, 130, 90), (0, -10, 4)),
 ]
+def above(p, clear=12.0):
+    x, y, z = p
+    g = min(ground(x, y), 42)
+    return (x, y, max(z, g + clear))
+
+
 for t, cpos, tpos in SHOTS:
-    cam.location = cpos
+    cam.location = above(cpos)
     cam.keyframe_insert("location", frame=F(t))
     tgt.location = tpos
     tgt.keyframe_insert("location", frame=F(t))
