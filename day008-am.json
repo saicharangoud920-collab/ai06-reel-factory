@@ -1,0 +1,24 @@
+{
+  "id": "day008-am",
+  "day": 8,
+  "slot": "am",
+  "title": "How AI out-argues experts",
+  "status": "needs_review",
+  "problems": [
+    "length 98.5s, must be 60-90s"
+  ],
+  "words": 211,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 342,
+  "duration": 98.5,
+  "size_mb": 37.8,
+  "caption": "Day 8: How AI out-argues experts. AI news: UK research on AI persuasion with over 80,000 people. Here's the trick it uses.\n\nPicture a shopkeeper who fires 20 reasons a minute at you. You can't check them all, so you nod.\nThe UK AI Security Institute found AI wins the same way: it packs far more facts into every reply. Slowed to human typing speed, its edge over trained debaters disappeared.\nThe catch: that fact-heavy style made AI less accurate. These were lab tests with paid volunteers, not real life.\n\nHas a chatbot ever talked you into something? Yes or no? \ud83d\udc47\n\nSend this to the friend who believes everything a chatbot says \ud83e\udd16\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#aisafety",
+    "#chatgpt",
+    "#criticalthinking",
+    "#learnai"
+  ]
+}
