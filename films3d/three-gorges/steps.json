@@ -1,0 +1,14 @@
+{
+ "name": "three-gorges-3d",
+ "lang": "hi",
+ "steps": [
+  {"id": "S0", "pad": 1.0, "label": "", "voice": "ये है चीन की यांग्त्ज़ी नदी। यहीं बना दुनिया का सबसे बड़ा बाँध। देखिए, ये बना कैसे।"},
+  {"id": "S1", "pad": 1.6, "label": "STEP 1 · NEW CHANNEL", "voice": "सबसे पहले, नदी के बगल में एक नई नहर खोदी गई, लगभग तीन सौ मीटर चौड़ी।"},
+  {"id": "S2", "pad": 1.6, "label": "STEP 2 · RIVER CLOSED", "voice": "फिर ट्रकों से पत्थर डाल डालकर, नदी की मुख्य धारा बंद कर दी गई। अब पूरी नदी नई नहर से बहने लगी।"},
+  {"id": "S3", "pad": 1.8, "label": "STEP 3 · DRY THE RIVERBED", "voice": "नदी के बीच दो अस्थायी दीवारें बनीं, और अंदर का सारा पानी पंप करके निकाल दिया गया।"},
+  {"id": "S4", "pad": 3.0, "label": "STEP 4 · BLOCK ON BLOCK", "voice": "अब सूखी ज़मीन पर, विशाल क्रेनें दिन रात कंक्रीट डालती रहीं। ब्लॉक पर ब्लॉक, एक सौ पचासी मीटर ऊँची दीवार।"},
+  {"id": "S5", "pad": 3.0, "label": "STEP 5 · WATER BACK, POWER ON", "voice": "आखिर में अस्थायी दीवार को धमाके से उड़ाया गया। पानी भरता गया, और टरबाइन घूमने लगे।"},
+  {"id": "S6", "pad": 2.5, "label": "", "voice": "अठारह साल, और इंसान की ज़िद। ऐसे बना दुनिया का सबसे बड़ा बाँध।"}
+ ],
+ "notes": "Simplified illustration of the Three Gorges construction sequence: diversion channel, river closure (Nov 1997), stage II cofferdams + dry pit, concrete by tower cranes to 185 m crest, cofferdam demolition (2006), reservoir filling and turbines (all 32 by 2012). Sources: en.wikipedia.org/wiki/Three_Gorges_Dam, engineering.org.cn/en/article/16564/detail, waterpowermagazine.com 'A milestone for the Three Gorges'."
+}

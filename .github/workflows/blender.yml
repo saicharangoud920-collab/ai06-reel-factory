@@ -1,0 +1,214 @@
+name: 3D film (not posted)
+
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: film folder, e.g. films3d/three-gorges
+        required: true
+      name:
+        description: output name on the previews branch
+        required: true
+      mode:
+        description: preview (stills) or full (video)
+        default: preview
+
+permissions:
+  contents: write  # saves results to the previews branch
+
+env:
+  FILM: ${{ inputs.film }}
+  NAME: ${{ inputs.name }}
+
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        id: ffmpeg
+        continue-on-error: true
+        uses: FedericoCarboni/setup-ffmpeg@v3
+        with:
+          ffmpeg-version: release
+
+      - name: Install FFmpeg (fallback)
+        if: steps.ffmpeg.outcome != 'success'
+        run: |
+          set +e
+          mkdir -p /tmp/ff
+          curl -fsSL --retry 3 -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz \
+            && tar -xf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1 && sudo cp /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/
+          if ! command -v ffmpeg >/dev/null; then
+            curl -fsSL --retry 3 -o /tmp/ff2.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz \
+              && mkdir -p /tmp/ff2 && tar -xf /tmp/ff2.tar.xz -C /tmp/ff2 --strip-components=1 && sudo cp /tmp/ff2/ffmpeg /tmp/ff2/ffprobe /usr/local/bin/
+          fi
+          if ! command -v ffmpeg >/dev/null; then
+            sudo DEBIAN_FRONTEND=noninteractive timeout 300 apt-get install -y -q --no-install-recommends ffmpeg
+          fi
+          set -e
+          ffmpeg -version | head -1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q edge-tts
+      - name: Voice, timing, soundtrack
+        run: python ops/b3d_prep.py $FILM
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: ${{ inputs.film }}/build
+          retention-days: 2
+
+  preview:
+    if: inputs.mode == 'preview'
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender 4.2 LTS
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive timeout 400 apt-get install -y -q --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libice6 libegl1 \
+            || (sudo timeout 200 apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive timeout 400 apt-get install -y -q --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libice6 libegl1)
+          curl -fsSL --retry 3 -o /tmp/b.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          mkdir -p /tmp/blender && tar -xf /tmp/b.tar.xz -C /tmp/blender --strip-components=1
+          /tmp/blender/blender --version | head -1
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: ${{ inputs.film }}/build
+      - name: Render one still per second
+        run: |
+          /tmp/blender/blender -b -P $FILM/scene.py -- --timing $FILM/build/timing.json --out /tmp/prev/frames-$NAME/f_ --res 432x768 --samples 8 --step 24
+      - name: Save stills to the previews branch
+        run: |
+          git config --global user.name "ai06-bot"
+          git config --global user.email "ai06-bot@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            rm -rf /tmp/pw
+            git fetch -q --depth 1 origin previews
+            git worktree add -f -B previews-local /tmp/pw FETCH_HEAD
+            cp -r /tmp/prev/. /tmp/pw/
+            (cd /tmp/pw && git add -A . && (git commit -q -m "3D film $NAME (not posted)" || true) && git push -q origin HEAD:previews) && break
+            sleep 5
+          done
+
+  render:
+    if: inputs.mode == 'full'
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: true
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        id: ffmpeg
+        continue-on-error: true
+        uses: FedericoCarboni/setup-ffmpeg@v3
+        with:
+          ffmpeg-version: release
+
+      - name: Install FFmpeg (fallback)
+        if: steps.ffmpeg.outcome != 'success'
+        run: |
+          set +e
+          mkdir -p /tmp/ff
+          curl -fsSL --retry 3 -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz \
+            && tar -xf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1 && sudo cp /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/
+          if ! command -v ffmpeg >/dev/null; then
+            curl -fsSL --retry 3 -o /tmp/ff2.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz \
+              && mkdir -p /tmp/ff2 && tar -xf /tmp/ff2.tar.xz -C /tmp/ff2 --strip-components=1 && sudo cp /tmp/ff2/ffmpeg /tmp/ff2/ffprobe /usr/local/bin/
+          fi
+          if ! command -v ffmpeg >/dev/null; then
+            sudo DEBIAN_FRONTEND=noninteractive timeout 300 apt-get install -y -q --no-install-recommends ffmpeg
+          fi
+          set -e
+          ffmpeg -version | head -1
+
+      - name: Install Blender 4.2 LTS
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive timeout 400 apt-get install -y -q --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libice6 libegl1 \
+            || (sudo timeout 200 apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive timeout 400 apt-get install -y -q --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libice6 libegl1)
+          curl -fsSL --retry 3 -o /tmp/b.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          mkdir -p /tmp/blender && tar -xf /tmp/b.tar.xz -C /tmp/blender --strip-components=1
+          /tmp/blender/blender --version | head -1
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: ${{ inputs.film }}/build
+      - name: Render my part of the frames
+        run: |
+          N=$(python3 -c "import json;print(json.load(open('$FILM/build/timing.json'))['frames'])")
+          K=$(( (N + 11) / 12 ))
+          S=$(( ${{ matrix.part }} * K + 1 ))
+          E=$(( S + K - 1 )); [ $E -gt $N ] && E=$N
+          echo "frames $S..$E of $N"
+          /tmp/blender/blender -b -P $FILM/scene.py -- --timing $FILM/build/timing.json --out /tmp/f/f_ --res 1080x1920 --samples 20 --start $S --end $E
+          mkdir -p /tmp/chunk
+          ffmpeg -y -v error -framerate 24 -start_number $S -i /tmp/f/f_%04d.png -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p /tmp/chunk/part_$(printf %02d ${{ matrix.part }}).mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.part }}
+          path: /tmp/chunk
+          retention-days: 2
+
+  assemble:
+    if: inputs.mode == 'full'
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        id: ffmpeg
+        continue-on-error: true
+        uses: FedericoCarboni/setup-ffmpeg@v3
+        with:
+          ffmpeg-version: release
+
+      - name: Install FFmpeg (fallback)
+        if: steps.ffmpeg.outcome != 'success'
+        run: |
+          set +e
+          mkdir -p /tmp/ff
+          curl -fsSL --retry 3 -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz \
+            && tar -xf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1 && sudo cp /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/
+          if ! command -v ffmpeg >/dev/null; then
+            curl -fsSL --retry 3 -o /tmp/ff2.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz \
+              && mkdir -p /tmp/ff2 && tar -xf /tmp/ff2.tar.xz -C /tmp/ff2 --strip-components=1 && sudo cp /tmp/ff2/ffmpeg /tmp/ff2/ffprobe /usr/local/bin/
+          fi
+          if ! command -v ffmpeg >/dev/null; then
+            sudo DEBIAN_FRONTEND=noninteractive timeout 300 apt-get install -y -q --no-install-recommends ffmpeg
+          fi
+          set -e
+          ffmpeg -version | head -1
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/dl
+      - name: Join, label, add sound
+        run: |
+          mkdir -p /tmp/chunks && cp /tmp/dl/chunk-*/part_*.mp4 /tmp/chunks/
+          mkdir -p $FILM/build && cp -r /tmp/dl/build/. $FILM/build/
+          curl -fsSL --retry 3 -o /tmp/Anton.ttf https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf
+          mkdir -p /tmp/prev
+          python3 ops/b3d_assemble.py $FILM /tmp/chunks /tmp/prev/$NAME.mp4 /tmp/Anton.ttf
+          ls -la /tmp/prev
+      - name: Save to the previews branch
+        run: |
+          git config --global user.name "ai06-bot"
+          git config --global user.email "ai06-bot@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            rm -rf /tmp/pw
+            git fetch -q --depth 1 origin previews
+            git worktree add -f -B previews-local /tmp/pw FETCH_HEAD
+            cp -r /tmp/prev/. /tmp/pw/
+            (cd /tmp/pw && git add -A . && (git commit -q -m "3D film $NAME (not posted)" || true) && git push -q origin HEAD:previews) && break
+            sleep 5
+          done
