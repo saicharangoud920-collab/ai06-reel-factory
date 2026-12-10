@@ -3,6 +3,11 @@
   "day": 7,
   "reels": [
     {
+      "id": "day007-pm",
+      "title": "What is a model?",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18108059984367491/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
       "id": "day007-am",
       "title": "Researcher picks a trending AI topic",
       "error": "HTTP 400 from https://graph.facebook.com/v25.0/17923903776532794/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
@@ -26,13 +31,8 @@
       "id": "day005-am",
       "title": "Researcher picks a trending AI topic",
       "error": "HTTP 400 from https://graph.facebook.com/v25.0/18105599789453040/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
-    },
-    {
-      "id": "day004-pm",
-      "title": "What is an algorithm?",
-      "error": "HTTP 400 from https://graph.facebook.com/v25.0/17909599119352771/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
     }
   ],
   "followers": 3,
-  "media_count": 13
+  "media_count": 14
 }
