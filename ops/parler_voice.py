@@ -13,8 +13,10 @@ from transformers import AutoTokenizer
 
 torch.set_num_threads(4)
 NAME = "ai4bharat/indic-parler-tts"
-model = ParlerTTSForConditionalGeneration.from_pretrained(NAME).eval()
-tok = AutoTokenizer.from_pretrained(NAME)
+import os
+TOKEN = os.environ.get("HF_TOKEN") or None
+model = ParlerTTSForConditionalGeneration.from_pretrained(NAME, token=TOKEN).eval()
+tok = AutoTokenizer.from_pretrained(NAME, token=TOKEN)
 dtok = AutoTokenizer.from_pretrained(model.config.text_encoder._name_or_path)
 SR = model.config.sampling_rate
 
