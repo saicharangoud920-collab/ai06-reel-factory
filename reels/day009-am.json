@@ -1,0 +1,112 @@
+{
+  "id": "day009-am",
+  "day": 9,
+  "slot": "am",
+  "level": "Trending",
+  "title": "How much water does ChatGPT drink?",
+  "format": "Trending explained",
+  "research": {
+    "trend": "OpenAI (9 Dec 2026) published measured electricity and water per ChatGPT/Codex query for July 2026: median 0.33 Wh and 0.002 mL on-site water (about 250,000 median queries per half-litre bottle); averages 2.9 Wh and 0.97 mL; power-plant water (US sites, median 0.91 mL) and training are not in the headline figure; sample covers just over a quarter of inference capacity",
+    "why": "Everyone has heard 'ChatGPT drinks a bottle of water'; first measured numbers from OpenAI, very shareable, and it teaches how data centres are cooled",
+    "sources": [
+      "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+      "https://aiweekly.co/alerts/openai-pegs-median-chatgpt-query-at-033-wh-0002-ml-water"
+    ]
+  },
+  "highlights": [
+    "water",
+    "cooler",
+    "drop"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "250,000 ChatGPT questions to empty one bottle of water. But that's not the whole truth. The company behind ChatGPT, OpenAI, just measured it.",
+      "params": {
+        "headline": "250,000 questions, one bottle?",
+        "accent": [
+          "bottle?"
+        ],
+        "sub": "OpenAI's new numbers"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Why does AI need water? Think of the desert cooler at home in May. Hot air passes wet pads, the water evaporates, the air turns cool, and you refill the tank daily. AI computers get hot too, so many data centres, giant halls of computers, cool them the same way.",
+      "params": {
+        "headline": "The desert cooler trick",
+        "accentWords": [
+          "cooler"
+        ],
+        "accent": "blue",
+        "lines": [
+          "Hot air in",
+          "Water evaporates",
+          "Cool air out"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Real example. Priya asks ChatGPT to plan a Goa trip. Her question flies to a data centre, the chips crunch it, and the answer comes back. OpenAI says a typical question like this uses about fifteen seconds of TV's electricity.",
+      "params": {
+        "title": "Priya's Goa trip",
+        "accent": [
+          "Goa"
+        ],
+        "inputs": [
+          "Plan a Goa trip",
+          "Priya's phone",
+          "Data centre"
+        ],
+        "box": "AI chips",
+        "output": "15 sec of TV power"
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "And the water at the data centre? Less than a single drop. About 250,000 questions like Priya's use up one half-litre bottle.",
+      "params": {
+        "label": "Questions per bottle",
+        "value": 250000,
+        "suffix": "",
+        "sub": "Half-litre bottle"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "But here's the whole truth. One, that's a typical question. Long jobs like images and coding push the average hundreds of times higher. Two, power plants making the electricity drink water too, and that's not in the drop. Three, training the AI isn't counted, and these are OpenAI's own numbers from one month.",
+      "params": {
+        "title": "The whole truth",
+        "accent": [
+          "truth"
+        ],
+        "steps": [
+          "Average far higher",
+          "Power plants drink too",
+          "Training not counted"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, one question only sips, but billions add up. Tonight, what is a dataset? Until then, every question has a water bill.",
+      "params": {
+        "text": "One sip, billions of questions",
+        "accent": [
+          "billions"
+        ],
+        "next": "Tonight: What is a dataset?"
+      }
+    }
+  ],
+  "caption": "Day 9: How much water does ChatGPT drink? AI news: OpenAI measured the ChatGPT water and power behind one question.\n\nAI computers run hot, so many data centres cool them like a desert cooler: water evaporates, the air cools.\nOpenAI says a typical question uses about 15 seconds of TV's electricity and less than a drop of water at the data centre, around 250,000 questions per half-litre bottle.\nThe whole truth: heavy jobs like images and coding push the average hundreds of times higher, power-plant water and training aren't in that number, and these are OpenAI's own figures for one month.\n\nDid you think one ChatGPT chat used a full bottle of water? Yes or no? 👇\n\nSend this to the friend who says ChatGPT is drinking all our water 💧\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#chatgpt",
+    "#datacenter",
+    "#sustainability",
+    "#learnai"
+  ],
+  "first_comment": "Did you think one ChatGPT chat used a full bottle of water? Yes or no?"
+}
