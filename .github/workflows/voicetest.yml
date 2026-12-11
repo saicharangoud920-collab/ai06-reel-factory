@@ -1,0 +1,45 @@
+name: Voice samples (not posted)
+
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: line to read
+        required: true
+      speakers:
+        description: comma-separated Sarvam speakers
+        default: "shubh,aditya,rahul,kabir,amit,dev"
+
+permissions:
+  contents: write  # saves the samples to the previews branch
+
+jobs:
+  voices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the line in each voice
+        env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          TEXT: ${{ inputs.text }}
+          SPEAKERS: ${{ inputs.speakers }}
+        run: |
+          mkdir -p /tmp/prev/voices
+          for s in ${SPEAKERS//,/ }; do
+            python3 ops/sarvam_tts.py /tmp/prev/voices/$s.wav "$TEXT" --speaker $s && \
+              ffmpeg -y -v error -i /tmp/prev/voices/$s.wav -b:a 128k /tmp/prev/voices/$s.mp3 && rm /tmp/prev/voices/$s.wav || echo "voice $s failed"
+          done
+          ls -la /tmp/prev/voices
+      - name: Save to the previews branch
+        run: |
+          git config --global user.name "ai06-bot"
+          git config --global user.email "ai06-bot@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            rm -rf /tmp/pw
+            git fetch -q --depth 1 origin previews
+            git worktree add -f -B previews-local /tmp/pw FETCH_HEAD
+            cp -r /tmp/prev/. /tmp/pw/
+            (cd /tmp/pw && git add -A voices && (git commit -q -m "Voice samples" || true) && git push -q origin HEAD:previews) && break
+            sleep 5
+          done
