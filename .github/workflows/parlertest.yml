@@ -1,0 +1,40 @@
+name: Free voice test (not posted)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write  # saves the samples to the previews branch
+
+jobs:
+  voices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the open-source voice model
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q git+https://github.com/huggingface/parler-tts.git soundfile edge-tts
+      - name: Generate samples
+        run: |
+          python ops/parler_voice.py /tmp/v sample
+          mkdir -p /tmp/prev/voices-free
+          for f in /tmp/v/*.txt; do n=$(basename $f .txt); ffmpeg -y -v error -f concat -safe 0 -i $f -af "apad=pad_dur=0.4" -b:a 128k /tmp/prev/voices-free/$n.mp3; done
+          edge-tts --voice hi-IN-MadhurNeural --text "सोचो... दुनिया की तीसरी सबसे लंबी नदी। जो हर सेकंड हज़ारों टन पानी बहाती है। और इंजीनियरों को, इसी नदी के बीचों बीच, एक सौ पचासी मीटर ऊँची दीवार खड़ी करनी थी। लेकिन यहीं छुपा था सबसे बड़ा खतरा।" --write-media /tmp/prev/voices-free/current_voice.mp3
+          ls -la /tmp/prev/voices-free
+      - name: Save to the previews branch
+        run: |
+          git config --global user.name "ai06-bot"
+          git config --global user.email "ai06-bot@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            rm -rf /tmp/pw
+            git fetch -q --depth 1 origin previews
+            git worktree add -f -B previews-local /tmp/pw FETCH_HEAD
+            cp -r /tmp/prev/. /tmp/pw/
+            (cd /tmp/pw && git add -A voices-free && (git commit -q -m "Free voice samples" || true) && git push -q origin HEAD:previews) && break
+            sleep 5
+          done
