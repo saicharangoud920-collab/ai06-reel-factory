@@ -21,6 +21,8 @@ jobs:
           # CPU-only torch + torchaudio from the same release (the default wheels want CUDA)
           pip install -q --force-reinstall --no-deps torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           python -c "import torch, torchaudio; print(torch.__version__, torchaudio.__version__)"
+      - uses: FedericoCarboni/setup-ffmpeg@v3
+        continue-on-error: true
       - name: Generate samples
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -28,7 +30,7 @@ jobs:
           mkdir -p /tmp/prev/voices-free /tmp/v
           sudo DEBIAN_FRONTEND=noninteractive timeout 300 apt-get install -y -q --no-install-recommends espeak-ng || true
           pip install -q "kokoro>=0.9" "misaki[en]" || true
-          python ops/kokoro_voice.py /tmp/k && for f in /tmp/k/*.wav; do ffmpeg -y -v error -i $f -b:a 128k /tmp/prev/voices-free/$(basename $f .wav).mp3; done || echo "kokoro failed"
+          python ops/kokoro_voice.py /tmp/k && cp /tmp/k/*.wav /tmp/prev/voices-free/ || echo "kokoro failed"
           if [ -n "$HF_TOKEN" ]; then python ops/parler_voice.py /tmp/v sample || echo "parler failed"; else echo "no HF_TOKEN: skipping Indic Parler-TTS (gated model)"; fi
           for f in $(ls /tmp/v/*.txt 2>/dev/null); do n=$(basename $f .txt); ffmpeg -y -v error -f concat -safe 0 -i $f -af "apad=pad_dur=0.4" -b:a 128k /tmp/prev/voices-free/$n.mp3; done
           edge-tts --voice hi-IN-MadhurNeural --text "सोचो... दुनिया की तीसरी सबसे लंबी नदी। जो हर सेकंड हज़ारों टन पानी बहाती है। और इंजीनियरों को, इसी नदी के बीचों बीच, एक सौ पचासी मीटर ऊँची दीवार खड़ी करनी थी। लेकिन यहीं छुपा था सबसे बड़ा खतरा।" --write-media /tmp/prev/voices-free/current_voice.mp3
