@@ -3,6 +3,11 @@
   "day": 8,
   "reels": [
     {
+      "id": "day008-pm",
+      "title": "Training vs using a model (inference)",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18361649482171536/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
       "id": "day008-am",
       "title": "Researcher picks a trending AI topic",
       "error": "HTTP 400 from https://graph.facebook.com/v25.0/18215918287370247/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
@@ -26,13 +31,8 @@
       "id": "day006-am",
       "title": "Researcher picks a trending AI topic",
       "error": "HTTP 400 from https://graph.facebook.com/v25.0/18135578854761882/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
-    },
-    {
-      "id": "day005-pm",
-      "title": "Rules vs patterns: two ways to make machines smart",
-      "error": "HTTP 400 from https://graph.facebook.com/v25.0/17919455373491781/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
     }
   ],
   "followers": 3,
-  "media_count": 15
+  "media_count": 16
 }
