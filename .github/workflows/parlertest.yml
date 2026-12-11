@@ -17,8 +17,10 @@ jobs:
           python-version: "3.11"
       - name: Install the open-source voice model
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q git+https://github.com/huggingface/parler-tts.git soundfile edge-tts
+          # CPU-only torch + torchaudio from the same release (the default wheels want CUDA)
+          pip install -q --force-reinstall --no-deps torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -c "import torch, torchaudio; print(torch.__version__, torchaudio.__version__)"
       - name: Generate samples
         run: |
           python ops/parler_voice.py /tmp/v sample
