@@ -1,0 +1,24 @@
+{
+  "id": "day009-pm",
+  "day": 9,
+  "slot": "pm",
+  "title": "What is a dataset?",
+  "status": "needs_review",
+  "problems": [
+    "length 90.9s, must be 60-90s"
+  ],
+  "words": 170,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 252,
+  "duration": 90.9,
+  "size_mb": 32.6,
+  "caption": "Day 9: What is a dataset?\nGuess: how many photos did it take to teach computers to see? \ud83d\udcf8\n\nA dataset is an organised collection of examples: rows and columns.\nYour school attendance register is one.\nImageNet has over 14 million labelled photos and helped start the AI boom.\n\nWhat was your guess: a thousand, a lakh or a crore? Be honest \ud83d\udc47\n\nSend this to the friend who never marked their own attendance \ud83d\ude09\n\nFollow for Day 10. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#dataset",
+    "#datascience",
+    "#imagenet",
+    "#learnai"
+  ]
+}
