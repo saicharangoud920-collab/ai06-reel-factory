@@ -1,0 +1,26 @@
+{
+ "title": "Ek ufanti nadi ke beech duniya ka sabse bada baandh kaise bana",
+ "style": "storyteller: hook -> comparison -> problem -> everyday analogy -> solution -> twist -> close",
+ "lines": [
+  {"say": "सोचो... दुनिया की तीसरी सबसे लंबी नदी। जो हर सेकंड हज़ारों टन पानी बहाती है।", "caption": "Socho... duniya ki teesri sabse lambi nadi"},
+  {"say": "और इंजीनियरों को, इसी नदी के बीचों बीच, एक सौ पचासी मीटर ऊँची दीवार खड़ी करनी थी। यानी, साठ मंज़िला इमारत जितनी।", "caption": "185 meter oonchi deewar... 60 manzila imarat jitni"},
+  {"say": "दिक्कत? बहते पानी में, दीवार बनाना नामुमकिन है।", "caption": "Dikkat? Behte paani mein deewar banana namumkin"},
+  {"say": "तो इंजीनियरों ने पहले, नदी को ही रास्ता बदलने पर मजबूर किया।", "caption": "Nadi ko hi raasta badalne par majboor kiya"},
+  {"say": "बगल में, तीन सौ मीटर चौड़ी नई नहर खोदी गई। और नवंबर उन्नीस सौ सत्तानवे में, ट्रकों ने पत्थर डाल डालकर, नदी की मुख्य धारा बंद कर दी।", "caption": "300 meter chaudi nahar... November 1997, nadi band"},
+  {"say": "अब आता है असली खेल।", "caption": "Ab aata hai asli khel"},
+  {"say": "इसे ऐसे समझो। बाथटब के अंदर अगर कुछ बनाना हो, तो पहले चारों तरफ़ घेरा बनाओगे, फिर अंदर का पानी बाल्टी से बाहर निकालोगे।", "caption": "Bathtub mein gheraa banao, paani bahar nikalo"},
+  {"say": "ठीक यही हुआ। नदी के बीच दो अस्थायी दीवारें बनीं, कॉफ़रडैम। अंदर का पानी पंप करके निकाला गया, और नदी की तली, सूखी ज़मीन बन गई।", "caption": "Cofferdam... nadi ki tali sookhi zameen ban gayi"},
+  {"say": "फिर शुरू हुई कंक्रीट की बारिश। टावर क्रेनें, कन्वेयर बेल्ट से, दिन रात कंक्रीट डालती रहीं।", "caption": "Concrete ki baarish... din raat"},
+  {"say": "लेकिन यहीं छुपा था सबसे बड़ा खतरा। कंक्रीट जमते वक़्त गर्मी छोड़ता है। और इतनी विशाल दीवार, अंदर से गरम होकर, फट सकती थी।", "caption": "Sabse bada khatra: concrete garam hokar phat sakta tha"},
+  {"say": "इसलिए गिट्टी को पहले ठंडा करके कंक्रीट बनाया गया, दीवार के अंदर पाइप बिछाकर ठंडा पानी दौड़ाया गया, और सब कुछ छोटे छोटे ब्लॉक्स में डाला गया।", "caption": "Thandi gitti, andar thande paani ke pipe, chhote blocks"},
+  {"say": "कुल, दो करोड़ बहत्तर लाख घन मीटर कंक्रीट।", "caption": "2 crore 72 lakh ghan meter concrete"},
+  {"say": "दो हज़ार छह में दीवार पूरी हुई। अस्थायी दीवार को धमाके से उड़ाया गया। और दो हज़ार बारह तक, बत्तीस विशाल टरबाइन घूमने लगे।", "caption": "2006 deewar poori... 2012 tak 32 turbine"},
+  {"say": "नदी का रास्ता बदला, उसकी तली सुखाई, और गर्मी से लड़ते हुए खड़ी कर दी पहाड़ जैसी दीवार। ऐसे बना, दुनिया का सबसे बड़ा बाँध।", "caption": "Aise bana duniya ka sabse bada baandh"}
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Three_Gorges_Dam",
+  "https://www.engineering.org.cn/en/article/16564/detail",
+  "https://www.waterpowermagazine.com/analysis/keeping-it-cool-at-three-gorges/",
+  "https://www.nsenergybusiness.com/?p=93248"
+ ]
+}
