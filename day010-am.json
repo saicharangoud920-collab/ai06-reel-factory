@@ -1,0 +1,24 @@
+{
+  "id": "day010-am",
+  "day": 10,
+  "slot": "am",
+  "title": "ChatGPT's new model can hear sound",
+  "status": "needs_review",
+  "problems": [
+    "length 102.7s, must be 60-90s"
+  ],
+  "words": 213,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 271,
+  "duration": 102.7,
+  "size_mb": 39.6,
+  "caption": "Day 10: ChatGPT's new model can hear sound. AI news: OpenAI's GPT-6.3 Astra hears audio directly, not just as text.\n\nOld way: AI turned your voice note into text, so the pressure cooker whistle and the doorbell behind mom's voice simply vanished.\nOpenAI says that for the first time, GPT-6.3 Astra perceives sound and motion directly, linking speech, background sounds and movement.\nIt's rolling out to paid ChatGPT plans and to developers through the API. Free access hasn't been announced.\n\nWould you let AI listen to your voice notes? Yes or no? \ud83d\udc47\n\nSend this to the friend who sends 5-minute voice notes \ud83c\udf99\ufe0f\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#chatgpt",
+    "#openai",
+    "#speechrecognition",
+    "#learnai"
+  ]
+}
