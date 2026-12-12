@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-12",
+  "day": 9,
+  "reels": [
+    {
+      "id": "day009-am",
+      "title": "Researcher picks a trending AI topic",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18128525980980917/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day008-pm",
+      "title": "Training vs using a model (inference)",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18361649482171536/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day008-am",
+      "title": "Researcher picks a trending AI topic",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18215918287370247/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day007-pm",
+      "title": "What is a model?",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18108059984367491/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day007-am",
+      "title": "Researcher picks a trending AI topic",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/17923903776532794/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day006-pm",
+      "title": "Why AI makes confident mistakes",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18108198887388714/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    }
+  ],
+  "followers": 3,
+  "media_count": 17
+}
