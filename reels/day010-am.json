@@ -1,0 +1,141 @@
+{
+  "id": "day010-am",
+  "day": 10,
+  "slot": "am",
+  "level": "Trending",
+  "title": "ChatGPT's new model can hear sound",
+  "format": "Trending explained",
+  "research": {
+    "trend": "OpenAI released GPT-6.3 Astra on 11 Dec 2026: for the first time Astra perceives sound and motion directly (native audio + video understanding, via Responses/Agents API), plus a persistent mode in Codex; rolling out to ChatGPT Plus, Pro, Business, Edu, Enterprise; free tier not announced",
+    "why": "Biggest AI launch of the week (ChatGPT's new flagship) and it teaches how AI hears sound vs reading a transcript",
+    "sources": [
+      "https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732",
+      "https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement/",
+      "https://www.androidauthority.com/gpt-6-3-astra-3745840/"
+    ]
+  },
+  "highlights": [
+    "sound",
+    "words",
+    "Astra"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop thinking ChatGPT's top model hears you. Until this week, it read sound as words.",
+      "params": {
+        "headline": "Can ChatGPT really hear you?",
+        "accent": [
+          "hear"
+        ],
+        "sub": "OpenAI's new model"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Picture mom's WhatsApp voice note. Beta, all fine, come home. But behind her voice, the pressure cooker whistles and the doorbell rings. A text transcript keeps only the words. The whistle and doorbell vanish.",
+      "params": {
+        "headline": "Mom's voice note",
+        "accent": "blue",
+        "accentWords": [
+          "voice"
+        ],
+        "lines": [
+          "Her words",
+          "Cooker whistle",
+          "Doorbell ring"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "That was the old way: turn sound into text, then let the AI read it. On Thursday, OpenAI, the company behind ChatGPT, released GPT six point three Astra. It says, for the first time, Astra perceives sound and motion directly.",
+      "params": {
+        "left": {
+          "title": "Old way",
+          "points": [
+            "Sound to text",
+            "Only words kept"
+          ]
+        },
+        "right": {
+          "title": "Astra 6.3",
+          "points": [
+            "Hears sound directly",
+            "Speech plus background",
+            "Sees motion"
+          ]
+        }
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "How can a computer hear? Models like this usually take three steps. One, chop the sound into tiny slices. Two, turn each slice into numbers, like a fingerprint of that sound. Three, read those sound numbers together with the words.",
+      "params": {
+        "title": "How AI hears",
+        "accent": [
+          "hears"
+        ],
+        "steps": [
+          "Slice the sound",
+          "Slices become numbers",
+          "Read with words"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Real example. A gully cricket clip: the crack of the bat, the crowd's roar, a friend shouting six. OpenAI says Astra understands how speech, sounds and movement fit together, so it links all three.",
+      "params": {
+        "title": "Gully cricket clip",
+        "accent": [
+          "cricket"
+        ],
+        "inputs": [
+          "Bat crack",
+          "Crowd roar",
+          "Six! shout",
+          "Ball flying"
+        ],
+        "box": "Astra",
+        "output": "Shot, cheer linked"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Who gets it? Paid ChatGPT plans first, and developers through OpenAI's API, the plug for their own apps. Free users? Not announced yet.",
+      "params": {
+        "headline": "Who gets it?",
+        "accent": "amber",
+        "accentWords": [
+          "gets"
+        ],
+        "lines": [
+          "Paid ChatGPT plans",
+          "Developers via API",
+          "Free: not announced"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, words are only half the message. Sound is the other half. Tonight, how AI knows the right answer. Now you know how AI really hears.",
+      "params": {
+        "text": "AI now hears, not just reads",
+        "accent": [
+          "hears"
+        ],
+        "next": "Tonight: what labels are"
+      }
+    }
+  ],
+  "caption": "Day 10: ChatGPT's new model can hear sound. AI news: OpenAI's GPT-6.3 Astra hears audio directly, not just as text.\n\nOld way: AI turned your voice note into text, so the pressure cooker whistle and the doorbell behind mom's voice simply vanished.\nOpenAI says that for the first time, GPT-6.3 Astra perceives sound and motion directly, linking speech, background sounds and movement.\nIt's rolling out to paid ChatGPT plans and to developers through the API. Free access hasn't been announced.\n\nWould you let AI listen to your voice notes? Yes or no? 👇\n\nSend this to the friend who sends 5-minute voice notes 🎙️\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#chatgpt",
+    "#openai",
+    "#speechrecognition",
+    "#learnai"
+  ],
+  "first_comment": "Would you let AI listen to your voice notes? Yes or no?"
+}
