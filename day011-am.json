@@ -1,0 +1,24 @@
+{
+  "id": "day011-am",
+  "day": 11,
+  "slot": "am",
+  "title": "Google's new AI writes your captions",
+  "status": "needs_review",
+  "problems": [
+    "length 97.0s, must be 60-90s"
+  ],
+  "words": 203,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 242,
+  "duration": 97.0,
+  "size_mb": 37.8,
+  "caption": "Day 11: Google's new AI writes your captions. AI news: new speech to text AI now writes YouTube captions, even on Shorts.\n\nOn 10 Dec, Google released Gemini Transcribe 1 and Transcribe Live 1.\nIt cuts sound into tiny slices, guesses each sound, then lets context pick the words that make sense.\nGoogle says it handles 93 languages, stays accurate in noise, and gets about 2 words in 100 wrong on an outside test (the old model: about 3).\n\nDo you watch reels with captions on or sound on? \ud83d\udc47\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#speechtotext",
+    "#youtubecaptions",
+    "#googlegemini",
+    "#learnai"
+  ]
+}
