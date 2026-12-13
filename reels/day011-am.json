@@ -1,0 +1,134 @@
+{
+  "id": "day011-am",
+  "day": 11,
+  "slot": "am",
+  "level": "Trending",
+  "title": "Google's new AI writes your captions",
+  "format": "Trending explained",
+  "research": {
+    "trend": "Google released Gemini Transcribe 1 and Gemini Transcribe Live 1 on 10 Dec 2026: new speech-to-text models that Google says now power automatic captions on all YouTube videos (incl. Shorts) and voice input in the Gemini app; 93 / 88 languages; 2.2% word error rate on Artificial Analysis (down from 2.6%); better in noise and across accents; Chrome rollout underway",
+    "why": "Every viewer reads YouTube captions with sound off, and it teaches how speech-to-text turns noisy sound into words; sets up tonight's accuracy lesson",
+    "sources": [
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "https://deepmind.google/models/gemini-audio/ai-transcription/",
+      "https://www.iphoneincanada.ca/2026/12/11/gemini-transcribe-1-youtube-captions/"
+    ]
+  },
+  "highlights": [
+    "captions",
+    "slices",
+    "context"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "2 wrong words in 100. A new Google AI now writes your YouTube captions. Here's how it hears you.",
+      "params": {
+        "headline": "AI now writes your captions",
+        "accent": [
+          "captions"
+        ],
+        "sub": "Google, this week"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Picture your friend calling from a loud baraat. Dhol, horns, shouting. You hear only come, eight, gate. Still, you know: main gate at eight. Your brain filled the gaps.",
+      "params": {
+        "headline": "A call from a baraat",
+        "accent": "blue",
+        "accentWords": [
+          "baraat"
+        ],
+        "lines": [
+          "Dhol drums",
+          "Half the words",
+          "You still get it"
+        ]
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "On Wednesday, Google released new speech to text AI, meaning AI that turns talking into typed words. Google says it now writes captions on all YouTube videos, even Shorts, in ninety three languages.",
+      "params": {
+        "label": "Languages it handles",
+        "value": 93,
+        "suffix": "",
+        "sub": "YouTube captions"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "How does it hear? One, it cuts sound into tiny slices, each a few hundredths of a second. Two, it guesses the sound in every slice. Three, like you at the baraat, it checks which words fit together.",
+      "params": {
+        "title": "How it hears",
+        "accent": [
+          "hears"
+        ],
+        "steps": [
+          "Cut into slices",
+          "Guess each sound",
+          "Context picks words"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Real example. A street food Short from Chandni Chowk. Horns honking, oil sizzling, the vendor shouting pani puri, twenty rupees. Google says the new AI stays accurate through noise.",
+      "params": {
+        "title": "A noisy Short",
+        "accent": [
+          "noisy"
+        ],
+        "inputs": [
+          "Horns",
+          "Sizzling oil",
+          "Pani puri!"
+        ],
+        "box": "Speech AI",
+        "output": "Pani puri, Rs 20"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Why care? On an outside test, the old model got about three words wrong in every hundred. The new one, about two. Better captions on a crowded bus, and for people who can't hear.",
+      "params": {
+        "left": {
+          "title": "Old model",
+          "points": [
+            "2.6% wrong",
+            "Struggled in noise"
+          ]
+        },
+        "right": {
+          "title": "New model",
+          "points": [
+            "2.2% wrong",
+            "Better in noise",
+            "Shorts too"
+          ]
+        }
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember: slice, guess, let context pick the words. But is two wrong words good enough? Tonight, what accuracy really means.",
+      "params": {
+        "text": "Slice, guess, context picks words",
+        "accent": [
+          "context"
+        ],
+        "next": "Tonight: what accuracy really means"
+      }
+    }
+  ],
+  "caption": "Day 11: Google's new AI writes your captions. AI news: new speech to text AI now writes YouTube captions, even on Shorts.\n\nOn 10 Dec, Google released Gemini Transcribe 1 and Transcribe Live 1.\nIt cuts sound into tiny slices, guesses each sound, then lets context pick the words that make sense.\nGoogle says it handles 93 languages, stays accurate in noise, and gets about 2 words in 100 wrong on an outside test (the old model: about 3).\n\nDo you watch reels with captions on or sound on? 👇\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#speechtotext",
+    "#youtubecaptions",
+    "#googlegemini",
+    "#learnai"
+  ],
+  "first_comment": "Do you watch reels and Shorts with captions on or sound on?"
+}

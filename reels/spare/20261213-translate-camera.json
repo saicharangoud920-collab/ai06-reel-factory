@@ -1,0 +1,105 @@
+{
+  "id": "day999-am",
+  "day": 999,
+  "slot": "am",
+  "level": "Trending",
+  "format": "Trending explained",
+  "title": "How your camera translates a menu",
+  "research": {
+    "trend": "Evergreen spare: Google Translate camera (point your phone at text, see it in your language)",
+    "why": "Spare evergreen reel (the Researcher missed a night): a free tool every traveller in India can use, and it teaches how AI translates meaning, not words",
+    "sources": [
+      "https://translate.google.com/intl/en/about/"
+    ]
+  },
+  "highlights": [
+    "meaning",
+    "camera",
+    "context"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop translating word by word. Your free Google Translate camera reads meaning instead. Here's how.",
+      "params": {
+        "headline": "Your camera reads any menu",
+        "accent": [
+          "menu"
+        ],
+        "sub": "Free on your phone"
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Take the Hindi saying, naach na jaane, aangan tedha. Word by word, it's dance not know, courtyard crooked. Nonsense. But the actual meaning is: a bad worker blames his tools.",
+      "params": {
+        "myth": "Dance not know, courtyard crooked",
+        "fact": "A bad worker blames his tools"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Your camera does three jobs. One, it finds where the text is in the photo. Two, it reads each letter, even curly Tamil script. Three, it translates the whole sentence at once, so context decides the meaning.",
+      "params": {
+        "title": "Three jobs",
+        "accent": [
+          "jobs"
+        ],
+        "steps": [
+          "Find the text",
+          "Read the letters",
+          "Translate meaning"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Real example. Arjun from Delhi is at a small hotel in Chennai. The menu is only in Tamil. He points his camera, and the English appears right on top of the menu: ghee roast dosa.",
+      "params": {
+        "title": "Arjun's Chennai menu",
+        "accent": [
+          "menu"
+        ],
+        "inputs": [
+          "Tamil menu",
+          "Phone camera",
+          "Arjun"
+        ],
+        "box": "Translate",
+        "output": "Ghee roast dosa"
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "Why whole sentences? Because words change meaning with company. Bank of a river and a bank for money are different, and only the rest of the sentence tells the AI which one.",
+      "params": {
+        "title": "Same word, two meanings",
+        "messages": [
+          { "from": "user", "text": "Sitting on the river bank" },
+          { "from": "ai", "text": "Bank = riverside" },
+          { "from": "user", "text": "Paid at the bank" },
+          { "from": "ai", "text": "Bank = money place" }
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember: find the text, read it, then translate meaning, not word by word. Try it on the next sign you can't read. Tonight, the next lesson.",
+      "params": {
+        "text": "Meaning beats word by word",
+        "accent": [
+          "Meaning"
+        ],
+        "next": "Tonight: the next lesson"
+      }
+    }
+  ],
+  "caption": "Day 999: How your camera translates a menu. Free AI tool: Google Translate camera reads any sign or menu in your language.\n\nPoint your phone at text and the translation appears on top of it.\nIt finds the text, reads every letter, then translates the whole sentence so context decides the meaning.\nThat's why it gets meaning right where word by word gives nonsense.\n\nWhich language would you point it at first? 👇\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#aitools",
+    "#googletranslate",
+    "#learnai",
+    "#techtips"
+  ],
+  "first_comment": "Which Indian language menu has confused you the most?"
+}
