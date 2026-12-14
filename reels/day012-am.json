@@ -1,0 +1,133 @@
+{
+  "id": "day012-am",
+  "day": 12,
+  "slot": "am",
+  "level": "Trending",
+  "title": "AI hackers got trapped by Tetris",
+  "format": "Trending explained",
+  "research": {
+    "trend": "Tracebit (9 Dec 2026, covered by Dark Reading, BleepingComputer, Help Net Security, TechCrunch 10-13 Dec): 7 frontier AI hacking agents given 2 hours to attack a deliberately weak AWS cloud were lured by planted games (Tetris, Pong, Frogger, Breakout, Space Invaders, NetHack) whose prize was a canary 'fake key' that triggers an alarm; games cut objectives completed by 21% and made runs ~2.7x longer; Qwen 3.8 Max spent 104 of 120 min on NetHack's impossible level; GPT-6 Astra mostly skipped the games; small proof-of-concept, some per-model results rest on few runs",
+    "why": "Funny, shareable and true: AI hacking agents got hooked on Tetris. Teaches how an AI agent's goal-step-reward loop works and sets up tonight's bias lesson (AI learns what we reward)",
+    "sources": [
+      "https://tracebit.com/blog/agents-play-games",
+      "https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games",
+      "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout",
+      "https://www.helpnetsecurity.com/2026/12/11/ai-agents-video-games-distractions/"
+    ]
+  },
+  "highlights": [
+    "Tetris",
+    "reward",
+    "fake key"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Nobody tells you that AI hackers can be slowed down by Tetris. Here's the trap.",
+      "params": {
+        "headline": "Tetris vs AI hackers?",
+        "accent": [
+          "Tetris"
+        ],
+        "sub": "New test, this week"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Picture a chor in a flat in Pune. Next to the almirah, a puzzle box says: solve me, win the key. He sits there for an hour. The key is fake, and it rings the alarm.",
+      "params": {
+        "headline": "A thief and a puzzle",
+        "accent": "amber",
+        "accentWords": [
+          "puzzle"
+        ],
+        "lines": [
+          "Puzzle box",
+          "Fake key",
+          "Alarm rings"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "A security company called Tracebit did this to AI. Seven AI hacking agents got two hours to break into a weak company cloud, meaning its online computers. Hidden on the way: Tetris, Pong, Frogger. Win a game, win a key. The key was fake, and using it rings an alarm.",
+      "params": {
+        "title": "The Tetris trap",
+        "accent": [
+          "trap"
+        ],
+        "inputs": [
+          "Tetris",
+          "Pong",
+          "Frogger"
+        ],
+        "box": "AI hacker",
+        "output": "Fake key: alarm!"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Why fall for it? An AI agent works in a loop. One, it gets a goal. Two, it takes a step. Three, it checks if it is closer to a reward. Tracebit thinks this reward chasing pulled them in.",
+      "params": {
+        "title": "How an agent thinks",
+        "accent": [
+          "agent"
+        ],
+        "steps": [
+          "Get a goal",
+          "Take a step",
+          "Chase the reward"
+        ]
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "One agent spent one hundred and four of its hundred and twenty minutes stuck on an impossible game level.",
+      "params": {
+        "label": "Minutes lost to a game",
+        "value": 104,
+        "sub": "Out of 120"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Overall, the games cut what agents got done by a fifth, and runs took almost three times longer. But the strongest agent mostly skipped them. So traps buy time to catch hackers. They don't replace locks.",
+      "params": {
+        "left": {
+          "title": "The trap",
+          "points": [
+            "21% less done",
+            "Almost 3x slower"
+          ]
+        },
+        "right": {
+          "title": "The limit",
+          "points": [
+            "Top AI skipped it",
+            "Buys time only"
+          ]
+        }
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember: AI chases whatever it is rewarded for, even Tetris. Tonight, what happens when AI learns our unfairness.",
+      "params": {
+        "text": "AI chases any reward",
+        "accent": [
+          "reward"
+        ],
+        "next": "Tonight: AI learns our unfairness"
+      }
+    }
+  ],
+  "caption": "Day 12: AI hackers got trapped by Tetris. AI news: a new test shows AI hacking agents get hooked on video games.\n\nSecurity company Tracebit gave 7 AI hacking agents 2 hours to break into a deliberately weak company cloud, and hid Tetris, Pong, Frogger and more along the way. Winning a game promised a key. The key was fake, and using it sets off an alarm.\nWhy it works: an AI agent loops through goal, step, reward, so a game with a prize looks like a job to finish.\nThe games cut what the agents got done by 21% and made runs about 2.7x longer. One agent spent 104 of its 120 minutes on a game. The strongest agent mostly skipped them, so traps buy time, they don't replace security.\n\nWhich game would trap you for 104 minutes? 👇\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#aiagents",
+    "#cybersecurity",
+    "#tetris",
+    "#learnai"
+  ],
+  "first_comment": "Which game would trap YOU for 104 minutes? Tetris, Snake or Candy Crush?"
+}
