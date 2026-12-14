@@ -3,6 +3,11 @@
   "day": 11,
   "reels": [
     {
+      "id": "day011-pm",
+      "title": "What 'accuracy' really means",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18202927750389295/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
       "id": "day011-am",
       "title": "Researcher picks a trending AI topic",
       "error": "HTTP 400 from https://graph.facebook.com/v25.0/17994642846086255/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
@@ -26,13 +31,8 @@
       "id": "day009-am",
       "title": "Researcher picks a trending AI topic",
       "error": "HTTP 400 from https://graph.facebook.com/v25.0/18128525980980917/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
-    },
-    {
-      "id": "day008-pm",
-      "title": "Training vs using a model (inference)",
-      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18361649482171536/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
     }
   ],
-  "followers": 4,
-  "media_count": 21
+  "followers": 5,
+  "media_count": 22
 }
