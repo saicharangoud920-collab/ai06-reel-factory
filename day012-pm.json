@@ -1,0 +1,22 @@
+{
+  "id": "day012-pm",
+  "day": 12,
+  "slot": "pm",
+  "title": "Bias: when AI learns our unfairness",
+  "status": "ready",
+  "problems": [],
+  "words": 179,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 243,
+  "duration": 83.9,
+  "size_mb": 30.6,
+  "caption": "Day 12: Bias: when AI learns our unfairness\nNobody told this AI to be unfair. It learned it anyway. \u2696\ufe0f\n\nAI copies patterns from past data, including our unfair ones.\nAmazon scrapped an experimental hiring tool that marked down resumes with 'women's' (Reuters, 2018).\nFix: check the data, test every group, keep humans in charge.\n\nWhere do you think AI bias could hurt people most in India? \ud83d\udc47\n\nFollow for Day 13. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#aibias",
+    "#aiethics",
+    "#responsibleai",
+    "#learnai"
+  ]
+}
