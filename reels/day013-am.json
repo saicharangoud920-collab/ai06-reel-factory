@@ -1,0 +1,132 @@
+{
+  "id": "day013-am",
+  "day": 13,
+  "slot": "am",
+  "level": "Trending",
+  "title": "AI can now sing your song in 90 languages",
+  "format": "Trending explained",
+  "research": {
+    "trend": "ElevenLabs Dubbing v2.5 (15 Dec 2026): AI dubbing that takes a full-mix song and returns it sung in 90+ languages in the original voice, keeping rhythm and pitch; company calls it the first dubbing model that can sing 'as far as we know'; quality gains (word error rate -60% vs v2) are internal tests only, no independent or per-language results",
+    "why": "Launched today, music is something everyone shares, it teaches why dubbing a song is hard, and it sets up tonight's 'Can AI be creative?'",
+    "sources": [
+      "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
+      "https://elevenlabs.io/docs/overview/capabilities/dubbing",
+      "https://elevenlabs.io/terms-of-use",
+      "https://aiweekly.co/alerts/elevenlabs-ships-dubbing-v25-says-it-can-sing-in-90-languages"
+    ]
+  },
+  "highlights": [
+    "song",
+    "voice",
+    "beat"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop choosing one language for your song. AI now sings 90. Same voice, same tune.",
+      "params": {
+        "headline": "One song. 90 languages?",
+        "accent": [
+          "90"
+        ],
+        "sub": "Same voice, same tune"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Say Meera in Jaipur records her own pop song in Hindi. She gives the finished song, music and all, to a new tool from ElevenLabs, an AI voice company. Out comes Meera, singing in Spanish.",
+      "params": {
+        "title": "Meera's Hindi song",
+        "accent": [
+          "Hindi"
+        ],
+        "inputs": [
+          "Her voice",
+          "Her tune",
+          "Hindi words"
+        ],
+        "box": "AI dubber",
+        "output": "Meera in Spanish"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Why is that hard? Think of a steel tiffin box. The box is the tune. The food is the words. Change the language and the food changes, but it must still fit the same box.",
+      "params": {
+        "headline": "A song is a tiffin",
+        "accent": "amber",
+        "accentWords": [
+          "tiffin"
+        ],
+        "lines": [
+          "Box = tune",
+          "Food = words",
+          "It must fit"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "The company hasn't shared its full recipe. But any singing dub has three jobs. One, catch the words under the music. Two, translate them so they fit the beat. Three, sing them in the same voice, high notes included.",
+      "params": {
+        "title": "Three jobs to do",
+        "accent": [
+          "Three"
+        ],
+        "steps": [
+          "Catch the words",
+          "Fit the beat",
+          "Sing, same voice"
+        ]
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "So is it perfect in every language? Actually, we don't know yet. The scores come from the company's own tests. So listen before you post.",
+      "params": {
+        "myth": "Perfect in every language",
+        "fact": "Only the company has tested it"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "For a small singer, this could open a whole new audience. But a voice belongs to a person. So use your own song, or get permission first.",
+      "params": {
+        "left": {
+          "title": "Go ahead",
+          "points": [
+            "Your own song",
+            "Your own voice"
+          ]
+        },
+        "right": {
+          "title": "Ask first",
+          "points": [
+            "Someone's song",
+            "Someone's voice"
+          ]
+        }
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, the tune stays, the words change, and the voice is still you. Tonight, can AI be creative, or does it just copy your song?",
+      "params": {
+        "text": "Same tune, new words",
+        "accent": [
+          "new"
+        ],
+        "next": "Tonight: can AI be creative?"
+      }
+    }
+  ],
+  "caption": "Day 13: AI can now dub songs in 90 languages. AI news: a new AI dubbing tool sings your song in your own voice.\n\nElevenLabs, an AI voice company, launched Dubbing v2.5 on 15 December. You give it a finished song, music and all. It gives back the same song in another language, keeping the voice, tune and rhythm.\nWhy singing is hard: translated words must fit the same beats, like lunch fitting the same tiffin box.\nGood to know: the quality scores come from the company's own tests. No independent results or language-by-language scores yet, so listen before you post. Only use songs and voices you have permission for.\n\nWhich song would you love to hear in your mother tongue? 👇\n\nSend this to the friend who sings at every wedding.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.\n",
+  "hashtags": [
+    "#ainews",
+    "#aidubbing",
+    "#elevenlabs",
+    "#aimusic",
+    "#learnai"
+  ],
+  "first_comment": "Which song should AI sing in your mother tongue? Tell me the song and the language."
+}
