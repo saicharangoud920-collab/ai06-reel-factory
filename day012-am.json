@@ -10,7 +10,7 @@
   "words": 214,
   "scenes": 8,
   "music": "music/ai06-ambient-1.mp3",
-  "render_seconds": 217,
+  "render_seconds": 289,
   "duration": 90.3,
   "size_mb": 35.5,
   "caption": "Day 12: AI hackers got trapped by Tetris. AI news: a new test shows AI hacking agents get hooked on video games.\n\nSecurity company Tracebit gave 7 AI hacking agents 2 hours to break into a deliberately weak company cloud, and hid Tetris, Pong, Frogger and more along the way. Winning a game promised a key. The key was fake, and using it sets off an alarm.\nWhy it works: an AI agent loops through goal, step, reward, so a game with a prize looks like a job to finish.\nThe games cut what the agents got done by 21% and made runs about 2.7x longer. One agent spent 104 of its 120 minutes on a game. The strongest agent mostly skipped them, so traps buy time, they don't replace security.\n\nWhich game would trap you for 104 minutes? \ud83d\udc47\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
