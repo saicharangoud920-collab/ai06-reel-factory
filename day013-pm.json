@@ -1,0 +1,22 @@
+{
+  "id": "day013-pm",
+  "day": 13,
+  "slot": "pm",
+  "title": "Can AI be creative?",
+  "status": "ready",
+  "problems": [],
+  "words": 163,
+  "scenes": 7,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 268,
+  "duration": 78.1,
+  "size_mb": 27.6,
+  "caption": "Day 13: Can AI be creative?\nIs AI creative, or just copying very cleverly? \ud83c\udfa8\n\nAI learns patterns from millions of examples, then mixes them into something new.\nLike a rangoli artist remixing every design she's ever seen.\nWhat it lacks: feelings, memories and its own reason to create.\n\nCreative or copying? Pick a side and defend it \ud83d\udc47\n\nSend this to the artist friend who's worried about AI art.\n\nFollow for Day 14. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#aiart",
+    "#generativeai",
+    "#creativity",
+    "#learnai"
+  ]
+}
