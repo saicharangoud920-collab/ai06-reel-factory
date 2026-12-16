@@ -1,0 +1,137 @@
+{
+  "id": "day014-am",
+  "day": 14,
+  "slot": "am",
+  "level": "Trending",
+  "title": "Meta's AI agent Muse is now on WhatsApp",
+  "format": "Trending explained",
+  "research": {
+    "trend": "Meta launched its personal AI agent Muse in India (15 Dec 2026) on iOS and WhatsApp, Android app coming soon; free tier plus paid plans, 18+, nearly 20 Indian partners (Zomato, Swiggy, Blinkit, MakeMyTrip...); asks approval before emails and purchases; arrived just after Meta's rules pushed rival agents such as Instinct off WhatsApp in India (14 Dec)",
+    "why": "Brand new in India, on the app everyone uses, free to try, and it teaches chatbot vs AI agent with a refund everyone has waited for",
+    "sources": [
+      "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
+      "https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/",
+      "https://www.meta.com/kn-in/help/superintelligence/1047255454427887/",
+      "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/"
+    ]
+  },
+  "highlights": [
+    "refund",
+    "agent",
+    "yes"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Don't chase your refund. Meta's new AI can do it on WhatsApp. It's called Muse, and it just came to India.",
+      "params": {
+        "headline": "AI chases your refund?",
+        "accent": [
+          "refund?"
+        ],
+        "sub": "Now on WhatsApp"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "A normal chatbot is like a friend on the phone. He tells you what to do. Muse is an agent, meaning an AI that does the job. Like your younger brother, who goes to the shop.",
+      "params": {
+        "left": {
+          "title": "Chatbot",
+          "points": [
+            "Gives advice",
+            "You do it"
+          ]
+        },
+        "right": {
+          "title": "Agent",
+          "points": [
+            "Takes the job",
+            "Does it for you"
+          ]
+        }
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "Say Kavya in Nagpur returned a kurta, but got no money. Her email is connected, so she tells Muse. It writes to the shop, then asks her, shall I send it? She says yes.",
+      "params": {
+        "title": "Example: Kavya's refund",
+        "messages": [
+          {
+            "from": "user",
+            "text": "My kurta refund hasn't come"
+          },
+          {
+            "from": "ai",
+            "text": "Email to the shop is ready. Send?"
+          },
+          {
+            "from": "user",
+            "text": "Yes, send it"
+          }
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "How does it work? One, it runs on its own computer in Meta's cloud, so it works even after you close the app. Two, it uses only the apps you connect. Three, a separate checker matches each action to your permissions.",
+      "params": {
+        "title": "How Muse works",
+        "accent": [
+          "Muse"
+        ],
+        "steps": [
+          "Its own cloud computer",
+          "Only apps you connect",
+          "A checker watches"
+        ]
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Will it spend your money on its own? Actually, Meta says every purchase needs your yes. But no AI is perfect. So read it before you tap yes.",
+      "params": {
+        "myth": "It spends without asking",
+        "fact": "Every purchase needs your yes"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "It's free for most everyday jobs, for ages eighteen and up. iPhone or WhatsApp now, Android app coming soon.",
+      "params": {
+        "headline": "Can you try it?",
+        "accent": "green",
+        "accentWords": [
+          "try"
+        ],
+        "lines": [
+          "Free for most jobs",
+          "Age 18 and up",
+          "iPhone or WhatsApp",
+          "Android app soon"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, a chatbot talks, an agent does. Tonight, the history of AI in ninety seconds. Now, who still owes you a refund?",
+      "params": {
+        "text": "Chatbots talk. Agents do.",
+        "accent": [
+          "Agents"
+        ],
+        "next": "Tonight: AI history in 90 seconds"
+      }
+    }
+  ],
+  "caption": "Day 14: Meta's AI agent Muse is now on WhatsApp in India. AI news: what an AI agent is, explained simply.\n\nA chatbot tells you what to do. An AI agent does it for you, like a younger brother who goes to the shop and calls before he pays.\nMeta, the company behind WhatsApp, launched Muse in India on 15 December. Meta says it can send emails, book travel, fill forms and even chase a refund, and that it asks before it sends an email or buys something.\nGood to know: it is for ages 18 and up, on iPhone and WhatsApp, with an Android app coming soon. Meta says it is free for most needs, with paid plans for heavy use. No AI is perfect, so connect only the apps you are comfortable with. You can also switch off AI training on your chats in settings.\n\nWhat is the first boring job you would give an AI agent? 👇\n\nSend this to the friend who is still waiting for a refund.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.\n",
+  "hashtags": [
+    "#ainews",
+    "#aiagents",
+    "#metaai",
+    "#whatsapp",
+    "#learnai"
+  ],
+  "first_comment": "One boring job you'd hand to an AI agent today: refund, bills, tickets or emails?"
+}
