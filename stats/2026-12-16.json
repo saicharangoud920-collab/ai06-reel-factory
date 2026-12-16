@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-16",
+  "day": 13,
+  "reels": [
+    {
+      "id": "day013-am",
+      "title": "Researcher picks a trending AI topic",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18123489173277869/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day012-pm",
+      "title": "Bias: when AI learns our unfairness",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18064097336655470/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day012-am",
+      "title": "Researcher picks a trending AI topic",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/17995530699113510/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day011-pm",
+      "title": "What 'accuracy' really means",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18202927750389295/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day011-am",
+      "title": "Researcher picks a trending AI topic",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/17994642846086255/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day010-pm",
+      "title": "Labels: how AI knows the right answer",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18120615698017424/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    }
+  ],
+  "followers": 5,
+  "media_count": 25
+}
