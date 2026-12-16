@@ -1,0 +1,22 @@
+{
+  "id": "day014-pm",
+  "day": 14,
+  "slot": "pm",
+  "title": "The history of AI in 90 seconds",
+  "status": "ready",
+  "problems": [],
+  "words": 153,
+  "scenes": 7,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 231,
+  "duration": 81.7,
+  "size_mb": 28.6,
+  "caption": "Day 14: The history of AI in 90 seconds\nAI is about 70 years old. So why does it feel brand new? \ud83d\ude82\n\n1956: the name. 1997: Deep Blue beats Kasparov. 2012: deep learning wins. 2022: ChatGPT.\nAI went from hand-written rules to learning from data.\nIt even stalled twice, in the 'AI winters'.\n\nWhich year surprised you the most? \ud83d\udc47\n\nSend this to the friend who thinks AI was invented in 2022.\n\nFollow for Day 15. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#aihistory",
+    "#techhistory",
+    "#chatgpt",
+    "#learnai"
+  ]
+}
