@@ -115,9 +115,9 @@
       "template": "recap",
       "voice": "Retentions decide the squad. The auction just fills the gaps. Did Mumbai win the Hardik trade? Tell me.",
       "params": {
-        "text": "Retentions build the squad. Auction fills gaps.",
+        "text": "Retain first, buy later",
         "accent": [
-          "Retentions"
+          "Retain"
         ],
         "next": "6 PM: released for ₹14 crore, bought back for ₹30 lakh"
       },

@@ -97,9 +97,9 @@
       "template": "recap",
       "voice": "The auction is a market, not a ranking. Which release surprised you most? Tell me in the comments.",
       "params": {
-        "text": "The auction is a market, not a ranking",
+        "text": "A market, not a ranking",
         "accent": [
-          "market"
+          "market,"
         ],
         "next": "Tomorrow 11 AM: the steals and the shocking unsold"
       },

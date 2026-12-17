@@ -138,7 +138,7 @@ export const Reel: React.FC<ReelProps> = (p) => {
   const look = ipl ? "news" : p.look || "class";
   const sceneNow = [...p.scenes].reverse().find((s) => frame >= s.from) || p.scenes[0];
   const tm = team(sceneNow?.team || (p as any).team);
-  C.news = ipl ? tm.primary : BASE.news;
+  C.news = ipl ? tm.pop || tm.primary : BASE.news;
   C.amber = ipl ? tm.secondary : BASE.amber;
   C.blue = ipl ? tm.primary : BASE.blue;
   C.purple = ipl ? tm.secondary : BASE.purple;

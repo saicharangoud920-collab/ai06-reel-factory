@@ -104,7 +104,7 @@
       "template": "recap",
       "voice": "Big money is a bet on the future, not a promise. Would you pay twenty crore for an uncapped player? Comment yes or no.",
       "params": {
-        "text": "Uncapped price = a bet on the future",
+        "text": "Big price = big bet",
         "accent": [
           "bet"
         ],

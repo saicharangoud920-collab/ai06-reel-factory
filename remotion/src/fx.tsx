@@ -520,7 +520,7 @@ export const IplBackground: React.FC<{ tm: Team }> = ({ tm }) => {
       {/* jersey stripes drifting diagonally */}
       <div
         style={{
-          position: "absolute", inset: -400, rotate: "-28deg", opacity: 0.16,
+          position: "absolute", inset: -400, rotate: "-28deg", opacity: 0.09,
           backgroundImage: `repeating-linear-gradient(90deg, ${tm.primary} 0 60px, transparent 60px 130px, ${tm.secondary} 130px 146px, transparent 146px 220px)`,
           backgroundPosition: `${(f * 1.6) % 220}px 0px`,
         }}

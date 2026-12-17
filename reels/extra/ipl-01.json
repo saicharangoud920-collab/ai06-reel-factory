@@ -95,7 +95,8 @@
         ],
         "value": 93,
         "verdict": "All in",
-        "subject": "purse"
+        "subject": "purse",
+        "tag": "ONE PLAYER"
       },
       "team": "MI"
     },
@@ -103,9 +104,9 @@
       "template": "recap",
       "voice": "Lesson: auction price is not always salary. Which buy shocked you most? Tell me below.",
       "params": {
-        "text": "Auction price is not always salary",
+        "text": "Bid price ≠ salary",
         "accent": [
-          "not"
+          "≠"
         ],
         "next": "2 PM: the uncapped kids who became crorepatis"
       },

@@ -98,7 +98,7 @@
       "template": "recap",
       "voice": "Spending big fills holes. Spending small means you had fewer holes. Which team spent its money best? Tell me below.",
       "params": {
-        "text": "Small purse can mean a strong, settled team",
+        "text": "Small spend, settled team",
         "accent": [
           "settled"
         ],

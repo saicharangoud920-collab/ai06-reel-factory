@@ -99,9 +99,9 @@
       "template": "recap",
       "voice": "That's the full IPL auction series. Who do you think won the auction? Comment your team, and I'll read every one. Let's settle it.",
       "params": {
-        "text": "Auctions are won on value, not price",
+        "text": "Value beats price",
         "accent": [
-          "value"
+          "Value"
         ],
         "next": "Back to AI lessons: tonight at 7 PM"
       },

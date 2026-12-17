@@ -359,7 +359,7 @@ export const Dial: React.FC<P> = ({ s }) => {
         <div style={{ position: "absolute", top: 510, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: cardIn, translate: `0px ${interpolate(cardIn, [0, 1], [60, 0])}px` }}>
           <div style={{ display: "flex", alignItems: "center", gap: 22, padding: "16px 30px", borderRadius: 26, background: "#0E1428dd", border: `3px dashed ${C.blue}` }}>
             {isMango(s.params.subject) ? <Mango size={90} /> : null}
-            <span style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 38, color: C.blue }}>NEW PHOTO</span>
+            <span style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 38, color: C.blue }}>{s.params.tag || "NEW PHOTO"}</span>
           </div>
         </div>
       ) : null}

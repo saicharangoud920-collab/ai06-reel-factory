@@ -89,9 +89,9 @@
       "template": "recap",
       "voice": "And watch this space. When a player gets injured before the season, teams pick replacements from this unsold list. Who was the biggest snub for you? Comment the name.",
       "params": {
-        "text": "Mini auction = fill gaps, not wish lists",
+        "text": "Fill gaps, not wish lists",
         "accent": [
-          "gaps"
+          "gaps,"
         ],
         "next": "2 PM: where every team's money went"
       },
