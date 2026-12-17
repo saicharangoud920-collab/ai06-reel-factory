@@ -1,0 +1,22 @@
+{
+  "id": "day015-pm",
+  "day": 15,
+  "slot": "pm",
+  "title": "Why AI exploded after 2012",
+  "status": "ready",
+  "problems": [],
+  "words": 172,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 245,
+  "duration": 88.3,
+  "size_mb": 31.0,
+  "caption": "Day 15: Why AI exploded after 2012\nIn 2012, AI suddenly got shockingly good. Here's the secret recipe. \ud83d\udd25\n\nThree ingredients finally came together: big data, gaming GPUs and deep neural networks.\nAlexNet won the 2012 ImageNet contest with about 15% errors vs about 26% for the next team.\nThat spark lit today's AI boom.\n\nDid you guess it right? Genius scientists or boring ingredients? \ud83d\udc47\n\nSend this to your gamer friend. Their graphics card helped start the AI boom \ud83c\udfae\n\nFollow for Day 16. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#deeplearning",
+    "#alexnet",
+    "#aihistory",
+    "#learnai"
+  ]
+}
