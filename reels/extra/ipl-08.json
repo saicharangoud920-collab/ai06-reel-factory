@@ -1,0 +1,120 @@
+{
+  "id": "ipl-08",
+  "day": 15,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "news",
+  "badge": "IPL AUCTION",
+  "badge_sub": "PART 8/8",
+  "strap": "AUCTION",
+  "title": "Auction report card: SRH, CSK, PBKS, RCB, GT",
+  "format": "IPL auction series",
+  "highlights": [
+    "bargains",
+    "Boult",
+    "settled",
+    "won"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Your team spent less? That doesn't mean it lost the auction.",
+      "params": {
+        "headline": "Report card, part 2",
+        "accent": [
+          "Report"
+        ],
+        "sub": "SRH · CSK · PBKS · RCB · GT"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Sunrisers spent fifteen crore twenty five on Yeswanth, then went bargain hunting: Shai Hope, Hetmyer, Rachin Ravindra and Abishek Porel, all for three point eight crore or less.",
+      "params": {
+        "title": "SRH: one big bet + bargains",
+        "accent": [
+          "bargains"
+        ],
+        "steps": [
+          "Yeswanth ₹15.25 Cr",
+          "Shai Hope ₹3.8 Cr",
+          "Porel ₹3 Cr",
+          "Hetmyer, Rachin ₹2 Cr each"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Chennai rebuilt cheap: Avesh Khan and Tushar Deshpande for three twenty each, and Prashant Veer back for thirty lakh. Punjab added Trent Boult for five twenty and Akash Deep for three twenty.",
+      "params": {
+        "left": {
+          "title": "Chennai SK",
+          "points": [
+            "Samant Jakhar ₹5.2 Cr",
+            "Avesh, Deshpande ₹3.2 Cr",
+            "Veer back ₹30 L"
+          ]
+        },
+        "right": {
+          "title": "Punjab Kings",
+          "points": [
+            "Trent Boult ₹5.2 Cr",
+            "Akash Deep ₹3.2 Cr",
+            "Gleeson ₹1.5 Cr"
+          ]
+        }
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Bengaluru and Gujarat barely shopped. Tom Curran and Shahrukh Khan for Bengaluru, Anrich Nortje for Gujarat. Their squads were already settled.",
+      "params": {
+        "headline": "Barely shopped",
+        "accentWords": [
+          "Barely"
+        ],
+        "accent": "red",
+        "lines": [
+          "RCB: Tom Curran ₹2 Cr",
+          "RCB: Shahrukh Khan ₹1.6 Cr",
+          "GT: Anrich Nortje ₹3.2 Cr"
+        ]
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "So who won? My take: Sunrisers. They got four experienced players for about eleven crore in total, and still landed the second biggest Indian buy. But the real winner will only show on the field.",
+      "params": {
+        "myth": "Biggest buy = auction winner",
+        "fact": "Best value wins"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "That's the full IPL auction series. Who do you think won the auction? Comment your team, and I'll read every one.",
+      "params": {
+        "text": "Auctions are won on value, not price",
+        "accent": [
+          "value"
+        ],
+        "next": "Back to AI lessons: tonight at 7 PM"
+      }
+    }
+  ],
+  "caption": "IPL auction report card, part 2 📝\n\n🧡 SRH: Bailapudi Yeswanth ₹15.25 Cr + bargains Shai Hope, Abishek Porel, Shimron Hetmyer, Rachin Ravindra\n💛 CSK: Samant Jakhar ₹5.2 Cr, Avesh Khan & Tushar Deshpande ₹3.2 Cr each, Prashant Veer back for ₹30 L\n❤️ PBKS: Trent Boult ₹5.2 Cr, Akash Deep ₹3.2 Cr\n❤️‍🔥 RCB: Tom Curran ₹2 Cr, Shahrukh Khan ₹1.6 Cr\n🩵 GT: Anrich Nortje ₹3.2 Cr\n\nTell me: My pick for the best auction: SRH, on value. Who won for you? 👇\n\nThat's the full 8-part IPL auction series.",
+  "hashtags": [
+    "#iplauction",
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#cricketnews"
+  ],
+  "first_comment": "Who won the IPL 2027 auction? Comment your team 👇",
+  "research": {
+    "why": "Team-by-team buys for the five smaller spenders, plus a value verdict",
+    "sources": [
+      "https://www.iplt20.com/auction/2027",
+      "https://cricketaddictor.com/cricket-news/ipl-2027-auction-full-list-of-players-sold-unsold-most-expensive-players-and-all-10-teams-complete-squads-467200/"
+    ]
+  }
+}

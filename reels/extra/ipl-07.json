@@ -1,0 +1,129 @@
+{
+  "id": "ipl-07",
+  "day": 15,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "news",
+  "badge": "IPL AUCTION",
+  "badge_sub": "PART 7/8",
+  "strap": "AUCTION",
+  "title": "Auction report card: DC, LSG, KKR, MI, RR",
+  "format": "IPL auction series",
+  "highlights": [
+    "Stokes",
+    "Baker",
+    "pace",
+    "report"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Five teams spent seventy percent of the money. Did it fix your team?",
+      "params": {
+        "headline": "Report card, part 1",
+        "accent": [
+          "Report"
+        ],
+        "sub": "DC · LSG · KKR · MI · RR"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Delhi bought pace and power. Sonny Baker for twenty four crore and Paul Walter for five crore twenty, a finisher who hit at one seventy nine in the Hundred. Lucknow bet on youth: Joon and Uday Saharan.",
+      "params": {
+        "left": {
+          "title": "Delhi Capitals",
+          "points": [
+            "Sonny Baker ₹24 Cr",
+            "Paul Walter ₹5.2 Cr",
+            "Unadkat ₹1 Cr"
+          ]
+        },
+        "right": {
+          "title": "Lucknow SG",
+          "points": [
+            "Siddharth Joon ₹19.75 Cr",
+            "Uday Saharan ₹6.4 Cr",
+            "Deepak Chahar ₹4 Cr"
+          ]
+        }
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Kolkata made the surprise move. Ben Stokes for fourteen crore, plus Dan Lawrence for nine and Nehal Wadhera for six. Experience and batting depth.",
+      "params": {
+        "headline": "KKR go for Stokes",
+        "accentWords": [
+          "Stokes"
+        ],
+        "accent": "red",
+        "lines": [
+          "Ben Stokes ₹14 Cr",
+          "Dan Lawrence ₹9 Cr",
+          "Nehal Wadhera ₹6 Cr"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Mumbai spent almost everything on one bowler, Pathirana, and filled the rest with thirty lakh youngsters. Rajasthan added Bangladesh quick Nahid Rana for fifteen crore and James Coles for seven twenty.",
+      "params": {
+        "left": {
+          "title": "Mumbai Indians",
+          "points": [
+            "Pathirana ₹28 Cr",
+            "7 youngsters ₹30 L each"
+          ]
+        },
+        "right": {
+          "title": "Rajasthan Royals",
+          "points": [
+            "Nahid Rana ₹15 Cr",
+            "James Coles ₹7.2 Cr"
+          ]
+        }
+      }
+    },
+    {
+      "template": "dial",
+      "voice": "My take? These five spent about seventy percent of all the auction money, and pace bowling was the hottest buy. Fast bowlers who can win the death overs are the IPL's rarest asset.",
+      "params": {
+        "label": "Share of all auction money",
+        "accent": [
+          "all"
+        ],
+        "value": 71,
+        "verdict": "Pace rules",
+        "subject": "money"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "Which of these five had the best auction? Rate them in the comments.",
+      "params": {
+        "text": "This year, money chased pace",
+        "accent": [
+          "pace"
+        ],
+        "next": "6 PM: SRH, CSK, PBKS, RCB, GT, and who won"
+      }
+    }
+  ],
+  "caption": "IPL auction report card, part 1 📝\n\n🔵 DC: Sonny Baker ₹24 Cr, Paul Walter ₹5.2 Cr, Jaydev Unadkat ₹1 Cr\n🩵 LSG: Siddharth Joon ₹19.75 Cr, Uday Saharan ₹6.4 Cr, Deepak Chahar ₹4 Cr\n💜 KKR: Ben Stokes ₹14 Cr, Dan Lawrence ₹9 Cr, Nehal Wadhera ₹6 Cr\n💙 MI: Matheesha Pathirana ₹28 Cr + 7 young picks\n🩷 RR: Nahid Rana ₹15 Cr, James Coles ₹7.2 Cr\n\nThe theme: money chased fast bowlers.\n\nTell me: Rate these 5 auctions out of 10 👇\n\nIPL auction series, part 7 of 8. Final part at 6 PM.",
+  "hashtags": [
+    "#iplauction",
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#cricketnews"
+  ],
+  "first_comment": "Best auction of these five: DC, LSG, KKR, MI or RR? 👇",
+  "research": {
+    "why": "Team-by-team buys for the five biggest spenders",
+    "sources": [
+      "https://www.iplt20.com/auction/2027",
+      "https://cricketaddictor.com/cricket-news/ipl-2027-auction-full-list-of-players-sold-unsold-most-expensive-players-and-all-10-teams-complete-squads-467200/"
+    ]
+  }
+}

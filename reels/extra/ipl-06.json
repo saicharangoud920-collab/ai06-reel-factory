@@ -1,0 +1,118 @@
+{
+  "id": "ipl-06",
+  "day": 15,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "news",
+  "badge": "IPL AUCTION",
+  "badge_sub": "PART 6/8",
+  "strap": "AUCTION",
+  "title": "₹223 crore: where every team's money went",
+  "format": "IPL auction series",
+  "highlights": [
+    "223",
+    "Delhi",
+    "Gujarat",
+    "purse"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "You won't believe where two hundred twenty three crore went in one day.",
+      "params": {
+        "headline": "₹223 crore in one day",
+        "accent": [
+          "₹223"
+        ],
+        "sub": "Where it went"
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "In total, two hundred twenty three crore twenty five lakh, for sixty eight players. That's over three crore per player on average.",
+      "params": {
+        "label": "Total spent at the auction",
+        "accent": [
+          "Total"
+        ],
+        "value": 223.25,
+        "prefix": "₹",
+        "suffix": " Cr",
+        "sub": "68 players"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "The big spenders. Delhi thirty six crore eighty. Lucknow thirty four. Kolkata thirty one forty. Mumbai thirty crore, twenty eight of it on Pathirana alone. Four teams, over thirty crore each.",
+      "params": {
+        "title": "Biggest spenders",
+        "accent": [
+          "Biggest"
+        ],
+        "steps": [
+          "DC ₹36.8 Cr · 9 players",
+          "LSG ₹34.05 Cr · 8 players",
+          "KKR ₹31.4 Cr · 8 players",
+          "MI ₹30.1 Cr · 8 players"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "At the other end, Gujarat spent just three crore eighty, and Bengaluru four and a half. Not because they're stingy. They kept almost their whole squads, so they had tiny purses and few empty slots.",
+      "params": {
+        "left": {
+          "title": "Gujarat Titans",
+          "points": [
+            "Spent ₹3.8 Cr",
+            "3 players",
+            "Kept 22"
+          ]
+        },
+        "right": {
+          "title": "RCB",
+          "points": [
+            "Spent ₹4.5 Cr",
+            "5 players",
+            "Kept 20"
+          ]
+        }
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "So does the biggest spender win? Not really. A small spend usually means a settled team that already trusts its players, and settled teams often start the season faster.",
+      "params": {
+        "myth": "Biggest spender wins",
+        "fact": "Small spend = settled squad"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "Spending big fills holes. Spending small means you had fewer holes. Which team spent its money best? Tell me below.",
+      "params": {
+        "text": "Small purse can mean a strong, settled team",
+        "accent": [
+          "settled"
+        ],
+        "next": "4 PM: report card for DC, LSG, KKR, MI, RR"
+      }
+    }
+  ],
+  "caption": "₹223 crore in one day 💸 Where every IPL team's money went:\n\nDC ₹36.8 Cr (9) · LSG ₹34.05 Cr (8) · KKR ₹31.4 Cr (8) · MI ₹30.1 Cr (8) · SRH ₹29.55 Cr (7) · RR ₹25.7 Cr (6) · CSK ₹14.7 Cr (7) · PBKS ₹12.65 Cr (7) · RCB ₹4.5 Cr (5) · GT ₹3.8 Cr (3)\n\nA small spend usually means a settled squad, not a weak one.\n\nTell me: Which team spent its money best? 👇\n\nIPL auction series, part 6 of 8. Next part at 4 PM.",
+  "hashtags": [
+    "#iplauction",
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#cricketnews"
+  ],
+  "first_comment": "Which team spent its money best? 👇",
+  "research": {
+    "why": "Team-wise spending explains each franchise's strategy",
+    "sources": [
+      "https://www.iplt20.com/auction/2027",
+      "https://cricketaddictor.com/cricket-news/ipl-2027-auction-full-list-of-players-sold-unsold-most-expensive-players-and-all-10-teams-complete-squads-467200/"
+    ]
+  }
+}

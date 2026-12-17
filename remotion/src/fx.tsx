@@ -171,7 +171,7 @@ const Dust: React.FC = () => {
 
 /* ---------------- HUD: progress bar, day badge, handle ---------------- */
 
-export const Hud: React.FC<{ day: number; total: number; look?: Look }> = ({ day, total, look = "class" }) => {
+export const Hud: React.FC<{ day: number; total: number; look?: Look; badge?: string; badgeSub?: string }> = ({ day, total, look = "class", badge, badgeSub }) => {
   const f = useCurrentFrame();
   const news = look === "news";
   const live = 0.4 + 0.6 * Math.abs(Math.sin(f * 0.12));
@@ -204,8 +204,8 @@ export const Hud: React.FC<{ day: number; total: number; look?: Look }> = ({ day
           }}
         >
           <div style={{ width: 16, height: 16, borderRadius: "50%", background: "#fff", opacity: live }} />
-          AI NEWS
-          <span style={{ fontWeight: 700, opacity: 0.8, letterSpacing: 1, marginLeft: 6 }}>· DAY {day}</span>
+          {badge || "AI NEWS"}
+          <span style={{ fontWeight: 700, opacity: 0.8, letterSpacing: 1, marginLeft: 6 }}>· {badgeSub || `DAY ${day}`}</span>
         </div>
       ) : (
         <div

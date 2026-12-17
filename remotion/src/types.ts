@@ -24,4 +24,7 @@ export type ReelProps = {
   music: string | null;
   look?: "class" | "news" | "doc";
   source?: string; // e.g. "openai.com", shown on news reels
+  badge?: string; // news badge text, default "AI NEWS"
+  badgeSub?: string; // text after the badge, default "DAY n"
+  strap?: string; // hook strap word, default "BREAKING"
 };

@@ -1,0 +1,111 @@
+{
+  "id": "ipl-05",
+  "day": 15,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "news",
+  "badge": "IPL AUCTION",
+  "badge_sub": "PART 5/8",
+  "strap": "AUCTION",
+  "title": "Steals and shocking unsold names",
+  "format": "IPL auction series",
+  "highlights": [
+    "steal",
+    "unsold",
+    "Hetmyer",
+    "base"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Nobody bid for Devon Conway. You won't believe who else went unsold.",
+      "params": {
+        "headline": "Steals & shocking unsold",
+        "accent": [
+          "unsold"
+        ],
+        "sub": "IPL 2027 auction"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "But first, the steals. Hetmyer to Sunrisers at his two crore base. Rachin Ravindra to Sunrisers, also two crore. Shai Hope to Sunrisers for three crore eighty. Sunrisers shopped very smart.",
+      "params": {
+        "title": "The steals",
+        "accent": [
+          "steals"
+        ],
+        "steps": [
+          "Hetmyer · SRH ₹2 Cr",
+          "Rachin Ravindra · SRH ₹2 Cr",
+          "Shai Hope · SRH ₹3.8 Cr"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Now the shockers. Nobody bid for Devon Conway, Daryl Mitchell, Wanindu Hasaranga, Gerald Coetzee, Rahmanullah Gurbaz or Maheesh Theekshana. All proven T twenty match winners, all unsold.",
+      "params": {
+        "headline": "Unsold",
+        "accentWords": [
+          "Unsold"
+        ],
+        "accent": "red",
+        "lines": [
+          "Devon Conway",
+          "Daryl Mitchell",
+          "Wanindu Hasaranga",
+          "Gerald Coetzee",
+          "Gurbaz · Theekshana"
+        ]
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Does unsold mean they're not good enough? No. In a mini auction, teams fill gaps, not wish lists. Once their few overseas slots are full, even stars get no bids.",
+      "params": {
+        "myth": "Unsold = not good enough",
+        "fact": "No slot left = no bid"
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "The numbers tell it. Only sixty eight players were sold, twenty one of them overseas. More than two hundred went unsold.",
+      "params": {
+        "label": "Players sold in Goa",
+        "accent": [
+          "sold"
+        ],
+        "value": 68,
+        "sub": "Only 21 overseas"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "And watch this space. When a player gets injured before the season, teams pick replacements from this unsold list. Who was the biggest snub for you? Comment the name.",
+      "params": {
+        "text": "Mini auction = fill gaps, not wish lists",
+        "accent": [
+          "gaps"
+        ],
+        "next": "2 PM: where every team's money went"
+      }
+    }
+  ],
+  "caption": "Steals and shocking unsold names 😮\n\n💎 Steals: Shimron Hetmyer ₹2 Cr, Rachin Ravindra ₹2 Cr, Shai Hope ₹3.8 Cr. All to Sunrisers Hyderabad.\n❌ Unsold: Devon Conway, Daryl Mitchell, Wanindu Hasaranga, Gerald Coetzee, Rahmanullah Gurbaz, Maheesh Theekshana.\n\nWhy? In a mini auction teams fill gaps, not wish lists. Only 68 players were sold, 21 of them overseas.\n\nTell me: Biggest snub for you? 👇\n\nIPL auction series, part 5 of 8. Next part at 2 PM.",
+  "hashtags": [
+    "#iplauction",
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#cricketnews"
+  ],
+  "first_comment": "Which unsold player will be a replacement signing by March? 👇",
+  "research": {
+    "why": "Bargain buys and big unsold names, with the slot logic behind them",
+    "sources": [
+      "https://www.iplt20.com/auction/2027",
+      "https://cricketaddictor.com/cricket-news/ipl-2027-auction-full-list-of-players-sold-unsold-most-expensive-players-and-all-10-teams-complete-squads-467200/"
+    ]
+  }
+}

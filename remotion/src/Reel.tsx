@@ -143,7 +143,7 @@ export const Reel: React.FC<ReelProps> = (p) => {
   const cuts = p.scenes.slice(1).map((s) => s.from);
   const end = p.scenes.find((s) => s.template === "sss_end");
   return (
-    <ReelCtx.Provider value={{ look, source: p.source }}>
+    <ReelCtx.Provider value={{ look, source: p.source, strap: p.strap }}>
       <AbsoluteFill style={{ backgroundColor: C.bg, fontFamily: HEAVY }}>
         <Background look={look} />
         {p.scenes.map((s, i) => (
@@ -155,7 +155,7 @@ export const Reel: React.FC<ReelProps> = (p) => {
         ))}
         <LightLeak at={cuts.filter((_, i) => i % 2 === 0)} color={look === "news" ? C.news : C.amber} />
         <Captions words={p.words} hideFrom={end ? end.from : p.total} look={look} />
-        <Hud day={p.day} total={p.total} look={look} />
+        <Hud day={p.day} total={p.total} look={look} badge={p.badge} badgeSub={p.badgeSub} />
         <Grain />
         {p.scenes.map((s, i) => (
           <Sequence key={`v${i}`} from={s.from + s.audioFrom} name={`voice ${i + 1}`}>

@@ -83,6 +83,54 @@ def handle_commands(tg, st, cfg):
             tg.send("\n".join(lines))
 
 
+def post_one(tg, ig, st, rid):
+    """Publish one rendered reel from the previews folder. Returns True when it went live."""
+    video = os.path.join(PREVIEWS, f"{rid}.mp4")
+    report = read_json(os.path.join(PREVIEWS, f"{rid}.json"))
+    if not os.path.exists(video):
+        tg.send(f"⚠️ {rid} was not rendered, so nothing posted. Check the render in GitHub Actions.")
+        return False
+    caption = report.get("caption", "")
+    tags = " ".join(report.get("hashtags", [])[:5])  # Instagram counts at most 5 hashtags
+    try:
+        repo = os.environ.get("GITHUB_REPOSITORY", "saicharangoud920-collab/ai06-reel-factory")
+        url = f"https://raw.githubusercontent.com/{repo}/previews/{rid}.mp4"
+        mid, link = ig.publish_reel(video, (caption + "\n\n" + tags).strip(), public_url=url)
+    except Exception as e:  # report and keep going
+        tg.send(f"❌ Posting {rid} failed:\n<code>{esc(str(e)[:800])}</code>")
+        raise
+    st["posted"][rid] = {"media_id": mid, "permalink": link, "at": now_ist().isoformat(timespec="minutes")}
+    starter = report.get("first_comment") or question_from(caption)
+    if starter:
+        try:
+            ig.comment(mid, starter)
+        except Exception as e:
+            print("first comment failed:", e)
+    save("state/state.json", st)
+    tg.send(f"📤 <b>Posted</b> ✅ {esc(report.get('title', rid))}\n{link}")
+    return True
+
+
+def post_extras(tg, cfg, st):
+    """Extra series (e.g. IPL auction) from config/extras.json: [{"id": ..., "at": "2026-12-17T11:00"}].
+    Every run posts the extras whose time has come (within the last 6 hours) and that are not live yet."""
+    import datetime as dt
+    extras = read_json("config/extras.json") or []
+    now = now_ist().replace(tzinfo=None)
+    due = [e for e in extras if e["id"] not in st["posted"]
+           and dt.timedelta(0) <= now - dt.datetime.fromisoformat(e["at"]) <= dt.timedelta(hours=6)]
+    if not due:
+        return
+    if cfg["paused"]:
+        print("paused: extras skipped")
+        return
+    ig = Instagram()
+    if not ig.ok:
+        return
+    for e in sorted(due, key=lambda e: e["at"])[:2]:
+        post_one(tg, ig, st, e["id"])
+
+
 def main():
     slot = sys.argv[1] if len(sys.argv) > 1 else "auto"
     if slot == "auto":
@@ -97,6 +145,11 @@ def main():
     st.setdefault("posted", {})
     handle_commands(tg, st, cfg)
     save("state/state.json", st)
+    cfg, st = settings()
+    try:
+        post_extras(tg, cfg, st)
+    except Exception as e:
+        print("extras failed:", e)
     if slot == "commands":
         return
     cfg, st = settings()

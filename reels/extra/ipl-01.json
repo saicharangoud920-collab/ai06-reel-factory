@@ -1,0 +1,123 @@
+{
+  "id": "ipl-01",
+  "day": 14,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "news",
+  "badge": "IPL AUCTION",
+  "badge_sub": "PART 1/8",
+  "strap": "AUCTION",
+  "title": "₹28 crore, but he gets only ₹18",
+  "format": "IPL auction series",
+  "highlights": [
+    "28",
+    "eighteen",
+    "twist",
+    "cap"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Mumbai paid twenty eight crore, but you know what? He gets only eighteen.",
+      "params": {
+        "headline": "₹28 crore. He gets ₹18.",
+        "accent": [
+          "₹18."
+        ],
+        "sub": "The IPL 2027 auction twist"
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "So where do the other ten crore go? Yesterday in Goa, ten teams filled sixty eight slots. The headline: Sri Lankan fast bowler Matheesha Pathirana, sold to Mumbai for twenty eight crore. That beats Rishabh Pant's old record of twenty seven.",
+      "params": {
+        "label": "Pathirana to Mumbai Indians",
+        "accent": [
+          "Mumbai"
+        ],
+        "value": 28,
+        "prefix": "₹",
+        "suffix": " Cr",
+        "sub": "Costliest buy in IPL history"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Now the twist. In a mini auction, an overseas player can earn at most eighteen crore. Anything above goes to the BCCI for player welfare. But the team's purse still pays the full bid.",
+      "params": {
+        "headline": "The ₹18 crore ceiling",
+        "accentWords": [
+          "ceiling"
+        ],
+        "accent": "red",
+        "lines": [
+          "Overseas pay: max ₹18 Cr",
+          "Extra goes to BCCI",
+          "Team still pays the full bid"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Same with England pacer Sonny Baker. Delhi bid twenty four crore, he gets eighteen. But Siddharth Joon, an uncapped Indian, went to Lucknow for nearly twenty crore, and keeps every rupee.",
+      "params": {
+        "left": {
+          "title": "Sonny Baker · DC",
+          "points": [
+            "Bid ₹24 Cr",
+            "Gets ₹18 Cr",
+            "₹6 Cr to BCCI"
+          ]
+        },
+        "right": {
+          "title": "Siddharth Joon · LSG",
+          "points": [
+            "Bid ₹19.75 Cr",
+            "Indian: no cap",
+            "Keeps it all"
+          ]
+        }
+      }
+    },
+    {
+      "template": "dial",
+      "voice": "So why did Mumbai go all in? Of the thirty crore they spent, twenty eight went on one man. With Bumrah and Arshdeep already there, a slinger for the last overs completes the pace attack.",
+      "params": {
+        "label": "Mumbai's auction money on one player",
+        "accent": [
+          "one"
+        ],
+        "value": 93,
+        "verdict": "All in",
+        "subject": "purse"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "Lesson: auction price is not always salary. Which buy shocked you most? Tell me below.",
+      "params": {
+        "text": "Auction price is not always salary",
+        "accent": [
+          "not"
+        ],
+        "next": "2 PM: the uncapped kids who became crorepatis"
+      }
+    }
+  ],
+  "caption": "₹28 crore, but he gets only ₹18 😳\nMumbai Indians broke the IPL auction record for Matheesha Pathirana. But an overseas player can earn at most ₹18 crore in a mini auction. The extra ₹10 crore goes to the BCCI, while Mumbai's purse still pays all 28.\n\nSonny Baker: bid ₹24 Cr, gets ₹18 Cr. Siddharth Joon (Indian, uncapped): ₹19.75 Cr, keeps it all.\n\nTell me: Which buy shocked you the most? 👇\n\nIPL auction series, part 1 of 8. Next part at 2 PM.",
+  "hashtags": [
+    "#iplauction",
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#cricketnews"
+  ],
+  "first_comment": "Did Mumbai overpay for Pathirana? Yes or no 👇",
+  "research": {
+    "why": "Record ₹28 Cr buy and the ₹18 Cr overseas salary cap that most fans don't know",
+    "sources": [
+      "https://www.iplt20.com/auction/2027",
+      "https://cricketaddictor.com/cricket-news/ipl-2027-auction-full-list-of-players-sold-unsold-most-expensive-players-and-all-10-teams-complete-squads-467200/"
+    ]
+  }
+}

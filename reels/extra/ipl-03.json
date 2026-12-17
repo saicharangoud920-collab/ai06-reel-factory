@@ -1,0 +1,135 @@
+{
+  "id": "ipl-03",
+  "day": 14,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "news",
+  "badge": "IPL AUCTION",
+  "badge_sub": "PART 3/8",
+  "strap": "AUCTION",
+  "title": "The biggest moves happened before the auction",
+  "format": "IPL auction series",
+  "highlights": [
+    "Dhoni",
+    "Hardik",
+    "Arshdeep",
+    "trade",
+    "purse"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Dhoni retired, Hardik traded. Your team changed before the auction even started.",
+      "params": {
+        "headline": "The moves before the auction",
+        "accent": [
+          "before"
+        ],
+        "sub": "Retentions, releases, trades"
+      }
+    },
+    {
+      "template": "timeline",
+      "voice": "The biggest IPL moves happened a month before the auction. Here's the order. November eleven, Hardik Pandya and Arshdeep Singh swap teams. November seventeen, every team submits who it keeps and who it releases. December sixteen, the auction.",
+      "params": {
+        "title": "How the season is built",
+        "accent": [
+          "built"
+        ],
+        "events": [
+          {
+            "year": "11 Nov",
+            "label": "Hardik ↔ Arshdeep trade"
+          },
+          {
+            "year": "17 Nov",
+            "label": "Retain or release"
+          },
+          {
+            "year": "16 Dec",
+            "label": "Auction in Goa"
+          }
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "The trade. Hardik, Mumbai's captain, moves to Punjab at eighteen crore. Arshdeep, India's top wicket taker in T twenty internationals, moves to Mumbai at eighteen crore. Same price, so neither purse changes.",
+      "params": {
+        "left": {
+          "title": "Hardik → PBKS",
+          "points": [
+            "Captain leaves MI",
+            "₹18 Cr",
+            "All-rounder for Punjab"
+          ]
+        },
+        "right": {
+          "title": "Arshdeep → MI",
+          "points": [
+            "Top T20I wicket-taker",
+            "₹18 Cr",
+            "Pairs with Bumrah"
+          ]
+        }
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Then Chennai released MS Dhoni. Not a snub. He retired as a player after nineteen years and became the team's mentor, guiding a young squad.",
+      "params": {
+        "headline": "Thala retires",
+        "accentWords": [
+          "retires"
+        ],
+        "accent": "red",
+        "lines": [
+          "Released because he retired",
+          "Now CSK team mentor",
+          "272 matches for CSK"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "So why release good players at all? Every rupee you keep in a player is a rupee you can't spend. Releasing frees purse and slots, and sometimes you buy the same player back cheaper.",
+      "params": {
+        "title": "Why teams release",
+        "accent": [
+          "release"
+        ],
+        "steps": [
+          "Free up purse money",
+          "Free up squad slots",
+          "Buy back cheaper"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "Retentions decide the squad. The auction just fills the gaps. Did Mumbai win the Hardik trade? Tell me.",
+      "params": {
+        "text": "Retentions build the squad. Auction fills gaps.",
+        "accent": [
+          "Retentions"
+        ],
+        "next": "6 PM: released for ₹14 crore, bought back for ₹30 lakh"
+      }
+    }
+  ],
+  "caption": "The biggest IPL moves happened BEFORE the auction 👀\n\n🔁 Hardik Pandya (MI captain) moved to Punjab Kings and Arshdeep Singh moved to Mumbai Indians, both at ₹18 crore.\n🦁 MS Dhoni retired as a player and is now CSK's team mentor.\n💡 Why teams release good players: it frees purse money and slots, and sometimes they buy the same player back cheaper.\n\nTell me: Who won the Hardik-Arshdeep trade, MI or PBKS? 👇\n\nIPL auction series, part 3 of 8. Next part at 6 PM.",
+  "hashtags": [
+    "#iplauction",
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#cricketnews"
+  ],
+  "first_comment": "MI or PBKS: who won the Hardik-Arshdeep trade? 👇",
+  "research": {
+    "why": "Pre-auction trades and Dhoni's retirement explain the retention lists",
+    "sources": [
+      "https://www.outlookindia.com/sports/cricket/hardik-pandya-joins-punjab-kings-arshdeep-singh-mumbai-indians-ipl-2027-trade"
+    ]
+  }
+}

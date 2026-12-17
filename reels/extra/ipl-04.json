@@ -1,0 +1,116 @@
+{
+  "id": "ipl-04",
+  "day": 14,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "news",
+  "badge": "IPL AUCTION",
+  "badge_sub": "PART 4/8",
+  "strap": "AUCTION",
+  "title": "Released at ₹14.2 crore, bought back for ₹30 lakh",
+  "format": "IPL auction series",
+  "highlights": [
+    "Veer",
+    "released",
+    "saved",
+    "back"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Released at fourteen crore, rebought for thirty lakh. You'd call it genius.",
+      "params": {
+        "headline": "₹14.2 Cr → ₹30 lakh",
+        "accent": [
+          "₹30"
+        ],
+        "sub": "Same player. Same team."
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "Chennai just did exactly that. Prashant Veer was last year's record uncapped buy at fourteen crore twenty lakh. Chennai released him, nobody else bid, and Chennai got him back at base price. That's nearly fourteen crore saved.",
+      "params": {
+        "label": "Chennai saved on one player",
+        "accent": [
+          "saved"
+        ],
+        "value": 13.9,
+        "prefix": "₹",
+        "suffix": " Cr",
+        "sub": "Prashant Veer, back at base price"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "The trick works in three steps. Release the player and his salary returns to your purse. Hope other teams don't want him at that price. Buy him back cheap.",
+      "params": {
+        "title": "The release-and-rebuy trick",
+        "accent": [
+          "trick"
+        ],
+        "steps": [
+          "Release: salary back in purse",
+          "Rivals stay away",
+          "Buy him back cheap"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "It can go both ways. Trent Boult, released by Mumbai at twelve and a half crore, went to Punjab for five crore twenty. Pathirana, released by Kolkata at eighteen, went to Mumbai for twenty eight.",
+      "params": {
+        "left": {
+          "title": "Price fell",
+          "points": [
+            "Trent Boult",
+            "MI ₹12.5 Cr",
+            "PBKS ₹5.2 Cr"
+          ]
+        },
+        "right": {
+          "title": "Price rose",
+          "points": [
+            "Matheesha Pathirana",
+            "KKR ₹18 Cr",
+            "MI ₹28 Cr"
+          ]
+        }
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "So when your favourite player gets released, don't panic. Released doesn't always mean unwanted. Often it just means the price was wrong.",
+      "params": {
+        "myth": "Released means unwanted",
+        "fact": "Often the price was wrong"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "The auction is a market, not a ranking. Which release surprised you most?",
+      "params": {
+        "text": "The auction is a market, not a ranking",
+        "accent": [
+          "market"
+        ],
+        "next": "Tomorrow 11 AM: the steals and the shocking unsold"
+      }
+    }
+  ],
+  "caption": "Released at ₹14.2 crore. Bought back for ₹30 lakh 🧠\nCSK released Prashant Veer, last year's record uncapped buy, then got him back at base price. Nearly ₹14 crore saved on one player.\n\nThe trick: release the player so his salary returns to the purse, hope rivals stay away, buy him back cheap.\nIt can backfire: Pathirana went from ₹18 Cr (KKR) to ₹28 Cr (MI). Trent Boult fell from ₹12.5 Cr to ₹5.2 Cr (PBKS).\n\nTell me: Which release surprised you most? 👇\n\nIPL auction series, part 4 of 8. Parts 5 to 8 tomorrow from 11 AM.",
+  "hashtags": [
+    "#iplauction",
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#cricketnews"
+  ],
+  "first_comment": "Smart move or risky gamble: the release-and-rebuy trick? 👇",
+  "research": {
+    "why": "How teams use releases to save money, shown with this year's real prices",
+    "sources": [
+      "https://www.newsdrum.in/sports/ipl-2027-retention-list-every-teams-retained-players-purse-and-slots-before-the-auction-12903289"
+    ]
+  }
+}

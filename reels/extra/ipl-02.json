@@ -1,0 +1,127 @@
+{
+  "id": "ipl-02",
+  "day": 14,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "news",
+  "badge": "IPL AUCTION",
+  "badge_sub": "PART 2/8",
+  "strap": "AUCTION",
+  "title": "From ₹30 lakh to ₹19.75 crore",
+  "format": "IPL auction series",
+  "highlights": [
+    "uncapped",
+    "Joon",
+    "65",
+    "scarce"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "You've never heard of him, and he just made twenty crore.",
+      "params": {
+        "headline": "₹30 lakh to ₹19.75 crore",
+        "accent": [
+          "₹19.75"
+        ],
+        "sub": "Never played for India"
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "A twenty year old who has never played for India is now the most expensive uncapped player in IPL history. Meet Siddharth Joon, a wicketkeeper. He walked in at a base price of thirty lakh. Lucknow Super Giants finally bought him for nineteen crore seventy five lakh.",
+      "params": {
+        "label": "Siddharth Joon to LSG",
+        "accent": [
+          "Joon"
+        ],
+        "value": 19.75,
+        "prefix": "₹",
+        "suffix": " Cr",
+        "sub": "Uncapped record"
+      }
+    },
+    {
+      "template": "timeline",
+      "voice": "Watch the record climb. In twenty twenty two, Avesh Khan set it at ten crore. Last year, Chennai paid fourteen crore twenty lakh each for Prashant Veer and Kartik Sharma. Now Joon, nearly twenty.",
+      "params": {
+        "title": "The uncapped record",
+        "accent": [
+          "record"
+        ],
+        "events": [
+          {
+            "year": "2022",
+            "label": "Avesh Khan ₹10 Cr"
+          },
+          {
+            "year": "2025",
+            "label": "Veer & Sharma ₹14.2 Cr"
+          },
+          {
+            "year": "2026",
+            "label": "Siddharth Joon ₹19.75 Cr"
+          }
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Why pay so much for an unknown? Three reasons. Good young Indians are scarce. Teams can play only four overseas players. And there's no salary cap on Indians, so the bidding has no ceiling.",
+      "params": {
+        "title": "Why teams pay crores",
+        "accent": [
+          "crores"
+        ],
+        "steps": [
+          "Young Indian talent is scarce",
+          "Only 4 overseas in the XI",
+          "No cap on Indian salaries"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "And he's not alone. Sunrisers paid fifteen crore twenty five lakh for Bailapudi Yeswanth. Lucknow paid six crore forty for Uday Saharan. Forty three uncapped players were sold.",
+      "params": {
+        "headline": "The uncapped bonanza",
+        "accentWords": [
+          "bonanza"
+        ],
+        "accent": "red",
+        "lines": [
+          "Yeswanth · SRH ₹15.25 Cr",
+          "Uday Saharan · LSG ₹6.4 Cr",
+          "43 uncapped players sold"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "Big money is a bet on the future, not a promise. Would you pay twenty crore for an uncapped player? Comment yes or no.",
+      "params": {
+        "text": "Uncapped price = a bet on the future",
+        "accent": [
+          "bet"
+        ],
+        "next": "4 PM: Dhoni, Hardik and the big moves before the auction"
+      }
+    }
+  ],
+  "caption": "From ₹30 lakh to ₹19.75 crore in one evening 🤯\n20-year-old wicketkeeper Siddharth Joon is now the most expensive uncapped player in IPL history (Lucknow Super Giants).\n\nWhy teams pay crores for uncapped Indians: young Indian talent is scarce, only 4 overseas players fit in an XI, and Indian salaries have no cap.\nAlso: Bailapudi Yeswanth ₹15.25 Cr (SRH), Uday Saharan ₹6.4 Cr (LSG). 43 uncapped players sold.\n\nTell me: Would you pay ₹20 crore for an uncapped player? 👇\n\nIPL auction series, part 2 of 8. Next part at 4 PM.",
+  "hashtags": [
+    "#iplauction",
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#cricketnews"
+  ],
+  "first_comment": "Name one young player you think will be worth his price this season 👇",
+  "research": {
+    "why": "Uncapped record buy and why franchises pay crores for unknown Indian players",
+    "sources": [
+      "https://www.iplt20.com/auction/2027",
+      "https://cricketaddictor.com/cricket-news/ipl-2027-auction-full-list-of-players-sold-unsold-most-expensive-players-and-all-10-teams-complete-squads-467200/"
+    ]
+  }
+}

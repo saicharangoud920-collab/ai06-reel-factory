@@ -6,7 +6,7 @@ import { SceneData } from "./types";
 
 type P = { s: SceneData };
 
-export const ReelCtx = createContext<{ look: Look; source?: string }>({ look: "class" });
+export const ReelCtx = createContext<{ look: Look; source?: string; strap?: string }>({ look: "class" });
 const useLook = () => useContext(ReelCtx);
 
 const isMango = (l: string) => /mango/i.test(l);
@@ -15,7 +15,7 @@ const isMango = (l: string) => /mango/i.test(l);
 export const Hook: React.FC<P> = ({ s }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { look, source } = useLook();
+  const { look, source, strap: strapWord } = useLook();
   const news = look === "news";
   const shake = useShake([0, 2], 20);
   const reveal = s.cues.reveal ?? Math.round(s.dur * 0.45);
@@ -33,7 +33,7 @@ export const Hook: React.FC<P> = ({ s }) => {
       {news && !p.phone ? (
         <div style={{ position: "absolute", top: 990, left: 60, right: 230, opacity: strap, translate: `${interpolate(strap, [0, 1], [-900, 0])}px 0px` }}>
           <div style={{ display: "flex", alignItems: "stretch", borderRadius: 14, overflow: "hidden", boxShadow: "0 20px 60px #000a" }}>
-            <div style={{ background: C.news, color: "#fff", fontFamily: HEAVY, fontWeight: 900, fontSize: 34, letterSpacing: 4, padding: "18px 22px", display: "flex", alignItems: "center" }}>BREAKING</div>
+            <div style={{ background: C.news, color: "#fff", fontFamily: HEAVY, fontWeight: 900, fontSize: 34, letterSpacing: 4, padding: "18px 22px", display: "flex", alignItems: "center" }}>{strapWord || "BREAKING"}</div>
             <div style={{ flex: 1, background: "#F8FAFC", color: "#0B0B12", fontFamily: HEAVY, fontWeight: 800, fontSize: 30, padding: "18px 22px", display: "flex", alignItems: "center", lineHeight: 1.15 }}>
               {source ? `Source: ${source}` : "AI news, explained"}
             </div>
@@ -544,12 +544,13 @@ export const Timeline: React.FC<P> = ({ s }) => {
 };
 
 /* ---------- COUNTER: a giant number races up and lands with a hit ---------- */
-const fmt = (n: number) => Math.round(n).toLocaleString("en-IN");
+const fmt = (n: number, d = 0) => (d ? n : Math.round(n)).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
 export const Counter: React.FC<P> = ({ s }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { look } = useLook();
   const value = Number(s.params.value ?? 100);
+  const dec = (String(s.params.value ?? "").split(".")[1] || "").length;
   const start = s.cues.start ?? Math.round(s.dur * 0.25);
   const hit = s.cues.hit ?? start + 30;
   const v = f >= hit ? value : interpolate(f, [start, hit], [0, value], { ...clamp, easing: Easing.out(Easing.cubic) });
@@ -568,8 +569,8 @@ export const Counter: React.FC<P> = ({ s }) => {
           return <line key={i} x1={540 + Math.cos(a) * 270} y1={340 + Math.sin(a) * 270} x2={540 + Math.cos(a) * 310} y2={340 + Math.sin(a) * 310} stroke={on ? col : "#ffffff22"} strokeWidth={10} strokeLinecap="round" />;
         })}
       </svg>
-      <div style={{ position: "absolute", top: 790 - Math.min(170, 880 / Math.max(1, `${s.params.prefix || ""}${fmt(value)}${s.params.suffix || ""}`.length)) * 0.62, left: 0, right: 0, textAlign: "center", fontFamily: HEAVY, fontWeight: 900, fontSize: Math.min(170, 880 / Math.max(1, `${s.params.prefix || ""}${fmt(value)}${s.params.suffix || ""}`.length)), color: "#fff", letterSpacing: -4, textShadow: glow(col, 0.4 + land * 0.6), scale: String(1 + 0.12 * Math.max(0, 1 - land) * (f >= hit ? 1 : 0)) }}>
-        {s.params.prefix || ""}{fmt(v)}{s.params.suffix || ""}
+      <div style={{ position: "absolute", top: 790 - Math.min(170, 880 / Math.max(1, `${s.params.prefix || ""}${fmt(value, dec)}${s.params.suffix || ""}`.length)) * 0.62, left: 0, right: 0, textAlign: "center", fontFamily: HEAVY, fontWeight: 900, fontSize: Math.min(170, 880 / Math.max(1, `${s.params.prefix || ""}${fmt(value, dec)}${s.params.suffix || ""}`.length)), color: "#fff", letterSpacing: -4, textShadow: glow(col, 0.4 + land * 0.6), scale: String(1 + 0.12 * Math.max(0, 1 - land) * (f >= hit ? 1 : 0)) }}>
+        {s.params.prefix || ""}{fmt(v, dec)}{s.params.suffix || ""}
       </div>
       {s.params.sub ? (
         <div style={{ position: "absolute", top: 880, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: subIn, translate: `0px ${interpolate(subIn, [0, 1], [40, 0])}px` }}>
