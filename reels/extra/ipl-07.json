@@ -33,7 +33,7 @@
       "voice": "Delhi bought pace and power. Sonny Baker for twenty four crore and Paul Walter for five crore twenty, a finisher who hit at one seventy nine in the Hundred. Lucknow bet on youth: Joon and Uday Saharan.",
       "params": {
         "left": {
-          "title": "Delhi Capitals",
+          "title": "Delhi",
           "points": [
             "Sonny Baker ₹24 Cr",
             "Paul Walter ₹5.2 Cr",
@@ -41,7 +41,7 @@
           ]
         },
         "right": {
-          "title": "Lucknow SG",
+          "title": "Lucknow",
           "points": [
             "Siddharth Joon ₹19.75 Cr",
             "Uday Saharan ₹6.4 Cr",
@@ -74,14 +74,14 @@
       "voice": "Mumbai spent almost everything on one bowler, Pathirana, and filled the rest with thirty lakh youngsters. Rajasthan added Bangladesh quick Nahid Rana for fifteen crore and James Coles for seven twenty.",
       "params": {
         "left": {
-          "title": "Mumbai Indians",
+          "title": "Mumbai",
           "points": [
             "Pathirana ₹28 Cr",
             "7 youngsters ₹30 L each"
           ]
         },
         "right": {
-          "title": "Rajasthan Royals",
+          "title": "Rajasthan",
           "points": [
             "Nahid Rana ₹15 Cr",
             "James Coles ₹7.2 Cr"

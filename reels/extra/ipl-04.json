@@ -47,9 +47,9 @@
       "template": "steps",
       "voice": "The trick works in three steps. Release the player and his salary returns to your purse. Hope other teams don't want him at that price. Buy him back cheap.",
       "params": {
-        "title": "The release-and-rebuy trick",
+        "title": "The rebuy trick",
         "accent": [
-          "trick"
+          "rebuy"
         ],
         "steps": [
           "Release: salary back in purse",
