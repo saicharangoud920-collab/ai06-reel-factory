@@ -10,6 +10,7 @@ export type SceneData = {
   audioFrom: number;
   words: Word[];
   cues: Record<string, any>;
+  team?: string; // ipl look: team whose colours this scene wears
 };
 
 export type Sfx = { src: string; at: number; vol: number };
@@ -22,7 +23,7 @@ export type ReelProps = {
   words: Word[]; // global timeline, for captions + music ducking
   sfx: Sfx[];
   music: string | null;
-  look?: "class" | "news" | "doc";
+  look?: "class" | "news" | "doc" | "ipl";
   source?: string; // e.g. "openai.com", shown on news reels
   badge?: string; // news badge text, default "AI NEWS"
   badgeSub?: string; // text after the badge, default "DAY n"

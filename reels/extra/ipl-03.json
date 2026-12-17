@@ -3,7 +3,7 @@
   "day": 14,
   "slot": "extra",
   "level": "Trending",
-  "look": "news",
+  "look": "ipl",
   "badge": "IPL AUCTION",
   "badge_sub": "PART 3/8",
   "strap": "AUCTION",
@@ -26,7 +26,8 @@
           "before"
         ],
         "sub": "Retentions, releases, trades"
-      }
+      },
+      "team": "IPL"
     },
     {
       "template": "timeline",
@@ -50,7 +51,8 @@
             "label": "Auction in Goa"
           }
         ]
-      }
+      },
+      "team": "IPL"
     },
     {
       "template": "compare",
@@ -71,8 +73,11 @@
             "₹18 Cr",
             "Pairs with Bumrah"
           ]
-        }
-      }
+        },
+        "leftColor": "PBKS",
+        "rightColor": "MI"
+      },
+      "team": "IPL"
     },
     {
       "template": "statement",
@@ -82,13 +87,13 @@
         "accentWords": [
           "retires"
         ],
-        "accent": "red",
         "lines": [
           "Released because he retired",
           "Now CSK team mentor",
           "272 matches for CSK"
         ]
-      }
+      },
+      "team": "CSK"
     },
     {
       "template": "steps",
@@ -103,7 +108,8 @@
           "Free up squad slots",
           "Buy back cheaper"
         ]
-      }
+      },
+      "team": "IPL"
     },
     {
       "template": "recap",
@@ -114,7 +120,8 @@
           "Retentions"
         ],
         "next": "6 PM: released for ₹14 crore, bought back for ₹30 lakh"
-      }
+      },
+      "team": "MI"
     }
   ],
   "caption": "The biggest IPL moves happened BEFORE the auction 👀\n\n🔁 Hardik Pandya (MI captain) moved to Punjab Kings and Arshdeep Singh moved to Mumbai Indians, both at ₹18 crore.\n🦁 MS Dhoni retired as a player and is now CSK's team mentor.\n💡 Why teams release good players: it frees purse money and slots, and sometimes they buy the same player back cheaper.\n\nTell me: Who won the Hardik-Arshdeep trade, MI or PBKS? 👇\n\nIPL auction series, part 3 of 8. Next part at 6 PM.",

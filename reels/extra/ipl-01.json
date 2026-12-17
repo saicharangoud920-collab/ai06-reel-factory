@@ -3,7 +3,7 @@
   "day": 14,
   "slot": "extra",
   "level": "Trending",
-  "look": "news",
+  "look": "ipl",
   "badge": "IPL AUCTION",
   "badge_sub": "PART 1/8",
   "strap": "AUCTION",
@@ -25,7 +25,8 @@
           "₹18."
         ],
         "sub": "The IPL 2027 auction twist"
-      }
+      },
+      "team": "MI"
     },
     {
       "template": "counter",
@@ -39,7 +40,8 @@
         "prefix": "₹",
         "suffix": " Cr",
         "sub": "Costliest buy in IPL history"
-      }
+      },
+      "team": "MI"
     },
     {
       "template": "statement",
@@ -55,7 +57,8 @@
           "Extra goes to BCCI",
           "Team still pays the full bid"
         ]
-      }
+      },
+      "team": "IPL"
     },
     {
       "template": "compare",
@@ -76,8 +79,11 @@
             "Indian: no cap",
             "Keeps it all"
           ]
-        }
-      }
+        },
+        "leftColor": "DC",
+        "rightColor": "LSG"
+      },
+      "team": "IPL"
     },
     {
       "template": "dial",
@@ -90,7 +96,8 @@
         "value": 93,
         "verdict": "All in",
         "subject": "purse"
-      }
+      },
+      "team": "MI"
     },
     {
       "template": "recap",
@@ -101,7 +108,8 @@
           "not"
         ],
         "next": "2 PM: the uncapped kids who became crorepatis"
-      }
+      },
+      "team": "IPL"
     }
   ],
   "caption": "₹28 crore, but he gets only ₹18 😳\nMumbai Indians broke the IPL auction record for Matheesha Pathirana. But an overseas player can earn at most ₹18 crore in a mini auction. The extra ₹10 crore goes to the BCCI, while Mumbai's purse still pays all 28.\n\nSonny Baker: bid ₹24 Cr, gets ₹18 Cr. Siddharth Joon (Indian, uncapped): ₹19.75 Cr, keeps it all.\n\nTell me: Which buy shocked you the most? 👇\n\nIPL auction series, part 1 of 8. Next part at 2 PM.",

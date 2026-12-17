@@ -1,7 +1,8 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
-import { Background, Grain, Hud, LightLeak } from "./fx";
+import { Background, Grain, Hud, IplBackground, IplHud, LightLeak, TeamWipe } from "./fx";
+import { inkOn, team } from "./teams";
 import { ReelCtx, TEMPLATES } from "./scenes";
 import { C, CAPTION, HEAVY, clamp } from "./theme";
 import { ReelProps, SceneData, Word } from "./types";
@@ -96,7 +97,7 @@ const Captions: React.FC<{ words: Word[]; hideFrom: number; look: string }> = ({
         {c.words.map((w, i) => {
           const nextS = i + 1 < c.words.length ? c.words[i + 1].s : c.end;
           const active = f >= w.s && f < nextS;
-          const color = active ? (look === "news" ? "#fff" : "#140F02") : w.hl ? C.blue : C.text;
+          const color = active ? (look === "news" ? inkOn(pill) : "#140F02") : w.hl ? (look === "news" ? C.amber : C.blue) : C.text;
           return (
             <span
               key={i}
@@ -128,8 +129,20 @@ const Music: React.FC<{ src: string; words: Word[]; total: number }> = ({ src, w
   return <Audio src={staticFile(src)} volume={(speaking ? 0.09 : 0.2) * fadeIn * fadeOut} />;
 };
 
+const BASE = { news: C.news, amber: C.amber, blue: C.blue, purple: C.purple };
+
 export const Reel: React.FC<ReelProps> = (p) => {
-  const look = p.look || "class";
+  const frame = useCurrentFrame();
+  const ipl = p.look === "ipl";
+  // the ipl look is the news look wearing the colours of the team on screen
+  const look = ipl ? "news" : p.look || "class";
+  const sceneNow = [...p.scenes].reverse().find((s) => frame >= s.from) || p.scenes[0];
+  const tm = team(sceneNow?.team || (p as any).team);
+  C.news = ipl ? tm.primary : BASE.news;
+  C.amber = ipl ? tm.secondary : BASE.amber;
+  C.blue = ipl ? tm.primary : BASE.blue;
+  C.purple = ipl ? tm.secondary : BASE.purple;
+  const wipes = ipl ? p.scenes.map((s, i) => ({ s, prev: i > 0 ? p.scenes[i - 1].team || "IPL" : null })).filter((x) => x.prev !== null && (x.s.team || "IPL") !== x.prev && x.s.template !== "sss_end") : [];
   // pick a varied sequence of camera moves, never the same twice in a row
   const moves = useMemo(() => {
     const out: Move[] = [];
@@ -143,9 +156,9 @@ export const Reel: React.FC<ReelProps> = (p) => {
   const cuts = p.scenes.slice(1).map((s) => s.from);
   const end = p.scenes.find((s) => s.template === "sss_end");
   return (
-    <ReelCtx.Provider value={{ look, source: p.source, strap: p.strap }}>
+    <ReelCtx.Provider value={{ look, source: p.source, strap: p.strap, ipl }}>
       <AbsoluteFill style={{ backgroundColor: C.bg, fontFamily: HEAVY }}>
-        <Background look={look} />
+        {ipl ? <IplBackground tm={tm} /> : <Background look={look} />}
         {p.scenes.map((s, i) => (
           <Sequence key={`s${i}`} from={s.from} durationInFrames={s.dur} name={`${i + 1}. ${s.template}`}>
             <SceneShell dur={s.dur} first={i === 0} move={moves[i]}>
@@ -155,7 +168,8 @@ export const Reel: React.FC<ReelProps> = (p) => {
         ))}
         <LightLeak at={cuts.filter((_, i) => i % 2 === 0)} color={look === "news" ? C.news : C.amber} />
         <Captions words={p.words} hideFrom={end ? end.from : p.total} look={look} />
-        <Hud day={p.day} total={p.total} look={look} badge={p.badge} badgeSub={p.badgeSub} />
+        {ipl ? <IplHud total={p.total} tm={tm} badge={p.badge} badgeSub={p.badgeSub} /> : <Hud day={p.day} total={p.total} look={look} badge={p.badge} badgeSub={p.badgeSub} />}
+        {wipes.map((x, i) => <TeamWipe key={`w${i}`} at={x.s.from} tm={team(x.s.team)} />)}
         <Grain />
         {p.scenes.map((s, i) => (
           <Sequence key={`v${i}`} from={s.from + s.audioFrom} name={`voice ${i + 1}`}>

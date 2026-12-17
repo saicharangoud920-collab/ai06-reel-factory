@@ -3,7 +3,7 @@
   "day": 14,
   "slot": "extra",
   "level": "Trending",
-  "look": "news",
+  "look": "ipl",
   "badge": "IPL AUCTION",
   "badge_sub": "PART 4/8",
   "strap": "AUCTION",
@@ -25,7 +25,8 @@
           "₹30"
         ],
         "sub": "Same player. Same team."
-      }
+      },
+      "team": "CSK"
     },
     {
       "template": "counter",
@@ -39,7 +40,8 @@
         "prefix": "₹",
         "suffix": " Cr",
         "sub": "Prashant Veer, back at base price"
-      }
+      },
+      "team": "CSK"
     },
     {
       "template": "steps",
@@ -54,7 +56,8 @@
           "Rivals stay away",
           "Buy him back cheap"
         ]
-      }
+      },
+      "team": "IPL"
     },
     {
       "template": "compare",
@@ -75,8 +78,11 @@
             "KKR ₹18 Cr",
             "MI ₹28 Cr"
           ]
-        }
-      }
+        },
+        "leftColor": "PBKS",
+        "rightColor": "MI"
+      },
+      "team": "IPL"
     },
     {
       "template": "mythfact",
@@ -84,7 +90,8 @@
       "params": {
         "myth": "Released means unwanted",
         "fact": "Often the price was wrong"
-      }
+      },
+      "team": "IPL"
     },
     {
       "template": "recap",
@@ -95,7 +102,8 @@
           "market"
         ],
         "next": "Tomorrow 11 AM: the steals and the shocking unsold"
-      }
+      },
+      "team": "CSK"
     }
   ],
   "caption": "Released at ₹14.2 crore. Bought back for ₹30 lakh 🧠\nCSK released Prashant Veer, last year's record uncapped buy, then got him back at base price. Nearly ₹14 crore saved on one player.\n\nThe trick: release the player so his salary returns to the purse, hope rivals stay away, buy him back cheap.\nIt can backfire: Pathirana went from ₹18 Cr (KKR) to ₹28 Cr (MI). Trent Boult fell from ₹12.5 Cr to ₹5.2 Cr (PBKS).\n\nTell me: Which release surprised you most? 👇\n\nIPL auction series, part 4 of 8. Parts 5 to 8 tomorrow from 11 AM.",

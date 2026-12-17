@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import { C, HEAVY, Look, clamp, glow } from "./theme";
+import { Team, inkOn } from "./teams";
 
 /* ---------------- living background ---------------- */
 
@@ -495,5 +496,98 @@ export const Phone: React.FC<{ typed: string; suggestion: string; revealAt: numb
         );
       })}
     </div>
+  );
+};
+
+/* ================= IPL look: team colours, stadium lights, jersey stripes, pitch ================= */
+
+export const IplBackground: React.FC<{ tm: Team }> = ({ tm }) => {
+  const f = useCurrentFrame();
+  const beam = (side: number, phase: number) => (
+    <div
+      style={{
+        position: "absolute", top: -200, left: side < 0 ? -260 : undefined, right: side > 0 ? -260 : undefined,
+        width: 520, height: 2300, transformOrigin: "50% 0%",
+        rotate: `${side * (-22 + Math.sin(f * 0.03 + phase) * 10)}deg`,
+        background: `linear-gradient(180deg, #ffffff55 0%, ${tm.primary}22 35%, transparent 75%)`,
+        filter: "blur(18px)", mixBlendMode: "screen",
+      }}
+    />
+  );
+  return (
+    <AbsoluteFill style={{ backgroundColor: tm.bg, overflow: "hidden" }}>
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 30%, ${tm.primary}55 0%, ${tm.bg} 60%, #000 100%)` }} />
+      {/* jersey stripes drifting diagonally */}
+      <div
+        style={{
+          position: "absolute", inset: -400, rotate: "-28deg", opacity: 0.16,
+          backgroundImage: `repeating-linear-gradient(90deg, ${tm.primary} 0 60px, transparent 60px 130px, ${tm.secondary} 130px 146px, transparent 146px 220px)`,
+          backgroundPosition: `${(f * 1.6) % 220}px 0px`,
+        }}
+      />
+      {/* floodlights at the top corners */}
+      {beam(-1, 0)}
+      {beam(1, 1.7)}
+      {[-1, 1].map((s) => (
+        <div key={s} style={{ position: "absolute", top: 120, left: s < 0 ? 40 : undefined, right: s > 0 ? 40 : undefined, display: "grid", gridTemplateColumns: "repeat(4, 22px)", gap: 8, opacity: 0.85 }}>
+          {new Array(8).fill(0).map((_, i) => (
+            <div key={i} style={{ width: 22, height: 22, borderRadius: "50%", background: "#fff", boxShadow: glow("#ffffff", 0.6 + 0.3 * Math.sin(f * 0.2 + i)) }} />
+          ))}
+        </div>
+      ))}
+      {/* the pitch, in perspective */}
+      <div
+        style={{
+          position: "absolute", left: 340, width: 400, bottom: -420, height: 1300,
+          transform: "perspective(700px) rotateX(66deg)", transformOrigin: "50% 100%",
+          background: `linear-gradient(180deg, transparent 0%, #C9A36A55 20%, #C9A36A88 100%)`,
+          backgroundImage: `linear-gradient(#ffffffaa 6px, transparent 6px)`, backgroundSize: "100% 260px",
+          backgroundPosition: `0px ${(f * 3) % 260}px`, opacity: 0.55,
+          WebkitMaskImage: "linear-gradient(to top, black 10%, transparent 85%)", maskImage: "linear-gradient(to top, black 10%, transparent 85%)",
+        }}
+      />
+      <Dust />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 42%, transparent 40%, rgba(0,0,0,0.8) 100%)" }} />
+    </AbsoluteFill>
+  );
+};
+
+/* scoreboard HUD: LED panel with the series part and the team on screen */
+export const IplHud: React.FC<{ total: number; tm: Team; badge?: string; badgeSub?: string }> = ({ total, tm, badge, badgeSub }) => {
+  const f = useCurrentFrame();
+  const live = 0.4 + 0.6 * Math.abs(Math.sin(f * 0.12));
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <div style={{ position: "absolute", top: 0, left: 0, height: 12, width: "100%", background: "#ffffff14" }} />
+      <div style={{ position: "absolute", top: 0, left: 0, height: 12, width: `${interpolate(f, [0, total], [0, 100], clamp)}%`, background: `linear-gradient(90deg, ${tm.secondary}, ${tm.primary})`, boxShadow: glow(tm.primary, 0.5) }} />
+      <div style={{ position: "absolute", top: 244, left: 60, display: "flex", alignItems: "stretch", borderRadius: 12, overflow: "hidden", boxShadow: `0 12px 34px #000a, 0 0 0 3px ${tm.primary}` }}>
+        <div style={{ background: "#05070D", color: "#FDE68A", fontFamily: "monospace", fontWeight: 900, fontSize: 30, letterSpacing: 4, padding: "10px 18px", display: "flex", alignItems: "center", gap: 12, textShadow: "0 0 10px #FBBF24" }}>
+          <div style={{ width: 14, height: 14, borderRadius: "50%", background: "#EF4444", opacity: live, boxShadow: glow("#EF4444", 0.5) }} />
+          {badge || "IPL AUCTION"}
+        </div>
+        <div style={{ background: tm.primary, color: inkOn(tm.primary), fontFamily: HEAVY, fontWeight: 900, fontSize: 30, letterSpacing: 2, padding: "10px 18px", display: "flex", alignItems: "center" }}>
+          {tm.code === "IPL" ? badgeSub || "" : tm.code}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/* when the story moves to another team: a jersey-coloured diagonal wipe carrying the team code */
+export const TeamWipe: React.FC<{ at: number; tm: Team }> = ({ at, tm }) => {
+  const f = useCurrentFrame();
+  const t = f - at;
+  if (t < -10 || t > 16) return null;
+  const x = interpolate(t, [-10, 16], [-1600, 1600], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden" }}>
+      <div style={{ position: "absolute", top: -300, bottom: -300, left: 0, width: 1500, translate: `${x}px 0px`, rotate: "14deg", display: "flex" }}>
+        <div style={{ width: 90, background: tm.secondary }} />
+        <div style={{ flex: 1, background: tm.primary, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ rotate: "-14deg", fontFamily: HEAVY, fontWeight: 900, fontSize: 300, color: inkOn(tm.primary), letterSpacing: -8, opacity: 0.95 }}>{tm.code}</div>
+        </div>
+        <div style={{ width: 40, background: tm.secondary }} />
+      </div>
+    </AbsoluteFill>
   );
 };

@@ -1,4 +1,5 @@
 import React, { createContext, useContext } from "react";
+import { TEAMS } from "./teams";
 import { AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { AICore, Chip, Flash, KineticText, Mango, Particles, Phone, useShake } from "./fx";
 import { ACCENTS, C, HEAVY, Look, clamp, glow } from "./theme";
@@ -6,7 +7,7 @@ import { SceneData } from "./types";
 
 type P = { s: SceneData };
 
-export const ReelCtx = createContext<{ look: Look; source?: string; strap?: string }>({ look: "class" });
+export const ReelCtx = createContext<{ look: Look; source?: string; strap?: string; ipl?: boolean }>({ look: "class" });
 const useLook = () => useContext(ReelCtx);
 
 const isMango = (l: string) => /mango/i.test(l);
@@ -61,7 +62,8 @@ export const Statement: React.FC<P> = ({ s }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const lines: string[] = s.params.lines || [];
-  const color = ACCENTS[s.params.accent || "amber"] || C.amber;
+  const { ipl } = useLook();
+  const color = ipl ? C.news : ACCENTS[s.params.accent || "amber"] || C.amber;
   const slot = (s.dur - 30) / Math.max(1, lines.length);
   return (
     <AbsoluteFill>
@@ -428,8 +430,8 @@ export const Compare: React.FC<P> = ({ s }) => {
   );
   return (
     <AbsoluteFill>
-      {col(L, s.params.leftColor ? ACCENTS[s.params.leftColor] : C.blue, 60, -1)}
-      {col(R, s.params.rightColor ? ACCENTS[s.params.rightColor] : C.purple, 580, 1)}
+      {col(L, s.params.leftColor ? ACCENTS[s.params.leftColor] || TEAMS[s.params.leftColor]?.primary || s.params.leftColor : C.blue, 60, -1)}
+      {col(R, s.params.rightColor ? ACCENTS[s.params.rightColor] || TEAMS[s.params.rightColor]?.primary || s.params.rightColor : C.purple, 580, 1)}
       <div style={{ position: "absolute", left: 540 - 60, top: 330, width: 120, height: 120, borderRadius: "50%", background: `linear-gradient(135deg, ${C.amber}, ${C.orange})`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: HEAVY, fontWeight: 900, fontSize: 60, color: "#1a1204", scale: String(vs), rotate: `${interpolate(vs, [0, 1], [-180, 0])}deg`, boxShadow: glow(C.amber, 0.8) }}>
         VS
       </div>
@@ -548,7 +550,7 @@ const fmt = (n: number, d = 0) => (d ? n : Math.round(n)).toLocaleString("en-IN"
 export const Counter: React.FC<P> = ({ s }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { look } = useLook();
+  const { look, ipl } = useLook();
   const value = Number(s.params.value ?? 100);
   const dec = (String(s.params.value ?? "").split(".")[1] || "").length;
   const start = s.cues.start ?? Math.round(s.dur * 0.25);
@@ -572,6 +574,11 @@ export const Counter: React.FC<P> = ({ s }) => {
       <div style={{ position: "absolute", top: 790 - Math.min(170, 880 / Math.max(1, `${s.params.prefix || ""}${fmt(value, dec)}${s.params.suffix || ""}`.length)) * 0.62, left: 0, right: 0, textAlign: "center", fontFamily: HEAVY, fontWeight: 900, fontSize: Math.min(170, 880 / Math.max(1, `${s.params.prefix || ""}${fmt(value, dec)}${s.params.suffix || ""}`.length)), color: "#fff", letterSpacing: -4, textShadow: glow(col, 0.4 + land * 0.6), scale: String(1 + 0.12 * Math.max(0, 1 - land) * (f >= hit ? 1 : 0)) }}>
         {s.params.prefix || ""}{fmt(v, dec)}{s.params.suffix || ""}
       </div>
+      {ipl && f >= hit + 6 ? (
+        <div style={{ position: "absolute", top: 470, right: 70, rotate: "-14deg", scale: String(interpolate(spring({ frame: f - hit - 6, fps, config: { damping: 9, stiffness: 220 } }), [0, 1], [2.4, 1])), border: "8px solid #fff", borderRadius: 18, padding: "6px 26px", background: "#E11D2E", color: "#fff", fontFamily: HEAVY, fontWeight: 900, fontSize: 74, letterSpacing: 4, boxShadow: "0 18px 40px #000a" }}>
+          SOLD!
+        </div>
+      ) : null}
       {s.params.sub ? (
         <div style={{ position: "absolute", top: 880, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: subIn, translate: `0px ${interpolate(subIn, [0, 1], [40, 0])}px` }}>
           <Chip label={s.params.sub} color={col} size={36} />

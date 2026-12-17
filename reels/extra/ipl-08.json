@@ -3,7 +3,7 @@
   "day": 15,
   "slot": "extra",
   "level": "Trending",
-  "look": "news",
+  "look": "ipl",
   "badge": "IPL AUCTION",
   "badge_sub": "PART 8/8",
   "strap": "AUCTION",
@@ -25,7 +25,8 @@
           "Report"
         ],
         "sub": "SRH · CSK · PBKS · RCB · GT"
-      }
+      },
+      "team": "IPL"
     },
     {
       "template": "steps",
@@ -41,7 +42,8 @@
           "Porel ₹3 Cr",
           "Hetmyer, Rachin ₹2 Cr each"
         ]
-      }
+      },
+      "team": "SRH"
     },
     {
       "template": "compare",
@@ -62,8 +64,11 @@
             "Akash Deep ₹3.2 Cr",
             "Gleeson ₹1.5 Cr"
           ]
-        }
-      }
+        },
+        "leftColor": "CSK",
+        "rightColor": "PBKS"
+      },
+      "team": "IPL"
     },
     {
       "template": "statement",
@@ -73,13 +78,13 @@
         "accentWords": [
           "Barely"
         ],
-        "accent": "red",
         "lines": [
           "RCB: Tom Curran ₹2 Cr",
           "RCB: Shahrukh Khan ₹1.6 Cr",
           "GT: Anrich Nortje ₹3.2 Cr"
         ]
-      }
+      },
+      "team": "RCB"
     },
     {
       "template": "mythfact",
@@ -87,7 +92,8 @@
       "params": {
         "myth": "Biggest buy = auction winner",
         "fact": "Best value wins"
-      }
+      },
+      "team": "SRH"
     },
     {
       "template": "recap",
@@ -98,7 +104,8 @@
           "value"
         ],
         "next": "Back to AI lessons: tonight at 7 PM"
-      }
+      },
+      "team": "IPL"
     }
   ],
   "caption": "IPL auction report card, part 2 📝\n\n🧡 SRH: Bailapudi Yeswanth ₹15.25 Cr + bargains Shai Hope, Abishek Porel, Shimron Hetmyer, Rachin Ravindra\n💛 CSK: Samant Jakhar ₹5.2 Cr, Avesh Khan & Tushar Deshpande ₹3.2 Cr each, Prashant Veer back for ₹30 L\n❤️ PBKS: Trent Boult ₹5.2 Cr, Akash Deep ₹3.2 Cr\n❤️‍🔥 RCB: Tom Curran ₹2 Cr, Shahrukh Khan ₹1.6 Cr\n🩵 GT: Anrich Nortje ₹3.2 Cr\n\nTell me: My pick for the best auction: SRH, on value. Who won for you? 👇\n\nThat's the full 8-part IPL auction series.",

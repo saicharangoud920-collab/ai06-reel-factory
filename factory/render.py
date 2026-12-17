@@ -245,7 +245,8 @@ def build(script, out_dir):
                   "hl": clean(x["text"]) in highlights} for j, x in enumerate(w)]
         cues = cues_for(sc["template"], local, dur, sc.get("params", {}))
         scenes.append({"template": sc["template"], "params": sc.get("params", {}), "from": t, "dur": dur,
-                       "audio": f"voice/{sid}/s{i:02d}.mp3", "audioFrom": LEAD, "words": local, "cues": cues})
+                       "audio": f"voice/{sid}/s{i:02d}.mp3", "audioFrom": LEAD, "words": local, "cues": cues,
+                       "team": sc.get("team")})
         words_global += [{**x, "s": x["s"] + t, "e": x["e"] + t} for x in local]
         sfx += sfx_for(sc["template"], t, dur, cues, i == 1)
         print(f"[{sid}] scene {i}/{len(scenes_in)} {sc['template']}: {dur / FPS:.1f}s", flush=True)
@@ -256,7 +257,7 @@ def build(script, out_dir):
     source = re.sub(r"^https?://(www\.)?", "", src).split("/")[0] if src else None
     props = {"id": sid, "day": script["day"], "total": t, "scenes": scenes, "words": words_global,
              "sfx": sfx, "music": pick_music(sid), "look": look, "source": source,
-             "badge": script.get("badge"), "badgeSub": script.get("badge_sub"), "strap": script.get("strap")}
+             "badge": script.get("badge"), "badgeSub": script.get("badge_sub"), "strap": script.get("strap"), "team": script.get("team")}
     props_path = os.path.join(work, "props.json")
     with open(props_path, "w") as f:
         json.dump(props, f)

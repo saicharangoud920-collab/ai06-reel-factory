@@ -3,7 +3,7 @@
   "day": 15,
   "slot": "extra",
   "level": "Trending",
-  "look": "news",
+  "look": "ipl",
   "badge": "IPL AUCTION",
   "badge_sub": "PART 5/8",
   "strap": "AUCTION",
@@ -25,7 +25,8 @@
           "unsold"
         ],
         "sub": "IPL 2027 auction"
-      }
+      },
+      "team": "IPL"
     },
     {
       "template": "steps",
@@ -40,7 +41,8 @@
           "Rachin Ravindra · SRH ₹2 Cr",
           "Shai Hope · SRH ₹3.8 Cr"
         ]
-      }
+      },
+      "team": "SRH"
     },
     {
       "template": "statement",
@@ -58,7 +60,8 @@
           "Gerald Coetzee",
           "Gurbaz · Theekshana"
         ]
-      }
+      },
+      "team": "IPL"
     },
     {
       "template": "mythfact",
@@ -66,7 +69,8 @@
       "params": {
         "myth": "Unsold = not good enough",
         "fact": "No slot left = no bid"
-      }
+      },
+      "team": "IPL"
     },
     {
       "template": "counter",
@@ -78,7 +82,8 @@
         ],
         "value": 68,
         "sub": "Only 21 overseas"
-      }
+      },
+      "team": "IPL"
     },
     {
       "template": "recap",
@@ -89,7 +94,8 @@
           "gaps"
         ],
         "next": "2 PM: where every team's money went"
-      }
+      },
+      "team": "IPL"
     }
   ],
   "caption": "Steals and shocking unsold names 😮\n\n💎 Steals: Shimron Hetmyer ₹2 Cr, Rachin Ravindra ₹2 Cr, Shai Hope ₹3.8 Cr. All to Sunrisers Hyderabad.\n❌ Unsold: Devon Conway, Daryl Mitchell, Wanindu Hasaranga, Gerald Coetzee, Rahmanullah Gurbaz, Maheesh Theekshana.\n\nWhy? In a mini auction teams fill gaps, not wish lists. Only 68 players were sold, 21 of them overseas.\n\nTell me: Biggest snub for you? 👇\n\nIPL auction series, part 5 of 8. Next part at 2 PM.",

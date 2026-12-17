@@ -3,7 +3,7 @@
   "day": 15,
   "slot": "extra",
   "level": "Trending",
-  "look": "news",
+  "look": "ipl",
   "badge": "IPL AUCTION",
   "badge_sub": "PART 7/8",
   "strap": "AUCTION",
@@ -25,7 +25,8 @@
           "Report"
         ],
         "sub": "DC · LSG · KKR · MI · RR"
-      }
+      },
+      "team": "IPL"
     },
     {
       "template": "compare",
@@ -46,8 +47,11 @@
             "Uday Saharan ₹6.4 Cr",
             "Deepak Chahar ₹4 Cr"
           ]
-        }
-      }
+        },
+        "leftColor": "DC",
+        "rightColor": "LSG"
+      },
+      "team": "IPL"
     },
     {
       "template": "statement",
@@ -57,13 +61,13 @@
         "accentWords": [
           "Stokes"
         ],
-        "accent": "red",
         "lines": [
           "Ben Stokes ₹14 Cr",
           "Dan Lawrence ₹9 Cr",
           "Nehal Wadhera ₹6 Cr"
         ]
-      }
+      },
+      "team": "KKR"
     },
     {
       "template": "compare",
@@ -82,8 +86,11 @@
             "Nahid Rana ₹15 Cr",
             "James Coles ₹7.2 Cr"
           ]
-        }
-      }
+        },
+        "leftColor": "MI",
+        "rightColor": "RR"
+      },
+      "team": "IPL"
     },
     {
       "template": "dial",
@@ -96,7 +103,8 @@
         "value": 71,
         "verdict": "Pace rules",
         "subject": "money"
-      }
+      },
+      "team": "IPL"
     },
     {
       "template": "recap",
@@ -107,7 +115,8 @@
           "pace"
         ],
         "next": "6 PM: SRH, CSK, PBKS, RCB, GT, and who won"
-      }
+      },
+      "team": "IPL"
     }
   ],
   "caption": "IPL auction report card, part 1 📝\n\n🔵 DC: Sonny Baker ₹24 Cr, Paul Walter ₹5.2 Cr, Jaydev Unadkat ₹1 Cr\n🩵 LSG: Siddharth Joon ₹19.75 Cr, Uday Saharan ₹6.4 Cr, Deepak Chahar ₹4 Cr\n💜 KKR: Ben Stokes ₹14 Cr, Dan Lawrence ₹9 Cr, Nehal Wadhera ₹6 Cr\n💙 MI: Matheesha Pathirana ₹28 Cr + 7 young picks\n🩷 RR: Nahid Rana ₹15 Cr, James Coles ₹7.2 Cr\n\nThe theme: money chased fast bowlers.\n\nTell me: Rate these 5 auctions out of 10 👇\n\nIPL auction series, part 7 of 8. Final part at 6 PM.",

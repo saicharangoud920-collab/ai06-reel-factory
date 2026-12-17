@@ -33,7 +33,7 @@ export const C = {
 export const SAFE = { top: 240, contentBottom: 1150, bottom: 1430, left: 60, right: 850 };
 export const CAPTION = { top: 1190, bottom: 1420, left: 60, right: 850 };
 
-export type Look = "class" | "news" | "doc";
+export type Look = "class" | "news" | "doc" | "ipl";
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
