@@ -1,6 +1,6 @@
 {
-  "id": "day999-am",
-  "day": 999,
+  "id": "day015-am",
+  "day": 15,
   "slot": "am",
   "level": "Trending",
   "format": "Trending explained",
@@ -98,7 +98,7 @@
       }
     }
   ],
-  "caption": "Day 0: How Google Lens knows what you're looking at 📸\nYour phone never sees a flower. It sees numbers.\n\nEvery photo is a grid of pixels, and every pixel is a number.\nA neural network finds patterns in those numbers: edges, shapes, objects.\nThen it matches them with millions of photos it learnt from.\n\nWhat's the weirdest thing you've ever searched with Lens? 👇\n\nSend this to the friend who Googles every plant they see 🌺\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "caption": "Day 15: How Google Lens knows what you're looking at 📸\nYour phone never sees a flower. It sees numbers.\n\nEvery photo is a grid of pixels, and every pixel is a number.\nA neural network finds patterns in those numbers: edges, shapes, objects.\nThen it matches them with millions of photos it learnt from.\n\nWhat's the weirdest thing you've ever searched with Lens? 👇\n\nSend this to the friend who Googles every plant they see 🌺\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
   "hashtags": [
     "#ai",
     "#googlelens",

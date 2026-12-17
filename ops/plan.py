@@ -39,6 +39,17 @@ def main():
             rid = reel_id(day, s)
             f = f"reels/{rid}.json"
             (scripts if os.path.exists(path(f)) else missing).append(f if os.path.exists(path(f)) else rid)
+    # extra series (IPL): render every extra scheduled for today (IST) from config/extras.json
+    from ops.common import now_ist
+    today = now_ist().date().isoformat()
+    try:
+        extras = json.load(open(path("config/extras.json")))
+    except (FileNotFoundError, ValueError):
+        extras = []
+    for e in extras:
+        if e["at"][:10] == today:
+            f = f"reels/extra/{e['id']}.json"
+            (scripts if os.path.exists(path(f)) else missing).append(f if os.path.exists(path(f)) else e["id"])
     if missing:
         Telegram().send("⚠️ No script yet for: " + ", ".join(missing) + ". The weekly Claude task writes them; you can also ask Claude in the ai06 project.")
     out = os.environ.get("GITHUB_OUTPUT")
