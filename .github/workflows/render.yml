@@ -116,7 +116,8 @@ jobs:
           mkdir -p "/tmp/prev/frames-$REEL_ID" && cp out/$REEL_ID/frames/*.jpg "/tmp/prev/frames-$REEL_ID/" || true
           git config --global user.name "ai06-bot"
           git config --global user.email "ai06-bot@users.noreply.github.com"
-          for attempt in 1 2 3; do
+          saved=0
+          for attempt in 1 2 3 4 5 6 7 8; do
             rm -rf /tmp/pw
             if git ls-remote --exit-code --heads origin previews >/dev/null; then
               git fetch -q --depth 1 origin previews
@@ -127,11 +128,13 @@ jobs:
             rm -rf "/tmp/pw/frames-$REEL_ID"
             cp -r /tmp/prev/* /tmp/pw/
             (cd /tmp/pw && git add "$REEL_ID.mp4" "$REEL_ID.jpg" "$REEL_ID.json" "frames-$REEL_ID" && \
-              (git commit -q -m "Preview $REEL_ID" || true) && git push -q origin HEAD:previews) && break
+              (git commit -q -m "Preview $REEL_ID" || true) && git push -q origin HEAD:previews) && { saved=1; break; }
             git worktree remove -f /tmp/pw || true
             git branch -D previews-local || true
-            sleep 5
+            sleep $((5 + RANDOM % 20))
           done
+          # several renders finishing together race for the branch; never report success without saving
+          [ "$saved" = 1 ] || { echo "::error::could not save $REEL_ID to the previews branch"; exit 1; }
 
       - name: Send to Telegram for review
         if: always() && env.REEL_ID != ''
