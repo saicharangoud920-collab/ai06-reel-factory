@@ -595,7 +595,7 @@ export const TeamWipe: React.FC<{ at: number; tm: Team }> = ({ at, tm }) => {
 /* ---------- fancier IPL extras ---------- */
 
 /* gold + team confetti that bursts from a point and falls */
-export const ConfettiBurst: React.FC<{ at: number; x: number; y: number; colors: string[]; n?: number }> = ({ at, x, y, colors, n = 70 }) => {
+export const ConfettiBurst: React.FC<{ at: number; x: number; y: number; colors: string[]; n?: number }> = ({ at, x, y, colors, n = 120 }) => {
   const f = useCurrentFrame();
   const t = f - at;
   if (t < 0 || t > 75) return null;
@@ -603,10 +603,10 @@ export const ConfettiBurst: React.FC<{ at: number; x: number; y: number; colors:
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       {new Array(n).fill(0).map((_, i) => {
         const a = random(`ca${i}`) * Math.PI * 2;
-        const v = 14 + random(`cv${i}`) * 22;
+        const v = 18 + random(`cv${i}`) * 30;
         const px = x + Math.cos(a) * v * t * 0.9;
-        const py = y + Math.sin(a) * v * t * 0.9 + 0.55 * t * t;
-        const w = 10 + random(`cw${i}`) * 14;
+        const py = y + Math.sin(a) * v * t * 0.9 + 0.7 * t * t;
+        const w = 18 + random(`cw${i}`) * 22;
         return (
           <div key={i} style={{ position: "absolute", left: px, top: py, width: w, height: w * 0.45, borderRadius: 3,
             background: colors[i % colors.length], rotate: `${t * (8 + random(`cr${i}`) * 20)}deg`, opacity: interpolate(t, [50, 75], [1, 0], clamp) }} />
@@ -696,7 +696,7 @@ export const Ticker: React.FC<{ text: string; tm: Team }> = ({ text, tm }) => {
   const full = item.repeat(6);
   const shift = (f * 4) % (item.length * 19);
   return (
-    <div style={{ position: "absolute", top: 1150, left: 0, right: 0, height: 40, display: "flex", alignItems: "center", overflow: "hidden", background: "#05070Dcc", borderTop: `2px solid ${tm.primary}`, borderBottom: `2px solid ${tm.primary}` }}>
+    <div style={{ position: "absolute", top: 1098, left: 0, right: 0, height: 40, display: "flex", alignItems: "center", overflow: "hidden", background: "#05070Dcc", borderTop: `2px solid ${tm.primary}`, borderBottom: `2px solid ${tm.primary}` }}>
       <div style={{ background: tm.primary, color: inkOn(tm.primary), fontFamily: HEAVY, fontWeight: 900, fontSize: 22, letterSpacing: 2, padding: "0 16px", height: "100%", display: "flex", alignItems: "center", zIndex: 2 }}>LIVE</div>
       <div style={{ whiteSpace: "nowrap", fontFamily: "monospace", fontWeight: 900, fontSize: 24, color: "#FDE68A", letterSpacing: 1, translate: `${-shift}px 0px` }}>{full}</div>
     </div>

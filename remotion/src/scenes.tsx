@@ -574,7 +574,7 @@ export const Counter: React.FC<P> = ({ s }) => {
       <div style={{ position: "absolute", top: 790 - Math.min(170, 880 / Math.max(1, `${s.params.prefix || ""}${fmt(value, dec)}${s.params.suffix || ""}`.length)) * 0.62, left: 0, right: 0, textAlign: "center", fontFamily: HEAVY, fontWeight: 900, fontSize: Math.min(170, 880 / Math.max(1, `${s.params.prefix || ""}${fmt(value, dec)}${s.params.suffix || ""}`.length)), color: "#fff", letterSpacing: -4, textShadow: glow(col, 0.4 + land * 0.6), scale: String(1 + 0.12 * Math.max(0, 1 - land) * (f >= hit ? 1 : 0)) }}>
         {s.params.prefix || ""}{fmt(v, dec)}{s.params.suffix || ""}
       </div>
-      {ipl ? <Gavel at={hit} x={760} y={560} color={col} /> : null}
+      {ipl ? <Gavel at={hit} x={170} y={1010} color={col} /> : null}
       {ipl ? <ConfettiBurst at={hit + 6} x={540} y={760} colors={[col, "#FDE68A", "#ffffff", C.amber]} /> : null}
       {ipl && f >= hit + 6 ? (
         <div style={{ position: "absolute", top: 470, right: 70, rotate: "-14deg", scale: String(interpolate(spring({ frame: f - hit - 6, fps, config: { damping: 9, stiffness: 220 } }), [0, 1], [2.4, 1])), border: "8px solid #fff", borderRadius: 18, padding: "6px 26px", background: "#E11D2E", color: "#fff", fontFamily: HEAVY, fontWeight: 900, fontSize: 74, letterSpacing: 4, boxShadow: "0 18px 40px #000a" }}>
