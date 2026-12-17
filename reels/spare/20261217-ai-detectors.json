@@ -1,0 +1,118 @@
+{
+  "id": "day999-am",
+  "day": 999,
+  "slot": "am",
+  "level": "Trending",
+  "format": "Trending explained",
+  "title": "Can AI detectors really catch you?",
+  "research": {
+    "trend": "Evergreen spare: AI detectors and false accusations (myth buster)",
+    "why": "Spare evergreen reel (the Researcher missed a night): every student fears being wrongly flagged, and it teaches how detectors guess",
+    "sources": [
+      "https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers",
+      "https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text"
+    ]
+  },
+  "highlights": [
+    "guess",
+    "predictable",
+    "proof"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop trusting AI detectors blindly. One test wrongly flagged 61% of essays written by real students.",
+      "params": {
+        "headline": "AI detector says you cheated?",
+        "accent": [
+          "cheated?"
+        ],
+        "sub": "You wrote it yourself"
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "This was a 2023 Stanford study. Seven detectors read 91 English essays by students whose first language isn't English. On average, sixty one percent were called AI.",
+      "params": {
+        "label": "Human essays called AI",
+        "value": 61,
+        "suffix": "%",
+        "sub": "Stanford study, 2023"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Why? Think of that friend who guesses every movie ending before the interval. Easy to guess, he says, must be a formula film. Many detectors judge your writing the same way.",
+      "params": {
+        "headline": "The friend who guesses endings",
+        "accentWords": [
+          "guesses"
+        ],
+        "accent": "amber",
+        "lines": [
+          "Easy to guess?",
+          "Must be formula"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "One, the detector reads your words. Two, it checks how easy each next word is to guess. Three, if your writing is too predictable, it says AI.",
+      "params": {
+        "title": "How detectors judge",
+        "accent": [
+          "judge"
+        ],
+        "steps": [
+          "Read your words",
+          "Guess the next word",
+          "Too predictable? AI"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Say Priya from Nagpur writes, I woke up early and went to college. Simple, clear, honest English. But it's easy to guess, so a detector may flag it.",
+      "params": {
+        "title": "Priya's honest essay",
+        "accent": [
+          "honest"
+        ],
+        "inputs": [
+          "I woke up",
+          "early and went",
+          "to college"
+        ],
+        "box": "Detector",
+        "output": "Flagged as AI"
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Even the company behind ChatGPT shut its own detector in 2023, saying its accuracy was low. So a detector score is actually a guess, not proof.",
+      "params": {
+        "myth": "A detector score is proof",
+        "fact": "It is only a guess"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So keep your drafts and version history. They show your work better than any score. Tonight, the next lesson. And until then, don't trust a detector blindly.",
+      "params": {
+        "text": "A score is not proof",
+        "accent": [
+          "not"
+        ],
+        "next": "Tonight: the next lesson"
+      }
+    }
+  ],
+  "caption": "Day 999: Can AI detectors really catch you? How AI detectors work, and why they can flag honest student essays.\n\nMany detectors check how easy your next word is to guess.\nSimple, clear English is easy to guess, so real writing can get flagged.\nIn a 2023 Stanford study, seven detectors wrongly flagged 61% of 91 essays by non-native English writers, on average.\nTip: keep your drafts and version history.\n\nHas a detector ever flagged something you wrote yourself? 👇\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#aidetector",
+    "#chatgpt",
+    "#studentsofindia",
+    "#learnai"
+  ],
+  "first_comment": "Should colleges be allowed to use AI detector scores as proof? Yes or no, and why?"
+}
