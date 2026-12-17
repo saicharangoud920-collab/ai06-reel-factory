@@ -257,7 +257,7 @@ def build(script, out_dir):
     source = re.sub(r"^https?://(www\.)?", "", src).split("/")[0] if src else None
     props = {"id": sid, "day": script["day"], "total": t, "scenes": scenes, "words": words_global,
              "sfx": sfx, "music": pick_music(sid), "look": look, "source": source,
-             "badge": script.get("badge"), "badgeSub": script.get("badge_sub"), "strap": script.get("strap"), "team": script.get("team")}
+             "badge": script.get("badge"), "badgeSub": script.get("badge_sub"), "strap": script.get("strap"), "team": script.get("team"), "ticker": script.get("ticker")}
     props_path = os.path.join(work, "props.json")
     with open(props_path, "w") as f:
         json.dump(props, f)

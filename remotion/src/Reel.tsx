@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
-import { Background, Grain, Hud, IplBackground, IplHud, LightLeak, TeamWipe } from "./fx";
+import { Background, CricketBall, Grain, Hud, IplBackground, IplHud, LightLeak, Sheen, Sparks, TeamWipe, Ticker } from "./fx";
 import { inkOn, team } from "./teams";
 import { ReelCtx, TEMPLATES } from "./scenes";
 import { C, CAPTION, HEAVY, clamp } from "./theme";
@@ -159,6 +159,7 @@ export const Reel: React.FC<ReelProps> = (p) => {
     <ReelCtx.Provider value={{ look, source: p.source, strap: p.strap, ipl }}>
       <AbsoluteFill style={{ backgroundColor: C.bg, fontFamily: HEAVY }}>
         {ipl ? <IplBackground tm={tm} /> : <Background look={look} />}
+        {ipl ? <Sparks colors={[tm.primary, tm.secondary, "#FDE68A"]} /> : null}
         {p.scenes.map((s, i) => (
           <Sequence key={`s${i}`} from={s.from} durationInFrames={s.dur} name={`${i + 1}. ${s.template}`}>
             <SceneShell dur={s.dur} first={i === 0} move={moves[i]}>
@@ -170,6 +171,9 @@ export const Reel: React.FC<ReelProps> = (p) => {
         <Captions words={p.words} hideFrom={end ? end.from : p.total} look={look} />
         {ipl ? <IplHud total={p.total} tm={tm} badge={p.badge} badgeSub={p.badgeSub} /> : <Hud day={p.day} total={p.total} look={look} badge={p.badge} badgeSub={p.badgeSub} />}
         {wipes.map((x, i) => <TeamWipe key={`w${i}`} at={x.s.from} tm={team(x.s.team)} />)}
+        {wipes.map((x, i) => <CricketBall key={`b${i}`} at={x.s.from - 2} />)}
+        {ipl ? <Sheen at={p.scenes.map((s) => s.from)} /> : null}
+        {ipl && (p as any).ticker && (!end || frame < end.from) ? <Ticker text={(p as any).ticker} tm={tm} /> : null}
         <Grain />
         {p.scenes.map((s, i) => (
           <Sequence key={`v${i}`} from={s.from + s.audioFrom} name={`voice ${i + 1}`}>

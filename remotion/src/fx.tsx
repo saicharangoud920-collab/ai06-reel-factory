@@ -591,3 +591,114 @@ export const TeamWipe: React.FC<{ at: number; tm: Team }> = ({ at, tm }) => {
     </AbsoluteFill>
   );
 };
+
+/* ---------- fancier IPL extras ---------- */
+
+/* gold + team confetti that bursts from a point and falls */
+export const ConfettiBurst: React.FC<{ at: number; x: number; y: number; colors: string[]; n?: number }> = ({ at, x, y, colors, n = 70 }) => {
+  const f = useCurrentFrame();
+  const t = f - at;
+  if (t < 0 || t > 75) return null;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {new Array(n).fill(0).map((_, i) => {
+        const a = random(`ca${i}`) * Math.PI * 2;
+        const v = 14 + random(`cv${i}`) * 22;
+        const px = x + Math.cos(a) * v * t * 0.9;
+        const py = y + Math.sin(a) * v * t * 0.9 + 0.55 * t * t;
+        const w = 10 + random(`cw${i}`) * 14;
+        return (
+          <div key={i} style={{ position: "absolute", left: px, top: py, width: w, height: w * 0.45, borderRadius: 3,
+            background: colors[i % colors.length], rotate: `${t * (8 + random(`cr${i}`) * 20)}deg`, opacity: interpolate(t, [50, 75], [1, 0], clamp) }} />
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/* auctioneer's gavel that slams down at `at`, with a shockwave */
+export const Gavel: React.FC<{ at: number; x: number; y: number; color: string }> = ({ at, x, y, color }) => {
+  const f = useCurrentFrame();
+  const t = f - at;
+  if (t < -12 || t > 40) return null;
+  const rot = interpolate(t, [-12, 0, 4, 8], [-70, 0, -8, 0], clamp);
+  const ring = interpolate(t, [0, 22], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <div style={{ position: "absolute", left: x - 160 * ring - 20, top: y - 50 * ring, width: 40 + 320 * ring, height: 100 * ring, borderRadius: "50%", border: `6px solid ${color}`, opacity: 1 - ring }} />
+      <svg width={260} height={260} style={{ position: "absolute", left: x - 40, top: y - 200, rotate: `${rot}deg`, transformOrigin: "40px 200px", filter: "drop-shadow(0 12px 20px #000a)", opacity: interpolate(t, [28, 40], [1, 0], clamp) }}>
+        <rect x={30} y={60} width={150} height={16} rx={6} fill="#8B5A2B" transform="rotate(-40 40 200)" />
+        <g transform="rotate(-40 40 200) translate(160 30)">
+          <rect x={0} y={0} width={46} height={80} rx={10} fill="#6B3E1F" />
+          <rect x={-4} y={8} width={54} height={10} rx={4} fill={color} />
+          <rect x={-4} y={62} width={54} height={10} rx={4} fill={color} />
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+/* a red cricket ball rocketing across with a trail */
+export const CricketBall: React.FC<{ at: number }> = ({ at }) => {
+  const f = useCurrentFrame();
+  const t = f - at;
+  if (t < -14 || t > 14) return null;
+  const x = interpolate(t, [-14, 14], [-200, 1280], clamp);
+  const y = 1050 - Math.sin(interpolate(t, [-14, 14], [0, Math.PI], clamp)) * 420;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {[1, 2, 3, 4, 5].map((k) => (
+        <div key={k} style={{ position: "absolute", left: x - k * 38, top: y + k * 6, width: 70, height: 70, borderRadius: "50%", background: "#ffffff", opacity: 0.22 - k * 0.04, filter: "blur(6px)" }} />
+      ))}
+      <svg width={80} height={80} style={{ position: "absolute", left: x - 40, top: y - 40, rotate: `${t * 40}deg`, filter: "drop-shadow(0 0 18px #ff5a4a)" }}>
+        <circle cx={40} cy={40} r={36} fill="#C8102E" />
+        <circle cx={30} cy={28} r={12} fill="#ffffff33" />
+        <path d="M18 10 Q40 40 18 70 M62 10 Q40 40 62 70" stroke="#F5E6C8" strokeWidth={3} fill="none" strokeDasharray="5 4" />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+/* a light sheen that sweeps across the headline area at each scene start */
+export const Sheen: React.FC<{ at: number[] }> = ({ at }) => {
+  const f = useCurrentFrame();
+  const a = [...at].reverse().find((x) => f >= x + 8 && f < x + 34);
+  if (a === undefined) return null;
+  const x = interpolate(f - a - 8, [0, 26], [-500, 1300], clamp);
+  return (
+    <div style={{ position: "absolute", left: 0, top: 320, width: 1080, height: 260, overflow: "hidden", pointerEvents: "none", mixBlendMode: "overlay" }}>
+      <div style={{ position: "absolute", top: -100, left: x, width: 180, height: 460, rotate: "20deg", background: "linear-gradient(90deg, transparent, #ffffffee, transparent)" }} />
+    </div>
+  );
+};
+
+/* sparks rising from the bottom in team colours */
+export const Sparks: React.FC<{ colors: string[] }> = ({ colors }) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {new Array(26).fill(0).map((_, i) => {
+        const sp = 2 + random(`sp${i}`) * 4;
+        const y = 1920 - ((f * sp + random(`sy${i}`) * 1920) % 2100);
+        const x = random(`sx${i}`) * 1080 + Math.sin(f * 0.05 + i) * 30;
+        const s = 4 + random(`ss${i}`) * 6;
+        const c = colors[i % colors.length];
+        return <div key={i} style={{ position: "absolute", left: x, top: y, width: s, height: s, borderRadius: "50%", background: c, boxShadow: glow(c, 0.5), opacity: 0.75 }} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/* broadcast ticker between the content and the captions */
+export const Ticker: React.FC<{ text: string; tm: Team }> = ({ text, tm }) => {
+  const f = useCurrentFrame();
+  const item = `${text}   ●   `;
+  const full = item.repeat(6);
+  const shift = (f * 4) % (item.length * 19);
+  return (
+    <div style={{ position: "absolute", top: 1150, left: 0, right: 0, height: 40, display: "flex", alignItems: "center", overflow: "hidden", background: "#05070Dcc", borderTop: `2px solid ${tm.primary}`, borderBottom: `2px solid ${tm.primary}` }}>
+      <div style={{ background: tm.primary, color: inkOn(tm.primary), fontFamily: HEAVY, fontWeight: 900, fontSize: 22, letterSpacing: 2, padding: "0 16px", height: "100%", display: "flex", alignItems: "center", zIndex: 2 }}>LIVE</div>
+      <div style={{ whiteSpace: "nowrap", fontFamily: "monospace", fontWeight: 900, fontSize: 24, color: "#FDE68A", letterSpacing: 1, translate: `${-shift}px 0px` }}>{full}</div>
+    </div>
+  );
+};

@@ -20,6 +20,7 @@ Same as docs/SCRIPT_FORMAT.md (Ryan voice, 150-220 words, 4-7 scenes, ≤5 hasht
 "slot": "extra", "level": "Trending", "look": "ipl",
 "badge": "IPL 2027", "badge_sub": "<N> DAYS TO GO",   # days until the opening match
 "strap": "IPL", "format": "IPL series",
+"ticker": "<one line of key facts for the LIVE ticker, items separated by   ●   >",
 "research": {"why": "...", "sources": ["https://..."]}
 ```
 
