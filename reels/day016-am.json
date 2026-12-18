@@ -1,0 +1,150 @@
+{
+  "id": "day016-am",
+  "day": 16,
+  "slot": "am",
+  "level": "Trending",
+  "title": "Does AI homework hurt your marks?",
+  "format": "Trending explained",
+  "research": {
+    "trend": "BMC Medicine study (Nagata et al., published 15 Dec 2026, covered by PsyPost, Phys.org, Fox News): among 780 US teens, the 40 who opened educational AI chatbot apps scored about 8.8 points lower on a composite cognition score (100.3 vs 109.1); cross-sectional, so it does not show AI caused it. Paired with an earlier randomised trial in Turkey (PNAS 2025, nearly 1,000 students): plain GPT-4 chat +48% in practice but -17% in the exam without AI; a hint-giving tutor version largely avoided the drop",
+    "why": "Every student and parent in India has this worry; fresh study, honest answer (a link, not proof) and a fix they can use today",
+    "sources": [
+      "https://link.springer.com/article/10.1186/s12916-026-05464-w",
+      "https://www.psypost.org/teens-using-homework-ai-trail-peers-by-nearly-9-cognitive-points-and-two-specific-thinking-skills-stand-out-researchers-find/",
+      "https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html",
+      "https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education"
+    ]
+  },
+  "highlights": [
+    "homework",
+    "hint",
+    "pedal",
+    "17%"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop letting AI do your homework. Students with a ChatGPT-style bot scored 17% worse in one exam.",
+      "params": {
+        "headline": "AI homework, worse exam?",
+        "accent": [
+          "worse"
+        ],
+        "sub": "Here's the fix"
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "This week, a new American study made news. 780 teens took thinking tests. The few who used homework AI apps scored about nine points lower.",
+      "params": {
+        "label": "Points lower",
+        "value": 9,
+        "sub": "780 US teens tested"
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "So, AI makes you dumb? Actually, the study doesn't prove that. Maybe students who already struggle use these apps more.",
+      "params": {
+        "myth": "AI makes you dumb",
+        "fact": "A link is not proof"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "But think of learning to cycle. If Papa pedals, you reach school, but you never learn. If Papa only holds the seat, you learn.",
+      "params": {
+        "left": {
+          "title": "Papa pedals",
+          "points": [
+            "You reach",
+            "You don't learn"
+          ]
+        },
+        "right": {
+          "title": "Papa holds seat",
+          "points": [
+            "You wobble",
+            "You learn"
+          ]
+        }
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "AI is the same. Say Rohan in Pune is stuck on a maths sum. He asks for the answer. AI pedals. Now he asks for only a hint. Rohan pedals.",
+      "params": {
+        "title": "Example: Rohan's maths",
+        "messages": [
+          {
+            "from": "user",
+            "text": "Solve 3x + 5 = 20"
+          },
+          {
+            "from": "ai",
+            "text": "x = 5. Done!"
+          },
+          {
+            "from": "user",
+            "text": "Wait. Give me only a hint"
+          },
+          {
+            "from": "ai",
+            "text": "First remove the 5. What's left?"
+          }
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "An earlier study tested this on nearly a thousand students in Turkey. With plain AI, practice marks rose 48%. Then the exam came, without AI. They scored 17% below students who never had it. With a hint-giving AI, that drop mostly vanished.",
+      "params": {
+        "headline": "Same AI, two results",
+        "accent": "amber",
+        "accentWords": [
+          "two"
+        ],
+        "lines": [
+          "Practice: 48% better",
+          "Exam: 17% worse",
+          "With hints: drop vanished"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "So, one, try it yourself first. Two, ask for a hint, not the answer. Three, solve the next one without AI.",
+      "params": {
+        "title": "Use AI like this",
+        "accent": [
+          "AI"
+        ],
+        "steps": [
+          "Try first",
+          "Ask for a hint",
+          "Next one, no AI"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, let AI hold the seat, but you pedal. Tonight, what a GPU is, and why AI needs it. Now, who's doing your homework?",
+      "params": {
+        "text": "AI holds the seat. You pedal.",
+        "accent": [
+          "You"
+        ],
+        "next": "Tonight: What is a GPU?"
+      }
+    }
+  ],
+  "caption": "Day 16: Does AI homework hurt your marks? AI news for students: what a new study found, and how to study with ChatGPT.\n\nIf Papa pedals the cycle, you reach school but never learn to ride. If he only holds the seat, you learn. AI works the same way.\nA study in BMC Medicine this week looked at 780 American teens. The 40 who used homework AI apps scored about 9 points lower on thinking tests. It does not prove AI caused it. Students who already struggle may use these apps more.\nAn earlier trial in Turkey, with nearly 1,000 students, is stronger evidence. Plain AI chat lifted practice marks by 48%, but those students scored 17% lower in the exam without AI. A version that gave hints mostly avoided that drop.\n\nTry this line: \"Give me only a hint, not the answer.\"\n\nDo you ask AI for the answer or the hint? 👇\n\nSend this to the friend who has exams coming up.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.\n",
+  "hashtags": [
+    "#ainews",
+    "#studytips",
+    "#chatgpt",
+    "#examtips",
+    "#learnai"
+  ],
+  "first_comment": "Be honest: when you're stuck, do you ask AI for the answer or a hint?"
+}
