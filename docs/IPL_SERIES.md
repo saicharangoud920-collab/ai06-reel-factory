@@ -1,7 +1,7 @@
 # IPL series (extra reels on @ai_engineer06)
 
-Runs from 17 Dec 2026 until the day before IPL 2027 starts (expected around 10 March 2027; use the official
-BCCI date once announced). Four reels a day at 11:00, 14:00, 16:00 and 18:00 IST. The 9 AM and 7 PM AI reels
+Runs from 17 Dec 2026 until the day before IPL 2027 starts. The BCCI told franchises on 15 Dec 2026 that the
+season runs 27 March to 30 May 2027, so the last reels go out on 26 March 2027 (follow any later official change). Four reels a day at 11:00, 14:00, 16:00 and 18:00 IST. The 9 AM and 7 PM AI reels
 are a separate flow and are never touched by this series. The series stops on the first match day.
 
 ## How it runs
