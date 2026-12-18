@@ -1,0 +1,22 @@
+{
+  "id": "day016-pm",
+  "day": 16,
+  "slot": "pm",
+  "title": "What a GPU is and why AI needs it",
+  "status": "ready",
+  "problems": [],
+  "words": 174,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 217,
+  "duration": 80.8,
+  "size_mb": 31.2,
+  "caption": "Day 16: What a GPU is and why AI needs it\nA chip made for video games now powers almost every big AI. \ud83c\udfae\n\nA CPU has a few strong cores working one by one.\nA GPU has thousands of small cores working all at once.\nAI is millions of simple sums, so GPUs are perfect for it.\n\nWhich game on your phone pushes its GPU the hardest? \ud83d\udc47\n\nSend this to the gamer friend who says gaming is a waste of time \ud83d\ude0e\n\nFollow for Day 17. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ai",
+    "#gpu",
+    "#nvidia",
+    "#deeplearning",
+    "#learnai"
+  ]
+}
