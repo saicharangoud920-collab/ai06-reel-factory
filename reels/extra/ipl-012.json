@@ -1,0 +1,137 @@
+{
+  "id": "ipl-012",
+  "day": 16,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "98 DAYS TO GO",
+  "strap": "IPL",
+  "title": "No team has won three IPLs in a row",
+  "format": "IPL series",
+  "highlights": [
+    "three",
+    "RCB",
+    "Chennai",
+    "Mumbai"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Nobody has ever won three IPLs in a row. Will your team?",
+      "params": {
+        "headline": "3 in a row? Never.",
+        "accent": [
+          "Never."
+        ],
+        "sub": "19 seasons of IPL"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "In nineteen seasons, only three teams have even won two in a row. Chennai, in twenty ten and eleven. Mumbai, in twenty nineteen and twenty. And now Bengaluru, in twenty twenty five and twenty six.",
+      "params": {
+        "title": "Two in a row",
+        "accent": [
+          "Two"
+        ],
+        "events": [
+          {
+            "year": "2011",
+            "label": "Chennai do it"
+          },
+          {
+            "year": "2020",
+            "label": "Mumbai do it"
+          },
+          {
+            "year": "2026",
+            "label": "Bengaluru do it"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "compare",
+      "voice": "So what happened when they tried for three? Chennai came painfully close. They reached the twenty twelve final and lost to Kolkata by five wickets. Mumbai didn't even reach the final in twenty twenty one. Chennai won that one.",
+      "params": {
+        "left": {
+          "title": "Chennai 2012",
+          "points": [
+            "Reached the final",
+            "Lost to Kolkata",
+            "By 5 wickets"
+          ]
+        },
+        "right": {
+          "title": "Mumbai 2021",
+          "points": [
+            "Missed the final",
+            "Chennai won the title"
+          ]
+        },
+        "leftColor": "CSK",
+        "rightColor": "MI"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "Now it's Bengaluru's turn. They beat Punjab by six runs in twenty twenty five, then Gujarat by five wickets in twenty twenty six. Both times, Rajat Patidar was captain.",
+      "params": {
+        "headline": "RCB's two titles",
+        "accentWords": [
+          "two"
+        ],
+        "accent": "amber",
+        "lines": [
+          "2025: beat Punjab",
+          "2026: beat Gujarat",
+          "Captain: Rajat Patidar"
+        ]
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Does winning twice make the third one easy? History says no. But Bengaluru do have one thing going for them: a settled team. Wisden's writer sees no need to change their best eleven after the auction.",
+      "params": {
+        "myth": "Champions win again easily",
+        "fact": "0 of 2 teams won a third"
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "recap",
+      "voice": "From March twenty seven, Bengaluru chase what nobody has ever done. Will they make it three in a row? Comment yes or no.",
+      "params": {
+        "text": "Two is rare. Three is new.",
+        "accent": [
+          "Three"
+        ],
+        "next": "Tomorrow 11 AM: fresh IPL news"
+      },
+      "team": "RCB"
+    }
+  ],
+  "caption": "No team has won three IPLs in a row 🏆\n\nOnly 3 teams have won two in a row:\n💛 CSK: 2010, 2011. Then lost the 2012 final to KKR.\n💙 MI: 2019, 2020. Then missed the 2021 final.\n❤️ RCB: 2025, 2026. Their third chance starts on 27 March 2027.\n\nTell me: Will RCB make it three in a row? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#rcb",
+    "#iplhistory"
+  ],
+  "first_comment": "Who is most likely to stop RCB in 2027? 👇",
+  "research": {
+    "why": "The one record no IPL team has, and RCB's chance at it in 2027",
+    "sources": [
+      "https://www.topendsports.com/events/cricket/ipl/winners.htm",
+      "https://orgecsnew.business-standard.com/cricket/ipl/2008-to-2026-check-full-list-of-ipl-winners-runners-up-and-their-captains-126053100390_1.html",
+      "https://www.wisden.com/series/ipl-2027/cricket-news/best-playing-xis-for-each-team-after-ipl-2027-auction"
+    ]
+  },
+  "ticker": "CSK 2010, 2011   ●   MI 2019, 2020   ●   RCB 2025, 2026   ●   THREE IN A ROW: NOBODY YET   ●   IPL 2027 STARTS 27 MARCH"
+}

@@ -1,0 +1,129 @@
+{
+  "id": "ipl-011",
+  "day": 16,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "98 DAYS TO GO",
+  "strap": "IPL",
+  "title": "How an India star becomes uncapped",
+  "format": "IPL series",
+  "highlights": [
+    "uncapped",
+    "five",
+    "Dhoni",
+    "Ishant"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Dhoni captained India, but the IPL called him uncapped. Know why?",
+      "params": {
+        "headline": "Dhoni was 'uncapped'?",
+        "accent": [
+          "'uncapped'?"
+        ],
+        "sub": "The 5-year rule"
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "statement",
+      "voice": "Uncapped normally means a player who has never played for his country. But the IPL has a special rule for Indian players. Stay out of India's playing eleven for five full calendar years, with no BCCI central contract, and you count as uncapped again.",
+      "params": {
+        "headline": "The 5-year rule",
+        "accentWords": [
+          "5-year"
+        ],
+        "lines": [
+          "Indian players only",
+          "No India match: 5 years",
+          "No BCCI contract"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "Take Dhoni. He last played for India in twenty nineteen. So by the twenty twenty five season, he was uncapped, and Chennai could keep him for just four crore.",
+      "params": {
+        "title": "Dhoni's example",
+        "accent": [
+          "Dhoni's"
+        ],
+        "events": [
+          {
+            "year": "2019",
+            "label": "Last India match"
+          },
+          {
+            "year": "5 yrs",
+            "label": "No India match"
+          },
+          {
+            "year": "2025",
+            "label": "CSK keep him: ₹4 Cr"
+          }
+        ]
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "steps",
+      "voice": "Now this year. Ishant Sharma's last Test was in November twenty twenty one. So he could register as uncapped for this auction. So did Nitish Rana and Navdeep Saini, who last played for India in July that year.",
+      "params": {
+        "title": "Uncapped again in 2027",
+        "accent": [
+          "Uncapped"
+        ],
+        "steps": [
+          "Ishant Sharma · Nov 2021",
+          "Nitish Rana · July 2021",
+          "Navdeep Saini · July 2021"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Is it an insult? Actually, it can help the player. Uncapped players can enter the auction at a lower starting price, from thirty lakh. So a team short of money can still take a chance on experience.",
+      "params": {
+        "myth": "Uncapped is an insult",
+        "fact": "Lower price, better chance"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "So uncapped doesn't always mean unknown. Sometimes it means a legend like Dhoni. Is this rule fair to young players? Comment fair or unfair.",
+      "params": {
+        "text": "Uncapped ≠ unknown",
+        "accent": [
+          "≠"
+        ],
+        "next": "6 PM: the IPL record nobody has"
+      },
+      "team": "CSK"
+    }
+  ],
+  "caption": "How an India star becomes uncapped in the IPL 🤔\n\nThe rule: an Indian player who has not started a match for India in the last 5 calendar years, and has no BCCI central contract, counts as uncapped.\n\n🦁 MS Dhoni last played for India in 2019, so CSK could keep him for ₹4 crore in 2025.\n🏏 Ishant Sharma, Nitish Rana and Navdeep Saini registered as uncapped for the IPL 2027 auction.\n\nTell me: Is this rule fair to young players? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#msdhoni",
+    "#iplrules"
+  ],
+  "first_comment": "Which former India star deserves one more IPL season? 👇",
+  "research": {
+    "why": "The five-year rule that turns former India players into uncapped players, with this year's names",
+    "sources": [
+      "https://www.iplt20.com/news/article/ipl-governing-council-announces-tata-ipl-player-regulations-2025-27",
+      "https://www.cricapp.in/articles/ishant-sharma-nitish-rana-uncapped-players-ipl-2027-bcci-rule",
+      "https://crickettimes.com/2026/11/ipl-2027-auction-7-capped-indian-players-who-have-registered-in-the-uncapped-category/",
+      "https://overbyover.com/blog/ipl-uncapped-player-rule"
+    ]
+  },
+  "ticker": "THE 5-YEAR RULE   ●   DHONI: CSK ₹4 Cr IN 2025   ●   ISHANT SHARMA: LAST TEST NOV 2021   ●   UNCAPPED BASE PRICE FROM ₹30 LAKH"
+}

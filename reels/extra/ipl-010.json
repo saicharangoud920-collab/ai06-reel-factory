@@ -1,0 +1,136 @@
+{
+  "id": "ipl-010",
+  "day": 16,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "98 DAYS TO GO",
+  "strap": "IPL",
+  "title": "Mumbai Indians squad check: one big gap",
+  "format": "IPL series",
+  "highlights": [
+    "Bumrah",
+    "Pathirana",
+    "Rohit",
+    "batting"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Mumbai finished ninth. You won't believe how scary their bowling looks now.",
+      "params": {
+        "headline": "From ninth to scary?",
+        "accent": [
+          "scary?"
+        ],
+        "sub": "Mumbai Indians squad check"
+      },
+      "team": "MI"
+    },
+    {
+      "template": "steps",
+      "voice": "First, three big changes. One, Rohit Sharma is captain again. Two, Kieron Pollard is the new head coach. Three, Hardik Pandya has gone to Punjab, and Arshdeep Singh has come the other way.",
+      "params": {
+        "title": "Three big changes",
+        "accent": [
+          "Three"
+        ],
+        "steps": [
+          "Rohit is captain again",
+          "Pollard is head coach",
+          "Hardik out, Arshdeep in"
+        ]
+      },
+      "team": "MI"
+    },
+    {
+      "template": "statement",
+      "voice": "Now the strength. Jasprit Bumrah, Arshdeep Singh and Matheesha Pathirana in one team. Three bowlers for the hardest overs, at the end of the innings. Spin comes from Mitchell Santner and Will Jacks.",
+      "params": {
+        "headline": "The strength: pace",
+        "accentWords": [
+          "pace"
+        ],
+        "accent": "green",
+        "lines": [
+          "Jasprit Bumrah",
+          "Arshdeep Singh",
+          "Matheesha Pathirana"
+        ]
+      },
+      "team": "MI"
+    },
+    {
+      "template": "compare",
+      "voice": "And the gap? Batting. Without Hardik, Wisden's writer feels it looks thin, so Suryakumar Yadav may have to carry the load again. Tilak Varma and Naman Dhir must finish matches.",
+      "params": {
+        "left": {
+          "title": "Strong",
+          "points": [
+            "Death bowling",
+            "Spin options",
+            "Rohit's experience"
+          ]
+        },
+        "right": {
+          "title": "Thin",
+          "points": [
+            "Batting after Hardik",
+            "Load on Surya",
+            "Finishing matches"
+          ]
+        }
+      },
+      "team": "MI"
+    },
+    {
+      "template": "statement",
+      "voice": "There's a puzzle too. Only four overseas players can start. Pathirana, Santner, Jacks and Ryan Rickelton fill all four. So Quinton de Kock and Sherfane Rutherford could sit out.",
+      "params": {
+        "headline": "Only 4 overseas spots",
+        "accentWords": [
+          "4"
+        ],
+        "accent": "amber",
+        "lines": [
+          "In: Pathirana, Santner",
+          "In: Jacks, Rickelton",
+          "Out? De Kock, Rutherford"
+        ]
+      },
+      "team": "MI"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: Mumbai's bowling can win matches, but their batting will decide the season. Will they go from ninth to the playoffs? Comment yes or no.",
+      "params": {
+        "text": "Bowling ready, batting thin",
+        "accent": [
+          "batting",
+          "thin"
+        ],
+        "next": "4 PM: how Dhoni became 'uncapped'"
+      },
+      "team": "MI"
+    }
+  ],
+  "caption": "Mumbai Indians squad check for IPL 2027 💙\n\n✅ Strength: Jasprit Bumrah, Arshdeep Singh and Matheesha Pathirana in one pace attack.\n⚠️ Gap: batting looks thin after Hardik Pandya's move to Punjab Kings.\n🧩 Puzzle: only 4 overseas players can start, so big names could sit out.\n\nMI finished ninth in IPL 2026. Now Rohit Sharma is captain again and Kieron Pollard is head coach.\n\nTell me: Will MI make the playoffs in 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#mumbaiindians",
+    "#rohitsharma"
+  ],
+  "first_comment": "Pick your MI overseas four from Pathirana, Santner, Jacks, Rickelton, De Kock and Rutherford 👇",
+  "research": {
+    "why": "First team deep-dive after the auction: Mumbai's strengths, gap and overseas puzzle",
+    "sources": [
+      "https://www.wisden.com/series/ipl-2027/cricket-news/best-playing-xis-for-each-team-after-ipl-2027-auction",
+      "https://khelnow.com/cricket/ipl-2027-full-squad-of-mumbai-indians-202612",
+      "https://www.crictracker.com/cricket-news/mumbai-indians-needs-a-direction-right-now-rohit-sharma-after-accepting-captaincy-return-5849/"
+    ]
+  },
+  "ticker": "MI: ROHIT SHARMA CAPTAIN   ●   KIERON POLLARD HEAD COACH   ●   ARSHDEEP IN, HARDIK OUT   ●   PATHIRANA ₹28 Cr   ●   9TH IN IPL 2026"
+}

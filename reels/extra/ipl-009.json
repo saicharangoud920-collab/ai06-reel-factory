@@ -1,0 +1,132 @@
+{
+  "id": "ipl-009",
+  "day": 16,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "98 DAYS TO GO",
+  "strap": "IPL",
+  "title": "IPL 2027 dates: 27 March to 30 May",
+  "format": "IPL series",
+  "highlights": [
+    "March",
+    "May",
+    "RCB",
+    "trade"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Your IPL starts in ninety eight days, but one detail is missing.",
+      "params": {
+        "headline": "IPL 2027 starts 27 March",
+        "accent": [
+          "27",
+          "March"
+        ],
+        "sub": "98 days to go"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "Block your calendar. The BCCI has told all ten teams the dates, according to Cricbuzz. The season starts on March twenty seven. The final is on May thirty. And this one is special: it's the twentieth IPL.",
+      "params": {
+        "title": "Save these dates",
+        "accent": [
+          "dates"
+        ],
+        "events": [
+          {
+            "year": "16 Dec",
+            "label": "Auction done"
+          },
+          {
+            "year": "27 Mar",
+            "label": "Season starts"
+          },
+          {
+            "year": "30 May",
+            "label": "The final"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "So what's missing? The opening match. Champions usually open the season, so Bengaluru could host it at the Chinnaswamy Stadium. But the BCCI has not confirmed the teams or the venue yet.",
+      "params": {
+        "headline": "Who plays first?",
+        "accentWords": [
+          "first?"
+        ],
+        "accent": "red",
+        "lines": [
+          "RCB are champions",
+          "Chinnaswamy could host",
+          "Not confirmed yet"
+        ]
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "steps",
+      "voice": "What can still change before March? Three things. One, the full fixture list is still to come. Two, trades. The trade window reopened on December seventeen, and it stays open until a month before the season. Three, injuries, which can force teams to find replacements.",
+      "params": {
+        "title": "What can still change",
+        "accent": [
+          "change"
+        ],
+        "steps": [
+          "Full fixture list",
+          "Trades are open again",
+          "Injuries, replacements"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "So can your team sell the star it just bought in Goa? Actually, no. Players bought at this auction can't be traded for the twenty twenty seven season.",
+      "params": {
+        "myth": "New buys can be traded",
+        "fact": "Auction buys are locked for 2027"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "So the dates are set, and only the first fixture is missing. Who should play the opening match against Bengaluru? Comment one team.",
+      "params": {
+        "text": "27 March to 30 May",
+        "accent": [
+          "27",
+          "30"
+        ],
+        "next": "2 PM: Mumbai's new squad, checked"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL 2027 dates: 27 March to 30 May 🗓️\n\nThe BCCI has told all 10 teams the dates, according to Cricbuzz. It will be the 20th IPL season.\n\n⏳ Still to come: the opening match, the venues and the full fixture list. Defending champions RCB could host the opener, but that is not confirmed.\n🔁 The trade window is open again until a month before the season. Players bought at this auction can't be traded for 2027.\n\nTell me: Who should play RCB in the opening match? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#ipl2027schedule",
+    "#rcb"
+  ],
+  "first_comment": "Save this one for 27 March. Which match are you waiting for most? 👇",
+  "research": {
+    "why": "Start and final dates communicated to franchises this week; opener and fixtures still pending",
+    "sources": [
+      "https://www.newsbytesapp.com/news/sports/ipl-2027-schedule-announced-by-bcci/story",
+      "https://khelnow.com/cricket/ipl-2027-start-final-dates-revealed-202612",
+      "https://www.mykhel.com/cricket/ipl-2027-start-date-confirmed-bcci-confirms-march-27-opening-for-20th-edition-opening-match-reveal-461939.html",
+      "https://khelnow.com/cricket/when-ipl-2027-trade-window-close-reopen-202612"
+    ]
+  },
+  "ticker": "STARTS 27 MARCH 2027   ●   FINAL 30 MAY   ●   OPENING MATCH NOT CONFIRMED   ●   TRADE WINDOW OPEN   ●   20TH IPL SEASON"
+}

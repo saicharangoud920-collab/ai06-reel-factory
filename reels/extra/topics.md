@@ -7,3 +7,7 @@
 - 2026-12-18 · ipl-06 · ₹223 crore: where every team's money went
 - 2026-12-18 · ipl-07 · Auction report card: DC, LSG, KKR, MI, RR
 - 2026-12-18 · ipl-08 · Auction report card: SRH, CSK, PBKS, RCB, GT
+- 2026-12-19 · ipl-009 · IPL 2027 dates: 27 March to 30 May
+- 2026-12-19 · ipl-010 · Mumbai Indians squad check: one big gap
+- 2026-12-19 · ipl-011 · How an India star becomes uncapped
+- 2026-12-19 · ipl-012 · No team has won three IPLs in a row
