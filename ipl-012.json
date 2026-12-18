@@ -1,0 +1,22 @@
+{
+  "id": "ipl-012",
+  "day": 16,
+  "slot": "extra",
+  "title": "No team has won three IPLs in a row",
+  "status": "ready",
+  "problems": [],
+  "words": 174,
+  "scenes": 7,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 457,
+  "duration": 78.8,
+  "size_mb": 38.8,
+  "caption": "No team has won three IPLs in a row \ud83c\udfc6\n\nOnly 3 teams have won two in a row:\n\ud83d\udc9b CSK: 2010, 2011. Then lost the 2012 final to KKR.\n\ud83d\udc99 MI: 2019, 2020. Then missed the 2021 final.\n\u2764\ufe0f RCB: 2025, 2026. Their third chance starts on 27 March 2027.\n\nTell me: Will RCB make it three in a row? \ud83d\udc47",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#rcb",
+    "#iplhistory"
+  ]
+}
