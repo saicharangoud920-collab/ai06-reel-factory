@@ -187,7 +187,9 @@ def fetch_photo(query, dest, used):
     req = urllib.request.Request(f"https://commons.wikimedia.org/w/api.php?{q}",
                                  headers={"User-Agent": "ai06-reel-factory/1.0 (github.com/saicharangoud920-collab)"})
     data = json.load(urllib.request.urlopen(req, timeout=30))
-    pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    good = re.compile(r"(?i)view|night|panorama|interior|match|ground|aerial|inside|floodlight|crowd|pitch")
+    pages = sorted((data.get("query") or {}).get("pages", {}).values(),
+                   key=lambda p: (0 if good.search(p.get("title", "")) else 1, p.get("index", 99)))
     for pg in pages:
         ii = (pg.get("imageinfo") or [{}])[0]
         meta = ii.get("extmetadata") or {}

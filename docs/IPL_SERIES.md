@@ -30,8 +30,18 @@ Same as docs/SCRIPT_FORMAT.md (Ryan voice, 150-220 words, 4-7 scenes, ≤5 hasht
 - `counter` scenes in this look show a red SOLD! stamp. Use counter only for prices/buys; for other numbers
   use `dial` (with `tag`), `statement` or `steps`.
 - `dial` needs a short `tag` (e.g. "SQUAD"), or it shows a default label.
-- Allowed templates: hook, counter, statement, steps, compare, timeline, mythfact, dial, chat, recap.
-  Never `photo`, `grid`, `network` (AI visuals), never logos or player photos.
+- Allowed templates: hook, counter, statement, steps, compare, timeline, mythfact, dial, chat, recap, photo.
+  Never `grid`, `network` (AI visuals), never logos.
+- Real photos: use 1 or 2 `photo` scenes per reel (not in every reel's hook). Params: `query` (what to find on
+  Wikimedia Commons), `label` (headline, ≤ 24 chars), `accent`, `stat` (short pill), `tag` (e.g. "HOME GROUND").
+  Photos must be of PLACES and THINGS only: stadiums, grounds under lights, crowds seen from far away, the
+  pitch, cities. NEVER a person: no players, coaches, owners or officials, even if a free photo exists.
+  The renderer skips person-looking files and falls back to a text card if nothing free is found.
+  Good queries (home grounds): MI "Wankhede Stadium Mumbai" · CSK "Chepauk stadium Chennai" ·
+  RCB "Chinnaswamy Stadium" · KKR "Eden Gardens Kolkata stadium" · DC "Arun Jaitley Stadium Delhi" ·
+  PBKS "PCA Stadium Mohali" · RR "Sawai Mansingh Stadium Jaipur" · SRH "Rajiv Gandhi International Cricket Stadium" ·
+  GT "Narendra Modi Stadium Ahmedabad" · LSG "Ekana Cricket Stadium Lucknow". Others: "cricket stadium floodlights
+  night", "cricket pitch", "cricket ball", "cricket bat".
 - `recap.text` ≤ 30 characters; `recap.next` names the next reel's time and topic.
 - Hook voice 5-12 words, addresses "you", payload first. `python tools/ig/hookscore.py --hook "..."` ≥ 50.
 - Caption: first line is the title; exactly one ask, phrased "Tell me: ...?" ending with 👇;
