@@ -156,7 +156,7 @@ export const Reel: React.FC<ReelProps> = (p) => {
   const cuts = p.scenes.slice(1).map((s) => s.from);
   const end = p.scenes.find((s) => s.template === "sss_end");
   return (
-    <ReelCtx.Provider value={{ look, source: p.source, strap: p.strap, ipl }}>
+    <ReelCtx.Provider value={{ look, source: p.source, strap: p.strap, ipl, auction: ipl && String(p.badge || "IPL").includes("IPL") }}>
       <AbsoluteFill style={{ backgroundColor: C.bg, fontFamily: HEAVY }}>
         {ipl ? <IplBackground tm={tm} /> : <Background look={look} />}
         {ipl ? <Sparks colors={[tm.primary, tm.secondary, "#FDE68A"]} /> : null}

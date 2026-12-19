@@ -7,7 +7,7 @@ import { SceneData } from "./types";
 
 type P = { s: SceneData };
 
-export const ReelCtx = createContext<{ look: Look; source?: string; strap?: string; ipl?: boolean }>({ look: "class" });
+export const ReelCtx = createContext<{ look: Look; source?: string; strap?: string; ipl?: boolean; auction?: boolean }>({ look: "class" });
 const useLook = () => useContext(ReelCtx);
 
 const isMango = (l: string) => /mango/i.test(l);
@@ -550,7 +550,7 @@ const fmt = (n: number, d = 0) => (d ? n : Math.round(n)).toLocaleString("en-IN"
 export const Counter: React.FC<P> = ({ s }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { look, ipl } = useLook();
+  const { look, auction: ipl } = useLook();
   const value = Number(s.params.value ?? 100);
   const dec = (String(s.params.value ?? "").split(".")[1] || "").length;
   const start = s.cues.start ?? Math.round(s.dur * 0.25);
