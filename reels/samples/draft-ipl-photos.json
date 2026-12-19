@@ -1,0 +1,111 @@
+{
+  "id": "draft-ipl-photos",
+  "day": 16,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "98 DAYS TO GO",
+  "strap": "IPL",
+  "title": "Sample: IPL home grounds",
+  "format": "IPL series",
+  "ticker": "WANKHEDE · MUMBAI   ●   EDEN GARDENS · KOLKATA   ●   CHINNASWAMY · BENGALURU   ●   NARENDRA MODI STADIUM · AHMEDABAD",
+  "highlights": [
+    "home",
+    "fortress",
+    "largest"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "IPL",
+      "voice": "Your team's home ground is worth more than any auction buy. Here's why four grounds shape the whole IPL season.",
+      "params": {
+        "headline": "Home is the 12th player",
+        "accent": [
+          "12th"
+        ],
+        "sub": "IPL 2027 home grounds"
+      }
+    },
+    {
+      "template": "photo",
+      "team": "MI",
+      "voice": "Mumbai play at the Wankhede, right next to the sea. The evening breeze helps swing bowlers early on, and the short boundaries help big hitters later. Teams chasing there love the dew at night.",
+      "params": {
+        "query": "Wankhede Stadium Mumbai",
+        "label": "Wankhede, Mumbai",
+        "accent": [
+          "Wankhede,"
+        ],
+        "stat": "Mumbai Indians",
+        "tag": "HOME GROUND"
+      }
+    },
+    {
+      "template": "photo",
+      "team": "KKR",
+      "voice": "Kolkata's Eden Gardens is one of the oldest cricket grounds in India, and when it's full, it's one of the loudest in the world. Spinners usually enjoy this pitch more than most.",
+      "params": {
+        "query": "Eden Gardens Kolkata stadium",
+        "label": "Eden Gardens, Kolkata",
+        "accent": [
+          "Eden"
+        ],
+        "stat": "Kolkata Knight Riders",
+        "tag": "HOME GROUND"
+      }
+    },
+    {
+      "template": "photo",
+      "team": "RCB",
+      "voice": "Bengaluru's Chinnaswamy sits high above sea level, so the ball flies further. Two hundred is never a safe total there.",
+      "params": {
+        "query": "M. Chinnaswamy Stadium Bengaluru",
+        "label": "Chinnaswamy, Bengaluru",
+        "accent": [
+          "Chinnaswamy,"
+        ],
+        "stat": "Royal Challengers",
+        "tag": "HOME GROUND"
+      }
+    },
+    {
+      "template": "photo",
+      "team": "GT",
+      "voice": "And Gujarat's Narendra Modi Stadium in Ahmedabad is the largest cricket stadium on the planet. Its crowd can swing a final in a few overs, and visiting teams feel it.",
+      "params": {
+        "query": "Narendra Modi Stadium Ahmedabad",
+        "label": "Ahmedabad",
+        "accent": [
+          "Ahmedabad"
+        ],
+        "stat": "World's largest",
+        "tag": "HOME GROUND"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "IPL",
+      "voice": "Know the ground, and you know half the match. Which home ground is the toughest for visitors? Tell me below.",
+      "params": {
+        "text": "Know the ground",
+        "accent": [
+          "ground"
+        ],
+        "next": "Sample only, not posted"
+      }
+    }
+  ],
+  "caption": "Sample: IPL home grounds\nTell me: which ground is toughest for visitors? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket"
+  ],
+  "first_comment": "",
+  "research": {
+    "why": "sample",
+    "sources": []
+  }
+}

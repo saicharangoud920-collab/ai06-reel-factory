@@ -197,6 +197,9 @@ def fetch_photo(query, dest, used):
             continue
         if re.search(r"(?i)map|logo|diagram|\.svg|\.gif", title):
             continue
+        # venues and objects only: skip pictures that are about a person
+        if re.search(r"(?i)portrait|player|batting|batsman|bowling|bowler|captain|celebrat|selfie|meets|with fans|interview|award|press conference", title):
+            continue
         img = urllib.request.Request(ii["thumburl"], headers={"User-Agent": "ai06-reel-factory/1.0"})
         with open(dest, "wb") as f:
             f.write(urllib.request.urlopen(img, timeout=60).read())
@@ -227,7 +230,15 @@ def build(script, out_dir):
         if sc["template"] == "photo":
             os.makedirs(photo_dir, exist_ok=True)
             dest = os.path.join(photo_dir, f"p{i:02d}.jpg")
-            credit = fetch_photo(sc["params"]["query"], dest, used)
+            try:
+                credit = fetch_photo(sc["params"]["query"], dest, used)
+            except Exception as e:  # no free photo: keep the reel, show the words as a statement card
+                print(f"[{sid}] photo {i} skipped ({e}); using a statement card", flush=True)
+                p = sc["params"]
+                scenes_in[i - 1] = {**sc, "template": "statement",
+                                    "params": {"headline": p.get("label", ""), "accentWords": p.get("accent", []),
+                                               "lines": [p["stat"]] if p.get("stat") else []}}
+                continue
             sc = scenes_in[i - 1] = {**sc, "params": {**sc["params"], "src": f"photos/{sid}/p{i:02d}.jpg", "credit": credit}}
             print(f"[{sid}] photo {i}: {credit}", flush=True)
 
