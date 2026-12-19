@@ -14,6 +14,10 @@ IPL series (11, 14, 16, 18) are separate flows and are never touched by this ser
 
 ## Picking the story: go for views
 The goal is views. Pick the story people are talking about RIGHT NOW, not the most "important" one.
+NEVER pick a story because it is safe, serious or easy to illustrate. Always take the #1 most-trending story
+that passes the skip list below, even if it is gossip-y, a viral moment, a celebrity's public news or a
+cricket controversy. Dry policy/economy stories (trade deals, GDP, RBI notes) only win if they are
+genuinely the top trend that day. If the top trend fails the skip list, take the next one down.
 1. Check what is trending first, then confirm with news sites:
    - Google Trends India "Trending now" (trends.google.com/trending?geo=IN), Google News India top stories,
      X/Twitter India trending topics (via news coverage of "trending on X"), YouTube India trending,
