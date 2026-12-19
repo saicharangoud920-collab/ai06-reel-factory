@@ -1,6 +1,8 @@
 # Trending news series (extra reels on @ai_engineer06)
 
-Two reels a day: 08:00 and 20:00 IST. Topics: India's top news, plus sports and entertainment.
+Two reels a day: 08:00 and 20:00 IST. Topics: ALL kinds of news people in India are talking about:
+national news, world news, politics (neutral), business and money, tech and gadgets, science and space, jobs and exams,
+weather, health, cricket and other sports, films and entertainment, viral moments.
 Every story comes from news sites fetched a few hours before posting. The AI reels (9 AM, 7 PM) and the
 IPL series (11, 14, 16, 18) are separate flows and are never touched by this series.
 
@@ -22,14 +24,15 @@ genuinely the top trend that day. If the top trend fails the skip list, take the
    - Google Trends India "Trending now" (trends.google.com/trending?geo=IN), Google News India top stories,
      X/Twitter India trending topics (via news coverage of "trending on X"), YouTube India trending,
      the "most read" / "trending" boxes on Times of India, NDTV, India Today, Hindustan Times, News18.
-   - Sports and entertainment usually win: cricket moments, big film releases and box office numbers,
+   - Every topic is open and none gets a head start. Examples: big national and world events, tech and phone launches,
+     space missions, cricket moments, big film releases and box office numbers,
      OTT releases, celebrity weddings/announcements (public news only), viral moments, gadget launches,
      prices people pay (petrol, gold, phones, tickets), weather shocks (cold wave, fog, flights cancelled),
      money changes (tax, UPI, salaries, bank rules), exam/job news for students.
 2. Score each candidate 0-3 on: (a) how many outlets/trends carry it in the last 12 h, (b) does it touch the
    viewer's money, phone, plans or favourite team/star, (c) is there a surprising number or twist,
    (d) can a 20-year-old explain it to a friend in one line. Take the highest total. Break ties toward
-   cricket and films.
+   a different topic from the last two reels in news-topics.md, so the feed covers all kinds of news.
 3. Angle it for the viewer: lead with what it means for YOU, the shock number, or the twist; then the facts.
    The hook must work with the sound off (the on-screen headline carries it).
 - Never chase views with falsehoods: no clickbait the facts don't back, no rumours, no "leaked" claims.
