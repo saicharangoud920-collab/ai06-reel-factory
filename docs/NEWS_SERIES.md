@@ -12,16 +12,30 @@ IPL series (11, 14, 16, 18) are separate flows and are never touched by this ser
   with `news-` are skipped by the 2 AM planner because their writer renders them.
 - `reels/extra/news-topics.md` logs every story (date, id, one line) so nothing repeats.
 
-## Picking the story
-- Search the last 12 hours across major Indian outlets (Times of India, Hindustan Times, The Hindu,
-  Indian Express, NDTV, India Today, News18, Moneycontrol, ESPNcricinfo for sports) and Google News trends.
-- Pick the story most outlets are leading with or that is trending on social media, that a common person
-  cares about. Prefer stories with a clear "what it means for you".
+## Picking the story: go for views
+The goal is views. Pick the story people are talking about RIGHT NOW, not the most "important" one.
+1. Check what is trending first, then confirm with news sites:
+   - Google Trends India "Trending now" (trends.google.com/trending?geo=IN), Google News India top stories,
+     X/Twitter India trending topics (via news coverage of "trending on X"), YouTube India trending,
+     the "most read" / "trending" boxes on Times of India, NDTV, India Today, Hindustan Times, News18.
+   - Sports and entertainment usually win: cricket moments, big film releases and box office numbers,
+     OTT releases, celebrity weddings/announcements (public news only), viral moments, gadget launches,
+     prices people pay (petrol, gold, phones, tickets), weather shocks (cold wave, fog, flights cancelled),
+     money changes (tax, UPI, salaries, bank rules), exam/job news for students.
+2. Score each candidate 0-3 on: (a) how many outlets/trends carry it in the last 12 h, (b) does it touch the
+   viewer's money, phone, plans or favourite team/star, (c) is there a surprising number or twist,
+   (d) can a 20-year-old explain it to a friend in one line. Take the highest total. Break ties toward
+   cricket and films.
+3. Angle it for the viewer: lead with what it means for YOU, the shock number, or the twist; then the facts.
+   The hook must work with the sound off (the on-screen headline carries it).
+- Never chase views with falsehoods: no clickbait the facts don't back, no rumours, no "leaked" claims.
 - Skip: graphic crime or violence details, suicides, sexual crimes, communal or caste conflict, unverified
   rumours, anything about minors, ongoing court cases' allegations as fact. For politics and elections,
   report only verified facts and both sides' positions; never take a side.
 - Every number, name and claim must come from at least one fetched source (two for anything surprising).
   Say "reportedly" for reports. Never invent quotes.
+- Caption: put 1-2 searchable keywords of the story in the first line (people search Instagram), add the
+  story's own trending hashtag if one exists (max 5 hashtags total).
 
 ## Script format
 Same as docs/SCRIPT_FORMAT.md (Ryan voice, 150-220 words, 5-7 scenes, ≤5 hashtags, check-only must pass) and
