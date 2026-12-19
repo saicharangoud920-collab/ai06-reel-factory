@@ -14,6 +14,7 @@ REQUIRED = {
     "sss_end": [],
     "timeline": ["events"],
     "photo": ["query"],
+    "footage": ["query"],
     "damplan": ["stage"],
     "damrise": [],
     "counter": ["value", "label"],

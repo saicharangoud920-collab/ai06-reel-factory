@@ -5,6 +5,8 @@ export type Team = { code: string; name: string; bg: string; primary: string; se
 
 export const TEAMS: Record<string, Team> = {
   IPL: { code: "IPL", name: "IPL Auction", bg: "#0B0B10", primary: "#F2B705", secondary: "#E5E7EB" },
+  NEWS: { code: "NEWS", name: "Trending", bg: "#140608", primary: "#E11D2E", secondary: "#F5F5F5", pop: "#FF4651" },
+  IND: { code: "INDIA", name: "India", bg: "#0B1A2E", primary: "#FF9933", secondary: "#2EA043" },
   MI: { code: "MI", name: "Mumbai Indians", bg: "#002260", primary: "#1E6FE0", secondary: "#D1AB3E", pop: "#F2C94C" },
   CSK: { code: "CSK", name: "Chennai Super Kings", bg: "#14254F", primary: "#FDB913", secondary: "#2E6BD8" },
   RCB: { code: "RCB", name: "Royal Challengers", bg: "#1C0709", primary: "#E0242B", secondary: "#C9A54A" },

@@ -1,6 +1,6 @@
 import React, { createContext, useContext } from "react";
 import { TEAMS, inkOn } from "./teams";
-import { AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, OffthreadVideo, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { AICore, Chip, ConfettiBurst, Flash, Gavel, KineticText, Mango, Particles, Phone, useShake } from "./fx";
 import { ACCENTS, C, HEAVY, Look, clamp, glow } from "./theme";
 import { SceneData } from "./types";
@@ -707,6 +707,44 @@ export const Photo: React.FC<P> = ({ s }) => {
   );
 };
 
+
+/* ---------- FOOTAGE: a free video clip behind the story (team/news colours) ---------- */
+export const Footage: React.FC<P> = ({ s }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = s.params;
+  const { ipl } = useLook();
+  const acc = ipl ? C.news : C.doc;
+  const zoom = interpolate(f, [0, s.dur], [1.04, 1.16]);
+  const card = spring({ frame: f - 8, fps, config: { damping: 16, stiffness: 140 } });
+  const reveal = interpolate(f, [0, 12], [0, 100], { ...clamp, easing: Easing.out(Easing.cubic) });
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ overflow: "hidden", clipPath: `circle(${reveal * 1.2}% at 50% 45%)` }}>
+        {p.src ? <OffthreadVideo src={staticFile(p.src)} muted style={{ width: "100%", height: "100%", objectFit: "cover", scale: String(zoom) }} /> : null}
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,9,19,0.88) 0%, rgba(6,9,19,0.2) 30%, rgba(6,9,19,0.15) 55%, rgba(6,9,19,0.92) 82%)" }} />
+      {ipl ? <AbsoluteFill style={{ boxShadow: `inset 0 0 0 14px ${acc}, inset 0 0 140px ${acc}77` }} /> : null}
+      {/* REC-style corner marks */}
+      {[[40, 300], [1000, 300], [40, 1040], [1000, 1040]].map(([x, y], i) => (
+        <div key={i} style={{ position: "absolute", left: x, top: y, width: 40, height: 40, borderColor: "#ffffffcc", borderStyle: "solid", borderWidth: `${i < 2 ? 5 : 0}px ${i % 2 ? 5 : 0}px ${i >= 2 ? 5 : 0}px ${i % 2 ? 0 : 5}px` }} />
+      ))}
+      {p.tag ? (
+        <div style={{ position: "absolute", top: 560, left: 60, padding: "8px 18px", borderRadius: 10, background: acc, color: inkOn(acc), fontFamily: HEAVY, fontWeight: 900, fontSize: 30, letterSpacing: 3, opacity: card }}>{p.tag}</div>
+      ) : null}
+      {p.label ? <KineticText text={p.label} top={330} size={78} accent={p.accent || []} accentColor={acc} /> : null}
+      {p.stat ? (
+        <div style={{ position: "absolute", top: 960, left: 60, opacity: card, translate: `${interpolate(card, [0, 1], [-200, 0])}px 0px` }}>
+          <div style={{ display: "inline-block", padding: "16px 28px", borderRadius: 18, background: acc, color: inkOn(acc), fontFamily: HEAVY, fontWeight: 900, fontSize: 50 }}>{p.stat}</div>
+        </div>
+      ) : null}
+      {p.credit ? (
+        <div style={{ position: "absolute", top: ipl ? 1056 : 1080, left: 60, right: 240, fontFamily: HEAVY, fontWeight: 600, fontSize: 20, color: "#ffffffaa", textShadow: "0 2px 4px #000" }}>{p.credit}</div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
 /* ---------- DAM PLAN: top-down view of how a river is tamed, stage by stage ---------- */
 // stage 1: island wall + new channel · 2: main river closed · 3: cofferdams, pit drained · 5: dam done, water returns
 const Note: React.FC<{ text?: string; at: number; color?: string }> = ({ text, at, color = C.doc }) => {
@@ -870,6 +908,7 @@ export const TEMPLATES: Record<string, React.FC<P>> = {
   chat: Chat,
   mythfact: MythFact,
   photo: Photo,
+  footage: Footage,
   damplan: DamPlan,
   damrise: DamRise,
 };

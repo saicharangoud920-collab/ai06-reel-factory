@@ -200,7 +200,7 @@ def fetch_photo(query, dest, used):
         if re.search(r"(?i)map|logo|diagram|\.svg|\.gif", title):
             continue
         # venues and objects only: skip pictures that are about a person
-        if re.search(r"(?i)portrait|player|batting|batsman|bowling|bowler|captain|celebrat|selfie|meets|with fans|interview|award|press conference", title):
+        if PERSON_WORDS.search(title):
             continue
         img = urllib.request.Request(ii["thumburl"], headers={"User-Agent": "ai06-reel-factory/1.0"})
         with open(dest, "wb") as f:
@@ -209,6 +209,76 @@ def fetch_photo(query, dest, used):
         used.add(title)
         return f"Photo: {artist[:40]} / {lic} / Wikimedia Commons"
     raise RuntimeError(f"no free photo found for '{query}'")
+
+
+PERSON_WORDS = re.compile(r"(?i)portrait|player|batting|batsman|bowling|bowler|captain|celebrat|selfie|meets|with fans|interview|award|press conference|minister|president|actor|actress|speech|rally")
+
+
+def _clip(src, dest, seconds=20):
+    """Any video -> 1080x1920 H.264, no audio, at least `seconds` long (loops short clips)."""
+    import subprocess
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", src, "-t", str(seconds), "-an",
+                    "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", dest], check=True)
+
+
+def fetch_footage(query, dest, used):
+    """Free video for a 'footage' scene: Pexels (if PEXELS_API_KEY is set), else Wikimedia Commons video.
+    Saves a 20 s 1080x1920 clip and returns its credit line."""
+    import html
+    import tempfile
+    import urllib.parse
+    import urllib.request
+    ua = {"User-Agent": "ai06-reel-factory/1.0 (github.com/saicharangoud920-collab)"}
+    tmp = tempfile.mktemp(suffix=".src")
+    key = os.environ.get("PEXELS_API_KEY")
+    if key:
+        q = urllib.parse.urlencode({"query": query, "per_page": 15, "orientation": "portrait"})
+        req = urllib.request.Request(f"https://api.pexels.com/videos/search?{q}", headers={**ua, "Authorization": key})
+        try:
+            vids = json.load(urllib.request.urlopen(req, timeout=30)).get("videos", [])
+        except Exception as e:
+            print("pexels failed:", e)
+            vids = []
+        for v in vids:
+            if f"pexels{v['id']}" in used or v.get("duration", 0) < 4:
+                continue
+            files = sorted([f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and (f.get("height") or 0) >= 1080],
+                           key=lambda f: f.get("height") or 9999)
+            if not files:
+                continue
+            with open(tmp, "wb") as fh:
+                fh.write(urllib.request.urlopen(urllib.request.Request(files[0]["link"], headers=ua), timeout=120).read())
+            _clip(tmp, dest)
+            used.add(f"pexels{v['id']}")
+            who = (v.get("user") or {}).get("name", "Pexels")
+            return f"Video: {who[:40]} / Pexels"
+    q = urllib.parse.urlencode({
+        "action": "query", "generator": "search", "gsrsearch": f"{query} filetype:video", "gsrnamespace": 6,
+        "gsrlimit": 20, "prop": "imageinfo", "iiprop": "url|size|extmetadata|mediatype",
+        "iiextmetadatafilter": "LicenseShortName|Artist", "format": "json"})
+    data = json.load(urllib.request.urlopen(urllib.request.Request(f"https://commons.wikimedia.org/w/api.php?{q}", headers=ua), timeout=30))
+    pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    for pg in pages:
+        ii = (pg.get("imageinfo") or [{}])[0]
+        meta = ii.get("extmetadata") or {}
+        lic = (meta.get("LicenseShortName") or {}).get("value", "")
+        title = pg.get("title", "")
+        if title in used or not lic.lower().startswith(PHOTO_LICENSES) or PERSON_WORDS.search(title):
+            continue
+        if ii.get("size", 0) > 150_000_000 or ii.get("width", 0) < 640:
+            continue
+        with open(tmp, "wb") as fh:
+            fh.write(urllib.request.urlopen(urllib.request.Request(ii["url"], headers=ua), timeout=180).read())
+        try:
+            _clip(tmp, dest)
+        except Exception as e:
+            print("clip failed:", title, e)
+            continue
+        artist = re.sub(r"<[^>]+>", "", html.unescape((meta.get("Artist") or {}).get("value", "unknown"))).strip()
+        used.add(title)
+        return f"Video: {artist[:40]} / {lic} / Wikimedia Commons"
+    raise RuntimeError(f"no free footage found for '{query}'")
 
 
 def build(script, out_dir):
@@ -224,6 +294,19 @@ def build(script, out_dir):
     highlights = {clean(h) for h in script.get("highlights", [])}
     for sc in scenes_in:
         highlights |= {clean(h) for h in sc.get("highlight", [])}
+
+    # real free footage for "footage" scenes; falls back to a photo, then to a text card
+    for i, sc in enumerate(scenes_in, 1):
+        if sc["template"] == "footage":
+            vdir = os.path.join(PUBLIC, "footage", sid)
+            os.makedirs(vdir, exist_ok=True)
+            try:
+                credit = fetch_footage(sc["params"]["query"], os.path.join(vdir, f"v{i:02d}.mp4"), set())
+                scenes_in[i - 1] = {**sc, "params": {**sc["params"], "src": f"footage/{sid}/v{i:02d}.mp4", "credit": credit}}
+                print(f"[{sid}] footage {i}: {credit}", flush=True)
+            except Exception as e:
+                print(f"[{sid}] footage {i} skipped ({e}); trying a photo", flush=True)
+                scenes_in[i - 1] = {**sc, "template": "photo"}
 
     # real photos for "photo" scenes (free licences only; credit shown on screen)
     photo_dir = os.path.join(PUBLIC, "photos", sid)

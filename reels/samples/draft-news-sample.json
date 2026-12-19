@@ -1,0 +1,124 @@
+{
+  "id": "draft-news-sample",
+  "day": 16,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "INDIA",
+  "strap": "BIG NEWS",
+  "title": "India and Europe just opened the door",
+  "format": "Trending news",
+  "ticker": "INDIA–EU TRADE DEAL SIGNED   ●   2 BILLION PEOPLE   ●   99% OF INDIAN EXPORTS   ●   TALKS BEGAN IN 2007   ●   EUROPEAN PARLIAMENT VOTE NEXT",
+  "highlights": [
+    "Europe",
+    "duty",
+    "jobs",
+    "2007"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "You'll pay less for European cars, and Europe will buy more Indian goods. Here's the deal that does both.",
+      "params": {
+        "headline": "India + Europe: deal signed",
+        "accent": [
+          "signed"
+        ],
+        "sub": "Brussels · 16 December"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "On December sixteen in Brussels, India and the European Union signed a free trade agreement. Talks began back in two thousand seven, so this took nearly twenty years.",
+      "params": {
+        "query": "Brussels city",
+        "label": "Signed in Brussels",
+        "accent": [
+          "Brussels"
+        ],
+        "stat": "After 19 years of talks",
+        "tag": "BRUSSELS"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "IND",
+      "voice": "The deal covers a market of about two billion people, around a quarter of the world. That makes it the biggest trade deal either side has ever signed.",
+      "params": {
+        "label": "People in the trade zone",
+        "accent": [
+          "zone"
+        ],
+        "value": 2,
+        "suffix": " billion",
+        "sub": "About a quarter of the world"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "For India, more than ninety nine percent of our exports get easier access to Europe. Think textiles, medicines and IT services from Indian companies. More orders abroad can mean more factory jobs here at home.",
+      "params": {
+        "query": "container ship port",
+        "label": "Made in India, sold in Europe",
+        "accent": [
+          "Europe"
+        ],
+        "stat": "99% of exports",
+        "tag": "EXPORTS"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "NEWS",
+      "voice": "Going the other way, India cuts duties on about ninety six percent of European goods, including cars, step by step over the coming years.",
+      "params": {
+        "left": {
+          "title": "India gets",
+          "points": [
+            "Easier sales in Europe",
+            "Textiles, pharma, IT"
+          ]
+        },
+        "right": {
+          "title": "Europe gets",
+          "points": [
+            "Lower duties in India",
+            "Cars, machines, wine"
+          ]
+        },
+        "leftColor": "IND",
+        "rightColor": "DC"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "It's not live yet. The European Parliament still has to approve it. Would you buy a European car if prices drop? Tell me below.",
+      "params": {
+        "text": "Signed, not live yet",
+        "accent": [
+          "not"
+        ],
+        "next": "Sample only, not posted"
+      }
+    }
+  ],
+  "caption": "India and Europe just signed a trade deal 🇮🇳🇪🇺\nTell me: would you buy a European car if prices drop? 👇",
+  "hashtags": [
+    "#indianews",
+    "#trending",
+    "#india"
+  ],
+  "first_comment": "",
+  "research": {
+    "why": "sample",
+    "sources": [
+      "https://www.euronews.com/my-europe/2026/12/16/eu-and-india-sign-landmark-trade-deal-creating-a-market-of-2-billion-people"
+    ]
+  }
+}

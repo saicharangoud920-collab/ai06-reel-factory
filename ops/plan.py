@@ -47,7 +47,7 @@ def main():
     except (FileNotFoundError, ValueError):
         extras = []
     for e in extras:
-        if e["at"][:10] == today:
+        if e["at"][:10] == today and not e["id"].startswith("news-"):  # news reels are rendered by their own writer
             f = f"reels/extra/{e['id']}.json"
             (scripts if os.path.exists(path(f)) else missing).append(f if os.path.exists(path(f)) else e["id"])
     if missing:

@@ -8,6 +8,7 @@ on:
     - cron: "30 13 * * *"
     - cron: "0 */3 * * *"   # every 3 hours: just answer Telegram commands
     - cron: "30 5,8,10,12 * * *"   # 11 AM, 2 PM, 4 PM, 6 PM IST: extra series (config/extras.json)
+    - cron: "30 2,14 * * *"   # 8 AM and 8 PM IST: trending news reels (config/extras.json)
   workflow_dispatch:
     inputs:
       slot:
