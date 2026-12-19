@@ -1,0 +1,130 @@
+{
+  "id": "draft-news-king",
+  "day": 16,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "FILMS",
+  "strap": "RECORD",
+  "title": "King trailer breaks India's record",
+  "format": "Trending news",
+  "source": "theprint.in",
+  "ticker": "KING TRAILER: 71.2M VIEWS IN 24 HOURS   ●   BEATS DUNKI'S 58.5M   ●   200M+ VIEWS ACROSS PLATFORMS   ●   IN CINEMAS DECEMBER 24",
+  "highlights": [
+    "record",
+    "71",
+    "Dunki",
+    "Jawan",
+    "twist"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "You watched it too. Seventy one million views in one day.",
+      "params": {
+        "headline": "King trailer smashes the record",
+        "accent": [
+          "record"
+        ],
+        "sub": "Shah Rukh Khan · Hindi trailer"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "NEWS",
+      "voice": "Shah Rukh Khan's King trailer dropped on December fifteen, and pulled seventy one point two million YouTube views in just twenty four hours. It hit number one on YouTube within six hours.",
+      "params": {
+        "label": "Views in 24 hours",
+        "accent": [
+          "24"
+        ],
+        "value": 71.2,
+        "suffix": "M",
+        "sub": "Most-viewed Hindi trailer ever"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "That beats the old record of fifty eight and a half million, held by his own film Dunki. And across all platforms, it has now crossed two hundred million views. That's the biggest single-language trailer day India has ever seen.",
+      "params": {
+        "query": "smartphone watching video night",
+        "label": "Beat his own record",
+        "accent": [
+          "own"
+        ],
+        "stat": "200M+ views",
+        "tag": "ONLINE"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "IPL",
+      "voice": "But here's the twist. Trailer views don't predict the box office. Dunki had the biggest trailer, yet opened at twenty nine crore. Jawan had a smaller trailer and opened at sixty five crore.",
+      "params": {
+        "left": {
+          "title": "Dunki",
+          "points": [
+            "58.5M trailer views",
+            "₹29.2 Cr day 1"
+          ]
+        },
+        "right": {
+          "title": "Jawan",
+          "points": [
+            "25M trailer views",
+            "₹65.5 Cr day 1"
+          ]
+        },
+        "leftColor": "NEWS",
+        "rightColor": "IND"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "So the real test is December twenty four, when King hits cinemas on Christmas Eve. Advance bookings are expected to open soon, and that number will tell us more than any view count.",
+      "params": {
+        "query": "cinema audience movie theater",
+        "label": "Real test: Dec 24",
+        "accent": [
+          "24"
+        ],
+        "stat": "In cinemas",
+        "tag": "BOX OFFICE"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "Will King beat Jawan's opening day? Tell me your number below.",
+      "params": {
+        "text": "Views ≠ box office",
+        "accent": [
+          "≠"
+        ],
+        "next": "Next news: 8 AM"
+      }
+    }
+  ],
+  "caption": "King trailer breaks India's 24-hour record 🔥\nShah Rukh Khan's King trailer pulled 71.2 million YouTube views in 24 hours, beating Dunki's 58.5 million. But trailer views don't predict the box office: Dunki had the bigger trailer, Jawan had the bigger opening.\n\nTell me: will King beat Jawan's ₹65.5 crore opening day? 👇",
+  "hashtags": [
+    "#kingtrailer",
+    "#shahrukhkhan",
+    "#bollywood",
+    "#trending",
+    "#indianews"
+  ],
+  "first_comment": "Your day-1 prediction for King? 👇",
+  "research": {
+    "why": "Top entertainment trend: record trailer views",
+    "sources": [
+      "https://theprint.in/entertainment/shah-rukh-khan-breaks-his-own-record-king-trailer-clocks-71-2-million-views-in-24-hours/3128929/",
+      "https://www.sacnilk.com/news/king-breaks-dunkis-record-to-become-indias-most-viewed-single-language-trailer-in-24-hours",
+      "https://www.sentinelassam.com/north-east-india-news/assam-news/shah-rukh-khans-king-trailer-released-after-24-hour-delay-film-set-for-december-24"
+    ]
+  }
+}
