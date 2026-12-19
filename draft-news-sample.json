@@ -1,0 +1,20 @@
+{
+  "id": "draft-news-sample",
+  "day": 16,
+  "slot": "extra",
+  "title": "India and Europe just opened the door",
+  "status": "ready",
+  "problems": [],
+  "words": 158,
+  "scenes": 7,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 284,
+  "duration": 68.3,
+  "size_mb": 41.4,
+  "caption": "India and Europe just signed a trade deal \ud83c\uddee\ud83c\uddf3\ud83c\uddea\ud83c\uddfa\nTell me: would you buy a European car if prices drop? \ud83d\udc47",
+  "hashtags": [
+    "#indianews",
+    "#trending",
+    "#india"
+  ]
+}
