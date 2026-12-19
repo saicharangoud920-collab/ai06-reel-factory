@@ -55,8 +55,8 @@ reels/samples/draft-news-sample.json as the model:
 
 - Scene `team`: NEWS (red/white) for general scenes, IND (saffron/green) for India-pride or national
   scenes, IPL team codes for cricket teams.
-- Use 2 or 3 `footage` scenes per reel: free real video behind the story. Params: `query` (what to film:
-  places, objects, generic scenes), `label` (≤ 24 chars), `accent`, `stat`, `tag`. If no free video is
+- Use 2 or 3 `footage` scenes per reel: free real video behind the story. Params: `query` (2-3 plain words of what to film:
+  places, objects, generic scenes, e.g. "cinema hall", "cricket stadium", "Mumbai traffic"), `label` (≤ 24 chars), `accent`, `stat`, `tag`. If no free video is
   found the renderer uses a free photo, then a text card.
 - Footage and photos are of PLACES and THINGS or generic scenes (a port, a stadium, a city at night, a
   hospital corridor, rain on a street). NEVER a real named person: no politicians, celebrities, players,

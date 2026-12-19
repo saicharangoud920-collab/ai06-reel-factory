@@ -175,7 +175,24 @@ def sfx_for(tpl, start, dur, cues, first):
 PHOTO_LICENSES = ("cc0", "public domain", "pd", "cc by", "cc-by", "cc by-sa", "cc-by-sa")
 
 
+def _variants(query):
+    """Wikimedia search ANDs every word, so long queries often find nothing: try shorter forms too."""
+    w = query.split()
+    out = [query, " ".join(w[:2]), " ".join(w[-2:]), w[0]]
+    return [q for i, q in enumerate(out) if q and q not in out[:i]]
+
+
 def fetch_photo(query, dest, used):
+    last = None
+    for q in _variants(query):
+        try:
+            return _fetch_photo(q, dest, used)
+        except Exception as e:
+            last = e
+    raise last
+
+
+def _fetch_photo(query, dest, used):
     """Find a freely licensed photo on Wikimedia Commons, save a 1600px copy, return its credit line."""
     import html
     import urllib.parse
@@ -253,6 +270,18 @@ def fetch_footage(query, dest, used):
             used.add(f"pexels{v['id']}")
             who = (v.get("user") or {}).get("name", "Pexels")
             return f"Video: {who[:40]} / Pexels"
+    for qv in _variants(query):
+        try:
+            return _commons_video(qv, dest, used, tmp, ua)
+        except Exception as e:
+            print("commons video:", qv, e)
+    raise RuntimeError(f"no free footage found for '{query}'")
+
+
+def _commons_video(query, dest, used, tmp, ua):
+    import html
+    import urllib.parse
+    import urllib.request
     q = urllib.parse.urlencode({
         "action": "query", "generator": "search", "gsrsearch": f"{query} filetype:video", "gsrnamespace": 6,
         "gsrlimit": 20, "prop": "imageinfo", "iiprop": "url|size|extmetadata|mediatype",

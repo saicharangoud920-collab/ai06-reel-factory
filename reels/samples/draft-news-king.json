@@ -51,7 +51,7 @@
       "team": "NEWS",
       "voice": "That beats the old record of fifty eight and a half million, held by his own film Dunki. And across all platforms, it has now crossed two hundred million views. That's the biggest single-language trailer day India has ever seen.",
       "params": {
-        "query": "smartphone watching video night",
+        "query": "smartphone screen",
         "label": "Beat his own record",
         "accent": [
           "own"
@@ -88,7 +88,7 @@
       "team": "IND",
       "voice": "So the real test is December twenty four, when King hits cinemas on Christmas Eve. Advance bookings are expected to open soon, and that number will tell us more than any view count.",
       "params": {
-        "query": "cinema audience movie theater",
+        "query": "cinema hall",
         "label": "Real test: Dec 24",
         "accent": [
           "24"
