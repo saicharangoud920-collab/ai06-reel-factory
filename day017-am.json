@@ -1,0 +1,24 @@
+{
+  "id": "day017-am",
+  "day": 17,
+  "slot": "am",
+  "title": "Why your feed never ends",
+  "status": "needs_review",
+  "problems": [
+    "length 94.9s, must be 60-90s"
+  ],
+  "words": 199,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 329,
+  "duration": 94.9,
+  "size_mb": 37.5,
+  "caption": "Day 17: Why your feed never ends. AI news explained: how the Instagram and TikTok feed keeps you watching.\n\nOn a normal plate, the food ends and you stop. In an unlimited thali, the waiter refills it before you can say no. Your feed is that thali.\nThis week the EU fined TikTok \u20ac1.91 billion, about Rs 19,000 crore, over addictive design: infinite scroll, autoplay and very personal feeds. It says users can easily watch more than 500 videos a day. TikTok strongly disagrees and will appeal.\nIn July, the EU said Instagram and Facebook have the same kind of problem. That finding is preliminary, not final.\n\nTry this tonight: set a daily time limit for the app in your phone's settings.\n\nHow many minutes did you plan to scroll today, and how many was it really? \ud83d\udc47\n\nSend this to the friend who is online at 2 AM.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.\n",
+  "hashtags": [
+    "#ainews",
+    "#instagramalgorithm",
+    "#screentime",
+    "#doomscrolling",
+    "#learnai"
+  ]
+}
