@@ -1,0 +1,1 @@
+- 2026-12-20 · news-20261220-am · Gill 172*, Kohli 107*: India chase 312 to beat Sri Lanka in 3rd ODI, win series 2-1
