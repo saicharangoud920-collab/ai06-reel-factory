@@ -1,0 +1,20 @@
+{
+  "id": "draft-ipl-photos",
+  "day": 16,
+  "slot": "extra",
+  "title": "Sample: IPL home grounds",
+  "status": "ready",
+  "problems": [],
+  "words": 156,
+  "scenes": 7,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 281,
+  "duration": 64.9,
+  "size_mb": 43.4,
+  "caption": "Sample: IPL home grounds\nTell me: which ground is toughest for visitors? \ud83d\udc47",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket"
+  ]
+}
