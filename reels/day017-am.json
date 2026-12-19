@@ -1,0 +1,128 @@
+{
+  "id": "day017-am",
+  "day": 17,
+  "slot": "am",
+  "level": "Trending",
+  "title": "Why your feed never ends",
+  "format": "Trending explained",
+  "research": {
+    "trend": "EU fined TikTok a record EUR 1.91 billion (about Rs 18,919 crore) on 17 Dec 2026 under the Digital Services Act for addictive design: infinite scroll, autoplay, short videos and highly personalised feeds. Must submit an action plan by end of May 2027; TikTok strongly disagrees and will appeal. Instagram and Facebook got a similar but preliminary finding on 10 July 2026",
+    "why": "Everyone watching a reel at 2 AM is living this story; it teaches how the feed AI works and gives a fix they can use tonight",
+    "sources": [
+      "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/",
+      "https://thenextweb.com/news/eu-tiktok-dsa-fine-addictive-design",
+      "https://ieu-monitoring.com/editorial/eu-commission-fines-tiktok-e1-91-billion-over-addictive-platform-design/1256946",
+      "https://freepressjournal.in/tech/eu-fines-tiktok-record-18919-crore-over-harmful-addictive-app-design-orders-changes-to-infinite-scroll-night-time-access-for-minors",
+      "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-addictive-design-instagram-and-facebook-breach-digital-services-act"
+    ]
+  },
+  "highlights": [
+    "scrolling",
+    "thali",
+    "clues",
+    "500"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop blaming yourself for scrolling till 2 AM. Europe says TikTok's design is addictive, and just fined it about 19,000 crore rupees.",
+      "params": {
+        "headline": "Can't stop scrolling?",
+        "accent": [
+          "scrolling?"
+        ],
+        "sub": "It's not just you"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Think of a normal plate of food. It gets empty, you stop. Now, unlimited thali. The waiter refills it before you can say no. Your feed is that thali.",
+      "params": {
+        "left": {
+          "title": "Normal plate",
+          "points": [
+            "Gets empty",
+            "You stop"
+          ]
+        },
+        "right": {
+          "title": "Unlimited thali",
+          "points": [
+            "Keeps refilling",
+            "You keep eating"
+          ]
+        }
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "How? One, endless scroll. There's no last page, so no place to stop. Two, autoplay. The next video just starts. Three, AI picks that video for you.",
+      "params": {
+        "title": "How it holds you",
+        "accent": [
+          "holds"
+        ],
+        "steps": [
+          "No last page",
+          "Plays by itself",
+          "AI picks for you"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Say Priya in Hyderabad watches a dog video twice, and skips the news. She typed nothing. But the app's AI treats each move as a clue, and guesses what will hold her next. Another dog.",
+      "params": {
+        "title": "Priya's feed",
+        "accent": [
+          "feed"
+        ],
+        "inputs": [
+          "Dog video: twice",
+          "News: skipped",
+          "Typed: nothing"
+        ],
+        "box": "Feed AI",
+        "output": "Another dog video"
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "The EU says people can easily watch over 500 videos a day on TikTok. It wants endless scroll switched off, and real breaks added.",
+      "params": {
+        "label": "TikTok videos a day",
+        "value": 500,
+        "suffix": "+",
+        "sub": "Easily, says the EU"
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Don't use TikTok? Actually, in July the EU said Instagram's design has the same problem. That finding isn't final yet. And TikTok disagrees with its fine, and will appeal.",
+      "params": {
+        "myth": "It's only a TikTok problem",
+        "fact": "EU flagged Instagram too. Not final yet"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, a feed has no bottom, so you add one. Set a daily time limit in your phone's settings. Tonight, five AI myths, busted. Now, who decides when you stop scrolling?",
+      "params": {
+        "text": "No bottom? Add your own limit",
+        "accent": [
+          "limit"
+        ],
+        "next": "Tonight: 5 AI myths, busted"
+      }
+    }
+  ],
+  "caption": "Day 17: Why your feed never ends. AI news explained: how the Instagram and TikTok feed keeps you watching.\n\nOn a normal plate, the food ends and you stop. In an unlimited thali, the waiter refills it before you can say no. Your feed is that thali.\nThis week the EU fined TikTok €1.91 billion, about Rs 19,000 crore, over addictive design: infinite scroll, autoplay and very personal feeds. It says users can easily watch more than 500 videos a day. TikTok strongly disagrees and will appeal.\nIn July, the EU said Instagram and Facebook have the same kind of problem. That finding is preliminary, not final.\n\nTry this tonight: set a daily time limit for the app in your phone's settings.\n\nHow many minutes did you plan to scroll today, and how many was it really? 👇\n\nSend this to the friend who is online at 2 AM.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.\n",
+  "hashtags": [
+    "#ainews",
+    "#instagramalgorithm",
+    "#screentime",
+    "#doomscrolling",
+    "#learnai"
+  ],
+  "first_comment": "Check your screen time right now. How many hours did Instagram get yesterday?"
+}
