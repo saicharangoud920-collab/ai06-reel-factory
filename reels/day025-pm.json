@@ -1,0 +1,133 @@
+{
+  "id": "day025-pm",
+  "day": 25,
+  "slot": "pm",
+  "level": "2 Machine learning",
+  "title": "Training data vs test data",
+  "format": "Daily-life analogy",
+  "highlights": [
+    "training",
+    "test",
+    "hidden"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop trusting an AI that scores 100% in practice. Here's why.",
+      "params": {
+        "headline": "100% can be a trap",
+        "accent": [
+          "100%"
+        ],
+        "sub": "Don't trust practice"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Neha has a job interview on Monday. Her brother asks her the same twenty questions every night. By Sunday, she answers all twenty. Perfect score.",
+      "params": {
+        "headline": "Neha: 20 out of 20",
+        "accent": "green",
+        "accentWords": [
+          "20"
+        ],
+        "lines": [
+          "Same questions",
+          "Every night"
+        ]
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Monday. The interviewer asks question twenty one. Silence. She looked ready. Actually, she had only remembered the answers.",
+      "params": {
+        "myth": "20 out of 20 means ready",
+        "fact": "She only remembered the answers"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "AI has the same problem. So builders do this. One, take all your examples, say a hundred. Two, train on eighty. Three, hide the other twenty, and never show them during practice.",
+      "params": {
+        "title": "Split, then hide",
+        "accent": [
+          "hide"
+        ],
+        "steps": [
+          "Take 100 examples",
+          "Train on 80",
+          "Hide 20"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "The eighty are training data, for learning. The hidden twenty are test data, for checking. The hidden score is the honest one.",
+      "params": {
+        "left": {
+          "title": "Training data",
+          "points": [
+            "For learning",
+            "AI sees it"
+          ]
+        },
+        "right": {
+          "title": "Test data",
+          "points": [
+            "For checking",
+            "Kept hidden"
+          ]
+        }
+      }
+    },
+    {
+      "template": "dial",
+      "voice": "In our made up example, the AI gets everything right in practice. On the hidden twenty? Only sixty percent. Now we know the truth, before real people use it.",
+      "params": {
+        "label": "Score on hidden data",
+        "accent": [
+          "hidden"
+        ],
+        "value": 60,
+        "verdict": "Not ready"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Think of voice typing. It can't have practised on your nani's voice. So it has to be tested on voices it never heard.",
+      "params": {
+        "title": "Nani tries voice typing",
+        "accent": [
+          "Nani"
+        ],
+        "inputs": [
+          "Nani's voice",
+          "new accent",
+          "new words"
+        ],
+        "box": "Voice typing",
+        "output": "Beta, khana khaya?"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, practice scores flatter, hidden tests tell the truth. Tomorrow, overfitting, memorising instead of learning. Next time you see 100%, ask, on which test?",
+      "params": {
+        "text": "Trust the hidden test",
+        "accent": [
+          "hidden"
+        ],
+        "next": "Tomorrow: overfitting"
+      }
+    }
+  ],
+  "caption": "Day 25: Training data vs test data\nWhy a machine learning model with a 100% score can still fail you.\n\nNeha practised the same 20 interview questions. Question 21 broke her.\nAI does this too, so builders hide some examples and test on those.\nTraining data is for learning. Test data is for checking.\n\nWhat interview or exam question caught you off guard? 👇\n\nFollow for Day 26. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#machinelearning",
+    "#trainingdata",
+    "#datascience",
+    "#interviewtips",
+    "#learnai"
+  ],
+  "first_comment": "Honest question: do you practise to learn, or to remember the answers?"
+}

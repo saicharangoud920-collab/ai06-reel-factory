@@ -1,5 +1,14 @@
 # ai06 growth strategy
 
+## Week of 2026-12-20 (Day 17)
+- Still blind: no view, like, share or save number exists for any of the 43 reels logged as posted. Every insights call from 2026-12-04 to 2026-12-20 failed with Instagram error #10 (no permission). Fix: regenerate the token with instagram_manage_insights. This is the #1 growth task, ahead of any script change.
+- Followers: 5 (4 a week ago, flat since 2026-12-14) while total posts went from 20 to 44, including 12 IPL reels since 17 Dec. More posts have not brought more followers so far; don't raise volume again until views can be measured.
+- Trending vs series, winning hooks, best length and best slot cannot be ranked without data. Also, day015-am has a script but no posted record for 18 Dec, so that 9 AM slot looks missed; check that morning's workflow run.
+- This week's scripts (Day 20-25 pm): hooks put the payoff and "you/your" in the first sentence and all score 77-94 in hookscore (a text check, not a view prediction). Each lesson has one very Indian moment to share: Papa on result day, hostel mess groups, garam-thanda, the watermelon tap. Length 169-194 words, about 70-81 s.
+- Experiment: "family" hooks (Day 20 Mom, 22 Papa, 24 Papa) vs "challenge or number" hooks (Day 21 chess, 23 phone price, 25 the 100% trap). Compare shares + saves per view; until the token works, note each reel's views from the Instagram app after 48 hours.
+
+Best reel so far: n/a - 0 views measured (0% of 500K; insights API still blocked, so the real count is unknown)
+
 ## Week of 2026-12-13 (Day 10)
 - Still no view, share or save data: every insights call from 2026-12-04 to 2026-12-12 failed with Instagram API error #10 "Application does not have permission for this action". The token needs the instagram_manage_insights permission (re-generate it with that scope). Until it's fixed, top-3 vs bottom-3 ranking, outlier multiples and am-vs-pm comparisons are impossible. Account totals: 18 posts, 3 followers (2 a week ago).
 - Follower growth of +1 in 18 posts says reach is very low, so the bottleneck is the first 3 seconds and shareability, not topic depth. Keep hooks as a bold claim or direct challenge, matched by the on-screen headline so they work with sound off.

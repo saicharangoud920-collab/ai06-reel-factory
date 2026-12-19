@@ -1,0 +1,139 @@
+{
+  "id": "day021-pm",
+  "day": 21,
+  "slot": "pm",
+  "level": "2 Machine learning",
+  "title": "Reinforcement learning",
+  "format": "Guess-the-answer challenge",
+  "highlights": [
+    "reward",
+    "reinforcement",
+    "hours"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Never teach this AI chess. Give it 4 hours alone, and you lose.",
+      "params": {
+        "headline": "4 hours alone. You lose.",
+        "accent": [
+          "4",
+          "hours"
+        ],
+        "sub": "No teacher. No books."
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Its name is AlphaZero, from Google's AI lab DeepMind. It knew only the rules. So guess how it learned. A, chess books. B, a human coach. Or C, just winning and losing?",
+      "params": {
+        "headline": "How did it learn?",
+        "accent": "amber",
+        "accentWords": [
+          "learn?"
+        ],
+        "lines": [
+          "A: chess books",
+          "B: human coach",
+          "C: win and lose"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Remember the game garam, thanda? You hide a pen. Your friend searches blindly. Thanda, thanda... garam! You never say where it is. Those little signals are enough to find it.",
+      "params": {
+        "title": "Garam or thanda?",
+        "accent": [
+          "Garam"
+        ],
+        "inputs": [
+          "thanda",
+          "thanda",
+          "garam",
+          "garam!"
+        ],
+        "box": "Your friend",
+        "output": "Found the pen!"
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "So the answer is C. Most people think AI always needs a teacher showing the right move. Actually, sometimes a score is enough. That's reinforcement learning, meaning learning from rewards.",
+      "params": {
+        "myth": "AI always needs a teacher",
+        "fact": "Sometimes a score is enough"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "It works in a loop. One, try a move. Two, see the result, win or lose. Three, do more of what won. Then repeat, for millions of games.",
+      "params": {
+        "title": "The reward loop",
+        "accent": [
+          "reward"
+        ],
+        "steps": [
+          "Try a move",
+          "Win or lose?",
+          "Do more of what won"
+        ]
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "After four hours of that, on a huge number of powerful chips, it was already beating Stockfish, one of the strongest chess programs ever made.",
+      "params": {
+        "label": "To beat Stockfish",
+        "value": 4,
+        "suffix": " hours",
+        "sub": "from random moves"
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "ChatGPT got a version of this too. Trainers ranked its replies, and the better ones earned a higher score.",
+      "params": {
+        "title": "Which reply is better?",
+        "messages": [
+          {
+            "from": "user",
+            "text": "Explain rain to a child"
+          },
+          {
+            "from": "ai",
+            "text": "Reply 1: long and confusing"
+          },
+          {
+            "from": "ai",
+            "text": "Reply 2: clouds get too heavy"
+          },
+          {
+            "from": "user",
+            "text": "2 is better"
+          }
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, try, score, repeat. Tomorrow, classification versus regression. Did you guess C, or did you lose?",
+      "params": {
+        "text": "Try. Score. Repeat.",
+        "accent": [
+          "Score."
+        ],
+        "next": "Tomorrow: classification vs regression"
+      }
+    }
+  ],
+  "caption": "Day 21: Reinforcement learning\nHow an AI taught itself chess with only wins and losses.\n\nAlphaZero knew the rules and nothing else. After 4 hours it was beating Stockfish.\nIt learned the way you find a hidden pen in garam-thanda: no directions, just signals.\nTry, score, repeat.\n\nDid you guess A, B or C? 👇\n\nFollow for Day 22. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#reinforcementlearning",
+    "#machinelearning",
+    "#chess",
+    "#alphazero",
+    "#learnai"
+  ],
+  "first_comment": "What would you let an AI learn just by trying and failing: driving, cooking or cricket?"
+}

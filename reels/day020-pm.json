@@ -1,0 +1,138 @@
+{
+  "id": "day020-pm",
+  "day": 20,
+  "slot": "pm",
+  "level": "2 Machine learning",
+  "title": "Unsupervised learning",
+  "format": "X vs Y",
+  "highlights": [
+    "unsupervised",
+    "groups",
+    "Mom"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Nobody told Google Photos who your Mom is. It still found her. So how?",
+      "params": {
+        "headline": "Nobody told it who Mom is",
+        "accent": [
+          "Mom"
+        ],
+        "sub": "It still found her"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Picture your first dinner in a hostel mess. No name badges. But in ten minutes, you can see the groups. The cricket gang. The gym guys. The toppers. Nobody gave you a list. You just noticed who is like whom.",
+      "params": {
+        "title": "First day, hostel mess",
+        "accent": [
+          "hostel"
+        ],
+        "inputs": [
+          "jersey",
+          "gym bag",
+          "jersey",
+          "books",
+          "gym bag",
+          "books"
+        ],
+        "box": "Your eyes",
+        "output": "3 groups"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "That's today's idea. Supervised learning gets the answers. This photo is a beach. Unsupervised learning gets no answers. It just groups things that look alike.",
+      "params": {
+        "left": {
+          "title": "Last time",
+          "points": [
+            "Supervised",
+            "Answers given"
+          ]
+        },
+        "right": {
+          "title": "Today",
+          "points": [
+            "Unsupervised",
+            "Finds groups"
+          ]
+        }
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "So your gallery does this. One, it finds a face. Two, it turns that face into a list of numbers. Three, faces with nearly the same numbers go into one pile.",
+      "params": {
+        "title": "How it sorts faces",
+        "accent": [
+          "faces"
+        ],
+        "steps": [
+          "Find the face",
+          "Turn it into numbers",
+          "Same numbers, one pile"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Say Ananya has photos from Diwali, Goa and a cousin's wedding. Mom is in all three, in three different sarees. Similar numbers, same pile.",
+      "params": {
+        "title": "Ananya's gallery",
+        "accent": [
+          "Ananya's"
+        ],
+        "inputs": [
+          "Diwali",
+          "Goa",
+          "Wedding"
+        ],
+        "box": "Sorting AI",
+        "output": "One person, 3 photos"
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "But the AI doesn't know she's Mom. It only knows, same person. You add the name. And it can mix people up, so check the pile.",
+      "params": {
+        "title": "You add the name",
+        "messages": [
+          {
+            "from": "ai",
+            "text": "Same person in 3 photos"
+          },
+          {
+            "from": "user",
+            "text": "That's Mom!"
+          },
+          {
+            "from": "ai",
+            "text": "Saved as Mom"
+          }
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, no answers needed, just find the groups. Tomorrow, reinforcement learning, where AI learns from rewards. Now go see who your phone put next to Mom.",
+      "params": {
+        "text": "No answers. Just find groups.",
+        "accent": [
+          "groups."
+        ],
+        "next": "Tomorrow: reinforcement learning"
+      }
+    }
+  ],
+  "caption": "Day 20: Unsupervised learning\nHow your phone groups Mom's photos with no names given.\n\nSupervised learning gets the answers. Unsupervised learning gets none.\nIt turns each face into numbers and piles up the ones that match.\nLike spotting the gangs in a hostel mess on day one.\n\nWhose face does your gallery mix up the most? 👇\n\nFollow for Day 21. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#unsupervisedlearning",
+    "#machinelearning",
+    "#googlephotos",
+    "#learnai"
+  ],
+  "first_comment": "Open your gallery's People section. Did it ever put two different people in one pile?"
+}

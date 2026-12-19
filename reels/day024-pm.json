@@ -1,0 +1,132 @@
+{
+  "id": "day024-pm",
+  "day": 24,
+  "slot": "pm",
+  "level": "2 Machine learning",
+  "title": "Features: what the model looks at",
+  "format": "Build it from scratch",
+  "highlights": [
+    "features",
+    "clues",
+    "watermelon"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop picking watermelons by colour. Papa checks 3 other things, and so does AI.",
+      "params": {
+        "headline": "Papa's 3 watermelon checks",
+        "accent": [
+          "3"
+        ],
+        "sub": "AI copies this trick"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Watch him at the fruit cart. One, he taps it, and listens for a deep sound. Two, he looks for the yellow patch where it sat on the ground. Three, he lifts it, to feel the weight.",
+      "params": {
+        "title": "Papa's three checks",
+        "accent": [
+          "three"
+        ],
+        "steps": [
+          "Tap: deep sound?",
+          "Yellow patch?",
+          "Heavy for its size?"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "In AI, those checks are called features. A feature is just a clue the model is allowed to look at.",
+      "params": {
+        "headline": "Feature = a clue",
+        "accent": "blue",
+        "accentWords": [
+          "clue"
+        ],
+        "lines": [
+          "Sound",
+          "Patch",
+          "Weight"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "So let's build a watermelon AI. Every fruit becomes one row. Sound, patch, weight. Then we add the answer, sweet or not. After enough rows, the model learns which clues matter most.",
+      "params": {
+        "title": "Build a watermelon AI",
+        "accent": [
+          "watermelon"
+        ],
+        "inputs": [
+          "deep sound",
+          "yellow patch",
+          "4 kg"
+        ],
+        "box": "Melon AI",
+        "output": "Likely sweet!"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Now add a silly clue. The seller's shirt colour. If the sweet ones happened to come on blue shirt days, the AI may start trusting shirts. Bad clue, bad guess.",
+      "params": {
+        "left": {
+          "title": "Good clue",
+          "points": [
+            "Sound",
+            "Weight"
+          ]
+        },
+        "right": {
+          "title": "Bad clue",
+          "points": [
+            "Shirt colour",
+            "Just luck"
+          ]
+        }
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Your phone's step counter works on clues too. How strong is each bounce? How regular is the rhythm? A bumpy auto ride can bounce like walking, so it can add steps you never took.",
+      "params": {
+        "title": "Your step counter",
+        "accent": [
+          "step"
+        ],
+        "inputs": [
+          "bounce",
+          "rhythm",
+          "bounce",
+          "rhythm"
+        ],
+        "box": "Step counter",
+        "output": "+1 step"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, a model is only as good as its clues. Tomorrow, training data versus test data. Until then, tap before you buy that watermelon.",
+      "params": {
+        "text": "Good clues, good guesses",
+        "accent": [
+          "clues,"
+        ],
+        "next": "Tomorrow: training vs test data"
+      }
+    }
+  ],
+  "caption": "Day 24: Features: what the model looks at\nWhat a machine learning model looks at, explained with a watermelon.\n\nPapa taps it, checks the yellow patch and feels the weight.\nThose three clues are what AI people call features.\nGive a model good clues and it guesses well. Give it the seller's shirt colour and it gets fooled.\n\nWhat's your family's trick for picking a sweet watermelon? 👇\n\nFollow for Day 25. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#machinelearning",
+    "#features",
+    "#datascience",
+    "#watermelon",
+    "#learnai"
+  ],
+  "first_comment": "Has your step counter ever counted steps in an auto or bus? How many?"
+}

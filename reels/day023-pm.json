@@ -1,0 +1,122 @@
+{
+  "id": "day023-pm",
+  "day": 23,
+  "slot": "pm",
+  "level": "2 Machine learning",
+  "title": "Linear regression: drawing the best line",
+  "format": "What happens when",
+  "highlights": [
+    "line",
+    "price",
+    "miss"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Selling your 3 year old phone? Don't guess the price. Draw one line.",
+      "params": {
+        "headline": "Price your old phone",
+        "accent": [
+          "Price"
+        ],
+        "sub": "With one line"
+      }
+    },
+    {
+      "template": "timeline",
+      "voice": "Say Farhan in Bhopal checks what his friends got for the same phone. One year old, sixteen thousand rupees. Two years, thirteen thousand. Four years, seven thousand. His is three years old. Nobody sold one of those.",
+      "params": {
+        "title": "What friends got",
+        "accent": [
+          "friends"
+        ],
+        "events": [
+          {
+            "year": "1 yr",
+            "label": "Rs 16,000"
+          },
+          {
+            "year": "2 yr",
+            "label": "Rs 13,000"
+          },
+          {
+            "year": "3 yr",
+            "label": "Farhan's: Rs ?"
+          },
+          {
+            "year": "4 yr",
+            "label": "Rs 7,000"
+          }
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Now think of a mistri building a wall. He stretches one tight string, and every brick follows it. Farhan can stretch a string through those prices.",
+      "params": {
+        "headline": "Stretch one string",
+        "accent": "blue",
+        "accentWords": [
+          "string"
+        ],
+        "lines": [
+          "Mistri: bricks",
+          "Farhan: prices"
+        ]
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "The string slopes down three thousand every year. So at three years, it points to ten thousand rupees. That's his price.",
+      "params": {
+        "label": "Price at 3 years",
+        "value": 10000,
+        "prefix": "Rs ",
+        "sub": "read off the line"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "That's linear regression, meaning predict a number using a straight line. But what happens when prices are messy? One, draw any line. Two, measure how far it misses each dot. Three, tilt it until the total miss is smallest.",
+      "params": {
+        "title": "Finding the best line",
+        "accent": [
+          "best"
+        ],
+        "steps": [
+          "Draw any line",
+          "Measure the misses",
+          "Tilt, miss less"
+        ]
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Will the best line touch every dot? Actually, no. Real prices jump around. The best line just misses the least.",
+      "params": {
+        "myth": "It must touch every dot",
+        "fact": "It just misses the least"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, the best line is the one that misses least. But a cracked screen changes the price too. Tomorrow, features, what the model looks at. So, what's your old phone worth?",
+      "params": {
+        "text": "Best line = smallest miss",
+        "accent": [
+          "smallest"
+        ],
+        "next": "Tomorrow: features"
+      }
+    }
+  ],
+  "caption": "Day 23: Linear regression: drawing the best line\nHow AI predicts a price, shown with a used phone.\n\nPlot what friends got for the same phone, then stretch one straight line through the dots.\nLike a mistri's string along a wall.\nThe best line isn't perfect. It just misses the least. (Prices here are a made-up example.)\n\nHow old is your phone, and how much is it worth today? 👇\n\nFollow for Day 24. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#linearregression",
+    "#machinelearning",
+    "#datascience",
+    "#usedphones",
+    "#learnai"
+  ],
+  "first_comment": "Drop your phone's age and the price you'd sell it for. Let's see if the comments make a straight line!"
+}

@@ -1,0 +1,122 @@
+{
+  "id": "day022-pm",
+  "day": 22,
+  "slot": "pm",
+  "level": "2 Machine learning",
+  "title": "Classification vs regression",
+  "format": "Myth buster",
+  "highlights": [
+    "classification",
+    "regression",
+    "marks"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop fearing the word regression. Your Papa asks it every result day.",
+      "params": {
+        "headline": "Papa asks AI questions",
+        "accent": [
+          "Papa"
+        ],
+        "sub": "Every result day"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Think about it. Result day. Phone rings. Papa's first question. Pass or fail? Second question. How many marks?",
+      "params": {
+        "headline": "Result day. Papa calls.",
+        "accent": "amber",
+        "accentWords": [
+          "Papa"
+        ],
+        "lines": [
+          "Pass or fail?",
+          "How many marks?"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Those are two different kinds of question. Pass or fail means pick a box. In AI, that's called classification. How many marks means give a number. That's called regression.",
+      "params": {
+        "left": {
+          "title": "Which box?",
+          "points": [
+            "Classification",
+            "Pass or fail?"
+          ]
+        },
+        "right": {
+          "title": "How much?",
+          "points": [
+            "Regression",
+            "How many marks?"
+          ]
+        }
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "The myth is that regression is scary maths, or means going backwards. Actually, in AI it just means, predict a number.",
+      "params": {
+        "myth": "Regression is scary maths",
+        "fact": "It means: predict a number"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Now you. Say Imran in Lucknow books a cab. The app says, four minutes away. Which type is that? It's a number, so regression. Uber's engineers predict arrival times with machine learning.",
+      "params": {
+        "title": "Imran books a cab",
+        "accent": [
+          "cab"
+        ],
+        "inputs": [
+          "distance",
+          "traffic",
+          "time of day"
+        ],
+        "box": "Cab AI",
+        "output": "4 minutes away"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Want to tell them apart every time? One, look at the answer, not the question. Two, if it's a label, like spam or not spam, it's classification. Three, if it's an amount, it's regression.",
+      "params": {
+        "title": "Spot it in seconds",
+        "accent": [
+          "seconds"
+        ],
+        "steps": [
+          "Look at the answer",
+          "Label? Classification",
+          "Amount? Regression"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, which box, or how much? Tomorrow, linear regression, drawing the best line. And next result day, tell Papa he speaks AI.",
+      "params": {
+        "text": "Which box? Or how much?",
+        "accent": [
+          "box?",
+          "much?"
+        ],
+        "next": "Tomorrow: linear regression"
+      }
+    }
+  ],
+  "caption": "Day 22: Classification vs regression\nTwo machine learning words, explained with Papa on result day.\n\n\"Pass or fail?\" picks a box. That's classification.\n\"How many marks?\" gives a number. That's regression.\nLook at the answer and you'll know the type.\n\nQuick test: \"Will it rain tomorrow?\" Classification or regression? 👇\n\nFollow for Day 23. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#classification",
+    "#regression",
+    "#machinelearning",
+    "#datascience",
+    "#learnai"
+  ],
+  "first_comment": "Answer check: 'Will it rain?' is classification. So what would the regression version of that question be?"
+}
