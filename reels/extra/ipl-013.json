@@ -1,0 +1,116 @@
+{
+  "id": "ipl-013",
+  "day": 17,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "97 DAYS TO GO",
+  "strap": "IPL",
+  "title": "IPL 2027 stadium upgrade: what the BCCI promised fans",
+  "format": "IPL series",
+  "highlights": [
+    "seats",
+    "toilets",
+    "water",
+    "tickets"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Dirty seats, no water? The BCCI just made you a promise.",
+      "params": {
+        "headline": "A promise to fans",
+        "accent": [
+          "promise"
+        ],
+        "sub": "All 13 IPL venues"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "photo",
+      "voice": "The twentieth IPL starts on March twenty seven. And BCCI secretary Devajit Saikia says they want a better experience for fans at all thirteen venues.",
+      "params": {
+        "query": "cricket stadium floodlights night",
+        "label": "All 13 venues",
+        "accent": [
+          "13"
+        ],
+        "stat": "Starts 27 March",
+        "tag": "IPL 2027"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "dial",
+      "voice": "Here's the number behind it. Saikia says about eighty five percent of fans sit in the normal stands. Only fifteen percent use hospitality, the premium area. And he admits the bigger group can sometimes be ignored.",
+      "params": {
+        "label": "Fans in normal stands",
+        "accent": [
+          "normal"
+        ],
+        "value": 85,
+        "verdict": "IGNORED?",
+        "tag": "FANS"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "So what should change? The BCCI has asked the state associations, who run the grounds, for upgrades. One, better stands and seats. Two, clean toilets. Three, proper food and free water. Four, they also discussed making tickets easier to get.",
+      "params": {
+        "title": "What should improve",
+        "accent": [
+          "improve"
+        ],
+        "steps": [
+          "Stands and seats",
+          "Clean toilets",
+          "Food and free water",
+          "Easier tickets"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Does that mean every ground is fixed already? Actually, no. It's a request, with BCCI support over the next three to four months. No ground by ground list in the reports we read.",
+      "params": {
+        "myth": "Every stadium is already fixed",
+        "fact": "Work planned: next 3-4 months"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "So when you go this season, check the seats, the water and the toilets. That's how we'll know if the promise was kept. Which stadium needs it most? Comment the name.",
+      "params": {
+        "text": "Promise made. Now deliver.",
+        "accent": [
+          "deliver."
+        ],
+        "next": "2 PM: CSK without Dhoni"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL 2027 stadium upgrade: what the BCCI promised fans 🏟️\n\nBCCI secretary Devajit Saikia says all 13 venues should give fans a better experience.\n\n💺 Better stands and seats\n🚻 Cleaner toilets\n💧 Proper food and free water\n🎟️ Easier access to tickets was also discussed\n\nHe says about 85% of fans sit in the normal stands, and they can sometimes be ignored. State associations have been asked to upgrade, with BCCI support over the next 3 to 4 months.\n\nTell me: Which stadium needs an upgrade the most? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#bcci",
+    "#cricketfans"
+  ],
+  "first_comment": "What is the first thing you would fix at your home ground: seats, toilets, food or tickets? 👇",
+  "research": {
+    "why": "Fresh news from 19 December: BCCI promises better fan facilities at all 13 IPL venues",
+    "sources": [
+      "https://www.deccanherald.com/sports/cricket/ipl-2027-bcci-plans-better-fan-facilities-across-all-the-13-venues-4260337",
+      "https://www.dtnext.in/news/sports/bcci-secretary-promises-improved-fan-experience-in-13-venues-of-ipl-2027",
+      "https://www.india.com/sports/cricket/ipl-2027-bcci-makes-big-promise-to-fans-announces-major-changes-across-13-stadiums-8555024/"
+    ]
+  },
+  "ticker": "BCCI: BETTER FAN FACILITIES AT 13 VENUES   ●   85% OF FANS SIT IN NORMAL STANDS   ●   FREE WATER, PROPER FOOD PROMISED   ●   IPL 2027 STARTS 27 MARCH"
+}

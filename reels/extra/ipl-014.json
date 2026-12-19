@@ -1,0 +1,136 @@
+{
+  "id": "ipl-014",
+  "day": 17,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "97 DAYS TO GO",
+  "strap": "IPL",
+  "title": "CSK squad check: life after Dhoni",
+  "format": "IPL series",
+  "highlights": [
+    "Dhoni",
+    "Zaheer",
+    "Jakhar",
+    "overseas"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "No Dhoni in yellow. Can you still back Chennai this season?",
+      "params": {
+        "headline": "CSK without Dhoni",
+        "accent": [
+          "without",
+          "Dhoni"
+        ],
+        "sub": "Chennai squad check"
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "steps",
+      "voice": "Three big changes. One, Dhoni has retired from the IPL, and he's now the team's mentor. Two, Zaheer Khan is head coach, after Stephen Fleming. Three, Ruturaj Gaikwad leads a side that missed the playoffs three seasons in a row.",
+      "params": {
+        "title": "A new Chennai",
+        "accent": [
+          "new"
+        ],
+        "steps": [
+          "Dhoni is now mentor",
+          "Zaheer is head coach",
+          "Ruturaj leads the side"
+        ]
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "photo",
+      "voice": "Now the good part. At Chepauk, they can pick from Noor Ahmad, Akeal Hosein, Rahul Chahar and Shreyas Gopal. That's plenty of spin. And Sanju Samson takes the gloves.",
+      "params": {
+        "query": "Chepauk stadium Chennai",
+        "label": "Plenty of spin",
+        "accent": [
+          "spin"
+        ],
+        "stat": "Noor · Hosein · Chahar",
+        "tag": "HOME GROUND"
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "compare",
+      "voice": "The gaps? Wisden's writer called their auction ordinary. The middle order looks vulnerable, and the bowling lacks threat. Avesh Khan and Tushar Deshpande came in, for three crore twenty lakh each.",
+      "params": {
+        "left": {
+          "title": "Strong",
+          "points": [
+            "Spin choices",
+            "Samson, Ruturaj",
+            "Indian pace depth"
+          ]
+        },
+        "right": {
+          "title": "Worry",
+          "points": [
+            "Middle order",
+            "Bowling threat",
+            "Overseas pace"
+          ]
+        }
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "statement",
+      "voice": "And here's the surprise. Chennai left nineteen crore thirty five lakh unspent, and two overseas places empty. Their biggest buy was Samant Jakhar, at five crore twenty lakh. He may bat at number seven.",
+      "params": {
+        "headline": "₹19.35 Cr unspent",
+        "accentWords": [
+          "unspent"
+        ],
+        "accent": "amber",
+        "lines": [
+          "2 overseas places empty",
+          "Top buy: Samant Jakhar",
+          "Jakhar: ₹5.2 Cr"
+        ]
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: the spin can win home games, but the middle order must grow up fast without Dhoni. Will Chennai make the playoffs? Comment yes or no.",
+      "params": {
+        "text": "Great spin, shaky middle",
+        "accent": [
+          "shaky",
+          "middle"
+        ],
+        "next": "4 PM: the Impact Player trick"
+      },
+      "team": "CSK"
+    }
+  ],
+  "caption": "CSK squad check for IPL 2027: life after Dhoni 💛\n\n🦁 MS Dhoni has retired from the IPL and is now CSK's mentor. Zaheer Khan is head coach.\n✅ Strength: spin choices like Noor Ahmad, Akeal Hosein and Rahul Chahar.\n⚠️ Worry: the middle order, and a bowling attack that lacks threat, says Wisden.\n💰 CSK left ₹19.35 Cr unspent and 2 overseas places empty.\n\nTell me: Will CSK make the playoffs in 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#csk",
+    "#msdhoni"
+  ],
+  "first_comment": "Who should bat at number seven for CSK now? 👇",
+  "research": {
+    "why": "Second team deep-dive: Chennai's first season without Dhoni as a player",
+    "sources": [
+      "https://www.wisden.com/series/ipl-2027/cricket-news/best-playing-xis-for-each-team-after-ipl-2027-auction",
+      "https://www.espn.com/cricket/story/_/id/50798604/how-squads-stack-ipl-2027-auction",
+      "https://khelnow.com/cricket/ipl-2027-full-squad-csk-after-auction-202712",
+      "https://icecric.news/csk-ipl-2027-full-squad-after-auction/",
+      "https://cskden.in/news/csk-ipl-2027-mini-auction-complete-squad-all-7-buys-analysis"
+    ]
+  },
+  "ticker": "CSK: DHONI NOW MENTOR   ●   ZAHEER KHAN HEAD COACH   ●   SAMANT JAKHAR ₹5.2 Cr   ●   ₹19.35 Cr UNSPENT   ●   RUTURAJ GAIKWAD CAPTAIN"
+}

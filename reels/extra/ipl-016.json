@@ -1,0 +1,128 @@
+{
+  "id": "ipl-016",
+  "day": 17,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "97 DAYS TO GO",
+  "strap": "IPL",
+  "title": "The first IPL match: one man beat a whole team",
+  "format": "IPL series",
+  "highlights": [
+    "McCullum",
+    "eighteen",
+    "extras",
+    "Kolkata"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "You won't believe this: Brendon McCullum alone beat a whole IPL team.",
+      "params": {
+        "headline": "1 man beat 11",
+        "accent": [
+          "1",
+          "11"
+        ],
+        "sub": "The first IPL match"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "photo",
+      "voice": "Go back to April eighteen, two thousand eight. Bengaluru against Kolkata, at the Chinnaswamy Stadium. Bengaluru won the toss and chose to bowl first. That first night went badly wrong.",
+      "params": {
+        "query": "Chinnaswamy Stadium",
+        "label": "18 April 2008",
+        "accent": [
+          "2008"
+        ],
+        "stat": "RCB vs KKR",
+        "tag": "FIRST IPL MATCH"
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "statement",
+      "voice": "Because Kolkata's Brendon McCullum went wild. A hundred and fifty eight not out, from just seventy three balls. Ten fours and thirteen sixes. Kolkata finished on two hundred and twenty two for three.",
+      "params": {
+        "headline": "McCullum 158*",
+        "accentWords": [
+          "158*"
+        ],
+        "accent": "purple",
+        "lines": [
+          "73 balls",
+          "10 fours",
+          "13 sixes"
+        ]
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "compare",
+      "voice": "Then Bengaluru came out to bat, and were all out for eighty two. So McCullum alone made seventy six more than their whole team. Kolkata won by a hundred and forty runs.",
+      "params": {
+        "left": {
+          "title": "McCullum",
+          "points": [
+            "158 runs",
+            "73 balls",
+            "Not out"
+          ]
+        },
+        "right": {
+          "title": "RCB team",
+          "points": [
+            "82 runs",
+            "15.1 overs",
+            "All out"
+          ]
+        },
+        "leftColor": "KKR",
+        "rightColor": "RCB"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Now the part nobody remembers. Who was Bengaluru's top scorer? Actually, it was extras! Nineteen runs came from wides and leg byes. Their best batter made eighteen.",
+      "params": {
+        "myth": "A batter top-scored for RCB",
+        "fact": "Extras 19, best batter 18"
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "recap",
+      "voice": "And look at them now. Bengaluru are champions two years running, and the twentieth IPL is ninety seven days away. From that first night to this, what a comeback. Which IPL innings is your favourite? Comment the batter.",
+      "params": {
+        "text": "From 82 all out to champions",
+        "accent": [
+          "champions"
+        ],
+        "next": "Tomorrow 11 AM: fresh IPL news"
+      },
+      "team": "RCB"
+    }
+  ],
+  "caption": "The first IPL match: one man beat a whole team 🤯\n\n📅 18 April 2008, RCB vs KKR at the Chinnaswamy Stadium.\n💜 Brendon McCullum: 158 not out from 73 balls, with 13 sixes.\n❤️ RCB: 82 all out. KKR won by 140 runs.\n😮 RCB's top scorer was extras with 19. Their best batter made 18.\n\nNow RCB are champions two years in a row, and the 20th IPL starts on 27 March 2027.\n\nTell me: Which IPL innings is your all-time favourite? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#kkr",
+    "#rcb"
+  ],
+  "first_comment": "Did you watch that first IPL match in 2008? Where were you? 👇",
+  "research": {
+    "why": "History slot: the first IPL night, where extras beat every RCB batter",
+    "sources": [
+      "https://www.espncricinfo.com/ci/engine/match/335982.html",
+      "https://www.crictracker.com/on-this-day/otd-2008-brendon-mccullum-158-first-ipl-match",
+      "https://en.wikipedia.org/wiki/2027_Chennai_Super_Kings_season"
+    ]
+  },
+  "ticker": "18 APRIL 2008: FIRST IPL MATCH   ●   McCULLUM 158* (73)   ●   KKR 222/3   ●   RCB 82 ALL OUT   ●   KKR WON BY 140 RUNS"
+}

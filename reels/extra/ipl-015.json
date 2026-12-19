@@ -1,0 +1,126 @@
+{
+  "id": "ipl-015",
+  "day": 17,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "97 DAYS TO GO",
+  "strap": "IPL",
+  "title": "Impact Player rule: the trick fans miss",
+  "format": "IPL series",
+  "highlights": [
+    "Impact",
+    "overseas",
+    "Indian",
+    "bowler"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Not eleven. Your IPL team can actually use twelve players.",
+      "params": {
+        "headline": "The Impact Player trick",
+        "accent": [
+          "trick"
+        ],
+        "sub": "Rule explained"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "It's the Impact Player rule. One, at the toss, each team names eleven players and five substitutes. Two, one substitute can replace any starting player. Three, the player who goes out can't come back in that match.",
+      "params": {
+        "title": "How it works",
+        "accent": [
+          "works"
+        ],
+        "steps": [
+          "Name 11 + 5 subs",
+          "Swap one player",
+          "No coming back"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "Now the trick. Say your bowler has already bowled three overs. Swap him, and the new bowler still gets a full four. Or swap a batter who's already out. But only eleven can bat.",
+      "params": {
+        "headline": "Swap a used player",
+        "accentWords": [
+          "used"
+        ],
+        "accent": "green",
+        "lines": [
+          "Old bowler: 3 overs",
+          "New bowler: 4 more",
+          "Only 11 can bat"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "So can a team start four overseas stars and bring in a fifth? Actually, no. If four overseas players start, the Impact Player must be Indian.",
+      "params": {
+        "myth": "Bring in a fifth overseas star",
+        "fact": "4 overseas start = Indian sub"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "compare",
+      "voice": "Now see the scores. In twenty twenty two, before the rule, about eighteen percent of first innings reached two hundred. In twenty twenty six, fifty one percent did. The rule may not be the only reason, but the jump is huge.",
+      "params": {
+        "left": {
+          "title": "2022",
+          "points": [
+            "Before the rule",
+            "200+ in 18%",
+            "of first innings"
+          ]
+        },
+        "right": {
+          "title": "2026",
+          "points": [
+            "With the rule",
+            "200+ in 51%",
+            "of first innings"
+          ]
+        }
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "Fun fact: the first ever Impact Player was Tushar Deshpande, for Chennai in twenty twenty three. And Chennai just bought him again. So, would you keep this rule or swap it out? Comment keep or remove.",
+      "params": {
+        "text": "One swap can flip a match",
+        "accent": [
+          "swap"
+        ],
+        "next": "6 PM: 158 vs 82, the first IPL night"
+      },
+      "team": "CSK"
+    }
+  ],
+  "caption": "Impact Player rule in the IPL: the trick fans miss 🔁\n\n1️⃣ Each team names 11 players and 5 substitutes at the toss.\n2️⃣ One substitute can replace any starting player, even a bowler who has bowled 3 overs. The new bowler still gets 4.\n3️⃣ If 4 overseas players start, the Impact Player must be Indian.\n\n📈 200+ first innings: 17.6% in 2022, 51.4% in 2026. The rule came in 2023, but it may not be the only reason.\n\nTell me: Would you keep this rule or remove it? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#impactplayer",
+    "#cricketrules"
+  ],
+  "first_comment": "Which player would you use as your team's Impact Player in 2027? 👇",
+  "research": {
+    "why": "Explains the substitution trick, the overseas limit and the jump in 200+ totals",
+    "sources": [
+      "https://www.sportsadda.asia/cricket/features/impact-player-rule-cricket-indian-t20-league/",
+      "https://dalimss.news/articles/ipl-impact-player-rule-2027-status-overseas-limit"
+    ]
+  },
+  "ticker": "IMPACT PLAYER: 11 + 5 SUBS   ●   ONE SWAP PER TEAM   ●   4 OVERSEAS START = INDIAN SUB   ●   200+ FIRST INNINGS: 51% IN 2026"
+}

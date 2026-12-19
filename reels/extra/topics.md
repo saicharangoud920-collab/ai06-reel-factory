@@ -11,3 +11,7 @@
 - 2026-12-19 · ipl-010 · Mumbai Indians squad check: one big gap
 - 2026-12-19 · ipl-011 · How an India star becomes uncapped
 - 2026-12-19 · ipl-012 · No team has won three IPLs in a row
+- 2026-12-20 · ipl-013 · IPL 2027 stadium upgrade: what the BCCI promised fans
+- 2026-12-20 · ipl-014 · CSK squad check: life after Dhoni
+- 2026-12-20 · ipl-015 · Impact Player rule: the trick fans miss
+- 2026-12-20 · ipl-016 · The first IPL match: one man beat a whole team
