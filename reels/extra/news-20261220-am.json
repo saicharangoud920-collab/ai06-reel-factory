@@ -24,7 +24,7 @@
       "template": "footage",
       "team": "NEWS",
       "voice": "Saturday night, Ahmedabad. The series was tied at one each, so this match decided everything. Sri Lanka batted first and made three hundred and eleven. Captain Kusal Mendis hit a hundred.",
-      "params": {"query": "cricket stadium", "label": "Series decider", "accent": ["decider"], "stat": "Sri Lanka 311/5", "tag": "AHMEDABAD"}
+      "params": {"query": "Ahmedabad city", "label": "Series decider", "accent": ["decider"], "stat": "Sri Lanka 311/5", "tag": "AHMEDABAD"}
     },
     {
       "template": "compare",
@@ -47,7 +47,7 @@
       "template": "footage",
       "team": "NEWS",
       "voice": "Kohli's fifty seventh hundred stretches his own world record. Sachin Tendulkar is next, with forty nine. India won by nine wickets, and took the series two one, after losing the first match.",
-      "params": {"query": "cricket bat ball", "label": "Kohli extends his record", "accent": ["record"], "stat": "57 ODI hundreds", "tag": "WORLD RECORD"}
+      "params": {"query": "stadium floodlights", "label": "Kohli extends his record", "accent": ["record"], "stat": "57 ODI hundreds", "tag": "WORLD RECORD"}
     },
     {
       "template": "recap",
