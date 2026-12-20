@@ -33,17 +33,19 @@
       }
     },
     {
-      "template": "footage",
+      "template": "statement",
       "team": "NEWS",
       "voice": "Saturday night, Ahmedabad. The series was tied at one each, so this match decided everything. Sri Lanka batted first and made three hundred and eleven. Captain Kusal Mendis hit a hundred.",
       "params": {
-        "query": "Narendra Modi Stadium",
-        "label": "Series decider",
-        "accent": [
+        "headline": "Series decider",
+        "accentWords": [
           "decider"
         ],
-        "stat": "Sri Lanka 311/5",
-        "tag": "AHMEDABAD"
+        "lines": [
+          "Ahmedabad · 3rd ODI",
+          "Series tied 1-1",
+          "Sri Lanka 311/5"
+        ]
       }
     },
     {
