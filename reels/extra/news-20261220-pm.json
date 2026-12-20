@@ -1,0 +1,73 @@
+{
+  "id": "news-20261220-pm",
+  "day": 20,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "FILMS",
+  "strap": "BIG NEWS",
+  "title": "Avengers: Doomsday storms India",
+  "format": "Trending news",
+  "source": "sacnilk.com",
+  "ticker": "AVENGERS: DOOMSDAY   ●   RS 274.65 CRORE NET IN 3 DAYS   ●   BIGGEST HOLLYWOOD OPENING IN INDIA   ●   50 LAKH+ TICKETS ON BOOKMYSHOW   ●   TRADE ESTIMATES",
+  "highlights": ["274", "Doomsday", "Endgame", "record", "empty"],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "274 crore in 3 days: your Avengers tickets just broke a record.",
+      "params": {"headline": "Rs 274 crore in 3 days", "accent": ["274"], "sub": "Avengers: Doomsday · India"}
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Avengers Doomsday opened in India on Thursday. Trade trackers estimate it earned about one hundred and twenty six crore rupees that day, after tax. That's the biggest opening day ever for a Hollywood film here.",
+      "params": {"query": "cinema hall", "label": "Biggest Hollywood opening", "accent": ["Biggest"], "stat": "Rs 126.5 crore on day 1", "tag": "IN CINEMAS"}
+    },
+    {
+      "template": "compare",
+      "team": "NEWS",
+      "voice": "How big is that? Avengers Endgame opened with about fifty three crore in twenty nineteen. Doomsday made more than double.",
+      "params": {
+        "left": {"title": "Endgame", "points": ["Opened in 2019", "Day 1: Rs 53 crore"]},
+        "right": {"title": "Doomsday", "points": ["Opened 17 December", "Day 1: Rs 126 crore"]},
+        "leftColor": "DC",
+        "rightColor": "NEWS"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "And people kept booking. More than fifty lakh tickets have reportedly been sold on BookMyShow alone. Its rival, Dune Part Three, made under eighteen crore in its first two days.",
+      "params": {"query": "popcorn cinema", "label": "Tickets on BookMyShow", "accent": ["Tickets"], "stat": "50 lakh+ sold", "tag": "BOOKINGS"}
+    },
+    {
+      "template": "statement",
+      "team": "NEWS",
+      "voice": "But here's the twist. On Saturday, only about forty four percent of seats were filled. So more than half were empty. The film is simply playing everywhere, with around nineteen thousand shows in one day.",
+      "params": {"headline": "Over half the seats were empty", "lines": ["Saturday: 44% full", "About 19,000 shows"], "accent": "amber", "accentWords": ["empty"]}
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "Next target: Endgame's full India total, about three hundred and seventy three crore. Through Saturday, Doomsday was ninety eight crore behind. So, will it beat Endgame? Tell me below.",
+      "params": {"text": "Next target: Rs 373 crore", "accent": ["373"], "next": "Next news: 8 AM"}
+    }
+  ],
+  "caption": "Avengers Doomsday box office: Rs 274.65 crore net in India in just 3 days 🎬\nIt's the biggest opening day ever for a Hollywood film in India, at about Rs 126.5 crore. Endgame's lifetime India total is about Rs 373 crore. Figures are trade estimates up to Saturday, 19 December.\n\nTell me: will Doomsday beat Endgame in India? 👇",
+  "hashtags": ["#indianews", "#avengersdoomsday", "#marvel", "#boxoffice"],
+  "first_comment": "Have you watched it yet? Rate it out of 10, no spoilers please 👇",
+  "research": {
+    "why": "The most talked-about film in India this weekend: the biggest Hollywood opening day ever here, Rs 274.65 crore net in 3 days",
+    "sources": [
+      "https://www.sacnilk.com/quicknews/Avengers_Doomsday_2026_Box_Office_Collection_Day_4",
+      "https://www.businesstoday.in/trending/box-office/story/avengers-doomsday-box-office-collection-day-3-marvel-blockbuster-nears-rs300-crore-in-india-574550-2026-12-20",
+      "https://www.bollywoodhungama.com/news/box-office-special-features/avengers-doomsday-box-office-marvel-blockbuster-becomes-the-biggest-hollywood-opener-ever-in-india-beats-spider-man-brand-new-day-and-avengers-endgame/",
+      "https://boxofficeworldwide.com/box-office/avengers-doomsday-box-office-collection-day-3-india-326-crore-gross/",
+      "https://movified.co/avengers-doomsday-3-day-india-box-office/",
+      "https://www.freepressjournal.in/entertainment/dune-part-three-box-office-collection-day-2-timothee-chalamet-and-zendaya-film-earns-680-crore-trails-avengers-doomsday"
+    ]
+  }
+}
