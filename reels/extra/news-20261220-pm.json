@@ -21,10 +21,10 @@
       "params": {"headline": "Rs 274 crore in 3 days", "accent": ["274"], "sub": "Avengers: Doomsday · India"}
     },
     {
-      "template": "footage",
+      "template": "photo",
       "team": "NEWS",
       "voice": "Avengers Doomsday opened in India on Thursday. Trade trackers estimate it earned about one hundred and twenty six crore rupees that day, after tax. That's the biggest opening day ever for a Hollywood film here.",
-      "params": {"query": "cinema hall", "label": "Biggest Hollywood opening", "accent": ["Biggest"], "stat": "Rs 126.5 crore on day 1", "tag": "IN CINEMAS"}
+      "params": {"query": "Metro Cinema Mumbai", "label": "Biggest Hollywood opening", "accent": ["Biggest"], "stat": "Rs 126.5 crore on day 1", "tag": "IN CINEMAS"}
     },
     {
       "template": "compare",
