@@ -1,0 +1,71 @@
+{
+  "id": "news-20261221-am",
+  "day": 21,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "TV",
+  "strap": "BIG NEWS",
+  "title": "Pune rapper wins Bigg Boss 20",
+  "format": "Trending news",
+  "ticker": "BIGG BOSS 20 WINNER: YUNG DSA   ●   RS 50 LAKH PRIZE   ●   QAZI TOUQEER FIRST RUNNER-UP   ●   PUNE RAPPER, EX-BPO WORKER   ●   15-WEEK SEASON",
+  "highlights": ["50", "lakh", "Pune", "call", "winner"],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "Rs 50 lakh: your Bigg Boss 20 winner once worked a call centre job.",
+      "params": {"headline": "Bigg Boss 20: Rs 50 lakh", "accent": ["50"], "sub": "Winner crowned · 20 December"}
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Last night, after a fifteen week season, Salman Khan announced the winner of Bigg Boss twenty. The trophy went to rapper Yung DSA, real name Harsh Vijay Machare.",
+      "params": {"query": "tv studio lights", "label": "Finale night", "accent": ["Finale"], "stat": "After 15 weeks", "tag": "BIGG BOSS 20"}
+    },
+    {
+      "template": "counter",
+      "team": "IND",
+      "voice": "He takes home fifty lakh rupees in prize money, plus the trophy.",
+      "params": {"label": "Winner's prize money", "value": 50, "prefix": "Rs ", "suffix": " lakh", "sub": "Plus the trophy"}
+    },
+    {
+      "template": "steps",
+      "team": "NEWS",
+      "voice": "The final five, in order. One, Yung DSA. Two, singer Qazi Touqeer, the first runner up. Three, ScoutOP. Then four, Gullu, and Arishfa Khan in fifth.",
+      "params": {"title": "The final five", "accent": ["five"], "steps": ["Yung DSA", "Qazi Touqeer", "ScoutOP", "Gullu, then Arishfa"]}
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "But his story is the real twist. He's from Yerwada in Pune. He reportedly started rapping at twelve, and worked at a call centre to support his family while making music.",
+      "params": {"query": "call center office", "label": "From a BPO desk", "accent": ["BPO"], "stat": "Rapping since age 12", "tag": "PUNE"}
+    },
+    {
+      "template": "timeline",
+      "team": "NEWS",
+      "voice": "Then in twenty twenty four, his song Yeda Yung became his big break, and he left the job for music. In September, he walked into the house. On Sunday, he walked out the winner.",
+      "params": {"title": "Desk to trophy", "accent": ["trophy"], "events": [{"year": "2024", "label": "Yeda Yung breaks out"}, {"year": "SEP 26", "label": "Enters the house"}, {"year": "DEC 20", "label": "Wins Bigg Boss 20"}]}
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "From a call centre desk to fifty lakh rupees. So, did the right person win, or should Qazi have taken it? Tell me below.",
+      "params": {"text": "Call centre to Rs 50 lakh", "accent": ["50"], "next": "Next news: 8 PM"}
+    }
+  ],
+  "caption": "Bigg Boss 20 winner: Pune rapper Yung DSA takes the trophy and Rs 50 lakh 🏆\nQazi Touqeer finished first runner-up, then ScoutOP, Gullu and Arishfa Khan. Before music took off, Yung DSA reportedly worked at a call centre job to support his family.\n\nTell me: did the right person win Bigg Boss 20? 👇",
+  "hashtags": ["#indianews", "#biggboss20", "#yungdsa", "#biggboss"],
+  "first_comment": "Who was your favourite in the final five? 👇",
+  "research": {
+    "why": "Bigg Boss 20 finale ended around midnight on 20 December: Pune rapper Yung DSA won Rs 50 lakh, the top entertainment story of the night",
+    "sources": [
+      "https://www.pinkvilla.com/tv/bigg-boss-20-winner-yung-dsa-bags-trophy-with-rs-50-lakh-cash-prize-qazi-becomes-first-runner-up-1407037",
+      "https://english.zeenews.com/entertainment/television/live-updates-bigg-boss-20-grand-finale-live-voting-qazi-touqeer-tanmay-singh-kushal-tanwar-arishfa-khan-harsh-vijay-machare-winner-salman-khan-3165280",
+      "https://www.india.com/entertainment/tv/bigg-boss-20-winner-yung-dsa-lifts-trophy-and-takes-home-rs-50-lakh-8555240/",
+      "https://www.brut.media/in/articles/who-is-yung-dsa-from-a-bpo-job-and-yerwada-to-becoming-bigg-boss-20-s-first-captain"
+    ]
+  }
+}
