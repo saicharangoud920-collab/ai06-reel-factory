@@ -1,0 +1,132 @@
+{
+  "id": "ipl-017",
+  "day": 18,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "96 DAYS TO GO",
+  "strap": "IPL",
+  "title": "KKR and LSG still have no IPL 2027 captain",
+  "format": "IPL series",
+  "highlights": [
+    "captain",
+    "Stokes",
+    "Rinku",
+    "Pooran"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Two IPL teams still have no captain. Is your team one?",
+      "params": {
+        "headline": "No captain yet!",
+        "accent": [
+          "No"
+        ],
+        "sub": "2 teams, 96 days"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "They are Kolkata and Lucknow. Ajinkya Rahane, who led Kolkata last season, retired in July. And Lucknow's captain, Rishabh Pant, was traded to Delhi. So both jobs are empty.",
+      "params": {
+        "headline": "Two empty jobs",
+        "accentWords": [
+          "empty"
+        ],
+        "accent": "red",
+        "lines": [
+          "KKR: Rahane retired",
+          "LSG: Pant traded to DC",
+          "No names announced yet"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "compare",
+      "voice": "Kolkata first. They paid fourteen crore for Ben Stokes, and their head of cricket, Ryan ten Doeschate, says Stokes is an option to lead. But Ravichandran Ashwin disagrees. He would pick Rinku Singh, last season's vice captain.",
+      "params": {
+        "left": {
+          "title": "Ben Stokes",
+          "points": [
+            "₹14 Cr buy",
+            "KKR: 'an option'",
+            "Last IPL: 2023"
+          ]
+        },
+        "right": {
+          "title": "Rinku Singh",
+          "points": [
+            "Vice captain, 2026",
+            "Ashwin's choice"
+          ]
+        }
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "photo",
+      "voice": "Now Lucknow. They finished last in twenty twenty six, with just four wins in fourteen matches. So the new captain starts from the bottom.",
+      "params": {
+        "query": "Ekana Cricket Stadium Lucknow",
+        "label": "LSG finished last",
+        "accent": [
+          "last"
+        ],
+        "stat": "4 wins in 14",
+        "tag": "HOME GROUND"
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "steps",
+      "voice": "Khel Now lists three options. One, Nicholas Pooran, who has led MI New York to two titles. Two, Aiden Markram, who has captained South Africa. Three, Sam Curran, who has led Punjab as a stand in.",
+      "params": {
+        "title": "Lucknow's 3 options",
+        "accent": [
+          "3"
+        ],
+        "steps": [
+          "Nicholas Pooran",
+          "Aiden Markram",
+          "Sam Curran"
+        ]
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "recap",
+      "voice": "Nothing is official yet for either team. So you decide. Who should be captain of Kolkata, and who should lead Lucknow? Comment two names.",
+      "params": {
+        "text": "2 teams, 0 captains",
+        "accent": [
+          "0"
+        ],
+        "next": "2 PM: Delhi's two ex-LSG captains"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "KKR and LSG still have no IPL 2027 captain 🤔\n\n💜 KKR: Ajinkya Rahane retired in July. Ben Stokes (₹14 Cr) is \"an option\", says KKR's Ryan ten Doeschate. R Ashwin would pick Rinku Singh.\n💙 LSG: Rishabh Pant was traded to Delhi. Khel Now lists Nicholas Pooran, Aiden Markram and Sam Curran as options.\n\nNothing is official yet for either team.\n\nTell me: Who should captain KKR and LSG? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#kkr",
+    "#lsg"
+  ],
+  "first_comment": "Stokes or Rinku for KKR? One name only 👇",
+  "research": {
+    "why": "Captaincy race at KKR and LSG, with reports from 16 to 19 December",
+    "sources": [
+      "https://khelnow.com/cricket/players-who-could-lsg-captain-ipl-2027-202612",
+      "https://crickettimes.com/2026/12/ipl-2027-ravichandran-ashwin-explains-why-kkr-should-appoint-rinku-singh-over-ben-stokes-as-captain/",
+      "https://cricketaddictor.com/cricket-news/kkr-announce-ben-stokes-as-ipl-captaincy-option-after-inr-14-crore-deal-467183/",
+      "https://en.wikipedia.org/wiki/2026_Lucknow_Super_Giants_season"
+    ]
+  },
+  "ticker": "KKR: CAPTAIN NOT NAMED   ●   LSG: CAPTAIN NOT NAMED   ●   STOKES ₹14 Cr 'AN OPTION'   ●   ASHWIN BACKS RINKU SINGH   ●   IPL 2027 STARTS 27 MARCH"
+}

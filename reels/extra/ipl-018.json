@@ -1,0 +1,132 @@
+{
+  "id": "ipl-018",
+  "day": 18,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "96 DAYS TO GO",
+  "strap": "IPL",
+  "title": "Delhi Capitals squad check: pace up, spin down",
+  "format": "IPL series",
+  "highlights": [
+    "Rahul",
+    "Pant",
+    "Baker",
+    "spin"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Lucknow lost two captains. You won't believe who has both.",
+      "params": {
+        "headline": "2 captains, 1 team",
+        "accent": [
+          "2"
+        ],
+        "sub": "Delhi squad check"
+      },
+      "team": "DC"
+    },
+    {
+      "template": "steps",
+      "voice": "It's Delhi! One, KL Rahul, who led Lucknow for three seasons, is Delhi's new captain. Two, Rishabh Pant, Lucknow's last captain, is back by trade. Three, Sourav Ganguly is the new head coach.",
+      "params": {
+        "title": "A new Delhi",
+        "accent": [
+          "new"
+        ],
+        "steps": [
+          "KL Rahul is captain",
+          "Pant is back",
+          "Ganguly is head coach"
+        ]
+      },
+      "team": "DC"
+    },
+    {
+      "template": "counter",
+      "voice": "And the big buy? Sonny Baker, the England fast bowler, for twenty four crore. Wisden's writer says he makes the pace attack stronger.",
+      "params": {
+        "label": "Sonny Baker to Delhi",
+        "accent": [
+          "Baker"
+        ],
+        "value": 24,
+        "prefix": "₹",
+        "suffix": " Cr",
+        "sub": "England fast bowler"
+      },
+      "team": "DC"
+    },
+    {
+      "template": "photo",
+      "voice": "But there was a price. To get Pant, Delhi gave away their spinner, Kuldeep Yadav. Now Wisden says the spin lacks variety. Axar Patel and Vipraj Nigam must do more.",
+      "params": {
+        "query": "Arun Jaitley Stadium Delhi",
+        "label": "Kuldeep is gone",
+        "accent": [
+          "gone"
+        ],
+        "stat": "Axar · Vipraj",
+        "tag": "HOME GROUND"
+      },
+      "team": "DC"
+    },
+    {
+      "template": "compare",
+      "voice": "So, the strong side: Rahul made five hundred and ninety three runs last season, and David Miller and Tristan Stubbs can finish. The worry: spin, Indian pace, and Pant's form.",
+      "params": {
+        "left": {
+          "title": "Strong",
+          "points": [
+            "Rahul: 593 runs",
+            "Miller, Stubbs",
+            "Baker's pace"
+          ]
+        },
+        "right": {
+          "title": "Worry",
+          "points": [
+            "Spin variety",
+            "Indian pace",
+            "Pant's form"
+          ]
+        }
+      },
+      "team": "DC"
+    },
+    {
+      "template": "recap",
+      "voice": "Delhi finished sixth last time, just outside the playoffs. My take: if Pant fires as an opener, they can go higher. Will two former Lucknow captains lift Delhi? Comment yes or no.",
+      "params": {
+        "text": "Pace up, spin down",
+        "accent": [
+          "up,",
+          "down"
+        ],
+        "next": "4 PM: the IPL's two-year ban"
+      },
+      "team": "DC"
+    }
+  ],
+  "caption": "Delhi Capitals squad check for IPL 2027: pace up, spin down 🔵🔴\n\n🧢 KL Rahul is captain, Rishabh Pant is back, and Sourav Ganguly is head coach.\n✅ Strength: Sonny Baker (₹24 Cr) adds pace. Rahul made 593 runs in IPL 2026.\n⚠️ Worry: spin lacks variety after Kuldeep Yadav went to Lucknow, says Wisden.\n\nDC finished 6th in IPL 2026.\n\nTell me: Will DC make the playoffs in 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#delhicapitals",
+    "#klrahul"
+  ],
+  "first_comment": "Where should Pant bat for Delhi: opener or middle order? 👇",
+  "research": {
+    "why": "Third team deep-dive: Delhi's new captain, new coach and the Pant for Kuldeep swap",
+    "sources": [
+      "https://wisden.com/series/ipl-2027/cricket-news/best-playing-xis-for-each-team-after-ipl-2027-auction",
+      "https://www.espn.com/cricket/story/_/id/50778501/ipl-2027-delhi-capitals-name-kl-rahul-new-captain",
+      "https://www.cricketwinner.com/cricket-news/dc-ipl-2027-auction-top-buys-remaining-purse-final-squad-best-xi/",
+      "https://en.wikipedia.org/wiki/2026_Delhi_Capitals_season"
+    ]
+  },
+  "ticker": "DC: KL RAHUL CAPTAIN   ●   SOURAV GANGULY HEAD COACH   ●   SONNY BAKER ₹24 Cr   ●   PANT IN, KULDEEP OUT   ●   6TH IN IPL 2026"
+}

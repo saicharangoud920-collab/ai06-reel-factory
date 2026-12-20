@@ -15,3 +15,7 @@
 - 2026-12-20 · ipl-014 · CSK squad check: life after Dhoni
 - 2026-12-20 · ipl-015 · Impact Player rule: the trick fans miss
 - 2026-12-20 · ipl-016 · The first IPL match: one man beat a whole team
+- 2026-12-21 · ipl-017 · KKR and LSG still have no IPL 2027 captain
+- 2026-12-21 · ipl-018 · Delhi Capitals squad check: pace up, spin down
+- 2026-12-21 · ipl-019 · IPL two-year ban: why Harry Brook misses IPL 2027
+- 2026-12-21 · ipl-020 · Kohli's 973 runs: the IPL record nobody has beaten

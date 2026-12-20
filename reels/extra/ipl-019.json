@@ -1,0 +1,133 @@
+{
+  "id": "ipl-019",
+  "day": 18,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "96 DAYS TO GO",
+  "strap": "IPL",
+  "title": "IPL two-year ban: why Harry Brook misses IPL 2027",
+  "format": "IPL series",
+  "highlights": [
+    "ban",
+    "Brook",
+    "Duckett",
+    "injury"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Say no to your IPL team, and you're banned for two years.",
+      "params": {
+        "headline": "Say no? 2-year ban",
+        "accent": [
+          "ban"
+        ],
+        "sub": "Overseas player rule"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "Here's how it works for overseas players. One, you put your name in the auction. Two, a team buys you. Three, you pull out before the season starts. Result: no IPL and no auction for two seasons.",
+      "params": {
+        "title": "How the ban works",
+        "accent": [
+          "ban"
+        ],
+        "steps": [
+          "Enter the auction",
+          "A team buys you",
+          "You pull out: banned"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "A real example. Delhi bought England's Harry Brook for six crore twenty five lakh. He pulled out before the twenty twenty five season. So he missed twenty twenty six, and he'll miss twenty twenty seven too.",
+      "params": {
+        "title": "Harry Brook's ban",
+        "accent": [
+          "ban"
+        ],
+        "events": [
+          {
+            "year": "2025",
+            "label": "Pulls out of Delhi"
+          },
+          {
+            "year": "2026",
+            "label": "Banned"
+          },
+          {
+            "year": "2027",
+            "label": "Banned"
+          },
+          {
+            "year": "2028",
+            "label": "Can return"
+          }
+        ]
+      },
+      "team": "DC"
+    },
+    {
+      "template": "statement",
+      "voice": "And it happened to Delhi again! Ben Duckett, bought for two crore, pulled out of the twenty twenty six season. Same penalty, two seasons.",
+      "params": {
+        "headline": "Delhi, hit twice",
+        "accentWords": [
+          "twice"
+        ],
+        "accent": "red",
+        "lines": [
+          "Brook: ₹6.25 Cr",
+          "Duckett: ₹2 Cr",
+          "Both from England"
+        ]
+      },
+      "team": "DC"
+    },
+    {
+      "template": "mythfact",
+      "voice": "So is an injured player banned too? Actually, no. A real injury is allowed, if his home cricket board confirms it.",
+      "params": {
+        "myth": "Injured players get banned",
+        "fact": "Proven injury = no ban"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "Why so strict? All ten teams asked for it, because late exits were ruining their plans. Fair rule, or too harsh to say no to? Comment fair or harsh.",
+      "params": {
+        "text": "Enter, then honour it",
+        "accent": [
+          "honour"
+        ],
+        "next": "6 PM: Kohli's 973-run season"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL two-year ban: why Harry Brook misses IPL 2027 🚫\n\nAn overseas player who is bought at the auction and pulls out before the season is banned for 2 seasons.\n\n🏴 Harry Brook (₹6.25 Cr, Delhi) pulled out in 2025: out of IPL 2026 and 2027.\n🏴 Ben Duckett (₹2 Cr, Delhi) pulled out in 2026: same penalty.\n✅ An injury confirmed by his home board is allowed.\n\nAll 10 teams asked for stricter rules on late exits.\n\nTell me: Is a two-year ban fair or too harsh? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#harrybrook",
+    "#iplrules"
+  ],
+  "first_comment": "Should Indian players face the same rule? 👇",
+  "research": {
+    "why": "The rule that keeps Harry Brook out of IPL 2027, and the injury exception",
+    "sources": [
+      "https://africa.espn.com/cricket/story/_/id/41502788/ipl-2025-two-year-ban-overseas-players-pulling-being-picked-auction",
+      "https://sports.yahoo.com/cricket/articles/ben-stokes-eligible-harry-brook-175700483.html",
+      "https://kiosknews.app/article/6a2e36b3d80b637b"
+    ]
+  },
+  "ticker": "PULL OUT = 2-SEASON BAN   ●   HARRY BROOK OUT OF IPL 2027   ●   BEN DUCKETT: SAME PENALTY   ●   PROVEN INJURY IS ALLOWED"
+}

@@ -1,0 +1,138 @@
+{
+  "id": "ipl-020",
+  "day": 18,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "96 DAYS TO GO",
+  "strap": "IPL",
+  "title": "Kohli's 973 runs: the IPL record nobody has beaten",
+  "format": "IPL series",
+  "highlights": [
+    "973",
+    "Kohli",
+    "hundreds",
+    "eight"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Kohli made 973 runs in one IPL. You won't believe the ending.",
+      "params": {
+        "headline": "973 runs. One IPL.",
+        "accent": [
+          "973"
+        ],
+        "sub": "Virat Kohli, 2016"
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "statement",
+      "voice": "It was twenty sixteen. Sixteen innings, four hundreds and seven fifties. In eleven of those sixteen innings, he crossed fifty. His average was eighty one.",
+      "params": {
+        "headline": "Kohli in 2016",
+        "accentWords": [
+          "2016"
+        ],
+        "accent": "amber",
+        "lines": [
+          "4 hundreds",
+          "7 fifties",
+          "Average 81"
+        ]
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "timeline",
+      "voice": "All four hundreds came in just twenty five days. A hundred on April twenty four. A hundred and eight on May seven. A hundred and nine on May fourteen. And a hundred and thirteen on May eighteen.",
+      "params": {
+        "title": "4 hundreds, 25 days",
+        "accent": [
+          "25"
+        ],
+        "events": [
+          {
+            "year": "24 Apr",
+            "label": "100 not out"
+          },
+          {
+            "year": "7 May",
+            "label": "108 not out"
+          },
+          {
+            "year": "14 May",
+            "label": "109"
+          },
+          {
+            "year": "18 May",
+            "label": "113"
+          }
+        ]
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "photo",
+      "voice": "Then the final, at home in Bengaluru. Chasing two hundred and nine, Kohli and Chris Gayle put on a hundred and fourteen for the first wicket. And still, Bengaluru lost to Hyderabad, by eight runs.",
+      "params": {
+        "query": "Chinnaswamy Stadium",
+        "label": "Lost by 8 runs",
+        "accent": [
+          "Lost"
+        ],
+        "stat": "SRH 208 · RCB 200",
+        "tag": "2016 FINAL"
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "steps",
+      "voice": "Who came closest since? One, Shubman Gill, eight hundred and ninety. Two, Jos Buttler, eight hundred and sixty three. And last season's best, Vaibhav Sooryavanshi, made seven hundred and seventy six.",
+      "params": {
+        "title": "Who came closest",
+        "accent": [
+          "closest"
+        ],
+        "steps": [
+          "Gill 890 · 2023",
+          "Buttler 863 · 2022",
+          "Sooryavanshi 776 · 2026"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "So the biggest season ever ended without the trophy. Will anyone beat nine seventy three in this IPL? Comment one name.",
+      "params": {
+        "text": "973 runs, no trophy",
+        "accent": [
+          "no"
+        ],
+        "next": "Tomorrow 11 AM: fresh IPL news"
+      },
+      "team": "RCB"
+    }
+  ],
+  "caption": "Kohli's 973 runs: the IPL record nobody has beaten 👑\n\n📅 IPL 2016: 16 innings, 4 hundreds, 7 fifties, average 81.\n💔 RCB still lost the final to SRH by 8 runs, at home.\n\n📈 Closest since then:\nShubman Gill 890 (2023)\nJos Buttler 863 (2022)\nVaibhav Sooryavanshi 776 was the best of 2026.\n\nTell me: Who can beat 973 in IPL 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#viratkohli",
+    "#iplrecords"
+  ],
+  "first_comment": "Which of Kohli's four hundreds in 2016 was the best? 👇",
+  "research": {
+    "why": "Numbers slot: the single-season run record from 2016 and who came closest",
+    "sources": [
+      "https://iplrecords.com/players/ipl-2016/virat-kohli",
+      "https://en.wikipedia.org/wiki/2016_Indian_Premier_League_final",
+      "https://en.wikipedia.org/wiki/List_of_Indian_Premier_League_records_and_statistics"
+    ]
+  },
+  "ticker": "KOHLI 973 RUNS IN 2016   ●   GILL 890 (2023)   ●   BUTTLER 863 (2022)   ●   SOORYAVANSHI 776 (2026)   ●   2016 FINAL: SRH WON BY 8 RUNS"
+}
