@@ -1,0 +1,21 @@
+{
+  "id": "news-20261220-am",
+  "day": 20,
+  "slot": "extra",
+  "title": "Gill and Kohli chase down 312",
+  "status": "ready",
+  "problems": [],
+  "words": 175,
+  "scenes": 7,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 510,
+  "duration": 77.9,
+  "size_mb": 55.2,
+  "caption": "India vs Sri Lanka 3rd ODI: Gill 172*, Kohli 107*, and 312 chased with nine wickets left \ud83c\udfcf\nTheir 273-run stand is India's highest in an ODI chase. It was Kohli's 57th ODI hundred, and India took the series 2-1 in Ahmedabad.\n\nTell me: who was your star, Gill or Kohli? \ud83d\udc47",
+  "hashtags": [
+    "#indianews",
+    "#indvssl",
+    "#viratkohli",
+    "#shubmangill"
+  ]
+}
