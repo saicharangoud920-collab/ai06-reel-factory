@@ -12,27 +12,59 @@
   "format": "Trending news",
   "source": "icc-cricket.com",
   "ticker": "INDIA WIN BY 9 WICKETS   ●   GILL 172*, KOHLI 107*   ●   273-RUN STAND   ●   INDIA TAKE ODI SERIES 2-1   ●   T20Is START DEC 22, RAJKOT",
-  "highlights": ["312", "Gill", "Kohli", "record", "wicket"],
+  "highlights": [
+    "312",
+    "Gill",
+    "Kohli",
+    "record",
+    "wicket"
+  ],
   "scenes": [
     {
       "template": "hook",
       "team": "IND",
       "voice": "You needed 312. India lost just one wicket, thanks to Kohli and Gill.",
-      "params": {"headline": "312 chased, 1 wicket lost", "accent": ["312"], "sub": "India vs Sri Lanka · 3rd ODI"}
+      "params": {
+        "headline": "312 chased, 1 wicket lost",
+        "accent": [
+          "312"
+        ],
+        "sub": "India vs Sri Lanka · 3rd ODI"
+      }
     },
     {
       "template": "footage",
       "team": "NEWS",
       "voice": "Saturday night, Ahmedabad. The series was tied at one each, so this match decided everything. Sri Lanka batted first and made three hundred and eleven. Captain Kusal Mendis hit a hundred.",
-      "params": {"query": "Ahmedabad city", "label": "Series decider", "accent": ["decider"], "stat": "Sri Lanka 311/5", "tag": "AHMEDABAD"}
+      "params": {
+        "query": "Narendra Modi Stadium",
+        "label": "Series decider",
+        "accent": [
+          "decider"
+        ],
+        "stat": "Sri Lanka 311/5",
+        "tag": "AHMEDABAD"
+      }
     },
     {
       "template": "compare",
       "team": "IND",
       "voice": "India lost Rohit Sharma in the fifth over. Then nobody else got out. Captain Shubman Gill made one hundred and seventy two, and Virat Kohli made one hundred and seven. Both stayed till the end.",
       "params": {
-        "left": {"title": "Gill", "points": ["172 not out", "12th ODI hundred"]},
-        "right": {"title": "Kohli", "points": ["107 not out", "57th ODI hundred"]},
+        "left": {
+          "title": "Gill",
+          "points": [
+            "172 not out",
+            "12th ODI hundred"
+          ]
+        },
+        "right": {
+          "title": "Kohli",
+          "points": [
+            "107 not out",
+            "57th ODI hundred"
+          ]
+        },
         "leftColor": "IND",
         "rightColor": "NEWS"
       }
@@ -41,23 +73,52 @@
       "template": "statement",
       "team": "IND",
       "voice": "Together they added two hundred and seventy three runs. That's India's highest partnership ever in a one day chase. And Gill is now the first batter to cross one fifty three times in a single year of one day cricket.",
-      "params": {"headline": "273 runs, one partnership", "lines": ["India's best in a chase", "Gill: three 150s in 2026"], "accent": "amber", "accentWords": ["273"]}
+      "params": {
+        "headline": "273 runs, one partnership",
+        "lines": [
+          "India's best in a chase",
+          "Gill: three 150s in 2026"
+        ],
+        "accent": "amber",
+        "accentWords": [
+          "273"
+        ]
+      }
     },
     {
       "template": "footage",
       "team": "NEWS",
       "voice": "Kohli's fifty seventh hundred stretches his own world record. Sachin Tendulkar is next, with forty nine. India won by nine wickets, and took the series two one, after losing the first match.",
-      "params": {"query": "stadium floodlights", "label": "Kohli extends his record", "accent": ["record"], "stat": "57 ODI hundreds", "tag": "WORLD RECORD"}
+      "params": {
+        "query": "stadium floodlights",
+        "label": "Kohli extends his record",
+        "accent": [
+          "record"
+        ],
+        "stat": "57 ODI hundreds",
+        "tag": "WORLD RECORD"
+      }
     },
     {
       "template": "recap",
       "team": "IND",
       "voice": "Next, the T twenties start on Tuesday in Rajkot. So, who was your star of the 312 chase, Gill or Kohli? Tell me below.",
-      "params": {"text": "India win the series 2-1", "accent": ["2-1"], "next": "Next news: 8 PM"}
+      "params": {
+        "text": "India win the series 2-1",
+        "accent": [
+          "2-1"
+        ],
+        "next": "Next news: 8 PM"
+      }
     }
   ],
   "caption": "India vs Sri Lanka 3rd ODI: Gill 172*, Kohli 107*, and 312 chased with nine wickets left 🏏\nTheir 273-run stand is India's highest in an ODI chase. It was Kohli's 57th ODI hundred, and India took the series 2-1 in Ahmedabad.\n\nTell me: who was your star, Gill or Kohli? 👇",
-  "hashtags": ["#indianews", "#indvssl", "#viratkohli", "#shubmangill"],
+  "hashtags": [
+    "#indianews",
+    "#indvssl",
+    "#viratkohli",
+    "#shubmangill"
+  ],
   "first_comment": "Gill's 172 or Kohli's 107: which one did you enjoy more? 👇",
   "research": {
     "why": "Last night's #1 sports story: Gill and Kohli's record stand wins India the ODI series",
