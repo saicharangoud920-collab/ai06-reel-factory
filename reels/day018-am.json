@@ -1,0 +1,124 @@
+{
+  "id": "day018-am",
+  "day": 18,
+  "slot": "am",
+  "level": "Trending",
+  "title": "Can AI guess your phone PIN?",
+  "format": "Trending explained",
+  "research": {
+    "trend": "Viral GPT-6.3 Astra privacy demos (16-18 Dec 2026): testing startup Intelligence (DesignArena) says Astra found 4 of 5 four-digit phone passcodes within 10 guesses from webcam videos with the screen hidden. Only 5 clips, audio was on, full method not released; The Verge's own test got near-random guesses (max about 5% confidence)",
+    "why": "Viral worldwide and every phone and UPI user cares; it teaches how AI reads clues, and calmly corrects the hype",
+    "sources": [
+      "https://www.axios.com/2026/12/17/gpt-astra-lip-reading-shredded-documents-privacy",
+      "https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy",
+      "https://www.ibtimes.co.uk/gpt-6-3-astra-demos-privacy-fears-hidden-pins-1839589",
+      "https://www.unite.ai/gpt-6-3-astra-reconstructs-unseen-writing-in-mixed-privacy-tests/",
+      "https://www.usenix.org/conference/usenixsecurity22/presentation/cardaioli",
+      "https://support.google.com/pay/india/answer/7430541?hl=en"
+    ]
+  },
+  "highlights": [
+    "screen",
+    "hand",
+    "clue",
+    "random"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop hiding only your screen. An AI guessed 4 of 5 phone codes without seeing it. But the viral story skips something big.",
+      "params": {
+        "headline": "AI guessed 4 of 5 PINs?",
+        "accent": [
+          "PINs?"
+        ],
+        "sub": "Screen was hidden"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Think of Mom in the kitchen. Your arm goes up, and she shouts, leave the laddoos! She never saw the box. She saw your hand, and she knows the shelves.",
+      "params": {
+        "headline": "Mom knows the shelf",
+        "accentWords": [
+          "shelf"
+        ],
+        "accent": "amber",
+        "lines": [
+          "Can't see the box",
+          "Sees your hand",
+          "Knows the shelves"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "A number pad is that shelf. The keys never change places. Say Rohan in Pune unlocks his phone at a chai stall. His thumb goes up, slides right, then drops. Each move is a clue, and AI turns clues into guesses.",
+      "params": {
+        "title": "Rohan unlocks his phone",
+        "accent": [
+          "unlocks"
+        ],
+        "inputs": [
+          "Thumb goes up",
+          "Slides right",
+          "Drops down"
+        ],
+        "box": "AI",
+        "output": "10 best guesses"
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "A 4 digit code has ten thousand possibilities. Intelligence, a testing company, says ChatGPT's top model got ten guesses per video and found four of five.",
+      "params": {
+        "label": "Possible 4-digit codes",
+        "value": 10000,
+        "sub": "AI got 10 guesses"
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "So AI can open any phone? Actually, no. Just five clips, with the sound on, so taps may have helped. When The Verge, a tech news site, tried it, the guesses were almost random.",
+      "params": {
+        "myth": "AI can open any phone",
+        "fact": "5 clips. A second test failed"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Still, three easy habits. One, cover your whole hand, not just the screen. Two, use your fingerprint or face in public. Three, never post a video of you typing a PIN.",
+      "params": {
+        "title": "3 easy habits",
+        "accent": [
+          "easy"
+        ],
+        "steps": [
+          "Cover your hand",
+          "Use fingerprint or face",
+          "Never film your PIN"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, your hand gives clues too. Tonight, what is machine learning? Now, what will you hide next time, your hand, or only your screen?",
+      "params": {
+        "text": "Your hand gives clues too",
+        "accent": [
+          "hand"
+        ],
+        "next": "Tonight: what is machine learning?"
+      }
+    }
+  ],
+  "caption": "Day 18: Can AI guess your phone PIN? AI news explained: the viral ChatGPT passcode test, and what it left out.\n\nMom can't see the laddoo box, but she sees your arm go up and knows the shelf. A number pad is the same: the keys never move, so your hand gives clues.\nA testing company, Intelligence, says GPT-6.3 Astra got 4 of 5 phone codes with the screen hidden, using 10 guesses per video.\nWhat the viral posts skip: it was only five clips, the sound was on, and the full method isn't public. When The Verge tried, the guesses were close to random.\n\nEasy habits: cover your whole hand, use your fingerprint or face in public, and never post a video of yourself typing a PIN.\n\nDo you cover your hand when you type your PIN? Yes or no 👇\n\nSend this to the friend who types their PIN in front of everyone.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#chatgpt",
+    "#phonesecurity",
+    "#onlinesafety",
+    "#learnai"
+  ],
+  "first_comment": "Be honest: who in your family types their PIN in front of everyone?"
+}
