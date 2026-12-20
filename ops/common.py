@@ -118,6 +118,13 @@ class Telegram:
         if not self.ok:
             print("[telegram not configured] video", video, caption)
             return
+        # Telegram bots can upload at most 50 MB: send a lighter 720p copy when the reel is bigger
+        if os.path.exists(video) and os.path.getsize(video) > 45_000_000:
+            import subprocess
+            small = video.rsplit(".", 1)[0] + "-tg.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vf", "scale=720:-2", "-c:v", "libx264",
+                            "-preset", "veryfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k", small], check=True)
+            video = small
         files = {"video": video}
         if thumb and os.path.exists(thumb):
             files["thumbnail"] = thumb

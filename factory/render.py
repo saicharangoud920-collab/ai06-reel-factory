@@ -228,7 +228,7 @@ def _fetch_photo(query, dest, used):
     raise RuntimeError(f"no free photo found for '{query}'")
 
 
-PERSON_WORDS = re.compile(r"(?i)portrait|player|batting|batsman|bowling|bowler|captain|celebrat|selfie|meets|with fans|interview|award|press conference|minister|president|actor|actress|speech|rally")
+PERSON_WORDS = re.compile(r"(?i)portrait|player|batting|batsman|bowling|bowler|captain|celebrat|selfie|meets|with fans|interview|award|press conference|minister|president|actor|actress|speech|rally|campaign|election|party|protest|procession|chief|government|inaugurat|visit|road ?show|yatra")
 
 
 def _clip(src, dest, seconds=20):
@@ -297,6 +297,9 @@ def _commons_video(query, dest, used, tmp, ua):
             continue
         if ii.get("size", 0) > 150_000_000 or ii.get("width", 0) < 640:
             continue
+        who = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", ""))
+        if re.search(r"(?i)government|ministry|\bPIB\b|party|office of|secretariat|raj bhavan|press information", who):
+            continue  # official channels mostly film politicians and events
         with open(tmp, "wb") as fh:
             fh.write(urllib.request.urlopen(urllib.request.Request(ii["url"], headers=ua), timeout=180).read())
         try:
