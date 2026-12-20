@@ -1,0 +1,24 @@
+{
+  "id": "day018-am",
+  "day": 18,
+  "slot": "am",
+  "title": "Can AI guess your phone PIN?",
+  "status": "needs_review",
+  "problems": [
+    "length 94.3s, must be 60-90s"
+  ],
+  "words": 210,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 236,
+  "duration": 94.3,
+  "size_mb": 37.4,
+  "caption": "Day 18: Can AI guess your phone PIN? AI news explained: the viral ChatGPT passcode test, and what it left out.\n\nMom can't see the laddoo box, but she sees your arm go up and knows the shelf. A number pad is the same: the keys never move, so your hand gives clues.\nA testing company, Intelligence, says GPT-6.3 Astra got 4 of 5 phone codes with the screen hidden, using 10 guesses per video.\nWhat the viral posts skip: it was only five clips, the sound was on, and the full method isn't public. When The Verge tried, the guesses were close to random.\n\nEasy habits: cover your whole hand, use your fingerprint or face in public, and never post a video of yourself typing a PIN.\n\nDo you cover your hand when you type your PIN? Yes or no \ud83d\udc47\n\nSend this to the friend who types their PIN in front of everyone.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#chatgpt",
+    "#phonesecurity",
+    "#onlinesafety",
+    "#learnai"
+  ]
+}
