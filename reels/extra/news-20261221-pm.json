@@ -36,13 +36,13 @@
       "team": "NEWS",
       "voice": "It happened on M B Road in south Delhi, near Sangam Vihar. An electric bus on route four forty hit pedestrians and several vehicles, then crashed into a wall at a Metro construction site.",
       "params": {
-        "query": "Delhi road traffic",
-        "label": "MB Road, south Delhi",
+        "query": "DTC bus Delhi",
+        "label": "The bus lost control",
         "accent": [
-          "Delhi"
+          "lost"
         ],
         "stat": "Electric bus, route 440",
-        "tag": "DELHI"
+        "tag": "MONDAY"
       }
     },
     {
@@ -83,24 +83,26 @@
       }
     },
     {
-      "template": "timeline",
+      "template": "compare",
       "team": "NEWS",
       "voice": "And just nine days ago, on December twelve, another Delhi city bus hit three vehicles at Raja Garden. Four people were hurt.",
       "params": {
-        "title": "Two crashes, nine days",
-        "accent": [
-          "nine"
-        ],
-        "events": [
-          {
-            "year": "DEC 12",
-            "label": "Raja Garden, 4 hurt"
-          },
-          {
-            "year": "DEC 21",
-            "label": "MB Road, 6 dead"
-          }
-        ]
+        "left": {
+          "title": "12 Dec",
+          "points": [
+            "Raja Garden",
+            "4 people hurt"
+          ]
+        },
+        "right": {
+          "title": "21 Dec",
+          "points": [
+            "MB Road",
+            "6 dead, 30+ hurt"
+          ]
+        },
+        "leftColor": "IND",
+        "rightColor": "DC"
       }
     },
     {
