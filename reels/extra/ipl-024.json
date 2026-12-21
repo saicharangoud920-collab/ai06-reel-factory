@@ -1,0 +1,132 @@
+{
+  "id": "ipl-024",
+  "day": 19,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "95 DAYS TO GO",
+  "strap": "IPL",
+  "title": "263 and 49: RCB's best and worst day, same date",
+  "format": "IPL series",
+  "highlights": [
+    "263",
+    "49",
+    "Gayle",
+    "April"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Same team, same date. You won't believe these scores: 263 and 49.",
+      "params": {
+        "headline": "263 and 49",
+        "accent": [
+          "49"
+        ],
+        "sub": "Same team, same date"
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "timeline",
+      "voice": "The team is Bengaluru, and the date is twenty third April. In twenty thirteen, they made two hundred and sixty three. In twenty seventeen, exactly four years later, all out for forty nine.",
+      "params": {
+        "title": "23 April, twice",
+        "accent": [
+          "twice"
+        ],
+        "events": [
+          {
+            "year": "2013",
+            "label": "263 for 5"
+          },
+          {
+            "year": "2017",
+            "label": "49 all out"
+          }
+        ]
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "statement",
+      "voice": "The good day first. Against Pune Warriors, Chris Gayle hit a hundred and seventy five, with seventeen sixes. That two sixty three stayed the highest IPL total until twenty twenty four.",
+      "params": {
+        "headline": "Gayle's 175",
+        "accentWords": [
+          "175"
+        ],
+        "accent": "amber",
+        "lines": [
+          "17 sixes",
+          "RCB 263 for 5",
+          "Record until 2024"
+        ]
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "photo",
+      "voice": "Now the bad day, at Eden Gardens. Kolkata were bowled out for just a hundred and thirty one. An easy chase? Virat Kohli was out first ball, and Bengaluru fell in nine point four overs.",
+      "params": {
+        "query": "Eden Gardens Kolkata stadium",
+        "label": "All out in 9.4 overs",
+        "accent": [
+          "9.4"
+        ],
+        "stat": "KKR 131 · RCB 49",
+        "tag": "23 APRIL 2017"
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "steps",
+      "voice": "How bad was it? One, no batter reached ten. Two, the top score was nine, by Kedar Jadhav. Three, it is still the lowest total in IPL history.",
+      "params": {
+        "title": "How bad was it?",
+        "accent": [
+          "bad"
+        ],
+        "steps": [
+          "Nobody reached 10",
+          "Top score: 9",
+          "Lowest IPL total ever"
+        ]
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "recap",
+      "voice": "So Gayle alone once made more than three times what his whole team made on the same date. Will any team fall below forty nine in this IPL? Comment yes or no.",
+      "params": {
+        "text": "Same date, 263 and 49",
+        "accent": [
+          "49"
+        ],
+        "next": "Tomorrow 11 AM: fresh IPL news"
+      },
+      "team": "RCB"
+    }
+  ],
+  "caption": "263 and 49: RCB's best and worst IPL day came on the same date 🤯\n\n🔥 23 April 2013: RCB 263/5 against Pune Warriors. Chris Gayle hit 175 with 17 sixes.\n💔 23 April 2017: RCB 49 all out against KKR in 9.4 overs. Nobody reached 10.\n\n49 is still the lowest total in IPL history.\n\nTell me: Will any team ever score less than 49? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#rcb",
+    "#iplrecords"
+  ],
+  "first_comment": "Which will be broken first: Gayle's 175 or the 49 all out? 👇",
+  "research": {
+    "why": "History slot: RCB's record high and record low, four years apart on 23 April",
+    "sources": [
+      "https://www.iplt20.com/news/article/quick-stats-m27-kkr-vs-rcb",
+      "https://espncricinfo.com/ci/engine/match/1082617.html",
+      "https://indiatvnews.com/amp/sports/cricket-263-to-49-all-out-april-23-a-day-of-contrasting-fortunes-for-royal-challengers-bangalore-in-ipl-610564",
+      "https://crictracker.com/lowest-team-scores-in-ipl-history",
+      "https://www.cricmind.ai/news/ipl-record-highest-team-totals-ipl-history"
+    ]
+  },
+  "ticker": "23 APRIL 2013: RCB 263/5   ●   23 APRIL 2017: RCB 49 ALL OUT   ●   GAYLE 175 WITH 17 SIXES   ●   KKR WON BY 82 RUNS   ●   49: LOWEST IPL TOTAL"
+}

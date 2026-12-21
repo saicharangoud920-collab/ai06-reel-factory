@@ -1,0 +1,132 @@
+{
+  "id": "ipl-022",
+  "day": 19,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "95 DAYS TO GO",
+  "strap": "IPL",
+  "title": "Rajasthan Royals squad check: eight stars, four seats",
+  "format": "IPL series",
+  "highlights": [
+    "Rana",
+    "Archer",
+    "Shami",
+    "overseas"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Rajasthan have eight overseas players. You can only play four.",
+      "params": {
+        "headline": "8 stars, 4 seats",
+        "accent": [
+          "4"
+        ],
+        "sub": "Rajasthan squad check"
+      },
+      "team": "RR"
+    },
+    {
+      "template": "photo",
+      "voice": "First, where they stand. Rajasthan finished fourth last season, won the Eliminator, then lost Qualifier Two to Gujarat. One win away from the final.",
+      "params": {
+        "query": "Sawai Mansingh Stadium Jaipur",
+        "label": "One win from the final",
+        "accent": [
+          "One"
+        ],
+        "stat": "4th in IPL 2026",
+        "tag": "HOME GROUND"
+      },
+      "team": "RR"
+    },
+    {
+      "template": "counter",
+      "voice": "So they went for speed. Nahid Rana, the Bangladesh fast bowler, for fifteen crore. He joins Jofra Archer, who took twenty five wickets last season, and Mohammed Shami, who came by trade.",
+      "params": {
+        "label": "Nahid Rana to Rajasthan",
+        "accent": [
+          "Rana"
+        ],
+        "value": 15,
+        "prefix": "₹",
+        "suffix": " Cr",
+        "sub": "Bangladesh fast bowler"
+      },
+      "team": "RR"
+    },
+    {
+      "template": "steps",
+      "voice": "The batting is loud too. One, Vaibhav Sooryavanshi, seven hundred and seventy six runs, the most by anyone last season. Two, Dhruv Jurel, five hundred and fifteen. Three, Yashasvi Jaiswal, four hundred and twenty seven.",
+      "params": {
+        "title": "IPL 2026 runs",
+        "accent": [
+          "runs"
+        ],
+        "steps": [
+          "Sooryavanshi 776",
+          "Jurel 515",
+          "Jaiswal 427"
+        ]
+      },
+      "team": "RR"
+    },
+    {
+      "template": "compare",
+      "voice": "Now the worry. If Archer and Rana both play, only two overseas seats are left for six others. And captain Riyan Parag is still recovering from shoulder surgery in June.",
+      "params": {
+        "left": {
+          "title": "Strong",
+          "points": [
+            "Archer, Rana, Shami",
+            "Top opening pair",
+            "Jadeja's all-round play"
+          ]
+        },
+        "right": {
+          "title": "Worry",
+          "points": [
+            "2 seats for 6 stars",
+            "Parag's shoulder",
+            "Who bats at three?"
+          ]
+        }
+      },
+      "team": "RR"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: this pace attack can scare any team, if Parag gets fit in time. Who takes the last two overseas seats? Comment two names from Rajasthan.",
+      "params": {
+        "text": "8 stars, only 4 seats",
+        "accent": [
+          "4"
+        ],
+        "next": "4 PM: the net run rate trap"
+      },
+      "team": "RR"
+    }
+  ],
+  "caption": "Rajasthan Royals squad check for IPL 2027: eight overseas stars, four seats 💗\n\n✅ Strength: Jofra Archer, Nahid Rana (₹15 Cr) and Mohammed Shami bring pace. Vaibhav Sooryavanshi made 776 runs in IPL 2026, the most by anyone.\n⚠️ Worry: only 4 overseas players can start, and captain Riyan Parag is recovering from shoulder surgery.\n\nRR finished 4th in IPL 2026 and lost Qualifier 2.\n\nTell me: Which 4 overseas players should start for RR? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#rajasthanroyals",
+    "#nahidrana"
+  ],
+  "first_comment": "Should Pretorius or Jurel bat at three for Rajasthan? 👇",
+  "research": {
+    "why": "Fourth team deep-dive: Rajasthan's pace attack, top batters and the overseas squeeze",
+    "sources": [
+      "https://wisden.com/series/ipl-2027/cricket-news/best-playing-xis-for-each-team-after-ipl-2027-auction",
+      "https://www.cricketwinner.com/cricket-news/rr-ipl-2027-auction-top-buys-remaining-purse-final-squad-best-xi/",
+      "https://www.outlookindia.com/sports/cricket/riyan-parag-rajasthan-royals-captain-ipl-2027-kumar-sangakkara-confirmation",
+      "https://www.rajasthanroyals.com/latest-news/rr-indian-premier-league-ipl-2026-top-run-scorers",
+      "https://en.wikipedia.org/wiki/2026_Rajasthan_Royals_season"
+    ]
+  },
+  "ticker": "RR CAPTAIN: RIYAN PARAG   ●   NAHID RANA ₹15 Cr   ●   ARCHER 25 WICKETS IN 2026   ●   SOORYAVANSHI 776 RUNS   ●   4TH IN IPL 2026"
+}

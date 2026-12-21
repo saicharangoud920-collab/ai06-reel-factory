@@ -19,3 +19,7 @@
 - 2026-12-21 · ipl-018 · Delhi Capitals squad check: pace up, spin down
 - 2026-12-21 · ipl-019 · IPL two-year ban: why Harry Brook misses IPL 2027
 - 2026-12-21 · ipl-020 · Kohli's 973 runs: the IPL record nobody has beaten
+- 2026-12-22 · ipl-021 · KKR and LSG name their IPL 2027 captains
+- 2026-12-22 · ipl-022 · Rajasthan Royals squad check: eight stars, four seats
+- 2026-12-22 · ipl-023 · IPL net run rate explained: the all-out trap
+- 2026-12-22 · ipl-024 · 263 and 49: RCB's best and worst day, same date

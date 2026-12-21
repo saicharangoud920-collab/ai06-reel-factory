@@ -1,0 +1,135 @@
+{
+  "id": "ipl-021",
+  "day": 19,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "95 DAYS TO GO",
+  "strap": "IPL",
+  "title": "KKR and LSG name their IPL 2027 captains",
+  "format": "IPL series",
+  "highlights": [
+    "captain",
+    "Stokes",
+    "Pooran",
+    "two"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Two IPL captains, one day. Did you guess both names right?",
+      "params": {
+        "headline": "2 new captains!",
+        "accent": [
+          "2"
+        ],
+        "sub": "KKR and LSG"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "Yesterday morning we said Kolkata and Lucknow had no captain. By evening, both had one. Kolkata chose Ben Stokes. Lucknow chose Nicholas Pooran.",
+      "params": {
+        "headline": "Both jobs filled",
+        "accentWords": [
+          "filled"
+        ],
+        "accent": "green",
+        "lines": [
+          "KKR: Ben Stokes",
+          "LSG: Nicholas Pooran",
+          "Announced 21 December"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "compare",
+      "voice": "Now the surprise. Pooran has led teams in a hundred and four T twenty games. He has won fifty one and lost fifty two. Stokes? He has captained just two T twenty games, both in twenty twenty one.",
+      "params": {
+        "left": {
+          "title": "Stokes · KKR",
+          "points": [
+            "2 T20s as captain",
+            "₹14 Cr buy",
+            "Last IPL: 2023"
+          ]
+        },
+        "right": {
+          "title": "Pooran · LSG",
+          "points": [
+            "104 T20s as captain",
+            "Won 51, lost 52",
+            "At LSG since 2023"
+          ]
+        },
+        "leftColor": "KKR",
+        "rightColor": "LSG"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "photo",
+      "voice": "So what does Kolkata want from Stokes? A fourth trophy. They have three titles, but missed the playoffs in the last two seasons.",
+      "params": {
+        "query": "Eden Gardens Kolkata stadium",
+        "label": "KKR want title no. 4",
+        "accent": [
+          "4"
+        ],
+        "stat": "2012 · 2014 · 2024",
+        "tag": "HOME GROUND"
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "steps",
+      "voice": "And Lucknow? One, Rishabh Pant stepped down and went to Delhi. Two, Mitchell Marsh was the front runner, but he retired from the IPL. Three, Pooran, their top run getter, got the job.",
+      "params": {
+        "title": "How Pooran got it",
+        "accent": [
+          "Pooran"
+        ],
+        "steps": [
+          "Pant left for Delhi",
+          "Marsh quit the IPL",
+          "Pooran is captain"
+        ]
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: Lucknow picked experience, Kolkata picked a big match player. Which captain will finish higher in the table, Stokes or Pooran? Comment one name.",
+      "params": {
+        "text": "2 teams, 2 new captains",
+        "accent": [
+          "new"
+        ],
+        "next": "2 PM: Rajasthan squad check"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "KKR and LSG name their IPL 2027 captains 🧢\n\n💜 KKR: Ben Stokes (₹14 Cr). He has captained only 2 T20 games before this.\n💙 LSG: Nicholas Pooran. He has captained 104 T20 games: 51 wins, 52 losses.\n\nMitchell Marsh was the front runner at Lucknow, but he retired from the IPL. Both teams announced their choice on 21 December.\n\nTell me: Who will finish higher, Stokes or Pooran? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#kkr",
+    "#lsg"
+  ],
+  "first_comment": "Would you have picked Stokes or Rinku Singh for KKR? 👇",
+  "research": {
+    "why": "Both open captaincies were filled on 21 December; compares the two captains' T20 records",
+    "sources": [
+      "https://africa.espn.com/cricket/story/_/id/50847687/ipl-2027-nicholas-pooran-named-lucknow-super-giants-captain",
+      "https://www.sportsadda.asia/cricket/news/stokes-has-captained-in-two-t20-games-and-kkr-have-made-him-their-ipl-2027-captain/",
+      "https://newsindiatimes.com/cricket-pooran-named-lucknow-captain-for-ipl-2027",
+      "https://www.channelnewsasia.com/sport/kolkata-appoint-stokes-captain-ipl-2027-6730141"
+    ]
+  },
+  "ticker": "KKR CAPTAIN: BEN STOKES   ●   LSG CAPTAIN: NICHOLAS POORAN   ●   STOKES: 2 T20s AS CAPTAIN   ●   POORAN: 104 T20s AS CAPTAIN   ●   IPL 2027 STARTS 27 MARCH"
+}

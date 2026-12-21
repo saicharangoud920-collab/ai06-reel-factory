@@ -1,0 +1,130 @@
+{
+  "id": "ipl-023",
+  "day": 19,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "95 DAYS TO GO",
+  "strap": "IPL",
+  "title": "IPL net run rate explained: the all-out trap",
+  "format": "IPL series",
+  "highlights": [
+    "net",
+    "rate",
+    "twenty",
+    "trap"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Four IPL teams, fourteen points each. You won't believe what decided it.",
+      "params": {
+        "headline": "4 teams, 14 points",
+        "accent": [
+          "14"
+        ],
+        "sub": "Net run rate"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "This was twenty twenty four. Bengaluru, Chennai, Delhi and Lucknow all won seven and lost seven. Only one playoff place was left. So the table looked at net run rate.",
+      "params": {
+        "headline": "All tied on 14",
+        "accentWords": [
+          "tied"
+        ],
+        "accent": "amber",
+        "lines": [
+          "RCB +0.459",
+          "CSK +0.392",
+          "DC -0.377",
+          "LSG -0.667"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "What is it? Easy. One, the runs you score per over, all season. Two, the runs you give away per over. Three, subtract. Plus is good, minus is bad.",
+      "params": {
+        "title": "Net run rate",
+        "accent": [
+          "rate"
+        ],
+        "steps": [
+          "Runs you score per over",
+          "Runs you give per over",
+          "Subtract"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Now the trap. Say your team is all out for forty nine in under ten overs. You'd think that's five an over. Actually, the rule counts the full twenty overs. So it's only about two and a half.",
+      "params": {
+        "myth": "49 in 9.4 overs = 5 an over",
+        "fact": "All out = counted as 20 overs"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "compare",
+      "voice": "Back to twenty twenty four. In their last league match, Bengaluru had to beat Chennai by eighteen runs or more. They won by twenty seven. Bengaluru went through, and Chennai went home.",
+      "params": {
+        "left": {
+          "title": "RCB",
+          "points": [
+            "Won by 27 runs",
+            "Needed 18",
+            "Into the playoffs"
+          ]
+        },
+        "right": {
+          "title": "CSK",
+          "points": [
+            "Also 14 points",
+            "Lost by 27",
+            "Out"
+          ]
+        },
+        "leftColor": "RCB",
+        "rightColor": "CSK"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "So even when your team is losing, every extra run counts. And getting all out early is a trap. Fourteen points can be enough, or not. Is net run rate fair? Comment yes or no.",
+      "params": {
+        "text": "All out? 20 overs count",
+        "accent": [
+          "20"
+        ],
+        "next": "6 PM: 263 and 49, same date"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL net run rate explained: the all-out trap fans miss 🧮\n\n📌 Net run rate = runs you score per over minus runs you give per over, across the season.\n⚠️ The trap: if a team is all out, the full 20 overs are counted, not the overs it really batted.\n\nIPL 2024: four teams had 14 points and 7 wins each. RCB (+0.459) went through and CSK (+0.392) went out.\n\nTell me: Is net run rate a fair way to split teams? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#netrunrate",
+    "#cricketrules"
+  ],
+  "first_comment": "Should head-to-head results decide ties instead of net run rate? 👇",
+  "research": {
+    "why": "Explains net run rate and the all-out rule using the four-way tie of IPL 2024",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Net_run_rate",
+      "https://business-standard.com/cricket/ipl/ipl-2024-points-table-rcb-and-csk-rankings-orange-and-purple-cap-holders-124051800868_1.html",
+      "https://crictracker.com/cricket-analysis/why-srh-will-finish-below-rr-in-a-16-point-tie-despite-superior-nrr"
+    ]
+  },
+  "ticker": "IPL 2024: 4 TEAMS ON 14 POINTS   ●   RCB +0.459   ●   CSK +0.392   ●   ALL OUT = 20 OVERS COUNTED   ●   RCB WON BY 27, NEEDED 18"
+}
