@@ -8,9 +8,9 @@
   "words": 156,
   "scenes": 7,
   "music": "music/ai06-ambient-1.mp3",
-  "render_seconds": 262,
+  "render_seconds": 214,
   "duration": 78.8,
-  "size_mb": 29.9,
+  "size_mb": 30.0,
   "caption": "Day 18: What is machine learning?\nLevel 2 starts now. Instagram knows your next reel and nobody wrote a rule for you. \ud83d\udcf2\n\nMachine learning: computers learn patterns from data instead of following hand-written rules.\nLike the kirana uncle who packs your milk before you ask.\nCollect data, find the pattern, predict.\n\nWhat's something an app predicted about you that felt scary accurate? \ud83d\udc47\n\nSend this to the friend who wants to learn ML but doesn't know where to start.\n\nFollow for Day 19. See it. Simplify it. Solve it. That's SSS.",
   "hashtags": [
     "#ai",
