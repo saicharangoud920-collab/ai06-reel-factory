@@ -1,0 +1,22 @@
+{
+  "id": "ipl-023",
+  "day": 19,
+  "slot": "extra",
+  "title": "IPL net run rate explained: the all-out trap",
+  "status": "ready",
+  "problems": [],
+  "words": 176,
+  "scenes": 7,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 409,
+  "duration": 82.2,
+  "size_mb": 40.6,
+  "caption": "IPL net run rate explained: the all-out trap fans miss \ud83e\uddee\n\n\ud83d\udccc Net run rate = runs you score per over minus runs you give per over, across the season.\n\u26a0\ufe0f The trap: if a team is all out, the full 20 overs are counted, not the overs it really batted.\n\nIPL 2024: four teams had 14 points and 7 wins each. RCB (+0.459) went through and CSK (+0.392) went out.\n\nTell me: Is net run rate a fair way to split teams? \ud83d\udc47",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#netrunrate",
+    "#cricketrules"
+  ]
+}
