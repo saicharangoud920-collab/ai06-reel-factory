@@ -1,0 +1,148 @@
+{
+  "id": "news-20261222-am",
+  "day": 22,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "INDIA",
+  "strap": "BIG NEWS",
+  "title": "India's own quantum chip is here",
+  "format": "Trending news",
+  "ticker": "10-QUBIT QUANTUM CHIP UNVEILED IN VIJAYAWADA   ●   DESIGNED BY SRISHTI QUANTUM AND SRM   ●   COLD-TECH EXPORTS TO US AND EUROPE   ●   QUANTUM-SAFE BANK CENTRE WITH PNB   ●   BIGGER IBM MACHINE DUE 3 FEBRUARY",
+  "highlights": [
+    "qubit",
+    "quantum",
+    "bank",
+    "cold",
+    "ten"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "10 qubits, designed in India: here's why your bank should care.",
+      "params": {
+        "headline": "India's own quantum chip",
+        "accent": [
+          "quantum"
+        ],
+        "sub": "Vijayawada · 21 December"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "On Monday in Vijayawada, Andhra Pradesh unveiled a ten qubit quantum processor, billed as India's first homegrown design. It was developed by the startup Srishti Quantum with SRM Institute of Science and Technology.",
+      "params": {
+        "query": "computer chip",
+        "label": "Designed in India",
+        "accent": [
+          "India"
+        ],
+        "stat": "10-qubit processor",
+        "tag": "AMARAVATI"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "NEWS",
+      "voice": "So what is a qubit? A normal computer bit is a switch, either zero or one. A qubit can be zero and one at the same time, like a spinning coin. That lets it test many answers together.",
+      "params": {
+        "left": {
+          "title": "Bit",
+          "points": [
+            "0 or 1",
+            "Like a switch"
+          ]
+        },
+        "right": {
+          "title": "Qubit",
+          "points": [
+            "0 and 1 together",
+            "Like a spinning coin"
+          ]
+        },
+        "leftColor": "IND",
+        "rightColor": "DC"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Now, your bank. Big quantum computers could one day crack the codes that protect online payments. So C-DAC and Punjab National Bank opened a quantum cybersecurity centre, to test new quantum-safe locks.",
+      "params": {
+        "query": "server room",
+        "label": "Safer bank locks",
+        "accent": [
+          "bank"
+        ],
+        "stat": "Quantum-safe test centre",
+        "tag": "SECURITY"
+      }
+    },
+    {
+      "template": "mythfact",
+      "team": "NEWS",
+      "voice": "Will this chip beat supercomputers? Actually, no. Ten qubits is still too small for real-world problems. It's a first step, and a much bigger IBM quantum computer is planned in Amaravati on February third.",
+      "params": {
+        "myth": "It beats supercomputers",
+        "fact": "10 qubits is a first step"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "NEWS",
+      "voice": "Chief Minister Naidu called it the end of India's dependence on imported quantum hardware. The opposition YSRCP called the event a publicity stunt and asked how much is truly made here.",
+      "params": {
+        "left": {
+          "title": "State govt",
+          "points": [
+            "End of imports",
+            "Exports to US, EU"
+          ]
+        },
+        "right": {
+          "title": "YSRCP",
+          "points": [
+            "Publicity stunt",
+            "How much is local?"
+          ]
+        },
+        "leftColor": "IND",
+        "rightColor": "DC"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "India is in the quantum race now. Would you study quantum computing? Tell me below.",
+      "params": {
+        "text": "A first step, not a supercomputer",
+        "accent": [
+          "first"
+        ],
+        "next": "Next news: 8 PM"
+      }
+    }
+  ],
+  "caption": "India quantum chip: a 10-qubit quantum processor designed in India was unveiled in Vijayawada on Monday.\nIt was developed by Srishti Quantum and SRM, and a quantum cybersecurity centre with PNB opened to test safer bank locks. The state calls it the end of import dependence; the opposition YSRCP calls it a publicity stunt.\n\nTell me: would you study quantum computing? 👇",
+  "hashtags": [
+    "#indianews",
+    "#indiantech",
+    "#quantumcomputing",
+    "#amaravati"
+  ],
+  "first_comment": "Bit or qubit: which one did you learn about first? Save this for your next tech quiz 👇",
+  "research": {
+    "why": "Andhra Pradesh unveiled a 10-qubit quantum processor billed as India's first homegrown design at Quantum Leap Day in Vijayawada on Monday, with exports to the US and Europe and a quantum-safe banking centre; widely covered tech story of the day",
+    "sources": [
+      "https://www.etvbharat.com/en/technology/amaravatis-quantum-ambition-indigenous-chip-global-exports-and-120-qubit-computer-planned-for-february-3-enn26122103040",
+      "https://theprint.in/tech/amaravati-debuts-1st-made-in-india-quantum-processor-naidu-hails-end-of-dependence-on-imports/3132741/",
+      "https://www.dqindia.com/semiconductors/india-to-unveil-first-indigenously-designed-10-qubit-superconducting-quantum-processor-in-amaravati-12932848",
+      "https://rt-english.com/india/650410-india-first-quantum-chip/",
+      "https://www.freepressjournal.in/tech/indias-first-quantum-chip-to-be-unveiled-in-vijayawada-today-marking-major-leap-in-indigenous-computing-technology"
+    ]
+  }
+}
