@@ -32,17 +32,20 @@
       }
     },
     {
-      "template": "footage",
+      "template": "statement",
       "team": "NEWS",
       "voice": "It happened on M B Road in south Delhi, near Sangam Vihar. An electric bus on route four forty hit pedestrians and several vehicles, then crashed into a wall at a Metro construction site.",
       "params": {
-        "query": "DTC bus Delhi",
-        "label": "The bus lost control",
-        "accent": [
-          "lost"
+        "headline": "MB Road, south Delhi",
+        "accentWords": [
+          "Delhi"
         ],
-        "stat": "Electric bus, route 440",
-        "tag": "MONDAY"
+        "accent": "red",
+        "lines": [
+          "Electric bus, route 440",
+          "Hit people and vehicles",
+          "Stopped at a wall"
+        ]
       }
     },
     {
@@ -69,7 +72,7 @@
       }
     },
     {
-      "template": "footage",
+      "template": "photo",
       "team": "NEWS",
       "voice": "Police have confirmed six deaths so far. More than thirty people were injured and taken to hospitals, some to the AIIMS Trauma Centre.",
       "params": {
