@@ -1,0 +1,152 @@
+{
+  "id": "news-20261221-pm",
+  "day": 21,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "NEWS",
+  "badge_sub": "INDIA",
+  "strap": "BIG NEWS",
+  "title": "Delhi bus crash: what we know",
+  "format": "Trending news",
+  "ticker": "6 DEAD, 30+ INJURED IN DELHI BUS CRASH   ●   MB ROAD, NEAR SANGAM VIHAR   ●   DRIVER DETAINED   ●   BRAKE FAILURE SUSPECTED, NOT CONFIRMED   ●   REPORT DUE IN 24 HOURS",
+  "highlights": [
+    "six",
+    "brake",
+    "24",
+    "Delhi",
+    "report"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "6 people died when a Delhi city bus lost control today. Here's what you should know.",
+      "params": {
+        "headline": "Delhi bus crash: 6 dead",
+        "accent": [
+          "6"
+        ],
+        "sub": "MB Road · 21 December"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "It happened on M B Road in south Delhi, near Sangam Vihar. An electric bus on route four forty hit pedestrians and several vehicles, then crashed into a wall at a Metro construction site.",
+      "params": {
+        "query": "Delhi road traffic",
+        "label": "MB Road, south Delhi",
+        "accent": [
+          "Delhi"
+        ],
+        "stat": "Electric bus, route 440",
+        "tag": "DELHI"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "NEWS",
+      "voice": "So why did it happen? Delhi's transport minister says that, at first look, it was brake failure. But that is not confirmed. Police are still investigating, and the driver has been detained.",
+      "params": {
+        "left": {
+          "title": "Minister",
+          "points": [
+            "Brake failure",
+            "First look only"
+          ]
+        },
+        "right": {
+          "title": "Police",
+          "points": [
+            "Still investigating",
+            "Driver detained"
+          ]
+        },
+        "leftColor": "IND",
+        "rightColor": "DC"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Police have confirmed six deaths so far. More than thirty people were injured and taken to hospitals, some to the AIIMS Trauma Centre.",
+      "params": {
+        "query": "hospital corridor",
+        "label": "Injured in hospital",
+        "accent": [
+          "hospital"
+        ],
+        "stat": "30+ injured",
+        "tag": "SO FAR"
+      }
+    },
+    {
+      "template": "timeline",
+      "team": "NEWS",
+      "voice": "And just nine days ago, on December twelve, another Delhi city bus hit three vehicles at Raja Garden. Four people were hurt.",
+      "params": {
+        "title": "Two crashes, nine days",
+        "accent": [
+          "nine"
+        ],
+        "events": [
+          {
+            "year": "DEC 12",
+            "label": "Raja Garden, 4 hurt"
+          },
+          {
+            "year": "DEC 21",
+            "label": "MB Road, 6 dead"
+          }
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "team": "IND",
+      "voice": "What happens next? One, the government has ordered an inquiry, with a report due in twenty four hours. Two, the chief minister has directed financial help for the families who lost someone.",
+      "params": {
+        "title": "What happens next",
+        "accent": [
+          "next"
+        ],
+        "steps": [
+          "Report in 24 hours",
+          "Aid for families"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "Our thoughts are with every family. What should change first to make city buses safer for you? Tell me below.",
+      "params": {
+        "text": "Cause not confirmed yet",
+        "accent": [
+          "not"
+        ],
+        "next": "Next news: 8 AM"
+      }
+    }
+  ],
+  "caption": "Delhi bus accident: 6 dead, over 30 injured as a DTC electric bus loses control on MB Road near Sangam Vihar.\nThe transport minister says it was brake failure at first look, but police are still investigating. An inquiry report is due within 24 hours. Figures are as of Monday evening and may change.\n\nTell me: what should change first to make city buses safer? 👇",
+  "hashtags": [
+    "#indianews",
+    "#delhi",
+    "#dtcbus",
+    "#roadsafety"
+  ],
+  "first_comment": "What would make you feel safer on a city bus: better brake checks, driver training or safer crossings? 👇",
+  "research": {
+    "why": "A DTC electric bus crash in south Delhi killed six and injured over 30 on Monday afternoon: the top national story of the day, with the PM and Delhi CM responding",
+    "sources": [
+      "https://www.business-standard.com/india-news/6-dead-30-injured-after-out-of-control-bus-runs-over-pedestrians-in-delhi-126122100567_1.html",
+      "https://www.etvbharat.com/en/bharat/dtc-bus-runs-over-pedestrians-in-delhi-sangam-vihar-enn26122103903",
+      "https://www.india.com/news/india/delhi-dtc-bus-accident-govt-orders-inquiry-brake-failure-suspected-pm-modi-condoles-deaths-8555428/",
+      "https://www.nationpress.com/national/dtc-bus-crash-kills-6-cm-gupta-announces-aid",
+      "https://www.thehansindia.com/news/cities/new-delhi/4-injured-as-dtc-bus-driver-presses-accelerator-instead-of-brake-1150908"
+    ]
+  }
+}
