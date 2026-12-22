@@ -1,0 +1,23 @@
+{
+  "id": "day020-pm",
+  "day": 20,
+  "slot": "pm",
+  "title": "Unsupervised learning",
+  "status": "needs_review",
+  "problems": [
+    "length 91.2s, must be 60-90s"
+  ],
+  "words": 187,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 271,
+  "duration": 91.2,
+  "size_mb": 33.9,
+  "caption": "Day 20: Unsupervised learning\nHow your phone groups Mom's photos with no names given.\n\nSupervised learning gets the answers. Unsupervised learning gets none.\nIt turns each face into numbers and piles up the ones that match.\nLike spotting the gangs in a hostel mess on day one.\n\nWhose face does your gallery mix up the most? \ud83d\udc47\n\nFollow for Day 21. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#unsupervisedlearning",
+    "#machinelearning",
+    "#googlephotos",
+    "#learnai"
+  ]
+}
