@@ -1,0 +1,147 @@
+{
+  "id": "news-20261222-pm",
+  "day": 22,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "INDIA",
+  "strap": "BIG NEWS",
+  "title": "Rs 10,000 for UP women: CM Kamal Yojana",
+  "format": "Trending news",
+  "ticker": "CM KAMAL YOJANA: FIRST RS 10,000 RELEASED IN VARANASI   ●   RS 20,000 IN TWO INSTALMENTS   ●   WOMEN VOTERS AGED 18-60 IN UP   ●   INTEREST-FREE LOAN UP TO RS 10 LAKH   ●   ESTIMATED COST RS 60,000 CRORE",
+  "highlights": [
+    "loan",
+    "women",
+    "instalment",
+    "lakh",
+    "thousand"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "Rs 20,000 for women in UP, but you only get half now.",
+      "params": {
+        "headline": "Rs 20,000, half paid now",
+        "accent": [
+          "half"
+        ],
+        "sub": "Varanasi · 22 December"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "On Tuesday in Varanasi, Prime Minister Modi released the first instalment of Uttar Pradesh's CM Kamal Yojana. About one crore women reportedly got ten thousand rupees straight into their bank accounts.",
+      "params": {
+        "query": "Varanasi ghats",
+        "label": "First money released",
+        "accent": [
+          "First"
+        ],
+        "stat": "Rs 10,000 per woman",
+        "tag": "VARANASI"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "NEWS",
+      "voice": "The full grant is twenty thousand rupees, paid in two parts. The second ten thousand comes only when a business loan is approved.",
+      "params": {
+        "label": "Total grant per woman",
+        "accent": [
+          "grant"
+        ],
+        "value": 20000,
+        "prefix": "Rs ",
+        "sub": "In two instalments"
+      }
+    },
+    {
+      "template": "steps",
+      "team": "IND",
+      "voice": "Who can get it? One, women aged eighteen to sixty. Two, they must be registered voters in U P. Three, they register on the CM Kamal portal or at a common service centre.",
+      "params": {
+        "title": "Who can get it",
+        "accent": [
+          "get"
+        ],
+        "steps": [
+          "Women aged 18-60",
+          "UP registered voter",
+          "Register on portal"
+        ]
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "The bigger part is the loan: up to ten lakh rupees, with no collateral, meaning nothing to pledge, and zero interest, to start or grow a small business. Officials estimate the cost at sixty thousand crore rupees.",
+      "params": {
+        "query": "tailoring shop",
+        "label": "Loan for a business",
+        "accent": [
+          "business"
+        ],
+        "stat": "Up to Rs 10 lakh, 0% interest",
+        "tag": "SELF-EMPLOYMENT"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "NEWS",
+      "voice": "The U P government calls it a big step toward women's money freedom. Samajwadi Party MP Ram Gopal Yadav called it an election bribe, timed before next year's state elections.",
+      "params": {
+        "left": {
+          "title": "UP govt",
+          "points": [
+            "Women's money freedom",
+            "Direct bank transfer"
+          ]
+        },
+        "right": {
+          "title": "SP",
+          "points": [
+            "Election bribe",
+            "Timed before 2027"
+          ]
+        },
+        "leftColor": "IND",
+        "rightColor": "DC"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "Ten thousand rupees now, a loan next. Would this help the women you know start a business? Tell me below.",
+      "params": {
+        "text": "Rs 10,000 now, a loan next",
+        "accent": [
+          "loan"
+        ],
+        "next": "Next news: 8 AM"
+      }
+    }
+  ],
+  "caption": "CM Kamal Yojana first instalment: Rs 10,000 was released to women in Uttar Pradesh from Varanasi on Tuesday.\nThe scheme gives women voters aged 18 to 60 a Rs 20,000 grant in two parts, plus an interest-free business loan of up to Rs 10 lakh. The state calls it a step to women's financial independence; the Samajwadi Party calls it an election bribe before the 2027 polls.\n\nTell me: would this help women you know start a business? 👇",
+  "hashtags": [
+    "#indianews",
+    "#cmkamalyojana",
+    "#uttarpradesh",
+    "#womenempowerment"
+  ],
+  "first_comment": "Grant or loan: which part matters more for a small business? Share this with someone in UP 👇",
+  "research": {
+    "why": "PM Modi released the first Rs 10,000 instalment of UP's CM Kamal Yojana in Varanasi on 22 Dec; 'CM Kamal Yojana first installment' is a top Google Trends India search (50K+), opposition calls it an election bribe",
+    "sources": [
+      "https://newsonair.gov.in/pm-releases-first-instalment-installment-of-rs-10000-under-cm-kamal-yojana-in-varanasi-to-promote-womens-economic-empowerment/",
+      "https://www.tribuneindia.com/news/uttar-pradesh/cm-kamal-yojana-pm-modi-to-transfer-rs-10000-to-eligible-women-in-varanasi-on-december-22/amp/",
+      "https://timelinedaily.com/india/opposition-questions-timing-of-10000-women-s-cash-transfer-as-pm-modi-visits-varanasi",
+      "https://www.airnews.in/articles/4afd914c98-pm-modi-slams-congress-over-poverty-in-varanasi-while-transferring-rs-10-000-to-1-crore-women-under-cm-kamal-scheme",
+      "https://openthemagazine.com/politics/pm-modi-in-varanasi-rs-10000-to-women-scooters-for-girls-and-a-2027-pitch-against-opposition",
+      "https://www.thedailyjagran.com/business/news/cm-kamal-yojana-first-installment-pm-modi-likely-to-release-rs-10000-tomorrow-can-you-still-register-10340746"
+    ]
+  }
+}
