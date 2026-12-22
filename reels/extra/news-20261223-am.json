@@ -1,0 +1,141 @@
+{
+  "id": "news-20261223-am",
+  "day": 23,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "SPORTS",
+  "strap": "BIG NEWS",
+  "title": "India chase 169 with 21 balls left",
+  "format": "Trending news",
+  "ticker": "INDIA BEAT SRI LANKA BY 5 WICKETS   ●   AXAR PATEL 4/26   ●   ABHISHEK SHARMA 48 OFF 19   ●   169 CHASED IN 16.3 OVERS   ●   2ND T20I: DEC 24, CUTTACK",
+  "highlights": [
+    "169",
+    "Axar",
+    "Abhishek",
+    "wickets",
+    "balls"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "IND",
+      "voice": "You saw India chase 169 with 21 balls still left.",
+      "params": {
+        "headline": "169 chased, 21 balls left",
+        "accent": [
+          "21 balls"
+        ],
+        "sub": "India vs Sri Lanka · 1st T20I"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Tuesday night, Rajkot. India won the toss and bowled first. Sri Lanka's Kamindu Mendis smashed fifty eight off just twenty six balls, and they were ninety nine for three at halfway.",
+      "params": {
+        "query": "cricket stadium night",
+        "label": "Rajkot, 1st T20I",
+        "accent": [
+          "Rajkot"
+        ],
+        "stat": "Sri Lanka 99/3 at halfway",
+        "tag": "RAJKOT"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "IND",
+      "voice": "Then Axar Patel took over. Four wickets for twenty six runs, his first ever four wicket haul in T twenties. Sri Lanka finished on one sixty eight for eight.",
+      "params": {
+        "label": "Axar's wickets",
+        "value": 4,
+        "suffix": " for 26",
+        "sub": "His first T20I four-for"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "IND",
+      "voice": "The chase was fast. Abhishek Sharma hit forty eight off nineteen balls, including thirty two runs in one over. Ishan Kishan added forty one, and India crossed one hundred in under seven overs.",
+      "params": {
+        "left": {
+          "title": "Abhishek",
+          "points": [
+            "48 off 19",
+            "32 in one over"
+          ]
+        },
+        "right": {
+          "title": "Kishan",
+          "points": [
+            "41 runs",
+            "100 up in 6.4"
+          ]
+        },
+        "leftColor": "IND",
+        "rightColor": "NEWS"
+      }
+    },
+    {
+      "template": "timeline",
+      "team": "NEWS",
+      "voice": "But Sri Lanka struck back, three wickets in quick overs, including captain Shreyas Iyer for two. Naman Dhir calmly finished it, twenty eight not out, and India won by five wickets in sixteen point three overs.",
+      "params": {
+        "title": "How the chase went",
+        "accent": [
+          "chase"
+        ],
+        "events": [
+          {"year": "6.4", "label": "100 up"},
+          {"year": "10", "label": "Three quick wickets"},
+          {"year": "16.3", "label": "India win"}
+        ]
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "India lead the three match series one nil. The second T twenty is on Thursday, December twenty four, in Cuttack.",
+      "params": {
+        "query": "cricket ball pitch",
+        "label": "Next stop: Cuttack",
+        "accent": [
+          "Cuttack"
+        ],
+        "stat": "India lead 1-0",
+        "tag": "DEC 24"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "IND",
+      "voice": "169 chased with balls to spare. Who was your hero, Axar or Abhishek? Tell me below.",
+      "params": {
+        "text": "India lead the series 1-0",
+        "accent": [
+          "1-0"
+        ],
+        "next": "Next news: 8 PM"
+      }
+    }
+  ],
+  "caption": "India vs Sri Lanka 1st T20I: India chased 169 with 21 balls to spare and won by five wickets in Rajkot 🏏\nAxar Patel took 4 for 26, his first T20I four-wicket haul. Abhishek Sharma hit 48 off 19 balls. India lead the three-match series 1-0, with the second T20I in Cuttack on December 24.\n\nTell me: who was your hero, Axar or Abhishek? 👇",
+  "hashtags": [
+    "#indianews",
+    "#teamindia",
+    "#indvssl",
+    "#axarpatel"
+  ],
+  "first_comment": "Axar's 4 for 26 or Abhishek's 48 off 19: which won the match? 👇",
+  "research": {
+    "why": "Last night's top sports story: India open the T20I series vs Sri Lanka with a 5-wicket win in Rajkot, Axar 4/26",
+    "sources": [
+      "https://www.india.com/sports/cricket/ind-vs-sl-1st-t20i-axar-patels-4-wicket-haul-abhishek-sharmas-48-power-india-to-5-wicket-win-8555884/",
+      "https://www.pratidintime.com/sports/india-sri-lanka-first-t20i-match-report-12937988",
+      "https://telanganatoday.com/india-beat-sri-lanka-by-five-wickets"
+    ]
+  }
+}

@@ -4,3 +4,4 @@
 - 2026-12-21 · news-20261221-pm · Delhi DTC bus crash on MB Road: 6 dead, 30+ injured, brake failure suspected, inquiry report due in 24 hours
 - 2026-12-22 · news-20261222-am · India's first homegrown 10-qubit quantum chip unveiled in Vijayawada; quantum-safe bank centre with PNB, exports to US/EU
 - 2026-12-22 · news-20261222-pm · CM Kamal Yojana: PM releases first Rs 10,000 to UP women in Varanasi; Rs 20,000 grant + interest-free loan up to Rs 10 lakh, SP calls it election bribe
+- 2026-12-23 · news-20261223-am · India beat Sri Lanka by 5 wickets in 1st T20I at Rajkot: 169 chased with 21 balls left, Axar 4/26, Abhishek 48 off 19
