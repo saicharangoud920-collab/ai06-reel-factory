@@ -1,0 +1,120 @@
+{
+  "id": "ipl-025",
+  "day": 20,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "94 DAYS TO GO",
+  "strap": "IPL",
+  "title": "1,188 names: the IPL 2027 replacement list",
+  "format": "IPL series",
+  "highlights": [
+    "1,188",
+    "replacement",
+    "PSL",
+    "Bairstow"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "1,188 players, 12 pages. Your team's injury backup is on this list.",
+      "params": {
+        "headline": "1,188 backup players",
+        "accent": [
+          "1,188"
+        ],
+        "sub": "IPL 2027 replacement list"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "Here's what happened. On Monday, the BCCI sent all ten teams a twelve page list called the Registered Available Player Pool. In plain words, the backup list. If a player gets injured or pulls out, his team picks the replacement from these names.",
+      "params": {
+        "headline": "The backup list",
+        "accentWords": [
+          "backup"
+        ],
+        "accent": "amber",
+        "lines": [
+          "Sent on 21 Dec",
+          "All 10 teams",
+          "12 pages"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "Who made it? One, players who went unsold at the auction, like Wanindu Hasaranga and Devon Conway. Two, eight Indian internationals, including Umran Malik and Umesh Yadav. Three, twelve players from Bangladesh, like Taskin Ahmed.",
+      "params": {
+        "title": "Who is on it",
+        "accent": [
+          "on"
+        ],
+        "steps": [
+          "Unsold stars",
+          "8 India players",
+          "12 from Bangladesh"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "You'd think every unsold player is on it. Actually, four are missing. Kusal Mendis, Jake Fraser McGurk, Michael Bracewell and David Wiese signed for the Pakistan Super League, so they can't be IPL replacements.",
+      "params": {
+        "myth": "Every unsold player is on it",
+        "fact": "4 left out after PSL deals"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "And one surprise. Jonny Bairstow is still on the list, even though he has reportedly signed for the Pakistan league. He never pulled out of the IPL auction.",
+      "params": {
+        "headline": "Bairstow still in",
+        "accentWords": [
+          "Bairstow"
+        ],
+        "accent": "red",
+        "lines": [
+          "Reportedly PSL-bound",
+          "Never withdrew",
+          "Still on the list"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "So when a star gets injured in March, the next name will come from these twelve pages. Which unsold player deserves the first call? Comment one name.",
+      "params": {
+        "text": "Injury? Pick from 1,188",
+        "accent": [
+          "1,188"
+        ],
+        "next": "2 PM: Punjab Kings squad check"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL 2027 replacement list: BCCI sends 1,188 names to all 10 teams 📋\n\n📄 The Registered Available Player Pool (12 pages) went to franchises on 21 Dec. Teams pick injury replacements from it.\n✅ On it: Hasaranga, Conway, Gurbaz, Umran Malik, Umesh Yadav, 12 Bangladesh players.\n❌ Left out after PSL deals: Kusal Mendis, Jake Fraser-McGurk, Michael Bracewell, David Wiese.\n\nJonny Bairstow stays in, though he has reportedly signed for the PSL.\n\nTell me: Which unsold player deserves the first call? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplnews",
+    "#bcci"
+  ],
+  "first_comment": "Hasaranga or Conway: who gets picked first as a replacement? 👇",
+  "research": {
+    "why": "Fresh news: BCCI shared the 1,188-name replacement pool with all 10 teams on 21 Dec",
+    "sources": [
+      "https://crickettimes.com/2026/12/bcci-shares-replacement-player-list-with-ipl-teams-no-place-for-psl-bound-kusal-mendis-jake-fraser-mcgurk",
+      "https://www.outlookindia.com/sports/cricket/what-is-rapp-sheet-explainer-ipl-2026-available-replacements-steve-smith-daryl-mitchell"
+    ]
+  },
+  "ticker": "RAPP: 1,188 PLAYERS   ●   SENT TO 10 TEAMS ON 21 DEC   ●   MENDIS, FRASER-McGURK, BRACEWELL, WIESE OUT   ●   BAIRSTOW STAYS IN   ●   12 BANGLADESH PLAYERS"
+}

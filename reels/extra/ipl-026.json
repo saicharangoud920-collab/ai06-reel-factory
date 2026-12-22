@@ -1,0 +1,127 @@
+{
+  "id": "ipl-026",
+  "day": 20,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "94 DAYS TO GO",
+  "strap": "IPL",
+  "title": "Punjab Kings squad check: from collapse to Hardik",
+  "format": "IPL series",
+  "highlights": [
+    "Hardik",
+    "Boult",
+    "catches",
+    "seven"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Punjab were unbeaten in seven, then lost six straight. You need to see why.",
+      "params": {
+        "headline": "Unbeaten 7, then lost 6",
+        "accent": [
+          "6"
+        ],
+        "sub": "Punjab squad check"
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "photo",
+      "voice": "First, last season. Punjab didn't lose any of their first seven games. Then came six defeats in a row. They finished fifth with fifteen points, and missed the playoffs.",
+      "params": {
+        "query": "PCA Stadium Mohali",
+        "label": "5th, 15 points",
+        "accent": [
+          "5th,"
+        ],
+        "stat": "IPL 2026",
+        "tag": "HOME GROUND"
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "dial",
+      "voice": "Why? One big reason was the catching. Punjab dropped sixteen of their fifty six chances. They held only seventy one percent, reportedly the worst in the league.",
+      "params": {
+        "label": "Catches held in 2026",
+        "accent": "red",
+        "value": 71,
+        "verdict": "WORST",
+        "tag": "CATCHING"
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "steps",
+      "voice": "So what changed? One, Hardik Pandya arrives by trade from Mumbai, with Arshdeep Singh going the other way. Two, Trent Boult bought for five crore twenty lakh. Three, Akash Deep for three crore twenty lakh.",
+      "params": {
+        "title": "What's new",
+        "accent": [
+          "new"
+        ],
+        "steps": [
+          "Hardik Pandya by trade",
+          "Trent Boult ₹5.2 Cr",
+          "Akash Deep ₹3.2 Cr"
+        ]
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "compare",
+      "voice": "The strength: openers Priyansh Arya and Prabhsimran Singh, with captain Shreyas Iyer and Hardik behind them. The worry: only four overseas players can start, and Omarzai, Bartlett and Dwarshuis fight for the last seat.",
+      "params": {
+        "left": {
+          "title": "Strong",
+          "points": [
+            "Arya and Prabhsimran",
+            "Iyer and Hardik",
+            "Chahal's spin"
+          ]
+        },
+        "right": {
+          "title": "Worry",
+          "points": [
+            "4th overseas seat",
+            "Death bowling",
+            "Catching"
+          ]
+        }
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: this batting can beat anyone, but catches win matches. Can Hardik fix Punjab's second half? Comment yes or no.",
+      "params": {
+        "text": "Unbeaten 7, now finish it",
+        "accent": [
+          "7,"
+        ],
+        "next": "4 PM: the tied Super Over rule"
+      },
+      "team": "PBKS"
+    }
+  ],
+  "caption": "Punjab Kings squad check for IPL 2027: unbeaten in 7, then 6 losses in a row ❤️\n\n📉 IPL 2026: PBKS finished 5th with 15 points and dropped 16 of 56 catches.\n🆕 In: Hardik Pandya (trade from MI, Arshdeep Singh went to Mumbai), Trent Boult ₹5.2 Cr, Akash Deep ₹3.2 Cr.\n⚠️ Worry: four overseas seats, and Omarzai, Bartlett and Dwarshuis want the last one.\n\nTell me: Can Hardik fix Punjab's second half? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#punjabkings",
+    "#hardikpandya"
+  ],
+  "first_comment": "Omarzai, Bartlett or Dwarshuis: who gets Punjab's 4th overseas seat? 👇",
+  "research": {
+    "why": "Fifth team deep-dive: Punjab's 2026 collapse, the Hardik trade and the overseas squeeze",
+    "sources": [
+      "https://khelnow.com/cricket/reasons-punjab-kings-exit-playoffs-ipl-202605",
+      "https://www.outlookindia.com/sports/cricket/punjab-kings-pbks-full-squad-ipl-2027-auction-retained-traded-bought-players-price",
+      "https://www.mykhel.com/cricket/ipl-2027-punjab-kings-best-playing-xi-hardik-pandya-impact-player-options-462235.html"
+    ]
+  },
+  "ticker": "PBKS 5TH IN IPL 2026   ●   15 POINTS   ●   HARDIK PANDYA IN BY TRADE   ●   TRENT BOULT ₹5.2 Cr   ●   AKASH DEEP ₹3.2 Cr"
+}

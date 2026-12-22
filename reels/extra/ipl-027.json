@@ -1,0 +1,137 @@
+{
+  "id": "ipl-027",
+  "day": 20,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "94 DAYS TO GO",
+  "strap": "IPL",
+  "title": "Tied Super Over: the one-hour rule",
+  "format": "IPL series",
+  "highlights": [
+    "Super Over",
+    "hour",
+    "tie",
+    "Bumrah"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Tied Super Over? You won't believe the one-hour rule.",
+      "params": {
+        "headline": "Super Over tied?",
+        "accent": [
+          "tied?"
+        ],
+        "sub": "The one-hour rule"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "First, the basics. When a match is tied, each team plays one extra over, called the Super Over. Three batters, so two wickets and you're done. Most runs wins.",
+      "params": {
+        "headline": "One over each",
+        "accentWords": [
+          "One"
+        ],
+        "accent": "amber",
+        "lines": [
+          "3 batters",
+          "2 wickets max",
+          "Most runs wins"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "compare",
+      "voice": "It happened in twenty twenty. Punjab and Mumbai both made one seventy six. Then both made five in the Super Over. Tied again. Punjab won the second Super Over with two balls left.",
+      "params": {
+        "left": {
+          "title": "Punjab",
+          "points": [
+            "176 in 20 overs",
+            "5 in Super Over 1",
+            "Won Super Over 2"
+          ]
+        },
+        "right": {
+          "title": "Mumbai",
+          "points": [
+            "176 in 20 overs",
+            "5 in Super Over 1",
+            "11 in Super Over 2"
+          ]
+        },
+        "leftColor": "PBKS",
+        "rightColor": "MI"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "So can Bumrah just bowl again? Actually no. A bowler from one Super Over can't bowl the next one, and a batter who got out can't bat again.",
+      "params": {
+        "myth": "Your best bowler bowls again",
+        "fact": "No repeat bowlers or out batters"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "Since twenty twenty five, there's a clock. The first Super Over starts ten minutes after the match. The next ones follow within five minutes. And after one hour, if there's still no winner, the match is a tie.",
+      "params": {
+        "title": "The Super Over clock",
+        "accent": [
+          "clock"
+        ],
+        "events": [
+          {
+            "year": "+10m",
+            "label": "First Super Over"
+          },
+          {
+            "year": "+5m",
+            "label": "Next one"
+          },
+          {
+            "year": "1 hr",
+            "label": "Still level? Tie"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "So a tied Super Over isn't the end, but the hour is. Should IPL use a bowl out instead? Comment yes or no.",
+      "params": {
+        "text": "Super Overs, then 1 hour",
+        "accent": [
+          "hour"
+        ],
+        "next": "6 PM: three hat-tricks, one bowler"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL Super Over rules: what happens when the Super Over is tied too ⏱️\n\n🏏 Each team gets one over, 3 batters. Tied again? Another Super Over.\n🚫 Bowlers from the last Super Over can't bowl, and dismissed batters can't bat.\n⏰ Since IPL 2025, the winner must be found within 1 hour, or the match is a tie.\n\nPunjab beat Mumbai in a second Super Over in 2020.\n\nTell me: Should IPL use a bowl-out instead? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#superover",
+    "#cricketrules"
+  ],
+  "first_comment": "Who should bowl your team's Super Over in IPL 2027? 👇",
+  "research": {
+    "why": "Explainer: how a tied Super Over is decided, and the one-hour limit since 2025",
+    "sources": [
+      "https://www.outlookindia.com/sports/cricket/indian-premier-league-2025-bcci-sets-time-limit-for-super-overs-new-rule-explained",
+      "https://wisden.com/series/indian-premier-league-2020/cricket-news/ipl-tied-super-over-explainer-why-bumrah-shami-didnt-bowl-again"
+    ]
+  },
+  "ticker": "SUPER OVER: 3 BATTERS   ●   NO REPEAT BOWLERS   ●   FIRST ONE 10 MIN AFTER THE MATCH   ●   1 HOUR LIMIT   ●   PBKS BEAT MI IN 2 SUPER OVERS, 2020"
+}

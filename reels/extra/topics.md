@@ -23,3 +23,7 @@
 - 2026-12-22 · ipl-022 · Rajasthan Royals squad check: eight stars, four seats
 - 2026-12-22 · ipl-023 · IPL net run rate explained: the all-out trap
 - 2026-12-22 · ipl-024 · 263 and 49: RCB's best and worst day, same date
+- 2026-12-23 · ipl-025 · 1,188 names: the IPL 2027 replacement list
+- 2026-12-23 · ipl-026 · Punjab Kings squad check: unbeaten 7, then lost 6
+- 2026-12-23 · ipl-027 · Tied Super Over: the one-hour rule
+- 2026-12-23 · ipl-028 · Amit Mishra: three hat-tricks, three teams

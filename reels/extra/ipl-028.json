@@ -1,0 +1,134 @@
+{
+  "id": "ipl-028",
+  "day": 20,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "94 DAYS TO GO",
+  "strap": "IPL",
+  "title": "Three IPL hat-tricks, three different teams",
+  "format": "IPL series",
+  "highlights": [
+    "hat-trick",
+    "Mishra",
+    "Chahal",
+    "three"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Only one IPL bowler has three hat-tricks. You won't guess who.",
+      "params": {
+        "headline": "3 hat-tricks, 1 bowler",
+        "accent": [
+          "3"
+        ],
+        "sub": "IPL record"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "First, a hat-trick means three wickets in three balls in a row. In nineteen seasons, only one man has done it three times. Leg spinner Amit Mishra.",
+      "params": {
+        "headline": "Amit Mishra",
+        "accentWords": [
+          "Mishra"
+        ],
+        "accent": "amber",
+        "lines": [
+          "3 wickets, 3 balls",
+          "Done 3 times",
+          "Leg spinner"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "And each one came for a different team. Twenty oh eight for Delhi, figures of five for seventeen. Twenty eleven for Deccan Chargers against Punjab, four for nine. Twenty thirteen for Hyderabad against Pune, four for nineteen.",
+      "params": {
+        "title": "Three teams",
+        "accent": [
+          "teams"
+        ],
+        "events": [
+          {
+            "year": "2008",
+            "label": "Delhi · 5/17"
+          },
+          {
+            "year": "2011",
+            "label": "Deccan · 4/9"
+          },
+          {
+            "year": "2013",
+            "label": "Hyderabad · 4/19"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "photo",
+      "voice": "The third was the craziest. Pune Warriors lost by just eleven runs, after Mishra took out Bhuvneshwar Kumar, Rahul Sharma and Ashok Dinda.",
+      "params": {
+        "query": "Rajiv Gandhi International Cricket Stadium",
+        "label": "Hat-trick number 3",
+        "accent": [
+          "3"
+        ],
+        "stat": "Won by 11 runs",
+        "tag": "2013"
+      },
+      "team": "SRH"
+    },
+    {
+      "template": "steps",
+      "voice": "Who can catch him? One, Yuvraj Singh has two, both in twenty oh nine. Two, Yuzvendra Chahal has two, in twenty twenty two and twenty twenty five. And Chahal plays for Punjab in twenty twenty seven.",
+      "params": {
+        "title": "Closest chasers",
+        "accent": [
+          "chasers"
+        ],
+        "steps": [
+          "Mishra · 3",
+          "Yuvraj · 2",
+          "Chahal · 2"
+        ]
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "recap",
+      "voice": "So one more hat-trick and Chahal draws level with the record. Will Chahal take his third hat-trick this season? Comment yes or no.",
+      "params": {
+        "text": "Mishra 3, Chahal on 2",
+        "accent": [
+          "3,"
+        ],
+        "next": "Tomorrow 11 AM: fresh IPL news"
+      },
+      "team": "PBKS"
+    }
+  ],
+  "caption": "IPL hat-trick record: Amit Mishra took three, for three different teams 🎩\n\n🎯 2008 Delhi (5/17), 2011 Deccan Chargers (4/9), 2013 Sunrisers Hyderabad (4/19).\n🥈 Yuvraj Singh and Yuzvendra Chahal have two each. Chahal's came in 2022 and 2025.\n\nChahal plays for Punjab Kings in IPL 2027.\n\nTell me: Will Chahal take his third hat-trick this season? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplrecords",
+    "#hattrick"
+  ],
+  "first_comment": "Which bowler will take the first hat-trick of IPL 2027? 👇",
+  "research": {
+    "why": "History slot: the only bowler with three IPL hat-tricks, and who can catch him",
+    "sources": [
+      "https://www.espncricinfo.com/story/ipl-s-hat-trick-heroes-1086817",
+      "https://www.newsbytesapp.com/news/sports/how-many-bowlers-boast-multiple-ipl-hat-tricks/story",
+      "https://en.wikipedia.org/wiki/Amit_Mishra"
+    ]
+  },
+  "ticker": "MISHRA: 3 IPL HAT-TRICKS   ●   2008 DELHI 5/17   ●   2011 DECCAN 4/9   ●   2013 SRH 4/19   ●   YUVRAJ 2, CHAHAL 2"
+}
