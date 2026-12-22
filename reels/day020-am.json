@@ -1,0 +1,126 @@
+{
+  "id": "day020-am",
+  "day": 20,
+  "slot": "am",
+  "level": "Trending",
+  "title": "Who checks AI's 900-page maths proof?",
+  "format": "Trending explained",
+  "research": {
+    "trend": "OpenAI posted (19 Dec 2026, announced 20 Dec) an ~896-page manuscript plus 3 companion papers (~2,500 pages) and ~23,600 Lean files claiming its unreleased internal model proved the rank part of the Birch and Swinnerton-Dyer conjecture, a $1M Clay Millennium Prize problem. Leading coefficient left open in general. Not independently verified; Clay still lists it unsolved (needs publication + 2 years of scrutiny); OpenAI calls the unformalised parts raw research that 'could have issues'",
+    "why": "Biggest AI science story of the weekend, and it teaches how computers check maths proofs step by step (Lean) and why you should check AI's working too",
+    "sources": [
+      "https://thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof",
+      "https://www.datacamp.com/blog/openai-claims-proof-birch-and-swinnerton-dyer",
+      "https://officechai.com/ai/birch-and-swinnerton-dyer-rank-conjecture-explained/",
+      "https://letsdatascience.com/news/openai-posts-claimed-proofs-of-birch-and-swinnerton-dyer-ran-e5fd5606"
+    ]
+  },
+  "highlights": [
+    "checks",
+    "proof",
+    "Lean",
+    "step"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Nobody tells you who checks an AI's 900 page maths proof. It's not a teacher. Here's this weekend's big story.",
+      "params": {
+        "headline": "Who checks AI's maths proof?",
+        "accent": [
+          "checks"
+        ],
+        "sub": "900 pages from AI"
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "OpenAI, the company behind ChatGPT, says its unreleased AI proved a big part of a famous maths puzzle. It's one of seven Millennium Prize problems, worth one million dollars each.",
+      "params": {
+        "label": "Prize per problem",
+        "value": 1000000,
+        "prefix": "$",
+        "sub": "Seven famous problems"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "The puzzle is about curve equations and how many seed answers in fractions they have. Mathematicians have chased it since the nineteen sixties.",
+      "params": {
+        "headline": "A 60-year-old puzzle",
+        "accentWords": [
+          "60-year-old"
+        ],
+        "accent": "blue",
+        "lines": [
+          "Curve equations",
+          "Seed fraction answers",
+          "Open since 1960s"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "So who checks nine hundred pages? Think of your board exam. A tired examiner with a hundred copies can miss a skipped step. Now imagine an examiner who checks every single line and never gets tired.",
+      "params": {
+        "left": {
+          "title": "Human examiner",
+          "points": [
+            "Gets tired",
+            "Can miss a step"
+          ]
+        },
+        "right": {
+          "title": "Computer checker",
+          "points": [
+            "Checks every line",
+            "Never tired"
+          ]
+        }
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "That examiner is a program called Lean. One, the proof is written as code. Two, every step must follow from rules already proven. Three, if one step has a gap, Lean rejects it. OpenAI posted over twenty thousand such files.",
+      "params": {
+        "title": "How Lean checks",
+        "accent": [
+          "Lean"
+        ],
+        "steps": [
+          "Proof becomes code",
+          "Every step checked",
+          "One gap, rejected"
+        ]
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "So is it solved? Actually, not confirmed. No outside expert has signed off, and the prize rules need two years of checking. OpenAI says some parts could have issues.",
+      "params": {
+        "myth": "AI solved it, case closed",
+        "fact": "Not confirmed. Two years of checks"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, AI can sound sure and still be wrong. When ChatGPT does your maths, check every step, like Lean checks. Tonight, unsupervised learning.",
+      "params": {
+        "text": "Confident AI still needs checks",
+        "accent": [
+          "checks"
+        ],
+        "next": "Tonight: unsupervised learning"
+      }
+    }
+  ],
+  "caption": "Day 20: Who checks AI's 900-page maths proof? AI news: OpenAI claims its AI cracked part of a $1 million maths problem.\n\nOpenAI says an unreleased AI proved the \"rank\" part of the Birch and Swinnerton-Dyer puzzle, open since the 1960s.\nIt also posted 20,000+ files for Lean, a program that checks every step and rejects any gap.\nIt is NOT confirmed yet: no outside expert has signed off, and the prize needs 2 years of checking.\n\nWould you trust a maths proof that only a computer has checked? 👇\n\nSend this to the friend who copies ChatGPT's maths answers without checking 😅\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#openai",
+    "#mathematics",
+    "#leanprover",
+    "#learnai"
+  ],
+  "first_comment": "Would you trust a maths proof that only a computer has checked? Yes or no?"
+}
