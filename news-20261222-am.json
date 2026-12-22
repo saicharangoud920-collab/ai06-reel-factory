@@ -1,0 +1,21 @@
+{
+  "id": "news-20261222-am",
+  "day": 22,
+  "slot": "extra",
+  "title": "India's own quantum chip is here",
+  "status": "ready",
+  "problems": [],
+  "words": 197,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 391,
+  "duration": 86.1,
+  "size_mb": 48.8,
+  "caption": "India quantum chip: a 10-qubit quantum processor designed in India was unveiled in Vijayawada on Monday.\nIt was developed by Srishti Quantum and SRM, and a quantum cybersecurity centre with PNB opened to test safer bank locks. The state calls it the end of import dependence; the opposition YSRCP calls it a publicity stunt.\n\nTell me: would you study quantum computing? \ud83d\udc47",
+  "hashtags": [
+    "#indianews",
+    "#indiantech",
+    "#quantumcomputing",
+    "#amaravati"
+  ]
+}
