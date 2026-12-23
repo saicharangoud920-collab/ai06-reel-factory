@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-24",
+  "day": 21,
+  "reels": [
+    {
+      "id": "news-20261223-pm",
+      "title": "news-20261223-pm",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18156048187481669/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day020-pm",
+      "title": "Unsupervised learning",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18127844120091495/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "ipl-028",
+      "title": "ipl-028",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18085047659398334/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "ipl-027",
+      "title": "ipl-027",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18106870625059798/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "ipl-025",
+      "title": "ipl-025",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18153501991561521/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    },
+    {
+      "id": "day020-am",
+      "title": "Researcher picks a trending AI topic",
+      "error": "HTTP 400 from https://graph.facebook.com/v25.0/18136695415826322/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_i"
+    }
+  ],
+  "followers": 6,
+  "media_count": 81
+}
