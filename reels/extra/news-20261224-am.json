@@ -1,0 +1,135 @@
+{
+  "id": "news-20261224-am",
+  "day": 24,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "INDIA",
+  "strap": "BIG NEWS",
+  "title": "CAT 2026: only 12 hit 100 percentile",
+  "format": "Trending news",
+  "ticker": "CAT 2026 RESULT OUT   ●   2.44 LAKH APPEARED   ●   12 SCORE 100 PERCENTILE   ●   8 ENGINEERS, 4 NON-ENGINEERS   ●   SCORECARD AT IIMCAT.AC.IN",
+  "highlights": [
+    "CAT",
+    "12",
+    "percentile",
+    "IIM"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "2.44 lakh took CAT. Only 12 of you scored a perfect 100 percentile.",
+      "params": {
+        "headline": "CAT 2026: only 12 perfect",
+        "accent": [
+          "12"
+        ],
+        "sub": "IIM Indore · 23 Dec"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "On Wednesday afternoon, IIM Indore released the CAT 2026 results. CAT is the entrance exam for India's top business schools, the IIMs. The exam was held on November twenty nine.",
+      "params": {
+        "query": "students laptop exam",
+        "label": "Results out Wednesday",
+        "accent": [
+          "Wednesday"
+        ],
+        "stat": "Exam held 29 Nov",
+        "tag": "CAT 2026"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "NEWS",
+      "voice": "About two point four four lakh students sat the exam. Just twelve scored one hundred percentile. That is roughly one in every twenty thousand.",
+      "params": {
+        "label": "Scored 100 percentile",
+        "accent": [
+          "100"
+        ],
+        "value": 12,
+        "sub": "Out of 2.44 lakh"
+      }
+    },
+    {
+      "template": "mythfact",
+      "team": "NEWS",
+      "voice": "Many think percentile means marks. But actually, it shows how many test takers you beat. One hundred percentile means nobody scored above you.",
+      "params": {
+        "myth": "Percentile means your marks",
+        "fact": "It shows how many you beat"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "IND",
+      "voice": "Who are the twelve? Nine men and three women. Eight are engineers, and four come from other backgrounds. Haryana and Maharashtra lead with three toppers each.",
+      "params": {
+        "left": {
+          "title": "Engineers",
+          "points": [
+            "8 toppers",
+            "Still the majority"
+          ]
+        },
+        "right": {
+          "title": "Others",
+          "points": [
+            "4 toppers",
+            "Proof it's open"
+          ]
+        },
+        "leftColor": "IND",
+        "rightColor": "NEWS"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Took the exam? Download your scorecard at i i m cat dot a c dot in with your application ID. It stays valid for one year. Next, each IIM shortlists students using its own rules.",
+      "params": {
+        "query": "university campus",
+        "label": "Scorecard at iimcat.ac.in",
+        "accent": [
+          "iimcat.ac.in"
+        ],
+        "stat": "Valid for one year",
+        "tag": "WHAT NEXT"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "Only 12 perfect scores this year. Did you take CAT? Tell me your percentile below.",
+      "params": {
+        "text": "12 perfect scores in CAT 2026",
+        "accent": [
+          "12"
+        ],
+        "next": "Next news: 8 PM"
+      }
+    }
+  ],
+  "caption": "CAT 2026 result is out: only 12 candidates scored 100 percentile out of about 2.44 lakh who appeared 🎓\nIIM Indore released the results on 23 December. The 12 toppers are 9 men and 3 women, 8 engineers and 4 non-engineers. Download your scorecard at iimcat.ac.in with your application ID; it is valid for one year.\n\nTell me: did you take CAT this year, and what's your next step? 👇",
+  "hashtags": [
+    "#indianews",
+    "#cat2026",
+    "#mba",
+    "#iim"
+  ],
+  "first_comment": "Engineer or non-engineer: who has the edge in CAT? 👇",
+  "research": {
+    "why": "Top exam/jobs story: CAT 2026 result out from IIM Indore on 23 Dec, 12 of 2.44 lakh score 100 percentile",
+    "sources": [
+      "https://www.careers360.com/mba/articles/cat-2026-result-statistics-iim-indore-press-release-highlights",
+      "https://www.thedailyjagran.com/education/news/cat-2026-result-out-12-candidates-score-100-percentile-3-women-among-top-scorers-check-statewise-toppers-list-and-direct-link-here-10341030",
+      "https://www.shiksha.com/news/mba-cat-2026-result-out-12-candidates-score-100-percentile-highest-from-state-blogId-249878"
+    ]
+  }
+}

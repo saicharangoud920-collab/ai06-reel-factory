@@ -6,3 +6,4 @@
 - 2026-12-22 · news-20261222-pm · CM Kamal Yojana: PM releases first Rs 10,000 to UP women in Varanasi; Rs 20,000 grant + interest-free loan up to Rs 10 lakh, SP calls it election bribe
 - 2026-12-23 · news-20261223-am · India beat Sri Lanka by 5 wickets in 1st T20I at Rajkot: 169 chased with 21 balls left, Axar 4/26, Abhishek 48 off 19
 - 2026-12-23 · news-20261223-pm · Dense Delhi fog: visibility ~50 m at Palam, 150+ flights delayed and 20+ cancelled at IGI airport
+- 2026-12-24 · news-20261224-am · CAT 2026 result out (IIM Indore): only 12 of 2.44 lakh score 100 percentile; 9 men, 3 women, 8 engineers
