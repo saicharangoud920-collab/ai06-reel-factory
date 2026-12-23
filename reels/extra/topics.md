@@ -27,3 +27,7 @@
 - 2026-12-23 · ipl-026 · Punjab Kings squad check: unbeaten 7, then lost 6
 - 2026-12-23 · ipl-027 · Tied Super Over: the one-hour rule
 - 2026-12-23 · ipl-028 · Amit Mishra: three hat-tricks, three teams
+- 2026-12-24 · ipl-029 · Rajasthan Royals sold: $67M in 2008, $1.65B now
+- 2026-12-24 · ipl-030 · Sunrisers squad check: life after Travis Head
+- 2026-12-24 · ipl-031 · IPL groups: why you play some teams once
+- 2026-12-24 · ipl-032 · Delhi, Punjab, Lucknow: still no IPL title

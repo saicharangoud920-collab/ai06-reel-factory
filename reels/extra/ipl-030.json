@@ -1,0 +1,133 @@
+{
+  "id": "ipl-030",
+  "day": 21,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "93 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Sunrisers Hyderabad squad check: life after Travis Head",
+  "highlights": [
+    "Head",
+    "Abhishek",
+    "Eliminator",
+    "Natarajan"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "You lost Travis Head, Sunrisers fans. Here's the new plan.",
+      "params": {
+        "headline": "No Travis Head?",
+        "accent": [
+          "Head?"
+        ],
+        "sub": "Sunrisers squad check"
+      },
+      "team": "SRH"
+    },
+    {
+      "template": "photo",
+      "voice": "First, last season. Sunrisers won nine of fourteen games and finished third with eighteen points. Then Rajasthan knocked them out in the Eliminator.",
+      "params": {
+        "query": "Rajiv Gandhi International Cricket Stadium",
+        "label": "3rd, 18 points",
+        "accent": [
+          "3rd,"
+        ],
+        "stat": "Out in Eliminator",
+        "tag": "HOME GROUND"
+      },
+      "team": "SRH"
+    },
+    {
+      "template": "statement",
+      "voice": "The batting was the engine. Heinrich Klaasen made six hundred and twenty four runs, Ishan Kishan six hundred and two, Abhishek Sharma five hundred and sixty three. All three stay.",
+      "params": {
+        "headline": "1,789 runs stay",
+        "accent": "amber",
+        "accentWords": [
+          "1,789"
+        ],
+        "lines": [
+          "Klaasen 624",
+          "Kishan 602",
+          "Abhishek 563"
+        ]
+      },
+      "team": "SRH"
+    },
+    {
+      "template": "steps",
+      "voice": "So what changed? One, Travis Head was released. Two, trades brought three bowlers: T Natarajan, Khaleel Ahmed and Nathan Ellis. Three, the auction added Yeswanth, Shai Hope, Hetmyer and Rachin Ravindra.",
+      "params": {
+        "title": "What changed",
+        "accent": [
+          "changed"
+        ],
+        "steps": [
+          "Head released",
+          "Natarajan, Khaleel, Ellis",
+          "Yeswanth, Hope, Rachin"
+        ]
+      },
+      "team": "SRH"
+    },
+    {
+      "template": "compare",
+      "voice": "The strength: a deeper bowling attack around captain Pat Cummins, and Eshan Malinga, who took twenty wickets. The worry: a new opening partner for Abhishek, and eight overseas players for only four seats.",
+      "params": {
+        "left": {
+          "title": "Strong",
+          "points": [
+            "Klaasen and Kishan",
+            "Cummins plus 3 pacers",
+            "Malinga 20 wickets"
+          ]
+        },
+        "right": {
+          "title": "Worry",
+          "points": [
+            "Head's opening spot",
+            "8 overseas, 4 seats",
+            "Lost Eliminator"
+          ]
+        }
+      },
+      "team": "SRH"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: this bowling is better than last year, but Head's spot is the big question. Who should open with Abhishek? Comment one name.",
+      "params": {
+        "text": "Head gone, bowling up",
+        "accent": [
+          "up"
+        ],
+        "next": "4 PM: why you play some teams once"
+      },
+      "team": "SRH"
+    }
+  ],
+  "caption": "Sunrisers Hyderabad squad check for IPL 2027: life after Travis Head 🧡\n\n📊 IPL 2026: SRH finished 3rd with 18 points, then lost the Eliminator to Rajasthan.\n🔥 Klaasen 624, Kishan 602 and Abhishek 563 runs. All three stay.\n🆕 In: Natarajan, Khaleel Ahmed, Nathan Ellis by trade, plus Yeswanth, Shai Hope, Hetmyer and Rachin Ravindra. Out: Travis Head.\n\nTell me: Who should open with Abhishek Sharma? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#srh",
+    "#sunrisershyderabad"
+  ],
+  "first_comment": "Kishan, Hope or Rachin: who opens with Abhishek? 👇",
+  "research": {
+    "why": "Sixth team deep-dive: SRH's 2026 finish, Head's release, new bowling trades and the opening question",
+    "sources": [
+      "https://en.wikipedia.org/wiki/2026_Sunrisers_Hyderabad_season",
+      "https://sports.yahoo.com/general/articles/srh-ipl-squad-2027-sunrisers-151200612.html",
+      "https://khelnow.com/cricket/ipl-2027-full-squad-srh-after-auction-202612",
+      "https://www.newsx.com/sports/ipl-2027-auction-sunrisers-hyderabad-full-squad-revealed-check-srh-complete-players-list-bailapudi-yeswanths-rs-1525-crore-deal-7-new-signings-remaining-purse-and-all-details-299565/"
+    ]
+  },
+  "ticker": "SRH 3RD IN IPL 2026   ●   18 POINTS   ●   TRAVIS HEAD RELEASED   ●   IN: NATARAJAN, KHALEEL, ELLIS   ●   CAPTAIN: PAT CUMMINS"
+}

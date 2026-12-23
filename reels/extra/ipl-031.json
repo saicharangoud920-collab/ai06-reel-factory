@@ -1,0 +1,128 @@
+{
+  "id": "ipl-031",
+  "day": 21,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "93 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "IPL groups explained: why you play some teams once",
+  "highlights": [
+    "twice",
+    "once",
+    "groups",
+    "fourteen"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Your team plays some rivals twice, others only once. Here's why.",
+      "params": {
+        "headline": "Twice or just once?",
+        "accent": [
+          "once?"
+        ],
+        "sub": "IPL groups explained"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "Ten teams. If everyone played everyone home and away, that's ninety league games. Too many. So since twenty twenty two, each team plays fourteen, and the league has seventy games.",
+      "params": {
+        "headline": "90 games is too many",
+        "accent": "red",
+        "accentWords": [
+          "90"
+        ],
+        "lines": [
+          "10 teams",
+          "14 games each",
+          "70 league games"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "Here's the trick. One, ten teams split into two groups of five, seeded by titles and finals. Two, you play your own group twice. That's eight. Three, the matching team in the other group, also twice. Four, the other four, just once.",
+      "params": {
+        "title": "How 14 is built",
+        "accent": [
+          "14"
+        ],
+        "steps": [
+          "Two groups of five",
+          "Own group twice: 8",
+          "Twin team twice: 2",
+          "Other four once: 4"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "compare",
+      "voice": "Take twenty twenty two. Chennai played Hyderabad, Bengaluru, Punjab and Gujarat twice. From the other group, Mumbai sat in the same row, so Chennai played Mumbai twice too. Kolkata, Rajasthan, Delhi and Lucknow? Only once.",
+      "params": {
+        "left": {
+          "title": "CSK: twice",
+          "points": [
+            "SRH, RCB",
+            "PBKS, GT",
+            "Mumbai"
+          ]
+        },
+        "right": {
+          "title": "CSK: once",
+          "points": [
+            "KKR, RR",
+            "DC, LSG"
+          ]
+        },
+        "leftColor": "CSK",
+        "rightColor": "MI"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "So are there two points tables? Actually, no. The groups only decide the fixtures. All ten teams sit in one table, and the top four go through.",
+      "params": {
+        "myth": "Two groups, two tables",
+        "fact": "One table, top four go through"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "So once or twice depends on your group. Which rival should your team play twice every season? Comment the team.",
+      "params": {
+        "text": "Own group twice, rest once",
+        "accent": [
+          "twice,"
+        ],
+        "next": "6 PM: three teams still waiting"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL groups explained: why your team plays some rivals twice and others only once 🗓️\n\n🔢 10 teams, 14 games each, 70 league games.\n👥 Two groups of five, seeded by titles and finals. Your own group twice (8), your twin team in the other group twice (2), the other four once (4).\n📋 It's still one points table: the top four go through.\n\nTell me: Which rival should your team play twice every season? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplrules",
+    "#iplschedule"
+  ],
+  "first_comment": "CSK vs MI twice every season: fair or lucky? 👇",
+  "research": {
+    "why": "Explainer: how the 10-team IPL builds 14 league games from two seeded groups",
+    "sources": [
+      "https://www.espncricinfo.com/story/ipl-2022-unveils-new-format-with-two-groups-and-seedings-1302674",
+      "https://www.wisden.com/series/tata-indian-premier-league-2023-24/cricket-news/ipl-2024-groups-how-teams-divided-groups-this-time"
+    ]
+  },
+  "ticker": "10 TEAMS   ●   14 LEAGUE GAMES EACH   ●   70 LEAGUE GAMES   ●   2 GROUPS OF 5   ●   ONE POINTS TABLE"
+}

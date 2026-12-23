@@ -1,0 +1,134 @@
+{
+  "id": "ipl-029",
+  "day": 21,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "93 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Rajasthan Royals' new owners: the $1.65 billion deal",
+  "highlights": [
+    "billion",
+    "Mittal",
+    "sixty seven",
+    "Poonawalla"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Rajasthan Royals just changed owners. You won't believe the price.",
+      "params": {
+        "headline": "RR sold for $1.65 billion",
+        "accent": [
+          "billion"
+        ],
+        "sub": "Deal done 23 Dec"
+      },
+      "team": "RR"
+    },
+    {
+      "template": "photo",
+      "voice": "It's official. On Wednesday, the deal closed. A group called Westview Sports, led by Aditya Mittal, now owns Rajasthan. The Paarl Royals and Barbados Tridents came in the same deal.",
+      "params": {
+        "query": "Sawai Mansingh Stadium Jaipur",
+        "label": "New owners in Jaipur",
+        "accent": [
+          "owners"
+        ],
+        "stat": "Lead owner: Aditya Mittal",
+        "tag": "HOME GROUND"
+      },
+      "team": "RR"
+    },
+    {
+      "template": "counter",
+      "voice": "The price? One point six five billion dollars. That's about fifteen thousand six hundred and sixty crore rupees.",
+      "params": {
+        "label": "Price of the deal",
+        "value": 15660,
+        "prefix": "₹",
+        "suffix": " Cr",
+        "sub": "$1.65 billion"
+      },
+      "team": "RR"
+    },
+    {
+      "template": "timeline",
+      "voice": "Now look back. In twenty oh eight, Manoj Badale's group bought Rajasthan for sixty seven million dollars, the cheapest of the first eight teams. That same year, they won the IPL. By twenty twenty one, the team was valued at two hundred and fifty million. Now, one point six five billion.",
+      "params": {
+        "title": "From cheapest to $1.65B",
+        "accent": [
+          "$1.65B"
+        ],
+        "events": [
+          {
+            "year": "2008",
+            "label": "Bought for $67M"
+          },
+          {
+            "year": "2008",
+            "label": "Won the IPL"
+          },
+          {
+            "year": "2021",
+            "label": "Valued $250M"
+          },
+          {
+            "year": "2026",
+            "label": "Sold for $1.65B"
+          }
+        ]
+      },
+      "team": "RR"
+    },
+    {
+      "template": "steps",
+      "voice": "So who is who? One, Aditya Mittal is lead owner. Two, Adar Poonawalla reportedly holds nineteen percent. Three, Kumar Sangakkara stays as head coach.",
+      "params": {
+        "title": "Who runs RR now",
+        "accent": [
+          "now"
+        ],
+        "steps": [
+          "Aditya Mittal, lead owner",
+          "Poonawalla 19% stake",
+          "Sangakkara stays coach"
+        ]
+      },
+      "team": "RR"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: the money is huge, but trophies need players, not owners. Can new owners bring Rajasthan's second title? Comment yes or no.",
+      "params": {
+        "text": "Bought $67M, sold $1.65B",
+        "accent": [
+          "$1.65B"
+        ],
+        "next": "2 PM: Sunrisers squad check"
+      },
+      "team": "RR"
+    }
+  ],
+  "caption": "Rajasthan Royals new owners: the IPL team was sold for $1.65 billion 💗\n\n🤝 The deal closed on 23 Dec. Westview Sports, led by Aditya Mittal, now owns RR, plus Paarl Royals and Barbados Tridents.\n📈 In 2008 RR cost $67 million, the cheapest of the first 8 teams. Today: about ₹15,660 Cr.\n👥 Adar Poonawalla reportedly holds 19%. Kumar Sangakkara stays as head coach.\n\nTell me: Can the new owners bring Rajasthan's second title? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#rajasthanroyals",
+    "#iplnews"
+  ],
+  "first_comment": "RR won the very first IPL in 2008. When do they win the next one? 👇",
+  "research": {
+    "why": "Fresh news: the Mittal-led takeover of Rajasthan Royals closed on 23 Dec 2026",
+    "sources": [
+      "https://www.tribuneindia.com/news/sports/new-rr-lead-owner-aditya-mittal-reflects-on-full-circle-moment-of-acquiring-pink-franchise-ahead-of-ipl-2027/",
+      "https://www.nationpress.com/sports/mittals-complete-rajasthan-royals-takeover",
+      "https://www.newsbytesapp.com/news/sports/aditya-mittal-to-serve-as-lead-owner-of-rajasthan-royals/story",
+      "https://en.wikipedia.org/wiki/Rajasthan_Royals"
+    ]
+  },
+  "ticker": "RR SALE CLOSED 23 DEC   ●   $1.65 BILLION   ●   LEAD OWNER: ADITYA MITTAL   ●   2008 PRICE: $67 MILLION   ●   SANGAKKARA STAYS COACH"
+}

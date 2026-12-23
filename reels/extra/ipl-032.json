@@ -1,0 +1,133 @@
+{
+  "id": "ipl-032",
+  "day": 21,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "93 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "19 IPL finals: three teams still waiting for a title",
+  "highlights": [
+    "never",
+    "eighteen",
+    "Delhi",
+    "Punjab",
+    "Lucknow"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Nineteen IPL seasons, and three teams have never won it. Is yours one?",
+      "params": {
+        "headline": "3 teams, 0 titles",
+        "accent": [
+          "0"
+        ],
+        "sub": "19 seasons of IPL"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "Bengaluru know the pain. They lost finals in twenty oh nine, twenty eleven and twenty sixteen. They waited eighteen seasons, then won in twenty twenty five, and again in twenty twenty six.",
+      "params": {
+        "title": "RCB: 18-year wait",
+        "accent": [
+          "18-year"
+        ],
+        "events": [
+          {
+            "year": "2009",
+            "label": "Lost final"
+          },
+          {
+            "year": "2011",
+            "label": "Lost final"
+          },
+          {
+            "year": "2016",
+            "label": "Lost final"
+          },
+          {
+            "year": "2025",
+            "label": "Finally champions"
+          }
+        ]
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "photo",
+      "voice": "Now the three still waiting. Delhi reached just one final, in twenty twenty, and lost to Mumbai by five wickets. KL Rahul leads them in twenty twenty seven.",
+      "params": {
+        "query": "Arun Jaitley Stadium Delhi",
+        "label": "Delhi: 1 final, lost",
+        "accent": [
+          "lost"
+        ],
+        "stat": "2020 vs MI",
+        "tag": "HOME GROUND"
+      },
+      "team": "DC"
+    },
+    {
+      "template": "statement",
+      "voice": "Punjab came closest. Two finals, two defeats. Kolkata beat them by three wickets in twenty fourteen. Bengaluru beat them by six runs in twenty twenty five.",
+      "params": {
+        "headline": "Punjab: 2 finals, 0 wins",
+        "accent": "red",
+        "accentWords": [
+          "0"
+        ],
+        "lines": [
+          "2014: lost to KKR",
+          "2025: lost to RCB",
+          "By 6 runs"
+        ]
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "mythfact",
+      "voice": "And Lucknow? Some say new teams need years. But Gujarat joined with Lucknow in twenty twenty two and won the title that same season. Lucknow have not reached a final yet.",
+      "params": {
+        "myth": "New teams need years",
+        "fact": "Gujarat won in its first season"
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: one of these three is due. Delhi, Punjab or Lucknow: who wins their first title first? Comment one team.",
+      "params": {
+        "text": "DC, PBKS, LSG still waiting",
+        "accent": [
+          "waiting"
+        ],
+        "next": "Tomorrow 11 AM: fresh IPL news"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL teams that have never won the title: Delhi, Punjab and Lucknow, after 19 seasons 🏆\n\n⏳ RCB lost finals in 2009, 2011 and 2016, then won in 2025 and 2026.\n💔 Delhi: one final, lost to MI in 2020. Punjab: lost in 2014 to KKR and in 2025 to RCB by 6 runs.\n🆕 Lucknow and Gujarat both joined in 2022. Gujarat won that year; Lucknow have not reached a final.\n\nTell me: Which of these three wins its first IPL title first? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplhistory",
+    "#iplrecords"
+  ],
+  "first_comment": "Delhi, Punjab or Lucknow: who breaks the drought first? 👇",
+  "research": {
+    "why": "History: the three current teams with no IPL title, and how close each came",
+    "sources": [
+      "https://www.sportskeeda.com/cricket/ipl-winners-list",
+      "https://www.sportsboom.com/cricket/indian-premier-league/ipl-teams-without-title",
+      "https://www.skysports.com/cricket/news/12040/13549602/virat-kohli-stars-as-royal-challengers-bengaluru-defend-ipl-title-with-five-wicket-victory-over-gujarat-titans",
+      "https://www.espn.in/cricket/story/_/id/50778501/ipl-2027-delhi-capitals-name-kl-rahul-new-captain"
+    ]
+  },
+  "ticker": "19 SEASONS OF IPL   ●   NO TITLE YET: DC, PBKS, LSG   ●   PBKS LOST 2014 AND 2025 FINALS   ●   DC LOST 2020 FINAL   ●   IPL 2027 STARTS 27 MARCH"
+}
