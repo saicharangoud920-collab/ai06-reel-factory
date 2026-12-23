@@ -1,0 +1,117 @@
+{
+  "id": "news-20261223-pm",
+  "day": 23,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "INDIA",
+  "strap": "BIG NEWS",
+  "title": "Delhi fog: 150+ flights delayed",
+  "format": "Trending news",
+  "ticker": "DENSE FOG AT DELHI AIRPORT   ●   VISIBILITY DOWN TO 50 METRES   ●   150+ FLIGHTS DELAYED   ●   20+ CANCELLED   ●   CHECK FLIGHT STATUS BEFORE YOU LEAVE",
+  "highlights": [
+    "fog",
+    "50",
+    "150",
+    "flight"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "Delhi fog cut visibility to 50 metres. Your flight could be stuck.",
+      "params": {
+        "headline": "Delhi fog: 50 metres",
+        "accent": [
+          "50 metres"
+        ],
+        "sub": "Delhi airport · 23 Dec"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Wednesday morning, Delhi woke up inside a thick white blanket. Near the airport at Palam, visibility reportedly fell to about fifty metres. That is less than half a cricket ground.",
+      "params": {
+        "query": "foggy airport runway",
+        "label": "Palam, Wednesday morning",
+        "accent": [
+          "Palam"
+        ],
+        "stat": "Visibility about 50 m",
+        "tag": "DENSE FOG"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "NEWS",
+      "voice": "The result? Over one hundred and fifty flights delayed and more than twenty cancelled, as per Flightradar24 data. Some reports put it above two hundred delays.",
+      "params": {
+        "label": "Flights delayed",
+        "value": 150,
+        "suffix": "+",
+        "sub": "20+ cancelled"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Some passengers waited inside planes stuck in the take-off queue. Flights from Abu Dhabi, Kuwait and Singapore landed late. Air India, IndiGo and Akasa Air all said fog hit their schedules.",
+      "params": {
+        "query": "airport departure board",
+        "label": "Take-off queue",
+        "accent": [
+          "queue"
+        ],
+        "stat": "Air India, IndiGo, Akasa hit",
+        "tag": "DELAYS"
+      }
+    },
+    {
+      "template": "steps",
+      "team": "IND",
+      "voice": "Flying from Delhi soon? One, check your flight status on the airline app before you leave home. Two, watch for SMS and WhatsApp alerts. Three, if it is cancelled, ask for a free reschedule or refund. Air India says its Fog Care plan offers that for eligible bookings.",
+      "params": {
+        "title": "Flying this week?",
+        "accent": "amber",
+        "steps": [
+          "Check flight status",
+          "Watch SMS alerts",
+          "Ask for refund"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "And the fog season officially runs till February fifteen. So, has fog ever stuck your flight? Tell me below.",
+      "params": {
+        "text": "Fog season runs till Feb 15",
+        "accent": [
+          "Feb 15"
+        ],
+        "next": "Next news: 8 AM"
+      }
+    }
+  ],
+  "caption": "Delhi fog flight delays: over 150 flights delayed and 20+ cancelled at Delhi airport as visibility fell to about 50 metres ✈️\nAir India, IndiGo and Akasa Air said fog hit their schedules on Wednesday morning. Before you fly, check your flight status on the airline app, and ask about free rescheduling or refunds if your flight is cancelled.\n\nTell me: has fog ever stuck your flight? 👇",
+  "hashtags": [
+    "#indianews",
+    "#flightdelay",
+    "#delhifog",
+    "#delhiairport"
+  ],
+  "first_comment": "Train or flight in this fog season: which would you pick? 👇",
+  "research": {
+    "why": "Top weather/travel story today: dense Delhi fog, visibility ~50 m, 150+ flights delayed and 20+ cancelled",
+    "sources": [
+      "https://english.bombaysamachar.com/india-news/delhi-airport-flights-delayed/",
+      "https://english.dainikjagranmpcg.com/top-stories/delhi-fog-150-flights-delayed-air-india-issues-advisory/article-53543",
+      "https://www.malaymail.com/news/world/2026/12/23/dense-fog-disrupts-delhi-flights-nearly-20-cancelled-and-150-delayed/248252",
+      "https://www.newsx.com/business/delhi-airport-travel-alert-over-200-flights-delayed-over-30-cancelled-due-to-dense-fog-airlines-issue-warnings-check-this-update-300756/",
+      "https://kiosknews.app/article/acd940d95074b44f"
+    ]
+  }
+}
