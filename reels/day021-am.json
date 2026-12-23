@@ -1,0 +1,159 @@
+{
+  "id": "day021-am",
+  "day": 21,
+  "slot": "am",
+  "level": "Trending",
+  "title": "The Gemini bug that leaked chat titles",
+  "format": "Trending explained",
+  "research": {
+    "trend": "Researcher Paul Koeck disclosed (19 Dec 2026, top of Hacker News and covered 20-22 Dec) a now-fixed Gemini web bug: Gemini's live update feed (Google's 'Punctual' service) sent other users' AI-generated chat titles, chat IDs and a stable pseudonymous user code to a signed-out browser, because per-user notifications were marked public and the user-ID path was only a filter. Full prompts, replies and names were not in the feed. Reported 7 Sep, fixed 19 Nov, $31,337 Google VRP reward 3 Dec. Whether anyone else exploited it is not known; no public Google statement",
+    "why": "Fresh privacy story about an app millions of Indians use; teaches 'a filter is not a lock' and a simple habit, not panic (already fixed)",
+    "sources": [
+      "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "https://ai-tldr.dev/releases/google-gemini-chat-titles-leak/",
+      "https://letsdatascience.com/news/google-fixes-gemini-flaw-exposing-other-users-chat-titles-to-683e5a9d",
+      "https://news.ycombinator.com/item?id=50980867"
+    ]
+  },
+  "highlights": [
+    "title",
+    "filter",
+    "lock",
+    "public"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "One wrong setting let anyone watch your Gemini chat titles live, with no login at all. It's fixed now. Here's how.",
+      "params": {
+        "headline": "Your Gemini titles went public?",
+        "accent": [
+          "public?"
+        ],
+        "sub": "Bug now fixed"
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "Say Priya in Pune asks Gemini to plan her home loan EMI. Gemini quietly names that chat in her side menu. That title is a tiny summary of her question.",
+      "params": {
+        "title": "Gemini names your chat",
+        "messages": [
+          {
+            "from": "user",
+            "text": "Plan my home loan EMI"
+          },
+          {
+            "from": "ai",
+            "text": "Sure, let's start with your salary"
+          },
+          {
+            "from": "ai",
+            "text": "Chat saved: Home loan EMI plan"
+          }
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Think of an office reception. Every parcel has a name slip, and you see only your slips. Now imagine the slips were stamped public. Anyone could read them, but not open the parcels.",
+      "params": {
+        "headline": "Slips, not parcels",
+        "accent": "purple",
+        "accentWords": [
+          "Slips"
+        ],
+        "lines": [
+          "Slip = chat title",
+          "Parcel = full chat",
+          "Stamped public"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "The bug, in three steps. One, Gemini's live feed tells your browser when a chat updates. Two, your browser asked for updates using your ID, but that ID was a filter, not a lock. Three, the updates were marked public, so a researcher dropped the filter and saw strangers' titles, signed out.",
+      "params": {
+        "title": "How it leaked",
+        "accent": [
+          "leaked"
+        ],
+        "steps": [
+          "Live update feed",
+          "ID only a filter",
+          "Marked public"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Exposed: chat titles, chat IDs, and a code linking one person's chats. Not prompts, replies or names. Whether anyone misused it is unknown.",
+      "params": {
+        "left": {
+          "title": "Exposed",
+          "points": [
+            "Chat titles",
+            "Chat IDs",
+            "Linking code"
+          ]
+        },
+        "right": {
+          "title": "Not exposed",
+          "points": [
+            "Full prompts",
+            "Gemini's replies",
+            "Names"
+          ]
+        }
+      }
+    },
+    {
+      "template": "timeline",
+      "voice": "Researcher Paul Koeck reported it in September. Google fixed it in November and paid him thirty one thousand three hundred thirty seven dollars.",
+      "params": {
+        "title": "From report to fix",
+        "accent": [
+          "fix"
+        ],
+        "events": [
+          {
+            "year": "Sep 7",
+            "label": "Bug reported"
+          },
+          {
+            "year": "Nov 19",
+            "label": "Google fixes it"
+          },
+          {
+            "year": "Dec 3",
+            "label": "$31,337 reward"
+          },
+          {
+            "year": "Dec 19",
+            "label": "Made public"
+          }
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, a filter is not a lock. Keep passwords and Aadhaar numbers out of AI chats. Tonight, reinforcement learning: how AI learns from one wrong move at a time.",
+      "params": {
+        "text": "A filter is not a lock",
+        "accent": [
+          "lock"
+        ],
+        "next": "Tonight: reinforcement learning"
+      }
+    }
+  ],
+  "caption": "Day 21: The Gemini bug that leaked chat titles. AI news: strangers could watch Gemini chat titles live, no login. Fixed.\n\nWhen you start a chat, Gemini writes a short title for it, a tiny summary of your question.\nResearcher Paul Koeck found Gemini's live update feed marked those updates public, so a signed-out browser could see other people's chat titles. Full prompts, replies and names were not exposed.\nHe reported it in September, Google fixed it in November and paid a $31,337 reward. Whether anyone else misused it is not known.\n\nLesson: a filter is not a lock. Would you still type personal details into an AI chat? 👇\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#gemini",
+    "#privacy",
+    "#cybersecurity",
+    "#googlegemini"
+  ],
+  "first_comment": "Would you still type personal stuff into an AI chat? Yes or no?"
+}
