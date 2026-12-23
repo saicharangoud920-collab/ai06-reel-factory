@@ -75,7 +75,9 @@
       "voice": "Flying from Delhi soon? One, check your flight status on the airline app before you leave home. Two, watch for SMS and WhatsApp alerts. Three, if it is cancelled, ask for a free reschedule or refund. Air India says its Fog Care plan offers that for eligible bookings.",
       "params": {
         "title": "Flying this week?",
-        "accent": "amber",
+        "accent": [
+          "this week"
+        ],
         "steps": [
           "Check flight status",
           "Watch SMS alerts",
