@@ -1,0 +1,21 @@
+{
+  "id": "news-20261223-pm",
+  "day": 23,
+  "slot": "extra",
+  "title": "Delhi fog: 150+ flights delayed",
+  "status": "ready",
+  "problems": [],
+  "words": 167,
+  "scenes": 7,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 438,
+  "duration": 77.1,
+  "size_mb": 41.3,
+  "caption": "Delhi fog flight delays: over 150 flights delayed and 20+ cancelled at Delhi airport as visibility fell to about 50 metres \u2708\ufe0f\nAir India, IndiGo and Akasa Air said fog hit their schedules on Wednesday morning. Before you fly, check your flight status on the airline app, and ask about free rescheduling or refunds if your flight is cancelled.\n\nTell me: has fog ever stuck your flight? \ud83d\udc47",
+  "hashtags": [
+    "#indianews",
+    "#flightdelay",
+    "#delhifog",
+    "#delhiairport"
+  ]
+}
