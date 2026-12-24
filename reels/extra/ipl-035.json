@@ -1,0 +1,140 @@
+{
+  "id": "ipl-035",
+  "day": 22,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "92 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "IPL ball change rule: the wet ball swap in night chases",
+  "highlights": [
+    "dew",
+    "wet",
+    "ball",
+    "umpires"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Ten overs into a night chase, you can swap the wet ball.",
+      "params": {
+        "headline": "Wet ball? Swap it",
+        "accent": [
+          "Swap"
+        ],
+        "sub": "IPL dew rule"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "First, the problem. At night, dew settles on the grass. The ball gets wet and slippery, bowlers struggle to grip it, and chasing gets easier. So teams mostly chose to chase.",
+      "params": {
+        "headline": "Dew = wet ball",
+        "accent": "blue",
+        "accentWords": [
+          "wet"
+        ],
+        "lines": [
+          "Dew on the grass",
+          "Ball turns slippery",
+          "Chasing gets easier"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "So since twenty twenty five, here's the rule. One, only in evening games, only in the second innings. Two, after the tenth over, the bowling captain can ask for one ball change. Three, the umpires must say yes, dew or no dew.",
+      "params": {
+        "title": "The rule",
+        "accent": [
+          "rule"
+        ],
+        "steps": [
+          "Evening, 2nd innings",
+          "After over 10",
+          "Umpires must agree"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "So do you get a shiny new ball? Actually, no. The umpires pick a ball with similar wear, and the bowling team gets no say.",
+      "params": {
+        "myth": "You get a brand new ball",
+        "fact": "Umpires pick a similar used ball"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "compare",
+      "voice": "Before, only the umpires decided, and only for a ball too wet to use. Now the bowling side gets one swap just by asking. Spinner Varun Chakravarthy had said changing the wet ball would help.",
+      "params": {
+        "left": {
+          "title": "Before",
+          "points": [
+            "Umpires decide",
+            "Only if too wet"
+          ]
+        },
+        "right": {
+          "title": "Now",
+          "points": [
+            "Captain asks",
+            "Once, overs 11-20",
+            "No dew needed"
+          ]
+        }
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "photo",
+      "voice": "And there is a catch. A swapped ball can be harder, which can make hitting easier. Andy Flower said the rule makes the contest even and fair.",
+      "params": {
+        "query": "cricket stadium floodlights night",
+        "label": "Even and fair?",
+        "accent": [
+          "fair?"
+        ],
+        "stat": "Night games only",
+        "tag": "UNDER LIGHTS"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "So a wet ball no longer decides the chase alone. Should this swap work in day games too? Comment yes or no.",
+      "params": {
+        "text": "One swap, after over 10",
+        "accent": [
+          "swap,"
+        ],
+        "next": "6 PM: 72 sixes in one season"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL ball change rule explained: how a team swaps the wet ball in a night chase 🌙\n\n💧 Dew makes the ball wet and slippery, so chasing at night gets easier.\n🔄 The rule: in evening games, after the 10th over of the 2nd innings, the bowling captain can ask for one ball change. Umpires must agree, dew or no dew.\n⚾ It's not a new ball. Umpires pick one with similar wear.\n\nTell me: Should the ball change rule apply in day games too? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplrules",
+    "#cricketrules"
+  ],
+  "first_comment": "Did the ball change rule make night chases fairer? 👇",
+  "research": {
+    "why": "Explainer: the one-time ball change in evening chases, how it works and why it exists",
+    "sources": [
+      "https://global.espn.com/cricket/story/_/id/44342497/ipl-2025-ipl-allow-one-ball-change-demand-counter-dew",
+      "https://www.mykhel.com/cricket/ipl-2026-ball-change-rule-explained-when-teams-can-request-a-new-ball-in-second-innings-420919.html",
+      "https://telanganatoday.com/bcci-announces-four-major-rule-changes-for-ipl-2025-including-saliva-use-and-ball-change-option"
+    ]
+  },
+  "ticker": "ONE BALL CHANGE PER MATCH   ●   EVENING GAMES, 2ND INNINGS   ●   AFTER THE 10TH OVER   ●   UMPIRES PICK A SIMILAR-WEAR BALL   ●   IPL 2027 STARTS 27 MARCH"
+}

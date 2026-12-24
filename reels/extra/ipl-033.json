@@ -1,0 +1,120 @@
+{
+  "id": "ipl-033",
+  "day": 22,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "92 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Ganguly names Delhi Capitals' leadership group for IPL 2027",
+  "highlights": [
+    "Ganguly",
+    "leaders",
+    "Pant",
+    "Baker"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Ganguly just named Delhi's leaders. You won't guess all five.",
+      "params": {
+        "headline": "Delhi's five leaders?",
+        "accent": [
+          "leaders?"
+        ],
+        "sub": "Ganguly speaks"
+      },
+      "team": "DC"
+    },
+    {
+      "template": "statement",
+      "voice": "Yesterday, Delhi's new head coach Sourav Ganguly said: we are a group, it is not just KL and me. He named captain KL Rahul, Axar Patel, Yuvraj Singh and Mahela Jayawardene.",
+      "params": {
+        "headline": "Not just KL & me",
+        "accent": "blue",
+        "accentWords": [
+          "KL"
+        ],
+        "lines": [
+          "KL Rahul · captain",
+          "Axar Patel",
+          "Yuvraj Singh",
+          "Mahela Jayawardene"
+        ]
+      },
+      "team": "DC"
+    },
+    {
+      "template": "mythfact",
+      "voice": "And the fifth? Rishabh Pant. You might think a former captain gets pushed aside. But Ganguly said Pant will definitely be part of the leadership group.",
+      "params": {
+        "myth": "Ex-captain gets pushed aside",
+        "fact": "Pant stays in the leadership group"
+      },
+      "team": "DC"
+    },
+    {
+      "template": "photo",
+      "voice": "Why so many leaders? Delhi missed the playoffs in each of the last two seasons. Ganguly wants everyone, from senior players to support staff, pushing for the knockouts.",
+      "params": {
+        "query": "Arun Jaitley Stadium Delhi",
+        "label": "Goal: the knockouts",
+        "accent": [
+          "knockouts"
+        ],
+        "stat": "No playoffs, 2 years",
+        "tag": "HOME GROUND"
+      },
+      "team": "DC"
+    },
+    {
+      "template": "steps",
+      "voice": "His top priority was bowling, because Mitchell Starc opted out. One, Sonny Baker, who Ganguly says bowls in the high one forties. Two, Mahli Beardman, who reminds him of a young Pat Cummins. Three, Lungi Ngidi is also in the squad.",
+      "params": {
+        "title": "The new pace plan",
+        "accent": [
+          "pace"
+        ],
+        "steps": [
+          "Sonny Baker · ₹24 Cr",
+          "Mahli Beardman · ₹4.4 Cr",
+          "Lungi Ngidi"
+        ]
+      },
+      "team": "DC"
+    },
+    {
+      "template": "recap",
+      "voice": "His verdict: we are a stronger team than what we were. My take: many leaders help only if every role is clear. Will Delhi reach the knockouts this time? Comment yes or no.",
+      "params": {
+        "text": "Five leaders, one goal",
+        "accent": [
+          "leaders,"
+        ],
+        "next": "2 PM: RCB squad check"
+      },
+      "team": "DC"
+    }
+  ],
+  "caption": "Sourav Ganguly names Delhi Capitals' IPL 2027 leadership group 🔵🔴\n\n🗣️ \"It is not just KL and me.\" The group: KL Rahul (captain), Axar Patel, Yuvraj Singh, Mahela Jayawardene, and Rishabh Pant.\n🎯 DC missed the playoffs in the last two seasons. The goal is the knockouts.\n⚡ With Mitchell Starc out, the new pace plan is Sonny Baker (₹24 Cr) and Mahli Beardman (₹4.4 Cr).\n\nTell me: Will Delhi Capitals reach the knockouts in IPL 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#delhicapitals",
+    "#iplnews"
+  ],
+  "first_comment": "Rahul, Axar, Yuvraj, Mahela, Pant: who matters most for DC? 👇",
+  "research": {
+    "why": "Fresh news (24 Dec): DC head coach Ganguly on the shared leadership group and the pace plan after Starc",
+    "sources": [
+      "https://ianslive.in/only-objective-is-to-play-well-weve-no-other-agenda-for-dc-ganguly--20261224112954",
+      "https://www.uniindia.com/sports/sports-cricket-ipl-ganguly-24spd18/288429",
+      "https://thenewsmill.com/2026/12/ganguly-backs-baker-beardman-as-quality-new-ball-pacers-for-dc/",
+      "https://www.india.com/sports/cricket/ipl-2027-i-was-in-touch-with-kl-rahul-regularly-during-the-auction-says-dc-head-coach-sourav-ganguly-8556438/"
+    ]
+  },
+  "ticker": "GANGULY: \"NOT JUST KL AND ME\"   ●   LEADERS: RAHUL, AXAR, YUVRAJ, JAYAWARDENE, PANT   ●   STARC OPTED OUT   ●   SONNY BAKER ₹24 CR   ●   BEARDMAN ₹4.4 CR"
+}

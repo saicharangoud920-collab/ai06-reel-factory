@@ -1,0 +1,161 @@
+{
+  "id": "ipl-036",
+  "day": 22,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "92 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "72 sixes at 15: Vaibhav Sooryavanshi's IPL record season",
+  "highlights": [
+    "sixes",
+    "Sooryavanshi",
+    "Gayle",
+    "powerplay"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Seventy two sixes in one season. You won't believe his age.",
+      "params": {
+        "headline": "72 sixes. Age 15.",
+        "accent": [
+          "15."
+        ],
+        "sub": "IPL record"
+      },
+      "team": "RR"
+    },
+    {
+      "template": "statement",
+      "voice": "Vaibhav Sooryavanshi of Rajasthan Royals. He was fifteen in IPL twenty twenty six, and he hit seventy two sixes. That broke Chris Gayle's season record from twenty twelve.",
+      "params": {
+        "headline": "Gayle record broken",
+        "accent": "red",
+        "accentWords": [
+          "broken"
+        ],
+        "lines": [
+          "72 sixes",
+          "Age 15",
+          "Old record: Gayle, 2012"
+        ]
+      },
+      "team": "RR"
+    },
+    {
+      "template": "timeline",
+      "voice": "The rise was fast. In twenty twenty four, Rajasthan signed him at thirteen, the youngest IPL contract ever. In twenty twenty five, his first IPL ball went for six. Weeks later, a thirty five ball hundred. Then, in twenty twenty six, the Orange Cap.",
+      "params": {
+        "title": "The rise",
+        "accent": [
+          "rise"
+        ],
+        "events": [
+          {
+            "year": "2024",
+            "label": "Signed at 13"
+          },
+          {
+            "year": "2025",
+            "label": "First ball: six"
+          },
+          {
+            "year": "2025",
+            "label": "35-ball hundred"
+          },
+          {
+            "year": "2026",
+            "label": "Orange Cap"
+          }
+        ]
+      },
+      "team": "RR"
+    },
+    {
+      "template": "steps",
+      "voice": "His season in numbers. One, seven hundred and seventy six runs. Two, a strike rate of two hundred and thirty seven, meaning two hundred and thirty seven runs for every hundred balls. Three, five hundred and twenty one runs in the powerplay, the first six overs.",
+      "params": {
+        "title": "Season in numbers",
+        "accent": [
+          "numbers"
+        ],
+        "steps": [
+          "776 runs",
+          "Strike rate 237",
+          "521 powerplay runs"
+        ]
+      },
+      "team": "RR"
+    },
+    {
+      "template": "compare",
+      "voice": "That powerplay number is a record too. The old best was David Warner's four hundred and sixty seven in twenty sixteen. Sooryavanshi beat it by fifty four.",
+      "params": {
+        "left": {
+          "title": "Warner 2016",
+          "points": [
+            "467 powerplay runs",
+            "Old record"
+          ]
+        },
+        "right": {
+          "title": "Vaibhav 2026",
+          "points": [
+            "521 powerplay runs",
+            "+54 runs"
+          ]
+        },
+        "leftColor": "SRH",
+        "rightColor": "RR"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "photo",
+      "voice": "And in the Eliminator against Hyderabad, ninety seven off twenty nine balls, with twelve sixes. Just three runs short of a hundred.",
+      "params": {
+        "query": "Sawai Mansingh Stadium Jaipur",
+        "label": "97 off 29 balls",
+        "accent": [
+          "97"
+        ],
+        "stat": "12 sixes",
+        "tag": "HOME GROUND"
+      },
+      "team": "RR"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: records fall, but seventy two sixes at fifteen is a new level. Can anyone hit more sixes in IPL twenty twenty seven? Comment one name.",
+      "params": {
+        "text": "72 sixes at 15",
+        "accent": [
+          "72"
+        ],
+        "next": "Tomorrow 11 AM: fresh IPL news"
+      },
+      "team": "RR"
+    }
+  ],
+  "caption": "IPL record: Vaibhav Sooryavanshi hit 72 sixes in one IPL season, aged 15 🔥\n\n💥 IPL 2026: 776 runs, strike rate 237, Orange Cap. He broke Chris Gayle's season sixes record from 2012.\n⚡ 521 powerplay runs, beating David Warner's 467 from 2016.\n📈 Signed by Rajasthan Royals at 13, first IPL ball hit for six, a 35-ball hundred at 14.\n\nTell me: Who can hit the most sixes in IPL 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplrecords",
+    "#rajasthanroyals"
+  ],
+  "first_comment": "72 sixes: will anyone ever beat it? 👇",
+  "research": {
+    "why": "Numbers: the record 2026 season of Vaibhav Sooryavanshi, 72 sixes at 15",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Vaibhav_Sooryavanshi",
+      "https://www.deccanherald.com/sports/cricket/ipl-2026-72-sixes-776-runs-the-jaw-dropping-ipl-season-of-vaibhav-sooryavanshi-4021392",
+      "https://www.skysports.com/cricket/news/12040/13548497/vaibhav-sooryavanshi-breaks-record-for-most-sixes-in-ipl-season-with-ridiculous-97-off-29-balls-for-rajasthan-royals"
+    ]
+  },
+  "ticker": "72 SIXES IN IPL 2026   ●   776 RUNS, ORANGE CAP   ●   STRIKE RATE 237   ●   521 POWERPLAY RUNS   ●   AGE 15"
+}

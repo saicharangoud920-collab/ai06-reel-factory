@@ -1,0 +1,133 @@
+{
+  "id": "ipl-034",
+  "day": 22,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "92 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "RCB squad check: champions kept, one gap",
+  "highlights": [
+    "champions",
+    "Kohli",
+    "Bhuvneshwar",
+    "Stokes"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "RCB kept twenty champions. You won't spot the one gap.",
+      "params": {
+        "headline": "Champions, one gap?",
+        "accent": [
+          "gap?"
+        ],
+        "sub": "RCB squad check"
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "photo",
+      "voice": "First, last season. Bengaluru topped the league with eighteen points. They beat Gujarat by ninety two runs in Qualifier one, then beat them again in the final by five wickets.",
+      "params": {
+        "query": "Chinnaswamy Stadium",
+        "label": "Champions again",
+        "accent": [
+          "again"
+        ],
+        "stat": "1st, 18 points",
+        "tag": "HOME GROUND"
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "statement",
+      "voice": "The engine stays. Virat Kohli made six hundred and seventy five runs, captain Rajat Patidar five hundred and one. Bhuvneshwar Kumar took twenty eight wickets, the most by anyone in a title winning season.",
+      "params": {
+        "headline": "The core stays",
+        "accent": "amber",
+        "accentWords": [
+          "stays"
+        ],
+        "lines": [
+          "Kohli 675 runs",
+          "Patidar 501 runs",
+          "Bhuvi 28 wickets"
+        ]
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "steps",
+      "voice": "So what changed? Very little. One, twenty players retained. Two, only four crore fifty lakh spent at the auction. Three, five buys: Tom Curran for two crore, Shahrukh Khan for one crore sixty, and three young Indians at thirty lakh each.",
+      "params": {
+        "title": "What changed",
+        "accent": [
+          "changed"
+        ],
+        "steps": [
+          "20 retained",
+          "₹4.5 Cr spent",
+          "Curran, Shahrukh + 3"
+        ]
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "compare",
+      "voice": "The strength: the same title core, with Hazlewood and Bhuvneshwar leading the bowling. The gap: they bid for Ben Stokes as an overseas all rounder and missed. And eight overseas players fight for four seats.",
+      "params": {
+        "left": {
+          "title": "Strong",
+          "points": [
+            "Same title core",
+            "Bhuvi + Hazlewood",
+            "Kohli, Patidar, Salt"
+          ]
+        },
+        "right": {
+          "title": "Gap",
+          "points": [
+            "Missed Ben Stokes",
+            "8 overseas, 4 seats",
+            "Third title = a first"
+          ]
+        }
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: keeping champions together is smart, but no team has won three in a row. Can Bengaluru be the first? Comment yes or no.",
+      "params": {
+        "text": "Same core, one gap",
+        "accent": [
+          "gap"
+        ],
+        "next": "4 PM: the IPL wet ball rule"
+      },
+      "team": "RCB"
+    }
+  ],
+  "caption": "RCB squad check for IPL 2027: the champions stay together ❤️\n\n🏆 IPL 2026: 1st with 18 points, then beat GT twice, by 92 runs in Qualifier 1 and by 5 wickets in the final.\n🔥 Kohli 675 runs, Patidar 501, Bhuvneshwar 28 wickets. All stay.\n🆕 20 retained, ₹4.5 Cr spent: Tom Curran ₹2 Cr, Shahrukh Khan ₹1.6 Cr, plus 3 young Indians. The miss: Ben Stokes.\n\nTell me: Can RCB become the first team to win three IPL titles in a row? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#rcb",
+    "#royalchallengersbengaluru"
+  ],
+  "first_comment": "Who is RCB's most important player for IPL 2027? 👇",
+  "research": {
+    "why": "Seventh team deep-dive: RCB's 2026 title run, a nearly unchanged squad, and the missed all-rounder",
+    "sources": [
+      "https://en.wikipedia.org/wiki/2026_Royal_Challengers_Bengaluru_season",
+      "https://ianslive.in/ipl-2027-auction-holders-rcb-complete-squad-with-five-additions--20261216232146",
+      "https://khelnow.com/cricket/ipl-2027-full-squad-rcb-after-auction-202612",
+      "https://www.mykhel.com/cricket/virat-kohli-rajat-patidar-and-bhuvneshwar-kumar-rewrite-ipl-record-books-in-rcbs-title-winning-se-436969.html"
+    ]
+  },
+  "ticker": "RCB: BACK-TO-BACK CHAMPIONS   ●   KOHLI 675 RUNS   ●   BHUVNESHWAR 28 WICKETS   ●   20 RETAINED   ●   TOM CURRAN ₹2 CR   ●   CAPTAIN: RAJAT PATIDAR"
+}

@@ -31,3 +31,7 @@
 - 2026-12-24 · ipl-030 · Sunrisers squad check: life after Travis Head
 - 2026-12-24 · ipl-031 · IPL groups: why you play some teams once
 - 2026-12-24 · ipl-032 · Delhi, Punjab, Lucknow: still no IPL title
+- 2026-12-25 · ipl-033 · Ganguly names Delhi's leadership group: "not just KL and me"
+- 2026-12-25 · ipl-034 · RCB squad check: champions kept, one gap
+- 2026-12-25 · ipl-035 · Ball change rule: the wet ball swap in night chases
+- 2026-12-25 · ipl-036 · 72 sixes at 15: Sooryavanshi's record season
