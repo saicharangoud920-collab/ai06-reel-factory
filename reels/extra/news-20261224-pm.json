@@ -1,0 +1,127 @@
+{
+  "id": "news-20261224-pm",
+  "day": 24,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "FILMS",
+  "strap": "BIG NEWS",
+  "title": "King day 1: Rs 25 crore by 3:30 PM",
+  "format": "Trending news",
+  "ticker": "KING RELEASED 24 DEC   ●   9 LAKH ADVANCE TICKETS   ●   RS 25.17 CRORE BY 3:30 PM   ●   MIXED REVIEWS   ●   RS 50 CRORE+ DAY 1 LIKELY",
+  "highlights": [
+    "King",
+    "crore",
+    "lakh",
+    "Jawan"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "9 lakh of you booked King before day one even began.",
+      "params": {
+        "headline": "King: 9 lakh tickets pre-sold",
+        "accent": [
+          "9 lakh"
+        ],
+        "sub": "Box office · 24 Dec"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Shah Rukh Khan's action thriller King hit theatres today, on Christmas Eve, directed by Siddharth Anand. Before release, over nine lakh tickets were sold in advance, worth about twenty eight crore rupees, reports Bollywood Hungama.",
+      "params": {
+        "query": "cinema hall audience",
+        "label": "Advance booking",
+        "accent": [
+          "Advance"
+        ],
+        "stat": "Rs 28.30 crore pre-sold",
+        "tag": "DAY 1"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "NEWS",
+      "voice": "By three thirty this afternoon, trackers reportedly counted twenty five crore rupees in India. That's from about eight point six lakh tickets, and the evening shows were still to come.",
+      "params": {
+        "label": "India, by 3:30 PM",
+        "value": 25.17,
+        "prefix": "Rs ",
+        "suffix": " cr",
+        "sub": "Evening shows still left"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "NEWS",
+      "voice": "But here's the twist. Morning shows in Hindi were about thirty percent full. Pathaan opened at thirty six percent, and Jawan at forty seven.",
+      "params": {
+        "left": {
+          "title": "King",
+          "points": [
+            "30% mornings",
+            "Mixed reviews"
+          ]
+        },
+        "right": {
+          "title": "Jawan",
+          "points": [
+            "47% mornings",
+            "Holiday boost"
+          ]
+        },
+        "leftColor": "NEWS",
+        "rightColor": "IND"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "Afternoon shows did pick up to about thirty six percent. Mumbai and Bengaluru lead the cities, and almost all of the money comes from the Hindi version.",
+      "params": {
+        "query": "Mumbai city night",
+        "label": "Afternoon pickup",
+        "accent": [
+          "pickup"
+        ],
+        "stat": "36% afternoon shows",
+        "tag": "CITIES"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "Reviews are mixed, but trade experts expect over fifty crore on day one. Did you book King, or are you waiting for reviews? Tell me below.",
+      "params": {
+        "text": "Rs 50 crore+ day 1 likely",
+        "accent": [
+          "50 crore+"
+        ],
+        "next": "Next news: 8 AM"
+      }
+    }
+  ],
+  "caption": "King box office day 1: Shah Rukh Khan's King made a reported Rs 25.17 crore in India by 3:30 PM on Christmas Eve 🎬\nOver 9 lakh tickets were sold in advance. Reviews are mixed, and Hindi morning shows were about 30% full, behind Pathaan and Jawan. Trade trackers still expect Rs 50 crore plus on day one.\n\nTell me: did you book King, or are you waiting for reviews? 👇",
+  "hashtags": [
+    "#indianews",
+    "#kingmovie",
+    "#boxoffice",
+    "#shahrukhkhan"
+  ],
+  "first_comment": "Pathaan, Jawan or King: which opening felt biggest to you? 👇",
+  "research": {
+    "why": "Top films story today: SRK's King released 24 Dec, 9 lakh advance tickets, Rs 25.17 cr by 3:30 PM, mixed reviews, Rs 50 cr+ day 1 expected",
+    "sources": [
+      "https://www.bollywoodhungama.com/news/box-office-update/king-box-office-day-1-afternoon-update-shah-rukh-khan-starrer-collects-rs-13-07-crores-by-1130-am-opens-to-mixed-reviews-but-rs-50-core-plus-opening-likely/",
+      "https://movified.co/king-day-1-box-office-srk-25-crore/",
+      "https://www.koimoi.com/box-office/king-box-office-day-1-morning-occupancy-takes-a-lead-over-ramayana-how-does-it-fare-against-pathaan-jawan/",
+      "https://www.indiatvnews.com/entertainment/news/shah-rukh-khan-king-records-strong-advance-booking-2026-12-23-1062664",
+      "https://www.sacnilk.com/quicknews/King_2026_Box_Office_Collection_Day_1"
+    ]
+  }
+}

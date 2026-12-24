@@ -7,3 +7,4 @@
 - 2026-12-23 · news-20261223-am · India beat Sri Lanka by 5 wickets in 1st T20I at Rajkot: 169 chased with 21 balls left, Axar 4/26, Abhishek 48 off 19
 - 2026-12-23 · news-20261223-pm · Dense Delhi fog: visibility ~50 m at Palam, 150+ flights delayed and 20+ cancelled at IGI airport
 - 2026-12-24 · news-20261224-am · CAT 2026 result out (IIM Indore): only 12 of 2.44 lakh score 100 percentile; 9 men, 3 women, 8 engineers
+- 2026-12-24 · news-20261224-pm · SRK's King opens on Christmas Eve: 9 lakh advance tickets, reported Rs 25.17 crore by 3:30 PM, mixed reviews, Rs 50 crore+ day 1 expected
