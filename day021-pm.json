@@ -10,7 +10,7 @@
   "words": 194,
   "scenes": 9,
   "music": "music/ai06-ambient-1.mp3",
-  "render_seconds": 432,
+  "render_seconds": 367,
   "duration": 95.6,
   "size_mb": 35.2,
   "caption": "Day 21: Reinforcement learning\nHow an AI taught itself chess with only wins and losses.\n\nAlphaZero knew the rules and nothing else. After 4 hours it was beating Stockfish.\nIt learned the way you find a hidden pen in garam-thanda: no directions, just signals.\nTry, score, repeat.\n\nDid you guess A, B or C? \ud83d\udc47\n\nFollow for Day 22. See it. Simplify it. Solve it. That's SSS.",
