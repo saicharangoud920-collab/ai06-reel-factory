@@ -10,7 +10,7 @@
   "words": 212,
   "scenes": 8,
   "music": "music/ai06-ambient-1.mp3",
-  "render_seconds": 333,
+  "render_seconds": 298,
   "duration": 94.1,
   "size_mb": 36.1,
   "caption": "Day 21: The Gemini bug that leaked chat titles. AI news: strangers could watch Gemini chat titles live, no login. Fixed.\n\nWhen you start a chat, Gemini writes a short title for it, a tiny summary of your question.\nResearcher Paul Koeck found Gemini's live update feed marked those updates public, so a signed-out browser could see other people's chat titles. Full prompts, replies and names were not exposed.\nHe reported it in September, Google fixed it in November and paid a $31,337 reward. Whether anyone else misused it is not known.\n\nLesson: a filter is not a lock. Would you still type personal details into an AI chat? \ud83d\udc47\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
