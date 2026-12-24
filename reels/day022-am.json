@@ -1,0 +1,138 @@
+{
+  "id": "day022-am",
+  "day": 22,
+  "slot": "am",
+  "level": "Trending",
+  "title": "ChatGPT sound generation is here",
+  "format": "Trending explained",
+  "research": {
+    "trend": "OpenAI added sound generation to ChatGPT and Codex (launched 23 Dec 2026, with a Sound System Card): describe a sound in text and get new stereo audio (sound effects, ambience, instrumental music, speech). All paid plans from Go up, web and desktop only, Work mode with higher reasoning, no API. Won't make songs with lyrics or singing, copy a named artist's style, clone voices, or take audio input. Every clip carries an inaudible Google DeepMind SynthID watermark with a public checker; OpenAI says detection is harder on very short or mixed clips. Usage limits and clip length not published",
+    "why": "Freshest consumer AI launch (23 Dec), works on the India-priced Go plan, and teaches how AI makes sound plus how invisible watermarks work (like a Rs 500 note)",
+    "sources": [
+      "https://www.neowin.net/news/openai-brings-sound-generation-to-chatgpt-and-codex-for-all-paid-users/",
+      "https://www.androidheadlines.com/2026/12/chatgpt-codex-sound-generation-paid-plans.html",
+      "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+      "https://deploymentsafety.openai.com/sound"
+    ]
+  },
+  "highlights": [
+    "sound",
+    "wave",
+    "watermark",
+    "secret"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Your Rs 500 note and ChatGPT's new sounds share one secret.",
+      "params": {
+        "headline": "ChatGPT now makes sounds?",
+        "accent": [
+          "sounds?"
+        ],
+        "sub": "New this week"
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "Since December twenty third, ChatGPT on paid plans, starting with Go, can make sound from text. Arjun in Jaipur types: auto rickshaw horn, then rain on a tin roof. Back comes a fresh stereo clip.",
+      "params": {
+        "title": "Type a sound",
+        "messages": [
+          {
+            "from": "user",
+            "text": "Auto horn, then rain on tin roof"
+          },
+          {
+            "from": "ai",
+            "text": "Here's your stereo clip"
+          },
+          {
+            "from": "user",
+            "text": "Make the rain louder"
+          }
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "How does it make a sound that never existed? One, every sound is air wiggling, a wave. Two, OpenAI trained a new model on audio, so it learned what horns and rain look like as waves. Three, from your words, it draws a brand new wave.",
+      "params": {
+        "title": "How AI makes sound",
+        "accent": [
+          "sound"
+        ],
+        "steps": [
+          "Sound is a wave",
+          "Learns from audio",
+          "Draws a new wave"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Now the secret. Hold a five hundred rupee note to the light and you see a hidden Gandhi watermark. Every ChatGPT clip carries one too, called SynthID, from Google DeepMind. A tiny pattern in the wave. Your ears can't hear it, but a checker tool can.",
+      "params": {
+        "headline": "A watermark you can't hear",
+        "accentWords": [
+          "watermark"
+        ],
+        "accent": "purple",
+        "lines": [
+          "Hidden in the wave",
+          "Ears can't hear",
+          "Checker can find"
+        ]
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "So can it clone your favourite singer? Actually, no. OpenAI says it won't sing, won't copy an artist's style, and won't clone anyone's voice.",
+      "params": {
+        "myth": "It can copy any voice",
+        "fact": "No cloning, no singing, no copycats"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Why care? Fake audio is getting easier, and a watermark helps prove what came from AI. But OpenAI admits it's harder to detect in very short or mixed clips. So still double check that strange voice note.",
+      "params": {
+        "left": {
+          "title": "Watermark helps",
+          "points": [
+            "Marks AI audio",
+            "Public checker"
+          ]
+        },
+        "right": {
+          "title": "Still be careful",
+          "points": [
+            "Very short clips",
+            "Mixed audio",
+            "Double check"
+          ]
+        }
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, AI sound now carries a secret mark, just like your note. Tonight, classification versus regression.",
+      "params": {
+        "text": "AI sounds carry a secret mark",
+        "accent": [
+          "secret"
+        ],
+        "next": "Tonight: classification vs regression"
+      }
+    }
+  ],
+  "caption": "Day 22: ChatGPT sound generation is here: type any sound, get AI audio with a watermark you cannot hear 🔊\n\nSince 23 Dec, paid ChatGPT plans from Go up can turn a typed prompt into a new stereo clip: sound effects, rain, instrumental music, speech.\nEach clip carries SynthID, an invisible mark (like the Gandhi watermark on your Rs 500 note) that a checker tool can spot.\nIt won't sing, clone voices or copy an artist's style, and OpenAI says short or mixed clips are harder to check.\n\nWhat's the first sound you would make with this? 👇\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#chatgpt",
+    "#ainews",
+    "#aiaudio",
+    "#synthid",
+    "#learnai"
+  ],
+  "first_comment": "Rain on a tin roof, a pressure cooker whistle or a stadium roar: which sound would you make first?"
+}
