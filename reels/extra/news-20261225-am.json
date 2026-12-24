@@ -1,0 +1,146 @@
+{
+  "id": "news-20261225-am",
+  "day": 25,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "SPORTS",
+  "strap": "BIG NEWS",
+  "title": "Kishan's 82 breaks a T20I record",
+  "format": "Trending news",
+  "ticker": "INDIA BEAT SRI LANKA BY 30 RUNS   ●   ISHAN KISHAN 82, PLAYER OF THE MATCH   ●   1,343 T20I RUNS IN 2026   ●   SERIES SEALED 2-0   ●   3RD T20I: SUNDAY, DEC 27",
+  "highlights": [
+    "Kishan",
+    "1,343",
+    "record",
+    "Cuttack",
+    "series"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "IND",
+      "voice": "Record broken: Ishan Kishan's 82 made you a witness to history.",
+      "params": {
+        "headline": "Kishan 82: record broken",
+        "accent": [
+          "record"
+        ],
+        "sub": "India vs Sri Lanka · 2nd T20I"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Christmas Eve, Barabati Stadium, Cuttack. Sri Lanka won the toss and bowled. India were in trouble early, thirty six for three after four overs, with captain Shreyas Iyer out for zero.",
+      "params": {
+        "query": "cricket stadium night",
+        "label": "Cuttack, 2nd T20I",
+        "accent": [
+          "Cuttack"
+        ],
+        "stat": "India 36/3 after 4 overs",
+        "tag": "CUTTACK"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "IND",
+      "voice": "Then Kishan rebuilt. Eighty two off fifty four balls, seven fours and two sixes. With help from Tilak Varma and a quick twenty six from Vaibhav Sooryavanshi, India reached one ninety one for eight.",
+      "params": {
+        "label": "Kishan's runs",
+        "accent": [
+          "runs"
+        ],
+        "value": 82,
+        "suffix": " off 54",
+        "sub": "7 fours, 2 sixes"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "IND",
+      "voice": "And here is the record. Kishan now has one thousand three hundred forty three T twenty international runs in twenty twenty six, reportedly the most ever in a calendar year by a player from the top cricket nations. He passed Mohammad Rizwan's one thousand three hundred twenty six from twenty twenty one.",
+      "params": {
+        "left": {
+          "title": "Kishan",
+          "points": [
+            "1,343 runs",
+            "Year 2026"
+          ]
+        },
+        "right": {
+          "title": "Old best",
+          "points": [
+            "1,326 runs",
+            "Year 2021"
+          ]
+        },
+        "leftColor": "IND",
+        "rightColor": "NEWS"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Sri Lanka collapsed to twenty seven for four in the third over. Tharindu Ratnayake hit fifty not out with five sixes, but they finished on one sixty one for seven. Arshdeep Singh and Shivam Dube took two wickets each.",
+      "params": {
+        "query": "cricket ball pitch",
+        "label": "India win by 30 runs",
+        "accent": [
+          "30 runs"
+        ],
+        "stat": "Sri Lanka 161/7",
+        "tag": "RESULT"
+      }
+    },
+    {
+      "template": "statement",
+      "team": "IND",
+      "voice": "India win by thirty runs and seal the three match series two nil, with one game to spare. The last T twenty is on Sunday, December twenty seven.",
+      "params": {
+        "headline": "Series sealed 2-0",
+        "lines": [
+          "Won by 30 runs",
+          "Kishan: Player of Match",
+          "3rd T20I: Sunday"
+        ],
+        "accent": "green",
+        "accentWords": [
+          "2-0"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "team": "IND",
+      "voice": "A rescue and a record on one night. Will Kishan add more on Sunday? Tell me below.",
+      "params": {
+        "text": "Kishan's record, India 2-0",
+        "accent": [
+          "record"
+        ],
+        "next": "Next news: 8 PM"
+      }
+    }
+  ],
+  "caption": "India vs Sri Lanka 2nd T20I: Ishan Kishan's 82 beats Sri Lanka by 30 runs in Cuttack and seals the series 2-0 🏏\nIndia were 36 for 3 early. Kishan's 82 off 54 took him to 1,343 T20I runs in 2026, reportedly the most in a calendar year by a Full Member player. The third T20I is on Sunday, December 27.\n\nTell me: will Kishan add more on Sunday? 👇",
+  "hashtags": [
+    "#indianews",
+    "#teamindia",
+    "#indvssl",
+    "#ishankishan"
+  ],
+  "first_comment": "Kishan's 82 or Arshdeep's early wickets: which won the match? 👇",
+  "research": {
+    "why": "Last night's top sports story: India beat Sri Lanka by 30 runs in Cuttack to seal the T20I series 2-0; Ishan Kishan 82 and a calendar-year T20I runs record",
+    "sources": [
+      "https://www.espn.com/cricket/series/24286/report/1529239/india-vs-sri-lanka-2nd-t20i-24286",
+      "https://www.freepressjournal.in/sports/ind-vs-sl-2nd-t20i-ishan-kishans-82-powers-india-to-30-run-win-over-sri-lanka-seal-series-2-0",
+      "https://newsable.asianetnews.com/sports/india-secures-series-victory-over-sri-lanka-with-30-run-win-in-cuttack-articleshow-5t6zkmm",
+      "https://www.outlookindia.com/sports/cricket/india-vs-sri-lanka-2nd-t20i-live-score-ind-vs-sl-live-blog-playing-11-match-updates-latest-scorecard-commentary"
+    ]
+  }
+}

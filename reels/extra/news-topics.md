@@ -8,3 +8,4 @@
 - 2026-12-23 · news-20261223-pm · Dense Delhi fog: visibility ~50 m at Palam, 150+ flights delayed and 20+ cancelled at IGI airport
 - 2026-12-24 · news-20261224-am · CAT 2026 result out (IIM Indore): only 12 of 2.44 lakh score 100 percentile; 9 men, 3 women, 8 engineers
 - 2026-12-24 · news-20261224-pm · SRK's King opens on Christmas Eve: 9 lakh advance tickets, reported Rs 25.17 crore by 3:30 PM, mixed reviews, Rs 50 crore+ day 1 expected
+- 2026-12-25 · news-20261225-am · India beat Sri Lanka by 30 runs in Cuttack, seal T20I series 2-0; Ishan Kishan 82 off 54 takes 2026 tally to record 1,343 T20I runs
