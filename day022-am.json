@@ -10,7 +10,7 @@
   "words": 216,
   "scenes": 8,
   "music": "music/ai06-ambient-1.mp3",
-  "render_seconds": 337,
+  "render_seconds": 224,
   "duration": 95.9,
   "size_mb": 36.9,
   "caption": "Day 22: ChatGPT sound generation is here: type any sound, get AI audio with a watermark you cannot hear \ud83d\udd0a\n\nSince 23 Dec, paid ChatGPT plans from Go up can turn a typed prompt into a new stereo clip: sound effects, rain, instrumental music, speech.\nEach clip carries SynthID, an invisible mark (like the Gandhi watermark on your Rs 500 note) that a checker tool can spot.\nIt won't sing, clone voices or copy an artist's style, and OpenAI says short or mixed clips are harder to check.\n\nWhat's the first sound you would make with this? \ud83d\udc47\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
