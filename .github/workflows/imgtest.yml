@@ -1,0 +1,44 @@
+name: AI image test
+on:
+  workflow_dispatch:
+    inputs:
+      prompts:
+        description: "JSON list of prompts"
+        required: true
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate images
+        env:
+          PROMPTS: ${{ inputs.prompts }}
+          POLLINATIONS_KEY: ${{ secrets.POLLINATIONS_KEY }}
+        run: |
+          mkdir -p /tmp/img
+          python3 - <<'P'
+          import json, os, time, urllib.parse, urllib.request
+          ps = json.loads(os.environ["PROMPTS"])
+          for i, p in enumerate(ps):
+              q = urllib.parse.quote(p)
+              urls = [f"https://image.pollinations.ai/prompt/{q}?width=1080&height=1920&model=flux&nologo=true&seed={100+i}"]
+              if os.environ.get("POLLINATIONS_KEY"):
+                  urls.insert(0, f"https://gen.pollinations.ai/image/{q}?width=1080&height=1920&model=flux&seed={100+i}&key={os.environ['POLLINATIONS_KEY']}")
+              for u in urls:
+                  try:
+                      data = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "ai06"}), timeout=180).read()
+                      open(f"/tmp/img/t{i:02d}.jpg", "wb").write(data); print(i, "ok", len(data), u.split('?')[0][:40]); break
+                  except Exception as e:
+                      print(i, "fail", u.split('?')[0][:40], e)
+              time.sleep(16)
+          P
+          ls -la /tmp/img
+      - name: Save to previews
+        run: |
+          git config user.name "ai06-bot"; git config user.email "bot@users.noreply.github.com"
+          git fetch -q origin previews
+          git worktree add -q /tmp/pw origin/previews -b pl
+          mkdir -p /tmp/pw/imgtest && rm -f /tmp/pw/imgtest/* && cp /tmp/img/* /tmp/pw/imgtest/ || true
+          cd /tmp/pw && git add -A imgtest && (git commit -qm "image test" || true) && git push -q origin HEAD:previews
