@@ -92,6 +92,19 @@ def post_one(tg, ig, st, rid):
         return False
     caption = report.get("caption", "")
     tags = " ".join(report.get("hashtags", [])[:5])  # Instagram counts at most 5 hashtags
+    # never post twice: if a recent post already starts with this caption's first line, record it and stop
+    first = (caption.strip().splitlines() or [""])[0].strip()[:60]
+    try:
+        recent = ig.get(f"{ig.uid}/media", fields="id,caption,permalink,timestamp", limit=30).get("data", [])
+    except Exception as e:
+        print("recent media check failed:", e)
+        recent = []
+    for m in recent:
+        if first and (m.get("caption") or "").strip().startswith(first):
+            st["posted"][rid] = {"media_id": m["id"], "permalink": m.get("permalink"), "at": m.get("timestamp"), "dedup": True}
+            save("state/state.json", st)
+            print(f"{rid} is already on Instagram ({m.get('permalink')}); not posting again")
+            return False
     try:
         repo = os.environ.get("GITHUB_REPOSITORY", "saicharangoud920-collab/ai06-reel-factory")
         url = f"https://raw.githubusercontent.com/{repo}/previews/{rid}.mp4"
