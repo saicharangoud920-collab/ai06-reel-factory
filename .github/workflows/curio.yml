@@ -1,0 +1,77 @@
+name: Curio reel (not posted)
+
+on:
+  workflow_dispatch:
+    inputs:
+      script_path:
+        description: path of the curio script, e.g. reels/curio/rail-stones.json
+        required: true
+
+permissions:
+  contents: write  # saves the video to the previews branch
+
+jobs:
+  curio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        id: ffmpeg
+        continue-on-error: true
+        uses: FedericoCarboni/setup-ffmpeg@v3
+        with:
+          ffmpeg-version: release
+
+      - name: Install FFmpeg (fallback)
+        if: steps.ffmpeg.outcome != 'success'
+        run: |
+          set +e
+          mkdir -p /tmp/ff
+          curl -fsSL --retry 3 -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz \
+            && tar -xf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1 && sudo cp /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/
+          if ! command -v ffmpeg >/dev/null; then
+            curl -fsSL --retry 3 -o /tmp/ff2.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz \
+              && mkdir -p /tmp/ff2 && tar -xf /tmp/ff2.tar.xz -C /tmp/ff2 --strip-components=1 && sudo cp /tmp/ff2/ffmpeg /tmp/ff2/ffprobe /usr/local/bin/
+          fi
+          if ! command -v ffmpeg >/dev/null; then
+            sudo DEBIAN_FRONTEND=noninteractive timeout 300 apt-get install -y -q --no-install-recommends ffmpeg
+          fi
+          set -e
+          ffmpeg -version | head -1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Remotion
+        working-directory: remotion
+        timeout-minutes: 8
+        run: |
+          npm install --no-audit --no-fund
+          npx remotion browser ensure
+
+      - name: Render
+        run: python ops/curio.py "${{ inputs.script_path }}"
+
+      - name: Save to the previews branch (owner asked to see it in chat)
+        run: |
+          git config --global user.name "ai06-bot"
+          git config --global user.email "ai06-bot@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            rm -rf /tmp/pw
+            git fetch -q --depth 1 origin previews
+            git worktree add -f -B previews-local /tmp/pw FETCH_HEAD
+            cp out/curio-*.mp4 /tmp/pw/ 2>/dev/null; rm -f /tmp/pw/*.raw.mp4
+            (cd /tmp/pw && git add curio-*.mp4 && (git commit -q -m "Curio reel (not posted)" || true) && git push -q origin HEAD:previews) && break
+            sleep 5
+          done

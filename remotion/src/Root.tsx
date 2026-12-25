@@ -4,6 +4,7 @@ import { Reel } from "./Reel";
 import { Banter, BanterProps } from "./Banter";
 import { Banter2, B2Props } from "./Banter2";
 import { ReelProps } from "./types";
+import { Curio, CurioProps } from "./Curio";
 
 const calculateMetadata: CalculateMetadataFunction<ReelProps> = async ({ props }) => ({
   durationInFrames: Math.max(30, props.total || 30),
@@ -21,8 +22,23 @@ const b2Meta: CalculateMetadataFunction<B2Props> = async ({ props }) => ({
 });
 const b2Empty: B2Props = { total: 90, lines: [], ambience: null };
 
+const curioMeta: CalculateMetadataFunction<CurioProps> = async ({ props }) => ({
+  durationInFrames: Math.max(30, props.total || 30),
+});
+const curioEmpty: CurioProps = { total: 90, scenes: [], words: [], sfx: [], music: null };
+
 export const Root: React.FC = () => (
   <>
+  <Composition
+    id="Curio"
+    component={Curio}
+    durationInFrames={90}
+    fps={30}
+    width={1080}
+    height={1920}
+    defaultProps={curioEmpty}
+    calculateMetadata={curioMeta}
+  />
   <Composition
     id="Banter2"
     component={Banter2}
