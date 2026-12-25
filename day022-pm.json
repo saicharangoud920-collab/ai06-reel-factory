@@ -8,7 +8,7 @@
   "words": 169,
   "scenes": 8,
   "music": "music/ai06-ambient-1.mp3",
-  "render_seconds": 353,
+  "render_seconds": 283,
   "duration": 87.7,
   "size_mb": 31.6,
   "caption": "Day 22: Classification vs regression\nTwo machine learning words, explained with Papa on result day.\n\n\"Pass or fail?\" picks a box. That's classification.\n\"How many marks?\" gives a number. That's regression.\nLook at the answer and you'll know the type.\n\nQuick test: \"Will it rain tomorrow?\" Classification or regression? \ud83d\udc47\n\nFollow for Day 23. See it. Simplify it. Solve it. That's SSS.",
