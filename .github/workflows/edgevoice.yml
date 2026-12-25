@@ -1,0 +1,41 @@
+name: Free voice samples (edge-tts, not posted)
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: line to read
+        required: true
+      voices:
+        description: comma-separated edge-tts voices
+        default: "hi-IN-MadhurNeural,hi-IN-SwaraNeural,en-US-AndrewMultilingualNeural,en-US-BrianMultilingualNeural,en-US-AvaMultilingualNeural,de-DE-FlorianMultilingualNeural"
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the line in each voice
+        env:
+          TEXT: ${{ inputs.text }}
+          VOICES: ${{ inputs.voices }}
+        run: |
+          pip install -q edge-tts
+          mkdir -p /tmp/prev/voices-hi
+          for v in ${VOICES//,/ }; do
+            edge-tts --voice "$v" --rate=-6% --text "$TEXT" --write-media /tmp/prev/voices-hi/$v.mp3 || echo "voice $v failed"
+          done
+          ls -la /tmp/prev/voices-hi
+      - name: Save to the previews branch
+        run: |
+          git config --global user.name "ai06-bot"
+          git config --global user.email "ai06-bot@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            rm -rf /tmp/pw
+            git fetch -q --depth 1 origin previews
+            git worktree add -f -B previews-local /tmp/pw FETCH_HEAD
+            cp -r /tmp/prev/. /tmp/pw/
+            (cd /tmp/pw && git add -A voices-hi && (git commit -q -m "Hindi voice samples" || true) && git push -q origin HEAD:previews) && break
+            sleep $((5 + RANDOM % 10))
+          done
