@@ -257,8 +257,8 @@ const NoWeeds: React.FC<{ t: number; d: number }> = ({ t, d }) => {
 };
 
 // 7. a lit-up passenger train races across; the stones shiver and soak up the shake
-const TrainPass: React.FC<{ t: number; d: number }> = ({ t }) => {
-  const x = interpolate(t, [0, 120], [1100, -3200]);
+const TrainPass: React.FC<{ t: number; d: number }> = ({ t, d }) => {
+  const x = interpolate(t, [0, d], [1100, -6800]);
   const shake = Math.sin(t * 3.1) * 3;
   return (
     <AbsoluteFill style={{ background: "linear-gradient(180deg,#0A1124 0%,#1E2B4A 55%,#0B0F18 100%)" }}>
@@ -270,7 +270,7 @@ const TrainPass: React.FC<{ t: number; d: number }> = ({ t }) => {
         <rect x={0} y={1200} width={1080} height={16} fill="#E2E8F0" />
         {/* train */}
         <g transform={`translate(${x},${880 + shake * 0.4})`}>
-          {new Array(5).fill(0).map((_, c) => (
+          {new Array(9).fill(0).map((_, c) => (
             <g key={c} transform={`translate(${c * 820},0)`}>
               <rect x={0} y={0} width={800} height={300} rx={c === 0 ? 90 : 26} fill="#1D4ED8" />
               <rect x={0} y={200} width={800} height={30} fill="#FACC15" />
