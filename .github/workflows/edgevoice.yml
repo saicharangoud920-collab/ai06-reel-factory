@@ -5,6 +5,9 @@ on:
       text:
         description: line to read
         required: true
+      rate:
+        description: speed, e.g. +8% or -6%
+        default: "+8%"
       voices:
         description: comma-separated edge-tts voices
         default: "hi-IN-MadhurNeural,hi-IN-SwaraNeural,en-US-AndrewMultilingualNeural,en-US-BrianMultilingualNeural,en-US-AvaMultilingualNeural,de-DE-FlorianMultilingualNeural"
@@ -13,20 +16,21 @@ permissions:
 jobs:
   voices:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Read the line in each voice
         env:
           TEXT: ${{ inputs.text }}
           VOICES: ${{ inputs.voices }}
+          RATE: ${{ inputs.rate }}
         run: |
           pip install -q edge-tts
-          mkdir -p /tmp/prev/voices-hi
+          mkdir -p /tmp/prev/voices-fast
           for v in ${VOICES//,/ }; do
-            edge-tts --voice "$v" --rate=-6% --text "$TEXT" --write-media /tmp/prev/voices-hi/$v.mp3 || echo "voice $v failed"
+            edge-tts --voice "$v" --rate="$RATE" --text "$TEXT" --write-media /tmp/prev/voices-fast/$v.mp3 || echo "voice $v failed"
           done
-          ls -la /tmp/prev/voices-hi
+          ls -la /tmp/prev/voices-fast
       - name: Save to the previews branch
         run: |
           git config --global user.name "ai06-bot"
@@ -36,6 +40,6 @@ jobs:
             git fetch -q --depth 1 origin previews
             git worktree add -f -B previews-local /tmp/pw FETCH_HEAD
             cp -r /tmp/prev/. /tmp/pw/
-            (cd /tmp/pw && git add -A voices-hi && (git commit -q -m "Hindi voice samples" || true) && git push -q origin HEAD:previews) && break
+            (cd /tmp/pw && git add -A voices-fast && (git commit -q -m "Hindi voice samples" || true) && git push -q origin HEAD:previews) && break
             sleep $((5 + RANDOM % 10))
           done
