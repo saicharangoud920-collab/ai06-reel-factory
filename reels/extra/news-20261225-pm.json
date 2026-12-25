@@ -85,7 +85,9 @@
       "voice": "But here's the twist. Hindi morning shows were only about thirty percent full. By night, they reportedly hit seventy four percent.",
       "params": {
         "label": "Hindi night shows full",
-        "accent": "red",
+        "accent": [
+          "night"
+        ],
         "value": 74,
         "verdict": "NIGHT RUSH",
         "tag": "OCCUPANCY"
