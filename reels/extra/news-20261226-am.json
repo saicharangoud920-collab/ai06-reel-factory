@@ -50,12 +50,26 @@
       "voice": "Quick recap. After a student-led uprising in twenty twenty four, she left for India, and she has stayed here for over two years. Now the return is announced for Monday.",
       "params": {
         "title": "How we got here",
-        "accent": "red",
+        "accent": [
+          "here"
+        ],
         "events": [
-          {"year": "2024", "label": "Uprising, leaves"},
-          {"year": "2+ yrs", "label": "Living in India"},
-          {"year": "25 Dec", "label": "Return announced"},
-          {"year": "28 Dec", "label": "Planned crossing"}
+          {
+            "year": "2024",
+            "label": "Uprising, leaves"
+          },
+          {
+            "year": "2+ yrs",
+            "label": "Living in India"
+          },
+          {
+            "year": "25 Dec",
+            "label": "Return announced"
+          },
+          {
+            "year": "28 Dec",
+            "label": "Planned crossing"
+          }
         ]
       }
     },
