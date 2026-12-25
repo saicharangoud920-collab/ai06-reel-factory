@@ -1,0 +1,137 @@
+{
+  "id": "news-20261225-pm",
+  "day": 25,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "FILMS",
+  "strap": "BIG NEWS",
+  "title": "King day 1: Rs 99 crore worldwide",
+  "format": "Trending news",
+  "ticker": "KING DAY 1 INDIA NET RS 49.25 CR   ●   WORLDWIDE RS 99.05 CR   ●   95 LAKH SHORT OF 100 CR   ●   SRK'S 3RD BIGGEST OPENING   ●   NIGHT SHOWS 74% FULL",
+  "highlights": [
+    "King",
+    "crore",
+    "lakh",
+    "Jawan"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "You took King to ninety nine crore worldwide on day one.",
+      "params": {
+        "headline": "King: Rs 99 crore, day 1",
+        "accent": [
+          "99 crore"
+        ],
+        "sub": "Box office · 25 Dec"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Shah Rukh Khan's King opened on Christmas Eve. Trade tracker Sacnilk reportedly puts its first day India net at forty nine point two five crore rupees, across about eighteen thousand shows. Almost all of it came from the Hindi version.",
+      "params": {
+        "query": "cinema hall audience",
+        "label": "Day 1 in India",
+        "accent": [
+          "India"
+        ],
+        "stat": "Rs 49.25 crore net",
+        "tag": "DAY 1"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "NEWS",
+      "voice": "Add about forty crore from overseas, and the worldwide gross reportedly lands at ninety nine crore. That's just ninety five lakh short of a hundred crore.",
+      "params": {
+        "label": "Worldwide gross, day 1",
+        "value": 99.05,
+        "prefix": "Rs ",
+        "suffix": " cr",
+        "sub": "95 lakh short of 100"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "NEWS",
+      "voice": "So where does it rank? Third among Shah Rukh's openings in India. Jawan opened at seventy five crore net, and Pathaan at fifty seven.",
+      "params": {
+        "left": {
+          "title": "King",
+          "points": [
+            "Rs 49 cr net",
+            "Mixed reviews"
+          ]
+        },
+        "right": {
+          "title": "Jawan",
+          "points": [
+            "Rs 75 cr net",
+            "SRK's best"
+          ]
+        },
+        "leftColor": "NEWS",
+        "rightColor": "IND"
+      }
+    },
+    {
+      "template": "dial",
+      "team": "NEWS",
+      "voice": "But here's the twist. Hindi morning shows were only about thirty percent full. By night, they reportedly hit seventy four percent.",
+      "params": {
+        "label": "Hindi night shows full",
+        "accent": "red",
+        "value": 74,
+        "verdict": "NIGHT RUSH",
+        "tag": "OCCUPANCY"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "And Christmas falls on a Friday, so a long holiday weekend starts now, even with Avengers: Doomsday and Dune: Part Three still in theatres.",
+      "params": {
+        "query": "Mumbai city night",
+        "label": "Holiday weekend",
+        "accent": [
+          "weekend"
+        ],
+        "stat": "Christmas on a Friday",
+        "tag": "NEXT"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "So, will King cross a hundred crore net in India by Sunday? Tell me below.",
+      "params": {
+        "text": "Rs 99 crore worldwide, day 1",
+        "accent": [
+          "99 crore"
+        ],
+        "next": "Next news: 8 AM"
+      }
+    }
+  ],
+  "caption": "King box office day 1: Shah Rukh Khan's King reportedly made Rs 49.25 crore net in India and Rs 99.05 crore worldwide 🎬\nThat's just 95 lakh short of Rs 100 crore, and SRK's third biggest opening in India after Jawan and Pathaan. Hindi shows were about 30% full in the morning but reportedly 74% at night, and the Christmas weekend starts now.\n\nTell me: will King cross Rs 100 crore net in India by Sunday? 👇",
+  "hashtags": [
+    "#indianews",
+    "#kingmovie",
+    "#boxoffice",
+    "#shahrukhkhan"
+  ],
+  "first_comment": "Did you watch King on day one, or are you going this weekend? 👇",
+  "research": {
+    "why": "Fresh development on the top films trend: King's final day 1 numbers out on Christmas Day (Rs 49.25 cr India net, Rs 99.05 cr worldwide, SRK's 3rd biggest opening, night shows 74% full); previous reel only had the 3:30 PM figure",
+    "sources": [
+      "https://www.siasat.com/king-first-day-collection-king-box-office-collection-worldwide-day-1-shah-rukh-khan-3607700/",
+      "https://english.dainikjagranmpcg.com/entertainment/v/article-54190",
+      "https://boxofficeworldwide.com/box-office/king-box-office-collection-day-1-shah-rukh-khan-third-biggest-opening/"
+    ]
+  }
+}
