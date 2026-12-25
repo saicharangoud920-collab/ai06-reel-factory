@@ -1,0 +1,135 @@
+{
+  "id": "day023-am",
+  "day": 23,
+  "slot": "am",
+  "level": "Trending",
+  "title": "A court stopped Meta's AI glasses",
+  "format": "Trending explained",
+  "research": {
+    "trend": "Amsterdam District Court interim rulings (24 Dec 2026), cases by Offlimits, The Firewall and Consumentenbond: Meta must immediately stop selling its camera smart glasses (Ray-Ban Meta, Oakley Meta) in the Netherlands and must not use recordings of people living there to train AI. Reasons: the glasses look like ordinary glasses and the recording indicator light is inadequate (Dutch privacy regulator AP test, 18 Nov: lights poorly visible on almost all camera glasses examined); seeing a light is not consent. Penalty 100,000 euros a day from 18 Jan, capped at 10 million euros. Netherlands only, provisional; Meta disagrees and says it will appeal. Over 7 million Meta glasses sold last year (AP). Ray-Ban Meta is also sold in India",
+    "why": "Freshest consumer-AI story (24 Dec), these glasses are sold in India, and it teaches how AI glasses see and answer plus why one tiny light decides privacy",
+    "sources": [
+      "https://www.aljazeera.com/news/2026/12/24/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-over-privacy-fears",
+      "https://www.pbs.org/newshour/world/dutch-court-orders-immediate-ban-on-sale-of-meta-glasses-in-the-netherlands-over-privacy-concerns",
+      "https://ppc.land/dutch-court-bans-sale-of-metas-camera-glasses-the-little-light-fell-short/",
+      "https://about.fb.com/news/2025/12/ray-ban-meta-gen-2-launch-in-india/"
+    ]
+  },
+  "highlights": [
+    "light",
+    "camera",
+    "glasses",
+    "privacy"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "A Dutch court just banned Meta's AI glasses because of one tiny light you never noticed.",
+      "params": {
+        "headline": "Meta's AI glasses banned?",
+        "accent": [
+          "banned?"
+        ],
+        "sub": "Court ruling, Netherlands"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "On December twenty fourth, a court in Amsterdam ordered Meta, the company behind Instagram, to stop selling its camera glasses in the Netherlands, right away. Meta says it will appeal.",
+      "params": {
+        "headline": "Sales stopped, right away",
+        "accentWords": [
+          "stopped"
+        ],
+        "accent": "red",
+        "lines": [
+          "Netherlands only",
+          "Ray-Ban and Oakley",
+          "Meta will appeal"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "First, how do glasses become AI? A tiny camera hides in the frame. Priya in Pune asks, hey Meta, what am I eating? The glasses snap a photo, send it to Meta's computers, and the AI answers in her ear.",
+      "params": {
+        "title": "How AI glasses see",
+        "accent": [
+          "see"
+        ],
+        "inputs": [
+          "Camera photo",
+          "Priya's question",
+          "Sent to Meta"
+        ],
+        "box": "Meta AI",
+        "output": "That's masala dosa"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Now the light. A shop warns you with a big board: you are under CCTV. These glasses use one small light that glows while recording. Dutch regulators tested camera glasses and found those lights hard to see on almost all of them.",
+      "params": {
+        "left": {
+          "title": "Shop CCTV",
+          "points": [
+            "Big warning board",
+            "You see it first"
+          ]
+        },
+        "right": {
+          "title": "AI glasses",
+          "points": [
+            "One tiny light",
+            "Easy to miss"
+          ]
+        }
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "The judge gave three reasons. One, they look like normal glasses. Two, seeing a light is not the same as saying yes to being filmed. Three, recordings can reach Meta, so it also can't train its AI on Dutch people's recordings.",
+      "params": {
+        "title": "Why the court said no",
+        "accent": [
+          "no"
+        ],
+        "steps": [
+          "Look like normal",
+          "Light isn't consent",
+          "No AI training"
+        ]
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "Ignore the order, and Meta pays one hundred thousand euros a day from January eighteenth, up to ten million.",
+      "params": {
+        "label": "Fine per day",
+        "value": 100000,
+        "prefix": "EUR ",
+        "sub": "Capped at 10 million"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "These glasses are sold in India too. So remember: AI glasses see, send and answer, and the only warning is one small light. Tonight, drawing the best line through data.",
+      "params": {
+        "text": "One tiny light, big privacy",
+        "accent": [
+          "light"
+        ],
+        "next": "Tonight: drawing the best line"
+      }
+    }
+  ],
+  "caption": "Day 23: A court stopped Meta's AI glasses. AI news: Dutch judges halted Meta's smart glasses over one tiny light.\n\nThe glasses hide a camera and send photos to Meta's AI to answer your questions.\nThe only warning to people nearby is a small recording light, and Dutch tests found it hard to see.\nThe ruling covers the Netherlands only, is provisional, and Meta says it will appeal.\n\nShould AI glasses have a bigger warning than one small light? 👇\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#smartglasses",
+    "#privacy",
+    "#metaai",
+    "#learnai"
+  ],
+  "first_comment": "Would you wear camera glasses, or feel uneasy around someone who does?"
+}
