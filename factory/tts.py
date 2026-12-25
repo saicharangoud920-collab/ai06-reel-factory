@@ -9,7 +9,7 @@ from .style import VOICE, VOICE_PITCH, VOICE_RATE
 # per-language narrators (free Edge voices)
 VOICES = {
     "en": (VOICE, VOICE_RATE, VOICE_PITCH),
-    "hi": ("hi-IN-MadhurNeural", "+6%", "+0Hz"),
+    "hi": ("en-US-BrianMultilingualNeural", "+10%", "+0Hz"),  # chosen by the user on 25 Dec 2026
 }
 
 
