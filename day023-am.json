@@ -1,0 +1,24 @@
+{
+  "id": "day023-am",
+  "day": 23,
+  "slot": "am",
+  "title": "A court stopped Meta's AI glasses",
+  "status": "needs_review",
+  "problems": [
+    "length 91.3s, must be 60-90s"
+  ],
+  "words": 218,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 266,
+  "duration": 91.3,
+  "size_mb": 36.7,
+  "caption": "Day 23: A court stopped Meta's AI glasses. AI news: Dutch judges halted Meta's smart glasses over one tiny light.\n\nThe glasses hide a camera and send photos to Meta's AI to answer your questions.\nThe only warning to people nearby is a small recording light, and Dutch tests found it hard to see.\nThe ruling covers the Netherlands only, is provisional, and Meta says it will appeal.\n\nShould AI glasses have a bigger warning than one small light? \ud83d\udc47\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#smartglasses",
+    "#privacy",
+    "#metaai",
+    "#learnai"
+  ]
+}
