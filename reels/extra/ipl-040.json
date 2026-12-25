@@ -1,0 +1,154 @@
+{
+  "id": "ipl-040",
+  "day": 23,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "91 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "13 balls: the fastest IPL fifty, shared by Jaiswal and Urvil Patel",
+  "highlights": [
+    "13",
+    "Jaiswal",
+    "Urvil",
+    "fifty"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Thirteen balls. You won't believe two batters share this IPL record.",
+      "params": {
+        "headline": "13 balls. Fifty.",
+        "accent": [
+          "13"
+        ],
+        "sub": "Fastest IPL fifty"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "The race to the record. In twenty eighteen, KL Rahul, fourteen balls. In twenty twenty two, Pat Cummins, fourteen too. In twenty twenty three, Yashasvi Jaiswal breaks it with thirteen. In twenty twenty five, Romario Shepherd, fourteen.",
+      "params": {
+        "title": "Race to the record",
+        "accent": [
+          "record"
+        ],
+        "events": [
+          {
+            "year": "2018",
+            "label": "Rahul: 14 balls"
+          },
+          {
+            "year": "2022",
+            "label": "Cummins: 14 balls"
+          },
+          {
+            "year": "2023",
+            "label": "Jaiswal: 13 balls"
+          },
+          {
+            "year": "2025",
+            "label": "Shepherd: 14 balls"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "compare",
+      "voice": "Jaiswal did it for Rajasthan against Kolkata at Eden Gardens, and finished ninety eight not out. Then in May twenty twenty six, Urvil Patel matched it for Chennai, against Lucknow at Chepauk.",
+      "params": {
+        "left": {
+          "title": "Jaiswal 2023",
+          "points": [
+            "13 balls",
+            "vs KKR, Eden",
+            "98 not out"
+          ]
+        },
+        "right": {
+          "title": "Urvil 2026",
+          "points": [
+            "13 balls",
+            "vs LSG, Chepauk",
+            "65 off 23"
+          ]
+        },
+        "leftColor": "RR",
+        "rightColor": "CSK"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "Look inside Urvil's fifty. One, seven sixes. Two, just one four. Three, he made sixty five off twenty three balls, and Chennai chased two hundred and four.",
+      "params": {
+        "title": "Inside Urvil's fifty",
+        "accent": [
+          "fifty"
+        ],
+        "steps": [
+          "7 sixes",
+          "Just 1 four",
+          "65 off 23 balls"
+        ]
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "photo",
+      "voice": "That chase at Chepauk ended in a five wicket win for Chennai.",
+      "params": {
+        "query": "Chepauk stadium Chennai",
+        "label": "204 chased",
+        "accent": [
+          "204"
+        ],
+        "stat": "Won by 5 wickets",
+        "tag": "HOME GROUND"
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Many fans think only overseas hitters own these records. Actually, both thirteen ball fifties belong to Indian batters.",
+      "params": {
+        "myth": "Only overseas stars do this",
+        "fact": "Both 13-ball fifties: Indian batters"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "Thirteen balls, two names. Can anyone hit a twelve ball fifty in IPL twenty twenty seven? Comment one name.",
+      "params": {
+        "text": "13 balls: record shared",
+        "accent": [
+          "13"
+        ],
+        "next": "Tomorrow 11 AM: fresh IPL news"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL record: the fastest IPL fifty is 13 balls, shared by Yashasvi Jaiswal and Urvil Patel\n\n⚡ Jaiswal, 2023: 13 balls for Rajasthan Royals vs KKR at Eden Gardens, 98 not out.\n💥 Urvil Patel, 2026: 13 balls for CSK vs LSG at Chepauk, 7 sixes in the fifty, 65 off 23.\n📈 Right behind: 14-ball fifties by KL Rahul, Pat Cummins and Romario Shepherd.\n\nTell me: Who can hit a 12-ball fifty in IPL 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplrecords",
+    "#csk"
+  ],
+  "first_comment": "12-ball fifty in IPL 2027: who does it? 👇",
+  "research": {
+    "why": "Numbers: the fastest IPL fifty, 13 balls, shared by Jaiswal (2023) and Urvil Patel (2026)",
+    "sources": [
+      "https://africa.espn.com/cricket/story/_/id/48730324/csk-urvil-patel-equals-record-ipl-fastest-fifty",
+      "https://khelnow.com/cricket/fastest-fifties-in-ipl-history"
+    ]
+  },
+  "ticker": "FASTEST IPL FIFTY: 13 BALLS   ●   JAISWAL 2023 VS KKR   ●   URVIL PATEL 2026 VS LSG   ●   14 BALLS: RAHUL, CUMMINS, SHEPHERD"
+}

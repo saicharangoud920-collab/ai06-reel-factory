@@ -1,0 +1,129 @@
+{
+  "id": "ipl-037",
+  "day": 23,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "91 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Mitchell Marsh explains why he left the IPL for the PSL",
+  "highlights": [
+    "Marsh",
+    "PSL",
+    "family"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Three point four crore in the IPL. You won't believe what he took instead.",
+      "params": {
+        "headline": "He quit the IPL. Why?",
+        "accent": [
+          "Why?"
+        ],
+        "sub": "Marsh speaks"
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "statement",
+      "voice": "Mitchell Marsh, Australia's T twenty captain. Lucknow retained him for three point four crore for IPL twenty twenty seven. Then he retired from the IPL and signed with Hyderabad Kingsmen, a team in Pakistan's league, the PSL.",
+      "params": {
+        "headline": "Retained, then gone",
+        "accent": "red",
+        "accentWords": [
+          "gone"
+        ],
+        "lines": [
+          "Lucknow: ₹3.4 Cr",
+          "Quit the IPL",
+          "Joined PSL side"
+        ]
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "counter",
+      "voice": "The deal is reportedly eight point four million dollars over three years. That is roughly twenty five crore rupees a season, reportedly.",
+      "params": {
+        "label": "Reported PSL pay a year",
+        "value": 25,
+        "prefix": "₹",
+        "suffix": "+ Cr",
+        "sub": "Reported, 3 years"
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "steps",
+      "voice": "This week, on the Australian Cricketers Association podcast, he explained why. One, the money. He called it an amazing opportunity for his family. Two, he and his wife just had their second child. Three, the PSL is nineteen days shorter than the IPL.",
+      "params": {
+        "title": "His three reasons",
+        "accent": [
+          "reasons"
+        ],
+        "steps": [
+          "The money",
+          "Second child",
+          "19 days shorter"
+        ]
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "mythfact",
+      "voice": "So was it only about money? Actually, he says time matters too. He is thirty five, and he feels a shorter league helps him play longer for Australia.",
+      "params": {
+        "myth": "He left only for money",
+        "fact": "Family time and a shorter season too"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "photo",
+      "voice": "Here is the scale. Each PSL team plays ten league matches. One estimate says Marsh could earn his whole IPL salary in about two games.",
+      "params": {
+        "query": "Ekana Cricket Stadium Lucknow",
+        "label": "IPL pay in 2 games?",
+        "accent": [
+          "2"
+        ],
+        "stat": "One estimate",
+        "tag": "LUCKNOW"
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: the IPL is still the biggest league, but money and family time now pull stars away. Would you pick the money or the time at home? Comment money or time.",
+      "params": {
+        "text": "Marsh: money, family, time",
+        "accent": [
+          "family"
+        ],
+        "next": "2 PM: KKR squad check"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL news: Mitchell Marsh explains why he left the IPL for a reported PSL deal\n\n💰 Lucknow Super Giants retained him for ₹3.4 Cr for IPL 2027. He then retired from the IPL and joined Hyderabad Kingsmen in the PSL, reportedly for $8.4 million over three years.\n👨‍👩‍👦 On a podcast he named the money, his second child and a PSL that is 19 days shorter.\n⏳ At 35, he says a shorter league helps him play longer for Australia.\n\nTell me: Money or more time at home, which would you pick? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#mitchellmarsh",
+    "#lsg"
+  ],
+  "first_comment": "Marsh picked the PSL. Right call or wrong call? 👇",
+  "research": {
+    "why": "Fresh news (25 Dec): Mitchell Marsh explains on a podcast why he left LSG and the IPL for a reported PSL deal",
+    "sources": [
+      "https://newsable.asianetnews.com/sports/marsh-opens-up-on-record-psl-deal-after-withdrawing-from-ipl-2027-roster-articleshow-3ufpb2v",
+      "https://gulfnews.com/sport/cricket/mitchell-marsh-will-earn-his-ipl-salary-within-two-psl-matches-after-rumoured-84-million-contract-1.500783798",
+      "https://wisden.com/cricket-news/mitchell-marsh-signs-record-psl-deal-following-ipl-retirement"
+    ]
+  },
+  "ticker": "MARSH LEAVES IPL FOR PSL   ●   LSG RETAINED HIM AT ₹3.4 CR   ●   REPORTED $8.4M, 3 YEARS   ●   REASONS: MONEY, FAMILY, SHORTER SEASON"
+}

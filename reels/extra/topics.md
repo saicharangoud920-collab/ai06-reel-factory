@@ -35,3 +35,7 @@
 - 2026-12-25 · ipl-034 · RCB squad check: champions kept, one gap
 - 2026-12-25 · ipl-035 · Ball change rule: the wet ball swap in night chases
 - 2026-12-25 · ipl-036 · 72 sixes at 15: Sooryavanshi's record season
+- 2026-12-26 · ipl-037 · Mitchell Marsh explains why he left the IPL for the PSL
+- 2026-12-26 · ipl-038 · KKR squad check: world-class spin, six pacers gone
+- 2026-12-26 · ipl-039 · Head-high wides: the IPL stores every batter's height
+- 2026-12-26 · ipl-040 · 13 balls: the fastest IPL fifty, shared by Jaiswal and Urvil Patel

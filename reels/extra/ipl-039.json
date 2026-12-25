@@ -1,0 +1,144 @@
+{
+  "id": "ipl-039",
+  "day": 23,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "91 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Head-high wides: the IPL stores every batter's height",
+  "highlights": [
+    "height",
+    "wide",
+    "Hawk-Eye"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "The IPL stores every batter's height. You won't believe why.",
+      "params": {
+        "headline": "Your height, on file",
+        "accent": [
+          "height"
+        ],
+        "sub": "Head-high wides"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "Since twenty twenty five, a ball that flies over the batter's head is judged by ball tracking, not by guesswork. Before the season, each batter's height is recorded, from toe to head, standing straight.",
+      "params": {
+        "headline": "Height decides wides",
+        "accent": "blue",
+        "accentWords": [
+          "Height"
+        ],
+        "lines": [
+          "Toe-to-head height",
+          "Saved before season",
+          "No guesswork"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "Here is how it works. One, cameras track the ball as it passes the batter at the crease. Two, the system compares that height with his saved head height. Three, if the ball is higher, it's a wide.",
+      "params": {
+        "title": "How it works",
+        "accent": [
+          "works"
+        ],
+        "steps": [
+          "Track the ball",
+          "Compare with height",
+          "Higher = wide"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "It came step by step. In twenty twenty three, teams could review wides and no balls. In twenty twenty four, tracking judged waist high no balls. In twenty twenty five, head high and off side wides.",
+      "params": {
+        "title": "Step by step",
+        "accent": [
+          "step"
+        ],
+        "events": [
+          {
+            "year": "2023",
+            "label": "Review wides"
+          },
+          {
+            "year": "2024",
+            "label": "Waist no-balls"
+          },
+          {
+            "year": "2025",
+            "label": "Head-high wides"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "And the off side wide line? Most fans think it never moves. Actually, if a batter steps one foot across, the line moves one foot too. Only the TV umpire sees it.",
+      "params": {
+        "myth": "The wide line never moves",
+        "fact": "It moves with the batter"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "One limit. Under the review rules, each team gets two failed reviews per innings, and wide reviews use the same two. And leg side wides still need the umpire's eye.",
+      "params": {
+        "headline": "Two reviews only",
+        "accent": "amber",
+        "accentWords": [
+          "Two"
+        ],
+        "lines": [
+          "2 failed reviews",
+          "Wides count too",
+          "Leg side: umpire"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "So the next time a bouncer is called wide, the batter's height made the call. Should cameras judge every wide? Comment yes or no.",
+      "params": {
+        "text": "Height on file decides wides",
+        "accent": [
+          "Height"
+        ],
+        "next": "6 PM: the 13-ball fifty record"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL rules explained: how head-high wides are judged with each batter's height on file\n\n📏 Before the season, every batter's toe-to-head height is recorded.\n🎯 Ball tracking checks the ball's height at the crease. Higher than the head means wide.\n↔️ The off-side wide line moves with the batter, and wide reviews use the team's two failed reviews.\n\nTell me: Should cameras judge every wide in IPL 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplrules",
+    "#drs"
+  ],
+  "first_comment": "Cameras for every wide: yes or no? 👇",
+  "research": {
+    "why": "Explainer: how the IPL judges head-high and off-side wides with Hawk-Eye and stored batter heights",
+    "sources": [
+      "https://global.espn.com/cricket/story/_/id/44329415/ipl-2025-hawk-eye-tech-judge-side-head-high-wides",
+      "https://www.espncricinfo.com/story/wpl-and-ipl-2023:-players-can-review-wides-and-no-balls-using-drs-1361902"
+    ]
+  },
+  "ticker": "HEAD-HIGH WIDES BY BALL TRACKING   ●   BATTER HEIGHT SAVED BEFORE SEASON   ●   OFF-SIDE LINE MOVES WITH BATTER   ●   2 FAILED REVIEWS PER INNINGS"
+}

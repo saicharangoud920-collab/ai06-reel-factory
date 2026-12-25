@@ -1,0 +1,129 @@
+{
+  "id": "ipl-038",
+  "day": 23,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "91 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "KKR squad check: world-class spin, six pacers gone",
+  "highlights": [
+    "Kolkata",
+    "Stokes",
+    "spin",
+    "pace"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Kolkata released six fast bowlers. You won't believe who's left.",
+      "params": {
+        "headline": "6 pacers released",
+        "accent": [
+          "6"
+        ],
+        "sub": "KKR squad check"
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "counter",
+      "voice": "Kolkata walked into the auction with forty one crore sixty five lakh. Their biggest buy was Ben Stokes, now their captain, for fourteen crore.",
+      "params": {
+        "label": "Ben Stokes",
+        "value": 14,
+        "prefix": "₹",
+        "suffix": " Cr",
+        "sub": "New captain"
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "steps",
+      "voice": "The other buys. One, Dan Lawrence for nine crore. Two, Nehal Wadhera for six crore. Three, five more players at thirty to seventy five lakh each, including fast bowler Shamar Joseph.",
+      "params": {
+        "title": "The other buys",
+        "accent": [
+          "buys"
+        ],
+        "steps": [
+          "Lawrence ₹9 Cr",
+          "Wadhera ₹6 Cr",
+          "Five budget picks"
+        ]
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "statement",
+      "voice": "The strength is spin. Sunil Narine and Varun Chakaravarthy both stay. Rinku Singh is still the finisher, and Cameron Green adds the all round power.",
+      "params": {
+        "headline": "Spin is the strength",
+        "accent": "green",
+        "accentWords": [
+          "strength"
+        ],
+        "lines": [
+          "Narine + Varun",
+          "Rinku finishes",
+          "Green all-rounder"
+        ]
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Now the gap. Many fans think the attack is full. Actually, six fast bowlers left, including Pathirana and Mustafizur. And only one wicketkeeper was retained, Tim Seifert.",
+      "params": {
+        "myth": "KKR's attack is fully loaded",
+        "fact": "Six pacers gone, one keeper kept"
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "photo",
+      "voice": "Kolkata have won three IPL titles. Eden Gardens now waits to see if this squad can bring a fourth.",
+      "params": {
+        "query": "Eden Gardens Kolkata stadium",
+        "label": "Chasing title No. 4",
+        "accent": [
+          "4"
+        ],
+        "stat": "3 titles",
+        "tag": "HOME GROUND"
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: the spin is world class, the pace is the question. Who should take the new ball for Kolkata? Comment one name.",
+      "params": {
+        "text": "Spin strong, pace thin",
+        "accent": [
+          "pace"
+        ],
+        "next": "4 PM: the head-high wide rule"
+      },
+      "team": "KKR"
+    }
+  ],
+  "caption": "KKR squad check for IPL 2027: Kolkata Knight Riders kept their spin and released six fast bowlers\n\n🏏 Biggest buy: Ben Stokes, ₹14 Cr, now captain. Also Dan Lawrence (₹9 Cr) and Nehal Wadhera (₹6 Cr).\n🌀 Strength: Sunil Narine and Varun Chakaravarthy, with Rinku Singh and Cameron Green.\n⚠️ Gap: Pathirana and Mustafizur are gone, and Tim Seifert is the only keeper retained.\n\nTell me: Who should take the new ball for KKR? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#kkr",
+    "#iplauction"
+  ],
+  "first_comment": "KKR's best XI: who opens the bowling? 👇",
+  "research": {
+    "why": "Team deep-dive: KKR squad after the IPL 2027 auction, strong spin, thin pace",
+    "sources": [
+      "https://www.outlookindia.com/sports/cricket/kolkata-knight-riders-full-squad-ipl-2027-auction-retained-traded-bought-players-price",
+      "https://khelnow.com/cricket/ipl-2027-full-squad-kkr-after-auction-202612"
+    ]
+  },
+  "ticker": "KKR: STOKES ₹14 CR, CAPTAIN   ●   LAWRENCE ₹9 CR   ●   WADHERA ₹6 CR   ●   NARINE AND VARUN STAY   ●   SIX PACERS RELEASED"
+}
