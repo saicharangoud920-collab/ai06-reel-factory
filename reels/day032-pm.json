@@ -1,0 +1,130 @@
+{
+  "id": "day032-pm",
+  "day": 32,
+  "slot": "pm",
+  "level": "2 Machine learning",
+  "title": "Loss function: measuring how wrong AI is",
+  "format": "X vs Y",
+  "highlights": [
+    "loss",
+    "miss",
+    "square"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop judging AI by its average. 1 big miss can hurt 9 times more.",
+      "params": {
+        "headline": "1 big miss hurts 9x",
+        "accent": [
+          "9x"
+        ],
+        "sub": "Measuring wrong"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Two food apps guess when your biryani arrives, three nights in a row. App A misses by five minutes, every night. App B is spot on twice, then misses by fifteen.",
+      "params": {
+        "headline": "App A vs App B",
+        "accent": "blue",
+        "accentWords": [
+          "A",
+          "B"
+        ],
+        "lines": [
+          "A: 5, 5, 5",
+          "B: 0, 0, 15"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Add up the misses. Both are fifteen minutes wrong in total. So, equally good? Not so fast.",
+      "params": {
+        "left": {
+          "title": "App A",
+          "points": [
+            "5 + 5 + 5",
+            "Total: 15"
+          ]
+        },
+        "right": {
+          "title": "App B",
+          "points": [
+            "0 + 0 + 15",
+            "Total: 15"
+          ]
+        }
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Most people call it a tie. But that fifteen minute night is the night your biryani went cold. So many AI models square each miss, so big misses count more.",
+      "params": {
+        "myth": "Same total, same skill",
+        "fact": "Big misses get squared"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "That score is called the loss, one number for how wrong the AI is. One, measure each miss. Two, square it. Five becomes twenty five, fifteen becomes two hundred twenty five. Three, add them up.",
+      "params": {
+        "title": "Measuring the loss",
+        "accent": [
+          "loss"
+        ],
+        "steps": [
+          "Measure each miss",
+          "Square it",
+          "Add them up"
+        ]
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "App A's loss, seventy five. App B's loss, two hundred twenty five. Three times worse.",
+      "params": {
+        "label": "App B's loss",
+        "value": 225,
+        "sub": "App A: just 75"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "And here's the key. Training an AI means one thing. Change it, step by step, to make this number smaller.",
+      "params": {
+        "title": "What training means",
+        "accent": [
+          "smaller"
+        ],
+        "inputs": [
+          "AI's guess",
+          "Real answer",
+          "The miss"
+        ],
+        "box": "Loss",
+        "output": "Make it smaller"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, loss is one number for how wrong. Lower is better, and big misses hurt most. Tomorrow, gradient descent, rolling downhill. Now, which app gets your biryani, A or B?",
+      "params": {
+        "text": "Lower loss, better AI",
+        "accent": [
+          "loss"
+        ],
+        "next": "Tomorrow: gradient descent"
+      }
+    }
+  ],
+  "caption": "Day 32: Loss function: measuring how wrong AI is\nWhat a loss function is in machine learning, explained with delivery time guesses.\n\nTwo apps both miss by 15 minutes in total. App A by 5 each night, App B by 15 once.\nSquare each miss and add them: App A scores 75, App B scores 225.\nThat number is the loss. Training means making it smaller.\n\nWhich app would you trust with your biryani, A or B? 👇\n\nFollow for Day 33. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#machinelearning",
+    "#lossfunction",
+    "#datascience",
+    "#learnai"
+  ],
+  "first_comment": "What's the latest your food has ever arrived after the app's time?"
+}

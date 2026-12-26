@@ -1,0 +1,120 @@
+{
+  "id": "day028-pm",
+  "day": 28,
+  "slot": "pm",
+  "level": "2 Machine learning",
+  "title": "Decision trees",
+  "format": "Myth buster",
+  "highlights": [
+    "decision tree",
+    "questions"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop calling every AI a black box. This one is 3 yes-or-no questions.",
+      "params": {
+        "headline": "AI you can actually read",
+        "accent": [
+          "read"
+        ],
+        "sub": "3 yes/no questions"
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "The myth? All AI is a mystery nobody can explain. Actually, a decision tree is a chain of yes or no questions you can read like a flowchart.",
+      "params": {
+        "myth": "All AI is a black box",
+        "fact": "Some AI is readable yes/no questions"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Think of Shinde kaka, the watchman at your society gate. A stranger walks up. Kaka doesn't think hard. He asks questions, in order.",
+      "params": {
+        "headline": "Shinde kaka at the gate",
+        "accent": "amber",
+        "accentWords": [
+          "kaka"
+        ],
+        "lines": [
+          "Stranger arrives",
+          "Questions in order"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "One, do you live here? Yes, go in. Two, if not, are you delivering? Then which flat? Three, if not, he calls the flat before opening the gate.",
+      "params": {
+        "title": "Kaka's three questions",
+        "accent": [
+          "questions"
+        ],
+        "steps": [
+          "Live here?",
+          "Delivering?",
+          "Call the flat"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "A decision tree learns these questions from past data. It asks first the question that splits the crowd best, then the next, until every group is clear.",
+      "params": {
+        "title": "Tree learns from data",
+        "accent": [
+          "learns"
+        ],
+        "inputs": [
+          "Past visitors",
+          "Who got in",
+          "Who was stopped"
+        ],
+        "box": "Decision tree",
+        "output": "Best question first"
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "Your bank card meets trees too. Unusual city? Big amount? Late at night? Trees like this are one tool banks use to flag odd payments, then you get an alert.",
+      "params": {
+        "title": "Card payment check",
+        "messages": [
+          {
+            "from": "ai",
+            "text": "Unusual city? Yes"
+          },
+          {
+            "from": "ai",
+            "text": "Big amount? Yes"
+          },
+          {
+            "from": "ai",
+            "text": "Alert: was this you?"
+          }
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, a decision tree is the best questions, in the best order. Tomorrow, random forests, when a hundred trees vote. And next time kaka stops you, he's running a tree.",
+      "params": {
+        "text": "Best questions, best order",
+        "accent": [
+          "questions"
+        ],
+        "next": "Tomorrow: random forests"
+      }
+    }
+  ],
+  "caption": "Day 28: Decision trees\nWhat a decision tree is in machine learning, explained by your society watchman.\n\nNot every AI is a black box. A decision tree is yes or no questions in order.\nIt learns from past data which question to ask first.\nBanks use trees like this, among other tools, to flag odd card payments.\n\nWhat's the first question your society watchman asks? 👇\n\nFollow for Day 29. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#machinelearning",
+    "#decisiontree",
+    "#explainableai",
+    "#learnai"
+  ],
+  "first_comment": "Draw your own 3-question tree: should I order food tonight?"
+}

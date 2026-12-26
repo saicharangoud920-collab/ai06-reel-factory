@@ -1,0 +1,109 @@
+{
+  "id": "day029-pm",
+  "day": 29,
+  "slot": "pm",
+  "level": "2 Machine learning",
+  "title": "Random forests: wisdom of the crowd",
+  "format": "What happens when",
+  "highlights": [
+    "random forest",
+    "vote",
+    "trees"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "1 tree guessed wrong. 100 trees guessed right. That's how this AI wins.",
+      "params": {
+        "headline": "1 tree wrong, 100 right",
+        "accent": [
+          "100"
+        ],
+        "sub": "Wisdom of the crowd"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Wedding at Priya's house. A big jar of toffees on the table. Guess how many? Chachu says fifty. Bua says two hundred. Both way off.",
+      "params": {
+        "headline": "Guess the toffees",
+        "accent": "amber",
+        "accentWords": [
+          "toffees"
+        ],
+        "lines": [
+          "Chachu: 50",
+          "Bua: 200"
+        ]
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "This really works. In 1906, at a fair in England, seven hundred eighty seven people guessed an ox's weight. The middle guess was off by less than one percent.",
+      "params": {
+        "label": "Guesses at a fair",
+        "value": 787,
+        "sub": "Middle guess: under 1% off"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "So what happens when you ask a random forest? One, it builds many decision trees, each from a random slice of the data. Two, each tree sees only some of the questions. Three, every tree votes, and the majority wins.",
+      "params": {
+        "title": "Inside a random forest",
+        "accent": [
+          "votes"
+        ],
+        "steps": [
+          "Random data slices",
+          "Random questions",
+          "Trees vote"
+        ]
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Why not one perfect tree? One tree overfits, like Raju and the red car. But many different trees make different mistakes, and the vote cancels them out.",
+      "params": {
+        "myth": "One perfect tree is best",
+        "fact": "Many different trees cancel mistakes"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Real example. Xbox Kinect tracked your body using a forest of decision trees, guessing which body part every pixel belonged to.",
+      "params": {
+        "title": "Xbox Kinect",
+        "accent": [
+          "forest"
+        ],
+        "inputs": [
+          "Depth camera",
+          "Every pixel",
+          "Many trees"
+        ],
+        "box": "Forest votes",
+        "output": "That's your hand"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, many different guesses beat one confident guess. Tomorrow, k nearest neighbours, AI that asks the neighbours. And at the next wedding, don't trust one tree.",
+      "params": {
+        "text": "Many trees beat one",
+        "accent": [
+          "trees"
+        ],
+        "next": "Tomorrow: k-nearest neighbours"
+      }
+    }
+  ],
+  "caption": "Day 29: Random forests: wisdom of the crowd\nWhat a random forest is in machine learning: many decision trees that vote.\n\nOne guess at a toffee jar is usually way off. The middle of many guesses lands close.\nA random forest builds many trees from random slices of data, then lets them vote.\nDifferent trees make different mistakes, so the vote cancels them out.\n\nHow many toffees would you guess are in a big wedding jar? 👇\n\nFollow for Day 30. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#machinelearning",
+    "#randomforest",
+    "#datascience",
+    "#learnai"
+  ],
+  "first_comment": "Who in your family always guesses closest? Tag them."
+}

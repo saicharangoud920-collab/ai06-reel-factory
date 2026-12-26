@@ -1,0 +1,141 @@
+{
+  "id": "day031-pm",
+  "day": 31,
+  "slot": "pm",
+  "level": "2 Machine learning",
+  "title": "Clustering with k-means",
+  "format": "Daily-life analogy",
+  "highlights": [
+    "k-means",
+    "groups",
+    "middle"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "If your school van had 3 stops, you already know how AI groups people.",
+      "params": {
+        "headline": "3 van stops = AI",
+        "accent": [
+          "3"
+        ],
+        "sub": "No names given"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Meena aunty drives a school van in Coimbatore. Forty kids, spread all over town. She can make only three stops. Where should they be?",
+      "params": {
+        "headline": "40 kids, 3 stops",
+        "accent": "amber",
+        "accentWords": [
+          "3"
+        ],
+        "lines": [
+          "Homes everywhere",
+          "Only 3 stops"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "One, drop three pins on the map, anywhere. Two, every kid joins the nearest pin. Three, move each pin to the middle of its kids. Then repeat, until the pins stop moving.",
+      "params": {
+        "title": "Meena aunty's trick",
+        "accent": [
+          "middle"
+        ],
+        "steps": [
+          "Drop 3 pins",
+          "Kids join nearest",
+          "Move to the middle",
+          "Repeat till still"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "That's k means clustering. K is the number of groups you want. Means, because each pin moves to the average, the middle, of its group.",
+      "params": {
+        "title": "K-means",
+        "accent": [
+          "K"
+        ],
+        "inputs": [
+          "40 homes",
+          "K = 3"
+        ],
+        "box": "K-means",
+        "output": "3 neat groups"
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Nobody told the van which kids belong together. But the groups appear on their own, just like Day twenty's unsupervised learning.",
+      "params": {
+        "myth": "Someone must name the groups",
+        "fact": "Groups appear on their own"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "One catch. You choose K. One stop, and kids walk too far. Forty stops, and the van halts at every door.",
+      "params": {
+        "left": {
+          "title": "K too small",
+          "points": [
+            "1 stop",
+            "Long walks"
+          ]
+        },
+        "right": {
+          "title": "K too big",
+          "points": [
+            "40 stops",
+            "Endless ride"
+          ]
+        }
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "Online shops do this with shoppers. They group people who buy alike, like festival-only buyers and weekly grocery buyers, then pick which offer each group sees.",
+      "params": {
+        "title": "A shop groups you",
+        "messages": [
+          {
+            "from": "ai",
+            "text": "Group 1: festival-only buyers"
+          },
+          {
+            "from": "ai",
+            "text": "Group 2: weekly grocery buyers"
+          },
+          {
+            "from": "ai",
+            "text": "Offer picked for each group"
+          }
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, drop pins, join the nearest, move to the middle, repeat. Tomorrow, the loss function, measuring how wrong AI is. Thank your van driver, she's doing AI.",
+      "params": {
+        "text": "Pins move to the middle",
+        "accent": [
+          "middle"
+        ],
+        "next": "Tomorrow: loss function"
+      }
+    }
+  ],
+  "caption": "Day 31: Clustering with k-means\nWhat k-means clustering is in machine learning, explained with a school van.\n\nForty kids, three stops. Drop pins, let kids join the nearest, move each pin to the middle.\nRepeat until the pins stop moving. That's k-means.\nNobody names the groups. They appear on their own.\n\nHow many stops did your school van make? 👇\n\nFollow for Day 32. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#machinelearning",
+    "#kmeans",
+    "#clustering",
+    "#learnai"
+  ],
+  "first_comment": "Where would you put the 3 stops in your town?"
+}

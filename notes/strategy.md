@@ -1,5 +1,14 @@
 # ai06 growth strategy
 
+## Week of 2026-12-27 (Day 24)
+- Still blind for a 4th week: all insights calls from 2026-12-20 to 2026-12-26 failed with Instagram error #10 (no permission), so no reel has a view, share or save count and no top-3 vs bottom-3 or outlier ranking is possible. Regenerating the token with instagram_manage_insights is still the #1 growth task.
+- Followers 8 (6 a week ago, 5 two weeks ago) while media count jumped from 53 to 106, mostly IPL and news reels. Followers grew by 2 while 53 posts went up, so doubling volume hasn't doubled growth; trending vs series and am vs pm can't be compared until views come through.
+- This week's scripts (Day 26-32 pm, overfitting to loss function): every hook scored 59-80 in hookscore and puts a number or a concrete Indian scene up front (99% and lost, Mom's "free tonight?", 3 van stops, 1 big miss hurts 9x). Each lesson has one share-worthy everyday moment (auto driver's red car, society watchman, toffee jar at a wedding, Hyderabad flat rent, school van, biryani delivery time) and real examples viewers have used (face unlock setup, spam folder, card fraud alerts, "also bought", Xbox Kinect). Length 167-195 words, about 70-81 s.
+- Linked mini-arc: Day 26 Raju (overfit) comes back on Day 27 and 29, so binge viewers get a reason to watch the next reel; the caption question on each is a one-tap answer (A/B/C, a number, a city) to lift comments.
+- Experiment: Day 27 and 32 are "guess/pick one" interactive reels (A, B or C; App A or B) vs story reels (26, 29, 31). Once you can see views (in the Instagram app after 48 h if the API is still blocked), compare shares + saves per view between the two.
+
+Best reel so far: n/a - 0 views measured (0% of 500K; insights API still blocked, so the real count is unknown)
+
 ## Week of 2026-12-20 (Day 17)
 - Still blind: no view, like, share or save number exists for any of the 43 reels logged as posted. Every insights call from 2026-12-04 to 2026-12-20 failed with Instagram error #10 (no permission). Fix: regenerate the token with instagram_manage_insights. This is the #1 growth task, ahead of any script change.
 - Followers: 5 (4 a week ago, flat since 2026-12-14) while total posts went from 20 to 44, including 12 IPL reels since 17 Dec. More posts have not brought more followers so far; don't raise volume again until views can be measured.

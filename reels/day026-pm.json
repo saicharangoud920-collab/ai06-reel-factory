@@ -1,0 +1,133 @@
+{
+  "id": "day026-pm",
+  "day": 26,
+  "slot": "pm",
+  "level": "2 Machine learning",
+  "title": "Overfitting: memorising instead of learning",
+  "format": "X vs Y",
+  "highlights": [
+    "overfitting",
+    "noise",
+    "pattern"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Your AI can score 99% in practice and still get lost on a new street.",
+      "params": {
+        "headline": "99% and still lost",
+        "accent": [
+          "99%"
+        ],
+        "sub": "Memorising isn't learning"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Two auto drivers in Pune, Raju and Salim, learn the way to your friend's house. Raju memorises it all. Left at the red car, right after the sleeping dog.",
+      "params": {
+        "headline": "Two drivers, one route",
+        "accent": "amber",
+        "accentWords": [
+          "Raju"
+        ],
+        "lines": [
+          "Left at red car",
+          "Right at sleeping dog"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Salim learns only what stays. Left at the temple, right after the school gate. Same route, two ways of learning.",
+      "params": {
+        "left": {
+          "title": "Raju memorises",
+          "points": [
+            "Red car",
+            "Sleeping dog",
+            "Every pothole"
+          ]
+        },
+        "right": {
+          "title": "Salim learns",
+          "points": [
+            "Temple",
+            "School gate"
+          ]
+        }
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Next morning, the red car is gone. Raju is lost. Salim reaches on time. Raju looked perfect, but he had memorised the noise.",
+      "params": {
+        "myth": "Perfect practice means smart",
+        "fact": "Raju memorised the noise"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "AI can do a Raju too. That's called overfitting. One, it learns the real pattern. Two, it keeps going and memorises random details, the noise. Three, it aces practice and fails on new data.",
+      "params": {
+        "title": "How overfitting happens",
+        "accent": [
+          "noise"
+        ],
+        "steps": [
+          "Learns the pattern",
+          "Memorises the noise",
+          "Fails new data"
+        ]
+      }
+    },
+    {
+      "template": "dial",
+      "voice": "In our made up example, practice says ninety nine. New data says only fifty five percent. Yesterday's hidden test catches exactly this.",
+      "params": {
+        "label": "Score on new data",
+        "accent": [
+          "new"
+        ],
+        "value": 55,
+        "verdict": "Overfit"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Now, face unlock. During setup, your phone asks you to turn your head slowly. Many angles, so it knows your face, not one frozen photo.",
+      "params": {
+        "title": "Face unlock setup",
+        "accent": [
+          "angles"
+        ],
+        "inputs": [
+          "Left side",
+          "Right side",
+          "Chin up"
+        ],
+        "box": "Face unlock",
+        "output": "Knows your face"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, learn the temple, not the red car. Tomorrow, underfitting, when AI learns too little. And next time you hear 99%, ask, on a new street?",
+      "params": {
+        "text": "Learn the pattern, not noise",
+        "accent": [
+          "pattern"
+        ],
+        "next": "Tomorrow: underfitting"
+      }
+    }
+  ],
+  "caption": "Day 26: Overfitting: memorising instead of learning\nWhat overfitting means in machine learning: when AI memorises instead of learning.\n\nRaju memorised the red car. Salim learned the temple.\nNext morning the car was gone, and only Salim found the house.\nAn AI that memorises the noise aces practice and fails on new data.\n\nAre you a Raju or a Salim when you give directions? 👇\n\nFollow for Day 27. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#machinelearning",
+    "#overfitting",
+    "#datascience",
+    "#learnai"
+  ],
+  "first_comment": "Which landmark does your family always use for directions?"
+}

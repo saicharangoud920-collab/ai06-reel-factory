@@ -1,0 +1,134 @@
+{
+  "id": "day027-pm",
+  "day": 27,
+  "slot": "pm",
+  "level": "2 Machine learning",
+  "title": "Underfitting: when AI learns too little",
+  "format": "Guess-the-answer challenge",
+  "highlights": [
+    "underfitting",
+    "simple",
+    "clues"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Guess what a 1-rule AI does with your mom's \"free tonight?\" message.",
+      "params": {
+        "headline": "Mom's message: spam?",
+        "accent": [
+          "spam?"
+        ],
+        "sub": "Guess the answer"
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "Mom texts, are you free tonight, dinner at eight. The filter has one rule. If a message says free, it's spam.",
+      "params": {
+        "title": "One-rule spam filter",
+        "messages": [
+          {
+            "from": "user",
+            "text": "Are you free tonight? Dinner at 8"
+          },
+          {
+            "from": "ai",
+            "text": "Moved to spam. It says free."
+          }
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "So guess. A, it's a smart, careful filter. B, it learned too much. C, it learned too little. Lock your answer.",
+      "params": {
+        "headline": "Guess: A, B or C?",
+        "accent": "purple",
+        "accentWords": [
+          "Guess"
+        ],
+        "lines": [
+          "A: Smart",
+          "B: Too much",
+          "C: Too little"
+        ],
+        "pause_after": 0.6
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Answer, C. It looks strict, but actually it's just too simple. That's underfitting. One rule blocks Mom, and lets scams through that never say free.",
+      "params": {
+        "myth": "One strict rule keeps you safe",
+        "fact": "Too simple: blocks Mom, misses scams"
+      }
+    },
+    {
+      "template": "dial",
+      "voice": "In our made up example, the one rule filter sorts only forty percent of messages correctly.",
+      "params": {
+        "label": "Messages sorted right",
+        "accent": [
+          "right"
+        ],
+        "value": 40,
+        "verdict": "Too simple"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Yesterday's Raju memorised too much. This filter learned too little. Both fail on new messages, from opposite sides.",
+      "params": {
+        "left": {
+          "title": "Overfitting",
+          "points": [
+            "Learns too much",
+            "Memorises noise"
+          ]
+        },
+        "right": {
+          "title": "Underfitting",
+          "points": [
+            "Learns too little",
+            "Misses the pattern"
+          ]
+        }
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "So builders fix it. One, give better clues, like who sent it, and is there a link. Two, use a model with more room to learn. Three, train it longer.",
+      "params": {
+        "title": "Fixing underfitting",
+        "accent": [
+          "clues"
+        ],
+        "steps": [
+          "Better clues",
+          "Bigger model",
+          "Train longer"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, too simple is also wrong. Tomorrow, decision trees, an AI you can actually read. And tell Mom, yes, you're free tonight.",
+      "params": {
+        "text": "Too simple is also wrong",
+        "accent": [
+          "simple"
+        ],
+        "next": "Tomorrow: decision trees"
+      }
+    }
+  ],
+  "caption": "Day 27: Underfitting: when AI learns too little\nWhat underfitting means in machine learning, with a spam filter that blocked Mom.\n\nOne rule: if a message says free, it's spam.\nSo Mom's dinner invite got blocked, and scams without that word got through.\nAn AI that learns too little misses the real pattern. Better clues fix it.\n\nDid you guess A, B or C? 👇\n\nFollow for Day 28. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#machinelearning",
+    "#underfitting",
+    "#spamfilter",
+    "#learnai"
+  ],
+  "first_comment": "Has a real message from family ever landed in your spam folder?"
+}

@@ -1,0 +1,131 @@
+{
+  "id": "day030-pm",
+  "day": 30,
+  "slot": "pm",
+  "level": "2 Machine learning",
+  "title": "K-nearest neighbours",
+  "format": "Build it from scratch",
+  "highlights": [
+    "neighbours",
+    "nearest",
+    "rent"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Moving to a new flat? Your 3 nearest neighbours already know your rent.",
+      "params": {
+        "headline": "Neighbours know your rent",
+        "accent": [
+          "rent"
+        ],
+        "sub": "Ask the nearest 3"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Arjun is moving to Hyderabad for his first job. A one BHK near the metro. Fair rent? No idea. Let's build him an AI, from scratch.",
+      "params": {
+        "headline": "Arjun's fair rent?",
+        "accent": "blue",
+        "accentWords": [
+          "rent"
+        ],
+        "lines": [
+          "1BHK",
+          "Near metro",
+          "First job"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "One, list flats you know, with their size and walking time to the metro. Two, measure how close each one is to Arjun's flat. Three, pick the three nearest and average their rent.",
+      "params": {
+        "title": "Build it in 3 steps",
+        "accent": [
+          "nearest"
+        ],
+        "steps": [
+          "List known flats",
+          "Measure closeness",
+          "Average nearest 3"
+        ]
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "In our made up example, the three nearest pay fourteen, fifteen and sixteen thousand. So Arjun's fair rent, fifteen thousand.",
+      "params": {
+        "label": "Arjun's fair rent",
+        "value": 15000,
+        "prefix": "Rs ",
+        "sub": "Made-up example"
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "That's k nearest neighbours. K is how many neighbours you ask. Too simple to be AI? Actually, it's a real machine learning method, and it skips training. It just remembers examples.",
+      "params": {
+        "myth": "Too simple to be AI",
+        "fact": "A real method with no training step"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Ask just one neighbour, and one weird flat fools you. Ask three or five, and the odd one gets outvoted.",
+      "params": {
+        "left": {
+          "title": "Ask 1",
+          "points": [
+            "One odd flat",
+            "Fools you"
+          ]
+        },
+        "right": {
+          "title": "Ask 3",
+          "points": [
+            "Odd one outvoted",
+            "Steadier guess"
+          ]
+        }
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Shopping apps use a cousin of this idea. Customers who bought this also bought that. Shoppers close to your taste nudge your next pick.",
+      "params": {
+        "title": "Also bought",
+        "accent": [
+          "close"
+        ],
+        "inputs": [
+          "Your cart",
+          "Similar shoppers",
+          "Their buys"
+        ],
+        "box": "Nearest taste",
+        "output": "Phone cover for you"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, similar things sit close together. Tomorrow, k means clustering, finding groups nobody named. And Arjun, ask your neighbours before you sign that rent.",
+      "params": {
+        "text": "Similar things sit close",
+        "accent": [
+          "close"
+        ],
+        "next": "Tomorrow: k-means clustering"
+      }
+    }
+  ],
+  "caption": "Day 30: K-nearest neighbours\nWhat k-nearest neighbours means in machine learning, explained with flat rent.\n\nArjun can't guess a fair rent. So he asks the three most similar flats nearby.\nThat's k-nearest neighbours: find the closest examples and copy their answer.\nK is how many neighbours you ask. One can fool you. Three is steadier.\n\nHow did you find out the fair rent for your flat or PG? 👇\n\nFollow for Day 31. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#machinelearning",
+    "#knn",
+    "#datascience",
+    "#learnai"
+  ],
+  "first_comment": "If you're moving cities for a first job, which city is it?"
+}
