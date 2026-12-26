@@ -1,0 +1,38 @@
+name: Photoreal 3D test (not posted)
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        default: films3d/rail/real.py
+      samples:
+        default: "64"
+permissions:
+  contents: write
+jobs:
+  stills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender 4.2 LTS
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive timeout 400 apt-get install -y -q --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libice6 libegl1 \
+            || (sudo timeout 200 apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive timeout 400 apt-get install -y -q --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libice6 libegl1)
+          F=Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          for u in https://download.blender.org/release https://mirror.clarkson.edu/blender/release https://ftp.nluug.nl/pub/graphics/blender/release https://mirrors.ocf.berkeley.edu/blender/release; do
+            curl -fsSL --retry 3 --retry-delay 10 -o /tmp/b.tar.xz "$u/$F" && break
+          done
+          mkdir -p /tmp/blender && tar -xf /tmp/b.tar.xz -C /tmp/blender --strip-components=1
+      - name: Render stills
+        run: /tmp/blender/blender -b -P ${{ inputs.script }} -- --out /tmp/prev/realtest/r_ --res 1080x1920 --samples ${{ inputs.samples }}
+      - name: Save to the previews branch
+        run: |
+          git config --global user.name "ai06-bot"; git config --global user.email "ai06-bot@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            rm -rf /tmp/pw
+            git fetch -q --depth 1 origin previews
+            git worktree add -f -B previews-local /tmp/pw FETCH_HEAD
+            mkdir -p /tmp/pw/realtest && rm -f /tmp/pw/realtest/*; cp /tmp/prev/realtest/* /tmp/pw/realtest/
+            (cd /tmp/pw && git add -A realtest && (git commit -q -m "Photoreal test" || true) && git push -q origin HEAD:previews) && break
+            sleep $((5 + RANDOM % 10))
+          done
