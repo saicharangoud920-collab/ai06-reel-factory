@@ -1,0 +1,154 @@
+{
+  "id": "news-20261226-pm",
+  "day": 26,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "INDIA",
+  "strap": "BIG NEWS",
+  "title": "Kashmir snow: zero flights, day two",
+  "format": "Trending news",
+  "ticker": "ALL SRINAGAR FLIGHTS CANCELLED 2ND DAY   ●   40 FLIGHTS OFF ON SATURDAY   ●   VAISHNO DEVI YATRA SUSPENDED   ●   170+ HIMACHAL ROADS SHUT   ●   HEAVY SNOW TILL 27 DEC",
+  "highlights": [
+    "Kashmir",
+    "flights",
+    "snow",
+    "trip"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "You should know this before your Kashmir trip: zero flights for two days.",
+      "params": {
+        "headline": "Srinagar: zero flights today",
+        "accent": [
+          "zero"
+        ],
+        "sub": "Kashmir · 26 Dec"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Heavy snow hit Kashmir on Christmas Day, and no flights ran. Today, for the second day in a row, every Srinagar flight is cancelled. Officials say about forty flights were scrapped on Saturday.",
+      "params": {
+        "query": "snowy airport runway",
+        "label": "Srinagar airport shut",
+        "accent": [
+          "shut"
+        ],
+        "stat": "40 flights cancelled",
+        "tag": "SRINAGAR"
+      }
+    },
+    {
+      "template": "statement",
+      "team": "NEWS",
+      "voice": "And it's not just flights. The Jammu Srinagar highway and several mountain passes are shut. The Gulmarg Gondola is closed for a second day, with full refunds. Near Katra, the Vaishno Devi yatra is suspended, and hundreds of devotees are reportedly waiting at the base camp.",
+      "params": {
+        "headline": "What else is shut",
+        "lines": [
+          "Jammu-Srinagar highway",
+          "Gulmarg Gondola",
+          "Vaishno Devi yatra"
+        ],
+        "accent": "red",
+        "accentWords": [
+          "shut"
+        ]
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "In Himachal, Manali got a white Christmas. But snow and rain shut more than one hundred seventy roads, including two national highways near Rohtang and Lahaul. Shimla, meanwhile, got no snow at all.",
+      "params": {
+        "query": "snowy mountain road",
+        "label": "Himachal roads blocked",
+        "accent": [
+          "blocked"
+        ],
+        "stat": "170+ roads shut",
+        "tag": "HIMACHAL"
+      }
+    },
+    {
+      "template": "timeline",
+      "team": "NEWS",
+      "voice": "Why now? Kashmir entered Chillai Kalan, its harshest forty days of winter, on December twenty one. A western disturbance, a wet wind system, is dumping the snow. Heavy snow is expected till December twenty seven, easing by the twenty eighth.",
+      "params": {
+        "title": "The snow calendar",
+        "accent": [
+          "snow"
+        ],
+        "events": [
+          {
+            "year": "21 Dec",
+            "label": "Harsh winter begins"
+          },
+          {
+            "year": "25 Dec",
+            "label": "Snow, flights stop"
+          },
+          {
+            "year": "27 Dec",
+            "label": "Heavy snow ends"
+          },
+          {
+            "year": "28 Dec",
+            "label": "Wet spell eases"
+          }
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "team": "IND",
+      "voice": "Travelling this week? One, check your flight status before you leave for the airport. Two, ask your airline for a new date or a refund. Three, check road status before you drive, and carry anti-skid chains.",
+      "params": {
+        "title": "Travelling this week?",
+        "accent": "amber",
+        "steps": [
+          "Check flight status",
+          "Ask: new date, refund",
+          "Check roads, carry chains"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "So, is the snow worth the trip right now? Tell me below.",
+      "params": {
+        "text": "Snow trip? Check first",
+        "accent": [
+          "Check"
+        ],
+        "next": "Next news: 8 AM"
+      }
+    }
+  ],
+  "caption": "Kashmir snowfall: all Srinagar flights cancelled for a second day ❄️\nAbout 40 flights were scrapped on Saturday. The Jammu-Srinagar highway is shut, the Gulmarg Gondola is closed and the Vaishno Devi yatra is suspended. In Himachal, Manali got a white Christmas but more than 170 roads are closed. Heavy snow is forecast till 27 December.\n\nTell me: is a snow trip worth it right now? 👇",
+  "hashtags": [
+    "#indianews",
+    "#kashmirsnowfall",
+    "#srinagar",
+    "#manali"
+  ],
+  "first_comment": "Would you still go to Kashmir or Manali this New Year? Tell me below 👇",
+  "research": {
+    "why": "Top weather/travel story in Indian media today (Outlook Traveller, NewsBytes, Deccan Chronicle, Greater Kashmir, Hans India): all Srinagar flights cancelled for a 2nd day (40 on Sat), Vaishno Devi yatra suspended, 170+ Himachal roads shut during the New Year travel rush. Different topic from the last two reels (films, world)",
+    "sources": [
+      "https://www.outlooktraveller.com/News/all-flights-to-and-from-srinagar-airport-cancelled-on-december-26-amid-heavy-snowfall",
+      "https://goachronicle.com/snowfall-cancels-40-srinagar-flights-for-second-day-vaishno-devi-yatra-suspended/",
+      "https://www.newsbytesapp.com/news/india/severe-weather-disrupts-travel-in-j-k/story",
+      "https://www.deccanchronicle.com/nation/current-affairs/all-flights-suspended-at-srinagar-airport-for-2nd-consecutive-day-amid-snowfall-2017543",
+      "https://www.greaterkashmir.com/kashmir/heavy-snowfall-blankets-kashmir-flights-cancelled-train-services-hit-12946842",
+      "https://www.thehansindia.com/news/national/manali-gets-white-christmas-snowfall-shuts-172-roads-across-hp-1155804",
+      "https://udaipurkiran.com/himachal-pradesh-weather-heavy-snowfall-avalanche-alert-december-28-2026/"
+    ]
+  }
+}

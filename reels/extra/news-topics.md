@@ -11,3 +11,4 @@
 - 2026-12-25 · news-20261225-am · India beat Sri Lanka by 30 runs in Cuttack, seal T20I series 2-0; Ishan Kishan 82 off 54 takes 2026 tally to record 1,343 T20I runs
 - 2026-12-25 · news-20261225-pm · King day 1 final: Rs 49.25 crore India net, Rs 99.05 crore worldwide (95 lakh short of 100), SRK's 3rd biggest opening, night shows 74% full
 - 2026-12-26 · news-20261226-am · Awami League says Sheikh Hasina returns from India on 28 Dec via Petrapole-Benapole; Bangladesh govt warns of arrest, 48-hour lockdown call
+- 2026-12-26 · news-20261226-pm · Kashmir snow: all Srinagar flights cancelled for 2nd day (40 on Sat), Vaishno Devi yatra suspended, Jammu-Srinagar highway shut, 170+ Himachal roads closed
