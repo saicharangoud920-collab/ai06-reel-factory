@@ -1,0 +1,130 @@
+{
+  "id": "ipl-042",
+  "day": 24,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "90 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Gujarat Titans squad check: smallest purse, one empty spot",
+  "highlights": [
+    "Gujarat",
+    "Nortje",
+    "Gill",
+    "number four"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Gujarat: smallest purse, still one spot empty. You'll spot it.",
+      "params": {
+        "headline": "One spot empty",
+        "accent": [
+          "empty"
+        ],
+        "sub": "GT squad check"
+      },
+      "team": "GT"
+    },
+    {
+      "template": "counter",
+      "voice": "Gujarat came to Goa with just nine crore five lakh, the smallest purse of all ten teams. Their biggest buy was South African fast bowler Anrich Nortje, for three crore twenty lakh.",
+      "params": {
+        "label": "Anrich Nortje",
+        "value": 3.2,
+        "prefix": "₹",
+        "suffix": " Cr",
+        "sub": "Biggest buy"
+      },
+      "team": "GT"
+    },
+    {
+      "template": "steps",
+      "voice": "The rest of the plan. One, Yash Rathod and Kounain Quraishi at thirty lakh each. Two, trades brought in Harshal Patel and Suryansh Shedge. Three, five crore twenty five lakh was left unspent.",
+      "params": {
+        "title": "The rest of the plan",
+        "accent": [
+          "plan"
+        ],
+        "steps": [
+          "Two ₹30 lakh picks",
+          "Harshal, Shedge traded",
+          "₹5.25 Cr unspent"
+        ]
+      },
+      "team": "GT"
+    },
+    {
+      "template": "statement",
+      "voice": "The strength is the top. Captain Shubman Gill and Sai Sudharsan open, Jos Buttler bats at three, and Rashid Khan runs the middle overs. The pace is deep too, with Rabada, Siraj and Nortje.",
+      "params": {
+        "headline": "Top order is settled",
+        "accent": "green",
+        "accentWords": [
+          "settled"
+        ],
+        "lines": [
+          "Gill + Sudharsan",
+          "Buttler at 3",
+          "Rashid in middle"
+        ]
+      },
+      "team": "GT"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Now the gap. Many fans think this batting order is complete. Actually, number four is still open. Predicted line-ups pick between Nishant Sindhu and Kumar Kushagra.",
+      "params": {
+        "myth": "GT's batting is complete",
+        "fact": "No. 4: Sindhu or Kushagra?"
+      },
+      "team": "GT"
+    },
+    {
+      "template": "photo",
+      "voice": "Gujarat won the title in their very first season, twenty twenty two. Last season they reached their third final in five years, and finished runners up.",
+      "params": {
+        "query": "Narendra Modi Stadium Ahmedabad",
+        "label": "3 finals in 5 years",
+        "accent": [
+          "3"
+        ],
+        "stat": "Champions 2022",
+        "tag": "HOME GROUND"
+      },
+      "team": "GT"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: the top three and the pace are strong, so number four decides the season. Who should bat at four for Gujarat? Comment one name.",
+      "params": {
+        "text": "Top settled, No. 4 open",
+        "accent": [
+          "No. 4"
+        ],
+        "next": "4 PM: the strategic timeout"
+      },
+      "team": "GT"
+    }
+  ],
+  "caption": "GT squad check for IPL 2027: Gujarat Titans had the smallest purse and still have one batting spot open\n\n💰 Purse: ₹9.05 Cr, the lowest of all 10 teams. Biggest buy: Anrich Nortje, ₹3.2 Cr. ₹5.25 Cr left unspent.\n🔁 Traded in: Harshal Patel and Suryansh Shedge.\n💪 Strength: Gill, Sudharsan and Buttler at the top, Rashid in the middle, Rabada and Siraj with the ball.\n❓ Gap: No. 4, between Nishant Sindhu and Kumar Kushagra in predicted line-ups.\n\nTell me: Who should bat at No. 4 for GT? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#gujarattitans",
+    "#iplauction"
+  ],
+  "first_comment": "GT's No. 4: Sindhu, Kushagra or someone else? 👇",
+  "research": {
+    "why": "Team deep-dive: Gujarat Titans after the IPL 2027 auction, smallest purse, settled top order, No. 4 open",
+    "sources": [
+      "https://crictracker.com/cricket-news/gujarat-titans-ipl-2027-auction-players-bought-remaining-purse-and-full-squad",
+      "https://www.outlookindia.com/sports/cricket/gt-full-squad-ipl-2027-auction-complete-players-list-price-gujarat-titans-anrich-nortje-yash-rathod",
+      "https://www.mykhel.com/cricket/gt-ipl-2027-best-playing-11-gujarat-titans-predicted-starting-xi-impact-players-462415.html"
+    ]
+  },
+  "ticker": "GT: SMALLEST PURSE ₹9.05 CR   ●   NORTJE ₹3.2 CR   ●   HARSHAL, SHEDGE TRADED IN   ●   ₹5.25 CR UNSPENT   ●   NO. 4 STILL OPEN"
+}

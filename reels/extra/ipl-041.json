@@ -1,0 +1,134 @@
+{
+  "id": "ipl-041",
+  "day": 24,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "90 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Delhi owner Parth Jindal: the IPL doesn't need to change",
+  "highlights": [
+    "Jindal",
+    "change",
+    "injury",
+    "base price"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Marsh and Livingstone left the IPL. Delhi's owner says you shouldn't panic.",
+      "params": {
+        "headline": "IPL needs no change?",
+        "accent": [
+          "change?"
+        ],
+        "sub": "Delhi owner speaks"
+      },
+      "team": "DC"
+    },
+    {
+      "template": "statement",
+      "voice": "First, what happened. Marco Jansen, Mitchell Marsh and Liam Livingstone have all retired from the IPL. Marsh and Livingstone reportedly picked Pakistan's league, the PSL, for better money.",
+      "params": {
+        "headline": "Three IPL exits",
+        "accent": "red",
+        "accentWords": [
+          "exits"
+        ],
+        "lines": [
+          "Marco Jansen",
+          "Mitchell Marsh",
+          "Liam Livingstone"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "So many fans think the IPL must change fast. But on the twenty sixth of December, Delhi Capitals co-owner Parth Jindal said, I don't think the IPL needs to change anything.",
+      "params": {
+        "myth": "The IPL must change now",
+        "fact": "Jindal: no need to change anything"
+      },
+      "team": "DC"
+    },
+    {
+      "template": "steps",
+      "voice": "He made three points. One, higher base prices are fine by him, but the IPL Governing Council decides. Two, pulling out for any reason other than injury is not acceptable. Three, he does not believe in going legal against players.",
+      "params": {
+        "title": "Jindal's three points",
+        "accent": [
+          "three"
+        ],
+        "steps": [
+          "Council decides prices",
+          "Only injury excuses",
+          "No court cases"
+        ]
+      },
+      "team": "DC"
+    },
+    {
+      "template": "statement",
+      "voice": "And the money talk is real. Some franchises reportedly want base prices from one crore up to five crore, for the twenty twenty eight auction.",
+      "params": {
+        "headline": "₹5 Cr base price?",
+        "accent": "amber",
+        "accentWords": [
+          "₹5"
+        ],
+        "lines": [
+          "Reported team ask",
+          "Min ₹1 Cr",
+          "For 2028 auction"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "photo",
+      "voice": "For Delhi, Jindal says the new overseas signings, England's Sonny Baker and Australia's Mahli Beardman, are young and hungry to prove themselves.",
+      "params": {
+        "query": "Arun Jaitley Stadium Delhi",
+        "label": "New faces for Delhi",
+        "accent": [
+          "Delhi"
+        ],
+        "stat": "Baker + Beardman",
+        "tag": "HOME GROUND"
+      },
+      "team": "DC"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: rules can't buy loyalty, but fair pay helps. Should the IPL change anything for twenty twenty seven? Tell me yes or no.",
+      "params": {
+        "text": "Jindal: IPL needs no change",
+        "accent": [
+          "change"
+        ],
+        "next": "2 PM: Gujarat squad check"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL 2027 news: Delhi Capitals co-owner Parth Jindal says the IPL doesn't need to change after Marsh and Livingstone left\n\n🗣️ \"I don't think the IPL needs to change anything,\" Jindal said on 26 December.\n💰 He is fine with higher base prices, but says the IPL Governing Council decides. Some teams reportedly want ₹1 Cr to ₹5 Cr for the 2028 auction.\n🚫 Pulling out for any reason other than injury is \"not acceptable\", but he won't go legal.\n🆕 Delhi's new overseas signings: Sonny Baker and Mahli Beardman.\n\nTell me: Should the IPL change anything for 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#delhicapitals",
+    "#iplnews"
+  ],
+  "first_comment": "Raise base prices or keep them? Vote below 👇",
+  "research": {
+    "why": "Fresh news (26 Dec): DC co-owner Parth Jindal says the IPL needs no change after overseas exits to the PSL",
+    "sources": [
+      "https://outlookindia.com/sports/cricket/parth-jindal-on-ipl-psl-row-overseas-player-exits-delhi-capitals-2027",
+      "https://telanganatoday.com/ipl-teams-want-player-base-price-raised-to-rs-5-crore-ahead-of-2028-auction"
+    ]
+  },
+  "ticker": "JINDAL: IPL DOESN'T NEED TO CHANGE   ●   JANSEN, MARSH, LIVINGSTONE OUT   ●   ONLY INJURY IS AN EXCUSE   ●   TEAMS WANT UP TO ₹5 CR BASE PRICE"
+}

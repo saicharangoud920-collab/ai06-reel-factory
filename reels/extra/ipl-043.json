@@ -1,0 +1,148 @@
+{
+  "id": "ipl-043",
+  "day": 24,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "90 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "IPL strategic timeout: who picks the over, and when",
+  "highlights": [
+    "timeout",
+    "bowling side",
+    "batting side",
+    "umpires"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Twice every innings, the IPL stops for you. Here's the hidden reason.",
+      "params": {
+        "headline": "150 seconds, twice",
+        "accent": [
+          "150"
+        ],
+        "sub": "The timeout rule"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "Under the IPL's playing rules, every innings has two strategic timeouts, each two minutes thirty seconds long. They exist so teams can regroup and change the plan.",
+      "params": {
+        "headline": "Two breaks an innings",
+        "accent": "amber",
+        "accentWords": [
+          "Two"
+        ],
+        "lines": [
+          "2 min 30 sec each",
+          "Time to regroup"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "compare",
+      "voice": "Here's the part fans miss. The bowling side owns one, and must pick the end of over six, seven, eight or nine. The batting side owns the other, at the end of over thirteen, fourteen, fifteen or sixteen.",
+      "params": {
+        "left": {
+          "title": "Bowling side",
+          "points": [
+            "Picks one break",
+            "Over 6, 7, 8 or 9"
+          ]
+        },
+        "right": {
+          "title": "Batting side",
+          "points": [
+            "Picks one break",
+            "Over 13 to 16"
+          ]
+        }
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "How it's called. One, only the captain or the batters at the crease can ask. Two, they tell an umpire before the bowler runs in for the last ball of the over. Three, if nobody asks, the umpires call it after over nine and over sixteen.",
+      "params": {
+        "title": "How it's called",
+        "accent": [
+          "called"
+        ],
+        "steps": [
+          "Captain or batters ask",
+          "Before the last ball",
+          "Else: overs 9 and 16"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Many fans think every match has these breaks. Actually, a match cut to fourteen overs or fewer has none. And if a batting side is all out before its break, that timeout never happens.",
+      "params": {
+        "myth": "Every match has timeouts",
+        "fact": "14 overs or less: no timeouts"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "So picture a full match. Around over nine, the bowling captain resets the field. Around over thirteen, the batters plan the big hits. Then a twenty minute interval between the innings.",
+      "params": {
+        "title": "One full match",
+        "accent": [
+          "match"
+        ],
+        "events": [
+          {
+            "year": "Ov 6-9",
+            "label": "Bowlers regroup"
+          },
+          {
+            "year": "Ov 13-16",
+            "label": "Batters plan attack"
+          },
+          {
+            "year": "20 min",
+            "label": "Innings interval"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: those hundred and fifty seconds are a coach's quiet weapon. Should the IPL keep the timeout? Tell me yes or no.",
+      "params": {
+        "text": "2 timeouts, 150 sec each",
+        "accent": [
+          "150"
+        ],
+        "next": "6 PM: from last to champions"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL 2027 rules explained: the strategic timeout, two breaks of 2 minutes 30 seconds in every innings\n\n🛑 The bowling side picks the end of over 6, 7, 8 or 9. The batting side picks the end of over 13, 14, 15 or 16.\n🙋 Only the captain or the batters can ask, before the last ball of the over. If nobody asks, umpires call it after overs 9 and 16.\n🌧️ Matches of 14 overs or fewer have no timeouts.\n\nTell me: Should the IPL keep the strategic timeout? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplrules",
+    "#cricketrules"
+  ],
+  "first_comment": "Timeout: real strategy or just a break? 👇",
+  "research": {
+    "why": "Explainer: how IPL strategic timeouts work, who picks the over and when umpires step in",
+    "sources": [
+      "https://www.iplt20.com/news/article/15-law-15-intervals",
+      "https://www.outlookindia.com/sports/cricket/ipl-2026-match-rules-playing-conditions-explained"
+    ]
+  },
+  "ticker": "2 TIMEOUTS PER INNINGS   ●   2 MIN 30 SEC EACH   ●   BOWLERS: OVERS 6-9   ●   BATTERS: OVERS 13-16   ●   NONE IN 14-OVER GAMES"
+}

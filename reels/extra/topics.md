@@ -39,3 +39,7 @@
 - 2026-12-26 · ipl-038 · KKR squad check: world-class spin, six pacers gone
 - 2026-12-26 · ipl-039 · Head-high wides: the IPL stores every batter's height
 - 2026-12-26 · ipl-040 · 13 balls: the fastest IPL fifty, shared by Jaiswal and Urvil Patel
+- 2026-12-27 · ipl-041 · Delhi owner Parth Jindal: the IPL doesn't need to change
+- 2026-12-27 · ipl-042 · Gujarat Titans squad check: smallest purse, No. 4 open
+- 2026-12-27 · ipl-043 · Strategic timeout: who picks the over, and when
+- 2026-12-27 · ipl-044 · Last in 2008, champions in 2009: the Deccan Chargers story

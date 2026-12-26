@@ -1,0 +1,153 @@
+{
+  "id": "ipl-044",
+  "day": 24,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "90 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Last in 2008, champions in 2009: the Deccan Chargers story",
+  "highlights": [
+    "Deccan",
+    "South Africa",
+    "Gilchrist",
+    "last"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Last in 2008, champions in 2009. You won't believe how.",
+      "params": {
+        "headline": "Last to champions",
+        "accent": [
+          "champions"
+        ],
+        "sub": "IPL 2009 story"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "In the very first IPL, in two thousand eight, two teams filled the last two places on the table: Deccan Chargers and Royal Challengers Bangalore.",
+      "params": {
+        "headline": "2008's bottom two",
+        "accent": "red",
+        "accentWords": [
+          "bottom"
+        ],
+        "lines": [
+          "Deccan Chargers",
+          "Bangalore"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "Then came two thousand nine. India's general elections meant the government would not commit security forces, so on the twenty fourth of March the BCCI moved the whole IPL to South Africa. Fifty nine matches in thirty seven days.",
+      "params": {
+        "title": "IPL goes abroad",
+        "accent": [
+          "abroad"
+        ],
+        "events": [
+          {
+            "year": "2008",
+            "label": "Bottom two finish"
+          },
+          {
+            "year": "24 Mar",
+            "label": "Moved to South Africa"
+          },
+          {
+            "year": "18 Apr",
+            "label": "Season begins"
+          },
+          {
+            "year": "24 May",
+            "label": "The final"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "compare",
+      "voice": "And the final, in Johannesburg, was those same two teams. Deccan, led by Adam Gilchrist, made one forty three for six. Bangalore, led by Anil Kumble, made one thirty seven for nine.",
+      "params": {
+        "left": {
+          "title": "Deccan",
+          "points": [
+            "Captain Gilchrist",
+            "143 for 6"
+          ]
+        },
+        "right": {
+          "title": "Bangalore",
+          "points": [
+            "Captain Kumble",
+            "137 for 9"
+          ]
+        },
+        "rightColor": "RCB"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "You'd think Kumble's four for sixteen won it. He was player of the match. Actually, Deccan won. Herschelle Gibbs made fifty three not out, and RP Singh defended fifteen in the last over, giving away only eight.",
+      "params": {
+        "myth": "Kumble's 4 for 16 won it",
+        "fact": "Deccan won by 6 runs"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "photo",
+      "voice": "Six runs at the Wanderers. And RP Singh finished as the top wicket taker of the season, with twenty three.",
+      "params": {
+        "query": "Wanderers Stadium Johannesburg",
+        "label": "Final in Johannesburg",
+        "accent": [
+          "Johannesburg"
+        ],
+        "stat": "Won by 6 runs",
+        "tag": "FINAL VENUE"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: last place is only a starting point. Which team could go from last to champions in twenty twenty seven? Comment one name.",
+      "params": {
+        "text": "Last in 2008, champs in 2009",
+        "accent": [
+          "champs"
+        ],
+        "next": "Tomorrow 11 AM: fresh IPL news"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL history: Deccan Chargers went from last place in 2008 to IPL champions in 2009\n\n📉 2008: Deccan Chargers and RCB filled the last two places in the first IPL.\n✈️ 2009: elections in India, so the whole IPL moved to South Africa. 59 matches in 37 days.\n🏆 Final in Johannesburg: Deccan 143/6 beat RCB 137/9 by 6 runs. Kumble took 4/16 but lost; Gibbs made 53*, RP Singh defended 15 in the last over.\n\nTell me: Which team can go from last to champions in IPL 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplhistory",
+    "#deccanchargers"
+  ],
+  "first_comment": "Gilchrist's Deccan or Kumble's RCB: who did you back in 2009? 👇",
+  "research": {
+    "why": "History: the 2009 IPL in South Africa, when 2008's bottom two teams met in the final",
+    "sources": [
+      "https://en.wikipedia.org/wiki/2009_Indian_Premier_League_final",
+      "https://en.wikipedia.org/wiki/2009_Indian_Premier_League",
+      "https://www.khaleejtimes.com/cricket/deccan-steal-ipl-show-amid-the-glitz",
+      "https://www.dawn.com/news/834484/ipl-moved-to-south-africa"
+    ]
+  },
+  "ticker": "2008: DECCAN AND RCB BOTTOM TWO   ●   2009: IPL MOVES TO SOUTH AFRICA   ●   FINAL: DECCAN 143/6, RCB 137/9   ●   DECCAN WIN BY 6 RUNS"
+}
