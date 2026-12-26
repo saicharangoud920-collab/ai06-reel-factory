@@ -1,0 +1,24 @@
+{
+  "id": "day024-am",
+  "day": 24,
+  "slot": "am",
+  "title": "AI hackers for 30 dollars",
+  "status": "needs_review",
+  "problems": [
+    "length 94.6s, must be 60-90s"
+  ],
+  "words": 216,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 252,
+  "duration": 94.6,
+  "size_mb": 38.6,
+  "caption": "Day 24: AI hackers for 30 dollars? AI news on how AI agents went after 25 finance websites, explained simply.\n\nMicrosoft looked inside hacker servers left open online and read their chats with AI agents.\nOne campaign aimed AI agent teams at 25 finance websites over five days, and the AI bill was about 30 dollars (around Rs 2,700).\nMicrosoft doesn't say those sites were broken into. The big change is that trying now costs almost nothing, so defenders use AI too.\n\nBest part: one agent said it emptied a wallet, then asked the hacker if it should give the money back.\n\nShould banks fight AI hackers with their own AI agents? \ud83d\udc47\n\nSend this to your friend who works in a bank.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#aiagents",
+    "#cybersecurity",
+    "#microsoft",
+    "#learnai"
+  ]
+}
