@@ -110,7 +110,9 @@
       "voice": "Travelling this week? One, check your flight status before you leave for the airport. Two, ask your airline for a new date or a refund. Three, check road status before you drive, and carry anti-skid chains.",
       "params": {
         "title": "Travelling this week?",
-        "accent": "amber",
+        "accent": [
+          "this week?"
+        ],
         "steps": [
           "Check flight status",
           "Ask: new date, refund",
