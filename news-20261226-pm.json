@@ -1,0 +1,23 @@
+{
+  "id": "news-20261226-pm",
+  "day": 26,
+  "slot": "extra",
+  "title": "Kashmir snow: zero flights, day two",
+  "status": "needs_review",
+  "problems": [
+    "length 93.1s, must be 60-90s"
+  ],
+  "words": 214,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 440,
+  "duration": 93.1,
+  "size_mb": 45.1,
+  "caption": "Kashmir snowfall: all Srinagar flights cancelled for a second day \u2744\ufe0f\nAbout 40 flights were scrapped on Saturday. The Jammu-Srinagar highway is shut, the Gulmarg Gondola is closed and the Vaishno Devi yatra is suspended. In Himachal, Manali got a white Christmas but more than 170 roads are closed. Heavy snow is forecast till 27 December.\n\nTell me: is a snow trip worth it right now? \ud83d\udc47",
+  "hashtags": [
+    "#indianews",
+    "#kashmirsnowfall",
+    "#srinagar",
+    "#manali"
+  ]
+}
