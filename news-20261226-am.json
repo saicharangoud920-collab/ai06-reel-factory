@@ -1,0 +1,21 @@
+{
+  "id": "news-20261226-am",
+  "day": 26,
+  "slot": "extra",
+  "title": "Hasina says she returns Monday",
+  "status": "ready",
+  "problems": [],
+  "words": 193,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 544,
+  "duration": 79.1,
+  "size_mb": 56.0,
+  "caption": "Sheikh Hasina return: her party says she will cross from India into Bangladesh on 28 December via the Benapole border \ud83c\udde7\ud83c\udde9\nThe Awami League announced it on Christmas Day and asked supporters to gather in Jashore. The government says she has been sentenced to death and has warned she will be arrested on entry. Her party calls the government illegitimate.\n\nTell me: do you think she will really cross on Monday? \ud83d\udc47",
+  "hashtags": [
+    "#indianews",
+    "#awamileague",
+    "#sheikhhasina",
+    "#bangladesh"
+  ]
+}
