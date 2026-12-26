@@ -1,0 +1,143 @@
+{
+  "id": "news-20261227-am",
+  "day": 27,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "INDIA",
+  "strap": "BIG NEWS",
+  "title": "Meghalaya: a banned mine, nine dead",
+  "format": "Trending news",
+  "ticker": "BLAST AT ILLEGAL COAL MINE IN MEGHALAYA   ●   AT LEAST 9 WORKERS DEAD   ●   MORE FEARED TRAPPED   ●   NDRF AND SDRF CALLED IN   ●   RAT-HOLE MINING BANNED SINCE 2014",
+  "highlights": [
+    "Meghalaya",
+    "banned",
+    "2014",
+    "trapped"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "Nine workers dead in a mine you were told was banned since 2014.",
+      "params": {
+        "headline": "Banned mine: 9 workers dead",
+        "accent": [
+          "banned"
+        ],
+        "sub": "Meghalaya · this week"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Over Christmas, a blast ripped through an illegal coal mine in the Thlangmoui forest of East Jaintia Hills, Meghalaya. At least nine workers were killed, and more are feared trapped inside.",
+      "params": {
+        "query": "forest hills mist",
+        "label": "East Jaintia Hills",
+        "accent": [
+          "Jaintia"
+        ],
+        "stat": "At least 9 dead",
+        "tag": "MEGHALAYA"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "NEWS",
+      "voice": "Assam Police reportedly put the toll at ten workers from Assam, from districts like Darrang and Dhubri. Meghalaya officials are still verifying names, and nobody knows exactly how many were inside.",
+      "params": {
+        "label": "Workers from Assam dead",
+        "accent": [
+          "Assam"
+        ],
+        "value": 10,
+        "sub": "Assam Police, reportedly"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "So what is a rat hole mine? It's a tunnel just wide enough for one person to crawl in and dig coal by hand. The National Green Tribunal banned it in two thousand fourteen because it is so dangerous. Yet a panel led by a retired judge found over twenty two thousand mine openings in this one district.",
+      "params": {
+        "query": "coal mine tunnel",
+        "label": "A rat-hole mine",
+        "accent": [
+          "rat-hole"
+        ],
+        "stat": "22,000+ openings",
+        "tag": "BANNED 2014"
+      }
+    },
+    {
+      "template": "timeline",
+      "team": "NEWS",
+      "voice": "And this is not the first time. In February, at least twenty five people died in another blast at an illegal coal mine in the same district. Now it has happened again, in the same year.",
+      "params": {
+        "title": "Same danger, again",
+        "accent": [
+          "again"
+        ],
+        "events": [
+          {
+            "year": "2014",
+            "label": "Rat-hole mining banned"
+          },
+          {
+            "year": "Feb",
+            "label": "Blast, 25+ dead"
+          },
+          {
+            "year": "Dec",
+            "label": "Blast, 9+ dead"
+          }
+        ]
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Now, the national and state disaster teams, NDRF and SDRF, have been called in to search for trapped workers. Police have filed a case on their own, and the mine manager is being traced.",
+      "params": {
+        "query": "rescue team helmets",
+        "label": "Search for trapped",
+        "accent": [
+          "trapped"
+        ],
+        "stat": "NDRF + SDRF called",
+        "tag": "RESCUE"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "Banned on paper, still running in the forest. What should change so this never happens again? Tell me below.",
+      "params": {
+        "text": "Banned on paper, still running",
+        "accent": [
+          "still"
+        ],
+        "next": "Next news: 8 PM"
+      }
+    }
+  ],
+  "caption": "Meghalaya coal mine blast: at least 9 workers dead at an illegal rat-hole mine\nThe blast hit a mine in East Jaintia Hills over Christmas, and more workers are feared trapped. Assam Police reportedly say 10 of the dead are from Assam. NDRF and SDRF teams have been called in. Rat-hole mining has been banned by the National Green Tribunal since 2014, and in February another illegal mine blast in the same district killed at least 25.\n\nTell me: what should change so this never happens again? 👇",
+  "hashtags": [
+    "#indianews",
+    "#meghalaya",
+    "#coalmine",
+    "#eastjaintiahills"
+  ],
+  "first_comment": "Banned since 2014, yet still running. What should change? Tell me below 👇",
+  "research": {
+    "why": "Meghalaya illegal coal mine blast: at least 9 dead (Assam Police: 10 Assam workers), more feared trapped, NDRF/SDRF called; carried by Deccan Herald, ETV Bharat, Sentinel Assam, Shillong Times, Statesman, Dainik Jagran. Different topic from the last two reels (world politics, weather); King was already covered twice.",
+    "sources": [
+      "https://www.deccanherald.com/india/assam-workers-toll-in-meghalaya-coal-mine-blast-rises-to-10-more-feared-trapped-4268514",
+      "https://www.sentinelassam.com/breakingnews/meghalaya-illegal-coal-mine-explosion-death-toll-rises-to-nine",
+      "https://www.etvbharat.com/en/state/meghalaya-workers-feared-trapped-in-suspected-rat-hole-coal-mine-after-blast-enn26122504650",
+      "https://www.newsonair.gov.in/death-toll-rises-to-30-in-illegal-coal-mine-explosion-in-meghalayas-east-jaintia-hills"
+    ]
+  }
+}
