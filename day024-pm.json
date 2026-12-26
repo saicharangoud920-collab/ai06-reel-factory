@@ -1,0 +1,22 @@
+{
+  "id": "day024-pm",
+  "day": 24,
+  "slot": "pm",
+  "title": "Features: what the model looks at",
+  "status": "ready",
+  "problems": [],
+  "words": 192,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 249,
+  "duration": 85.0,
+  "size_mb": 31.7,
+  "caption": "Day 24: Features: what the model looks at\nWhat a machine learning model looks at, explained with a watermelon.\n\nPapa taps it, checks the yellow patch and feels the weight.\nThose three clues are what AI people call features.\nGive a model good clues and it guesses well. Give it the seller's shirt colour and it gets fooled.\n\nWhat's your family's trick for picking a sweet watermelon? \ud83d\udc47\n\nFollow for Day 25. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#machinelearning",
+    "#features",
+    "#datascience",
+    "#watermelon",
+    "#learnai"
+  ]
+}
