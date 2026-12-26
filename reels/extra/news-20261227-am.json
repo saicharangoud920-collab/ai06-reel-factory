@@ -60,7 +60,7 @@
     {
       "template": "footage",
       "team": "IND",
-      "voice": "So what is a rat hole mine? It's a tunnel just wide enough for one person to crawl in and dig coal by hand. The National Green Tribunal banned it in two thousand fourteen because it is so dangerous. Yet a panel led by a retired judge found over twenty two thousand mine openings in this one district.",
+      "voice": "So what is a rat hole mine? A tunnel just wide enough for one person to crawl in and dig coal by hand. The National Green Tribunal banned it in two thousand fourteen because it is so dangerous. Yet a panel led by a retired judge found over twenty two thousand mine openings in this one district.",
       "params": {
         "query": "coal mine tunnel",
         "label": "A rat-hole mine",
@@ -74,7 +74,7 @@
     {
       "template": "timeline",
       "team": "NEWS",
-      "voice": "And this is not the first time. In February, at least twenty five people died in another blast at an illegal coal mine in the same district. Now it has happened again, in the same year.",
+      "voice": "And this is not the first time. In February, at least twenty five people died in another blast at an illegal coal mine in the same district. Now it has happened again.",
       "params": {
         "title": "Same danger, again",
         "accent": [
