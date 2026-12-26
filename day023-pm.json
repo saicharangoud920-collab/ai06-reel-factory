@@ -10,7 +10,7 @@
   "words": 188,
   "scenes": 8,
   "music": "music/ai06-ambient-1.mp3",
-  "render_seconds": 305,
+  "render_seconds": 251,
   "duration": 90.6,
   "size_mb": 31.2,
   "caption": "Day 23: Linear regression: drawing the best line\nHow AI predicts a price, shown with a used phone.\n\nPlot what friends got for the same phone, then stretch one straight line through the dots.\nLike a mistri's string along a wall.\nThe best line isn't perfect. It just misses the least. (Prices here are a made-up example.)\n\nHow old is your phone, and how much is it worth today? \ud83d\udc47\n\nFollow for Day 24. See it. Simplify it. Solve it. That's SSS.",
