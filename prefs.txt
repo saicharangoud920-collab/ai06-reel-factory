@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="seen" value="true" />
+<boolean name="fast" value="true" /></map>
+-rw-rw---- 1 u0_a192 u0_a192 u:object_r:app_data_file:s0  147 2026-12-27 13:48 /data/data/app.obsidian.home/shared_prefs/home.xml
+Uid mode: USE_FULL_SCREEN_INTENT: allow
+VIBRATE: allow; time=+31s711ms ago; duration=+155ms
+READ_CONTACTS: allow; time=+38s144ms ago
+WRITE_SETTINGS: allow
+SYSTEM_ALERT_WINDOW: allow
+MANAGE_ONGOING_CALLS: default; rejectTime=+46s392ms ago
