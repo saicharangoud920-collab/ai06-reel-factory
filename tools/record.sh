@@ -8,7 +8,6 @@ home() { sh_ input keyevent KEYCODE_HOME; sleep 2; }
 sh_ locksettings clear --old 1234; sh_ input keyevent KEYCODE_WAKEUP; sh_ wm dismiss-keyguard
 sh_ settings put secure show_ime_with_hard_keyboard 0
 sh_ settings put global animator_duration_scale 4; sh_ settings put global window_animation_scale 4; sh_ settings put global transition_animation_scale 4
-sh_ wm size 720x1560; sh_ wm density 300; sleep 3
 sh_ dumpsys battery set ac 0; sh_ dumpsys battery set level 71
 sh_ am force-stop $P; home; sleep 6
 rec home 22; sh_ "input swipe 100 600 620 733 2400"; home; sleep 1; sh_ input swipe 633 1000 100 1000 900; sleep 3; sh_ input swipe 100 1000 633 1000 900; end home
