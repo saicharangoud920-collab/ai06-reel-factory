@@ -23,6 +23,7 @@ final class AppCell extends View {
 
     AppCell(Context c) {
         super(c);
+        setDefaultFocusHighlightEnabled(false);
         tile = tilePx(c);
         text.setTypeface(Art.regular);
         text.setTextSize(Art.dp(c, 13));

@@ -19,6 +19,7 @@ public final class ObsidianApp extends Application {
         registerReceiver(new BroadcastReceiver() {
             @Override public void onReceive(Context c, Intent i) {
                 boolean fast = Prefs.on(c, "fast", false), opened = Intent.ACTION_USER_PRESENT.equals(i.getAction());
+                android.util.Log.i("Obsidian", (opened ? "unlocked" : "screen off") + ", one-touch " + fast + ", vault " + Prefs.vaultReady(c) + ", call " + CallHub.busy() + ", audio " + c.getSystemService(AudioManager.class).getMode());
                 if (!Prefs.vaultReady(c) || CallHub.busy() || fast != opened) return;
                 if (c.getSystemService(AudioManager.class).getMode() != AudioManager.MODE_NORMAL) return; // never cover a call
                 startActivity(new Intent(c, LockActivity.class).putExtra(LockActivity.OPEN, opened).addFlags(
