@@ -22,7 +22,7 @@ final class CallView extends ViewGroup {
     final TextView second;
     final LinearLayout buttons;
     private Slide slide;
-    private boolean incoming, live, ringing, started, ended, running;
+    private boolean small, incoming, live, ringing, started, ended, running;
 
     CallView(Context c) {
         super(c);
@@ -79,16 +79,19 @@ final class CallView extends ViewGroup {
 
     @Override protected void onMeasure(int w, int h) { setMeasuredDimension(MeasureSpec.getSize(w), MeasureSpec.getSize(h)); }
     @Override protected void onLayout(boolean ch, int l, int t, int r, int b) {
-        int w = r - l, h = b - t, side = Math.round(24 * d), s = stone.size(), cy = Math.round(h * .33f), foot = Ui.bottomInset(this) + Math.round(22 * d);
+        int w = r - l, h = b - t, side = Math.round(24 * d), s = stone.size(), foot = Ui.bottomInset(this) + Math.round(22 * d);
+        int bh = HomeView.tall(buttons, w - 2 * side), nh = HomeView.tall(name, w - 2 * side);
+        boolean tight = h - foot - bh < h * .33f + 210 * d + nh; // the keypad needs the room, so the stone steps back
+        int cy = Math.round(h * (tight ? .17f : .33f));
+        if (tight != small) { small = tight; if (started && !ended) stone.animate().scaleX(tight ? .55f : 1).scaleY(tight ? .55f : 1).setStartDelay(0).setDuration(380).setInterpolator(Ui.SOFT).start(); }
         HomeView.put(waves, 0, 0, w, h);
         waves.cy = cy;
         HomeView.put(stone, 0, cy - s / 2, w, s);
         if (second.getVisibility() == VISIBLE) HomeView.put(second, side, Math.round(52 * d), w - 2 * side, Math.round(48 * d));
-        int bh = HomeView.tall(buttons, w - 2 * side);
         HomeView.put(buttons, side, h - foot - bh, w - 2 * side, bh);
         int hh = HomeView.tall(hint, w - 2 * side);
         HomeView.put(hint, side, h - foot - bh - hh - Math.round(20 * d), w - 2 * side, hh);
-        int ny = cy + Math.round(150 * d), nh = HomeView.tall(name, w - 2 * side);
+        int ny = cy + Math.round((tight ? 78 : 150) * d);
         HomeView.put(name, side, ny, w - 2 * side, nh);
         HomeView.put(status, side, ny + nh + Math.round(6 * d), w - 2 * side, HomeView.tall(status, w - 2 * side));
         if (!started) enter();
