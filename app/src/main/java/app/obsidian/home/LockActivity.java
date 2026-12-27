@@ -34,7 +34,7 @@ public final class LockActivity extends Activity implements LockView.Host {
         setContentView(view);
         IntentFilter f = new IntentFilter(Intent.ACTION_USER_PRESENT);
         f.addAction(Intent.ACTION_TIME_TICK); f.addAction(Intent.ACTION_TIME_CHANGED); f.addAction(Intent.ACTION_BATTERY_CHANGED);
-        Intent now = registerReceiver(events, f, Context.RECEIVER_NOT_EXPORTED);
+        Intent now = registerReceiver(events, f, Context.RECEIVER_EXPORTED);
         if (now != null && Intent.ACTION_BATTERY_CHANGED.equals(now.getAction())) battery(now);
         tick();
     }
