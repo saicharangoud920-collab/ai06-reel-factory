@@ -1,0 +1,24 @@
+name: Build Obsidian APK
+on:
+  push: { branches: [obsidian-launcher] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - uses: actions/cache@v4
+        with: { path: app/personal.p12, key: obsidian-signing-key-v1 }
+      - run: |
+          test -f app/personal.p12 || keytool -genkeypair -storetype PKCS12 -keystore app/personal.p12 -alias obsidian \
+            -storepass obsidian -keyalg RSA -keysize 2048 -validity 12000 -dname CN=Obsidian
+      - run: gradle assembleRelease --no-daemon
+      - run: |
+          cp app/build/outputs/apk/release/app-release.apk Obsidian.apk
+          gh release create "obsidian-1.${{ github.run_number }}" Obsidian.apk --latest=false --target "$GITHUB_SHA" --title "Obsidian 1.${{ github.run_number }}" --notes "Open this page on your phone and tap Obsidian.apk to install."
+        env: { GH_TOKEN: '${{ github.token }}' }

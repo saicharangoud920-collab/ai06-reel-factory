@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'app.obsidian.home'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.obsidian.home'
+        minSdk 33
+        targetSdk 35
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName "1.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+    }
+    signingConfigs {
+        // The key itself is made by the build and kept in its cache, never in this repository.
+        personal {
+            storeFile file('personal.p12'); storeType 'PKCS12'
+            storePassword 'obsidian'; keyAlias 'obsidian'; keyPassword 'obsidian'
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.personal } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+}
