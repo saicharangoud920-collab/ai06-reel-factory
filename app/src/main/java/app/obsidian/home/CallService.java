@@ -21,7 +21,7 @@ public final class CallService extends InCallService {
     private final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
     private boolean loud;
     private final Call.Callback watch = new Call.Callback() {
-        @Override public void onStateChanged(Call c, int s) { if (s == Call.STATE_DISCONNECTED) CallHub.lastEnd = why(c); note(); CallHub.tell(); }
+        @Override public void onStateChanged(Call c, int s) { note(); CallHub.tell(); }
         @Override public void onDetailsChanged(Call c, Call.Details d) { CallHub.tell(); }
         @Override public void onParentChanged(Call c, Call p) { CallHub.tell(); }
         @Override public void onConferenceableCallsChanged(Call c, java.util.List<Call> l) { CallHub.tell(); }
@@ -48,13 +48,12 @@ public final class CallService extends InCallService {
     @Override public void onCallRemoved(Call c) {
         c.unregisterCallback(watch);
         CallHub.calls.remove(c);
-        CallHub.lastEnd = why(c);
         DisconnectCause why = c.getDetails().getDisconnectCause();
         if (why != null && why.getCode() == DisconnectCause.MISSED) missed(number(c));
         note();
         CallHub.tell();
     }
-    private static String why(Call c) {
+    static String why(Call c) {
         DisconnectCause why = c.getDetails().getDisconnectCause();
         int code = why == null ? DisconnectCause.UNKNOWN : why.getCode();
         return code == DisconnectCause.BUSY ? "Line busy" : code == DisconnectCause.REJECTED ? "Declined" : code == DisconnectCause.MISSED ? "Missed call"
