@@ -2,40 +2,37 @@ package app.obsidian.home;
 
 import android.app.Activity;
 import android.app.ActivityOptions;
-import android.app.AlertDialog;
-import android.app.PendingIntent;
 import android.app.role.RoleManager;
-import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.app.WallpaperManager;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.LauncherApps;
+import android.content.pm.PackageManager;
+import android.content.pm.ShortcutInfo;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.BatteryManager;
-import android.os.Build;
 import android.os.Bundle;
+import android.os.Process;
 import android.provider.AlarmClock;
 import android.provider.Settings;
-import android.text.format.DateFormat;
 import android.view.Display;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
-import android.widget.Toast;
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public final class HomeActivity extends Activity implements HomeView.Host {
+    static HomeActivity live;   // while the home screen is in front
+    static boolean reload;      // set by Settings when the app list must be read again
     private final ExecutorService work = Executors.newSingleThreadExecutor();
     private HomeView view;
     private int level;
@@ -43,12 +40,28 @@ public final class HomeActivity extends Activity implements HomeView.Host {
     private AppItem[] home = new AppItem[Apps.SLOTS];
 
     private final BroadcastReceiver clock = new BroadcastReceiver() { @Override public void onReceive(Context c, Intent i) { battery(); tick(); } };
-    private final BroadcastReceiver packages = new BroadcastReceiver() { @Override public void onReceive(Context c, Intent i) { load(); } };
+    private final BroadcastReceiver packages = new BroadcastReceiver() {
+        @Override public void onReceive(Context c, Intent i) {
+            load();
+            String p = i.getData() == null ? null : i.getData().getSchemeSpecificPart();
+            if (live == null || p == null || p.equals(getPackageName()) || !Intent.ACTION_PACKAGE_ADDED.equals(i.getAction()) || i.getBooleanExtra(Intent.EXTRA_REPLACING, false)) return;
+            Intent open = getPackageManager().getLaunchIntentForPackage(p);
+            if (open == null) return;
+            try { view.show(new Note("new" + p, "New app", String.valueOf(getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(p, 0))), "Ready to use", 0xFF8FE3A9, "Open", () -> Ui.go(HomeActivity.this, open, null))); }
+            catch (PackageManager.NameNotFoundException e) { /* removed again already */ }
+        }
+    };
+    private final BroadcastReceiver power = new BroadcastReceiver() {
+        @Override public void onReceive(Context c, Intent i) {
+            battery(); tick();
+            if (live == null) return;
+            if (Intent.ACTION_POWER_CONNECTED.equals(i.getAction())) view.show(new Note("power", "Battery", "Charging", level + "% now", 0xFF8FE3A9, "Good", null));
+            else if (Intent.ACTION_BATTERY_LOW.equals(i.getAction())) view.show(new Note("power", "Battery", level + "% left", "Time to find a charger", 0xFFFFB27A, "Save power", () -> Ui.go(HomeActivity.this, new Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS), null)));
+        }
+    };
 
-    @SuppressWarnings("deprecation")
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        Art.init(this);
         getWindow().setDecorFitsSystemWindows(false);
         fastest();
         view = new HomeView(this, this);
@@ -59,6 +72,9 @@ public final class HomeActivity extends Activity implements HomeView.Host {
         IntentFilter p = new IntentFilter(Intent.ACTION_PACKAGE_ADDED);
         p.addAction(Intent.ACTION_PACKAGE_REMOVED); p.addAction(Intent.ACTION_PACKAGE_CHANGED); p.addDataScheme("package");
         registerReceiver(packages, p, Context.RECEIVER_NOT_EXPORTED);
+        IntentFilter w = new IntentFilter(Intent.ACTION_POWER_CONNECTED);
+        w.addAction(Intent.ACTION_POWER_DISCONNECTED); w.addAction(Intent.ACTION_BATTERY_LOW);
+        registerReceiver(power, w, Context.RECEIVER_NOT_EXPORTED);
         load();
     }
     /** Ask for the screen's highest refresh rate (120 Hz on the A55). */
@@ -73,39 +89,50 @@ public final class HomeActivity extends Activity implements HomeView.Host {
     }
     @Override protected void onResume() {
         super.onResume();
-        hideBars(); battery(); tick(); nextStep(); view.refreshPanel();
-        view.light(6000);
+        live = this;
+        if (reload) { reload = false; load(); }
+        bars(); battery(); tick();
+        view.setPill(!SettingsActivity.isHome(this) ? "Make Obsidian my home screen" : !Prefs.on(this, "seen", false) ? "Finish setting up" : null);
+        view.relabel(); view.refreshPanel(); view.light(6000);
+        missed();
     }
-    /** Samsung's status bar stays away on our screens. A swipe from the very top still brings it back. */
-    private void hideBars() {
-        WindowInsetsController w = getWindow().getInsetsController();
-        if (w == null) return;
-        w.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-        w.hide(WindowInsets.Type.statusBars());
+    void missed() { for (Note n : new ArrayList<>(CallHub.missed)) view.show(n); CallHub.missed.clear(); }
+    /** The phone's status bar stays away here unless Settings says otherwise. */
+    private void bars() {
+        if (Prefs.on(this, "hidebar", true)) Ui.hideBars(this, WindowInsets.Type.statusBars());
+        else { WindowInsetsController w = getWindow().getInsetsController(); if (w != null) w.show(WindowInsets.Type.statusBars()); }
     }
     private void battery() { level = getSystemService(BatteryManager.class).getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY); }
-    @Override protected void onPause() { view.still(); super.onPause(); }
+    @Override protected void onPause() { live = null; view.still(); super.onPause(); }
     @Override protected void onDestroy() {
-        unregisterReceiver(clock); unregisterReceiver(packages);
+        unregisterReceiver(clock); unregisterReceiver(packages); unregisterReceiver(power);
         work.shutdownNow();
         super.onDestroy();
     }
-    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); view.closeDrawer(); view.closePanel(); view.shut(); }
+    @Override protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        boolean open = Sheet.close(this) | view.closeDrawer() | view.closePanel();
+        view.shut();
+        if (!open) view.firstPage();
+    }
     @SuppressWarnings("deprecation")
-    @Override public void onBackPressed() { view.closeDrawer(); view.closePanel(); view.shut(); } // a home screen never closes
+    @Override public void onBackPressed() { if (!Sheet.close(this) && !view.closeDrawer() && !view.closePanel()) { view.shut(); view.firstPage(); } } // a home screen never closes
 
     private void tick() {
-        Date now = new Date();
-        view.setTime(DateFormat.format(DateFormat.is24HourFormat(this) ? "H:mm" : "h:mm", now),
-            DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEdMMMM"), now) + "   " + level + "%");
+        String alarm = Clock.alarm(this);
+        view.setTime(Clock.time(this), Clock.day() + "\n" + level + "%" + (alarm == null ? "" : "   Alarm " + alarm));
     }
 
     private void load() {
+        if (work.isShutdown()) return;
         work.execute(() -> {
             List<AppItem> list = Apps.load(this);
             AppItem[] h = Apps.home(this, list);
             for (AppItem a : h) if (a != null) lights(a);
-            runOnUiThread(() -> { all = list; home = h; view.setHome(h); view.drawer.set(list); });
+            Set<String> hidden = Prefs.hidden(this);
+            List<AppItem> shown = new ArrayList<>();
+            for (AppItem a : list) if (!hidden.contains(a.key())) shown.add(a);
+            runOnUiThread(() -> { all = list; home = h; view.setHome(h); view.drawer.set(shown); });
             int n = 0;
             for (AppItem a : list) {
                 if (Thread.interrupted()) return;
@@ -116,90 +143,78 @@ public final class HomeActivity extends Activity implements HomeView.Host {
         });
     }
     private void lights(AppItem a) {
+        if (a.lit != null) return;
         int s = AppCell.tilePx(this);
         a.lit = new Bitmap[]{Art.tile(this, a, s, Art.DARK), Art.tile(this, a, s, Art.LEFT), Art.tile(this, a, s, Art.RIGHT)};
     }
 
     // ---- what the home screen asks for ----
     @Override public void launch(AppItem a, View v) {
-        Intent i = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(a.name)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
-        go(i, ActivityOptions.makeClipRevealAnimation(v, 0, 0, v.getWidth(), v.getHeight()).toBundle());
+        Bundle o = ActivityOptions.makeClipRevealAnimation(v, 0, 0, v.getWidth(), v.getHeight()).toBundle();
+        Intent i = a.glyph == R.drawable.g_phone && PhoneActivity.ours(this) ? new Intent(this, PhoneActivity.class)
+            : new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(a.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+        Ui.go(this, i, o);
         view.postDelayed(view::closeDrawer, 500);
     }
-    @Override public void replace(int slot, AppItem a) {
-        AppItem old = home[slot];
-        for (int i = 0; i < home.length; i++) if (home[i] == a) home[i] = old; // already on the home screen: swap places
-        home[slot] = a;
+    private void keep() {
         Apps.save(this, home);
-        work.execute(() -> { if (a.lit == null) lights(a); runOnUiThread(() -> { view.setHome(home); }); });
+        view.setHome(home);
     }
-    @Override public void info(AppItem a) { go(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", a.pkg(), null)), null); }
+    @Override public void place(int slot, AppItem a) {
+        home[slot] = a;
+        work.execute(() -> { lights(a); runOnUiThread(this::keep); });
+    }
+    @Override public void swap(int a, int b) { AppItem x = home[a]; home[a] = home[b]; home[b] = x; keep(); }
+    @Override public void menu(int slot, AppItem a) {
+        Map<String, Runnable> m = Sheet.items();
+        for (ShortcutInfo s : shortcuts(a)) {
+            CharSequence l = s.getShortLabel() == null ? s.getLongLabel() : s.getShortLabel();
+            if (l != null) m.put(l.toString(), () -> {
+                try { getSystemService(LauncherApps.class).startShortcut(s, null, null); }
+                catch (RuntimeException e) { Ui.say(this, "This shortcut is not available now"); }
+            });
+        }
+        if (slot >= 0) {
+            m.put("Change this app", () -> view.pick(slot));
+            m.put("Remove from home screen", () -> { home[slot] = null; keep(); });
+        } else {
+            m.put("Add to home screen", () -> add(a));
+            m.put("Hide from this list", () -> { Set<String> h = Prefs.hidden(this); h.add(a.key()); Prefs.hidden(this, h); load(); Ui.say(this, "Hidden. Bring it back in Settings"); });
+        }
+        m.put("App info", () -> Ui.go(this, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", a.pkg(), null)), null));
+        if (removable(a)) m.put("Uninstall", () -> Ui.go(this, new Intent(Intent.ACTION_DELETE, Uri.fromParts("package", a.pkg(), null)), null));
+        Sheet.show(this, a.label, m);
+    }
+    private void add(AppItem a) {
+        for (AppItem h : home) if (h != null && h.key().equals(a.key())) { Ui.say(this, "Already on the home screen"); return; }
+        for (int i = 0; i < home.length; i++) if (home[i] == null) { place(i, a); view.closeDrawer(); view.toPage(i / Apps.PAGE); return; }
+        Ui.say(this, "All three pages are full");
+    }
+    private boolean removable(AppItem a) {
+        try { return (getPackageManager().getApplicationInfo(a.pkg(), 0).flags & ApplicationInfo.FLAG_SYSTEM) == 0; }
+        catch (PackageManager.NameNotFoundException e) { return false; }
+    }
+    private List<ShortcutInfo> shortcuts(AppItem a) {
+        LauncherApps l = getSystemService(LauncherApps.class);
+        List<ShortcutInfo> out = null;
+        try {
+            if (l.hasShortcutHostPermission()) out = l.getShortcuts(new LauncherApps.ShortcutQuery().setPackage(a.pkg())
+                .setQueryFlags(LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC | LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST), Process.myUserHandle());
+        } catch (SecurityException | IllegalStateException e) { /* only the default home app may read these */ }
+        if (out == null) return new ArrayList<>();
+        out = new ArrayList<>(out);
+        out.removeIf(s -> !s.isEnabled());
+        out.sort((x, y) -> Integer.compare(x.getRank(), y.getRank()));
+        return out.size() > 4 ? out.subList(0, 4) : out;
+    }
     @Override public void clock() {
         for (AppItem a : all) if (a.glyph == R.drawable.g_clock) { launch(a, view); return; }
-        go(new Intent(AlarmClock.ACTION_SHOW_ALARMS), null);
+        Ui.go(this, new Intent(AlarmClock.ACTION_SHOW_ALARMS), null);
     }
-    @Override public void openNote(Note n) {
-        try {
-            if (n.open != null) {
-                ActivityOptions o = ActivityOptions.makeBasic();
-                if (Build.VERSION.SDK_INT >= 34) o.setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED);
-                n.open.send(this, 0, null, null, null, null, o.toBundle());
-                return;
-            }
-        } catch (PendingIntent.CanceledException e) { /* the app took it back: open the app instead */ }
-        for (AppItem a : all) if (a.pkg().equals(n.pkg)) { launch(a, view); return; }
-    }
-    private void go(Intent i, Bundle options) {
-        try { startActivity(i, options); }
-        catch (ActivityNotFoundException | SecurityException e) { Toast.makeText(this, "This app cannot be opened", Toast.LENGTH_SHORT).show(); }
-    }
-
-    @Override public void options() {
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Obsidian")
-            .setItems(new String[]{ObsidianApp.vaultReady(this) ? "Turn off the vault lock" : "Turn on the vault lock", "Make my wallpapers black",
-                "Samsung notification settings", "Switch home screen", "Uninstall Obsidian"}, (x, i) -> {
-                if (i == 0) vault(!ObsidianApp.vaultReady(this));
-                else if (i == 1) blackWallpapers();
-                else if (i == 2) go(new Intent("android.settings.NOTIFICATION_SETTINGS"), null);
-                else if (i == 3) go(new Intent(Settings.ACTION_HOME_SETTINGS), null);
-                else go(new Intent(Intent.ACTION_DELETE, Uri.fromParts("package", getPackageName(), null)), null);
-            }).setNegativeButton("Cancel", null).show();
-    }
-
-    private void vault(boolean on) {
-        ObsidianApp.wantVault(this, on);
-        if (on && !Settings.canDrawOverlays(this)) go(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", getPackageName(), null)), null);
-        nextStep();
-    }
-    private void blackWallpapers() {
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Make wallpapers black?")
-            .setMessage("This replaces your current home and lock screen wallpapers. To get them back, set them again in Settings.")
-            .setNegativeButton("Cancel", null)
-            .setPositiveButton("Make black", (x, i) -> work.execute(() -> {
-                Bitmap b = Bitmap.createBitmap(1080, 2340, Bitmap.Config.ARGB_8888);
-                Drawable w = Art.wall(this);
-                w.setBounds(0, 0, 1080, 2340);
-                w.draw(new Canvas(b));
-                String done;
-                try {
-                    WallpaperManager.getInstance(this).setBitmap(b, null, false, WallpaperManager.FLAG_SYSTEM | WallpaperManager.FLAG_LOCK);
-                    done = "Your wallpapers are black";
-                } catch (IOException | SecurityException e) { done = "Samsung did not allow the change"; }
-                String say = done;
-                runOnUiThread(() -> Toast.makeText(this, say, Toast.LENGTH_LONG).show());
-            })).show();
-    }
-
-    // ---- setup, one button at a time ----
-    private boolean isHome() { RoleManager r = getSystemService(RoleManager.class); return !r.isRoleAvailable(RoleManager.ROLE_HOME) || r.isRoleHeld(RoleManager.ROLE_HOME); }
-    private void nextStep() { view.setStep(!isHome() ? "Make Obsidian my home screen" : ObsidianApp.vaultWanted(this) && !ObsidianApp.vaultReady(this) ? "Turn on the vault lock" : null); }
+    @Override public void settings() { startActivity(new Intent(this, SettingsActivity.class)); view.postDelayed(view::closeDrawer, 500); }
     @SuppressWarnings("deprecation")
-    @Override public void step() {
-        try {
-            if (isHome()) { vault(true); return; }
-            startActivityForResult(getSystemService(RoleManager.class).createRequestRoleIntent(RoleManager.ROLE_HOME), 1);
-        } catch (ActivityNotFoundException e) { go(new Intent(Settings.ACTION_SETTINGS), null); }
+    @Override public void pill() {
+        if (SettingsActivity.isHome(this)) settings();
+        else startActivityForResult(getSystemService(RoleManager.class).createRequestRoleIntent(RoleManager.ROLE_HOME), 1);
     }
-
 }

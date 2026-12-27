@@ -1,9 +1,8 @@
 package app.obsidian.home;
 
-import android.content.ActivityNotFoundException;
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.drawable.GradientDrawable;
 import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
@@ -11,100 +10,108 @@ import android.media.AudioManager;
 import android.net.Uri;
 import android.provider.Settings;
 import android.view.Gravity;
-import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 import java.util.function.Consumer;
 
-/** Our own controls: a dial for volume and brightness, and four buttons. */
+/** Our own controls: a dial, music, and eight buttons. */
 final class Panel extends LinearLayout {
     private final Dial dial;
-    private final TextView volume, bright, focus, torch, vibrate, wifi;
+    private final Record record;
+    private final TextView volume, ring, bright, focus, torch, vibrate;
     private final AudioManager audio;
-    private boolean light, focused, torchOn;
+    private int mode; // 0 media volume, 1 ringer, 2 brightness
+    private boolean focused;
+    private static boolean torchOn;
     Consumer<Boolean> onFocus;
+    Runnable onSettings;
 
     Panel(Context c) {
         super(c);
         audio = c.getSystemService(AudioManager.class);
         setOrientation(VERTICAL); setGravity(Gravity.CENTER); setClickable(true);
         setBackground(Art.wall(c));
-        int d = Math.round(Art.dp(c, 1));
-        LinearLayout modes = new LinearLayout(c);
-        volume = button(c, "Volume"); bright = button(c, "Brightness");
-        LayoutParams m = new LayoutParams(130 * d, 48 * d); m.setMargins(5 * d, 0, 5 * d, 0);
-        modes.addView(volume, m); modes.addView(bright, new LayoutParams(m));
-        addView(modes, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
+        volume = Ui.button(c, "Volume"); ring = Ui.button(c, "Ringtone"); bright = Ui.button(c, "Brightness");
+        addView(row(c, 48, volume, ring, bright));
         dial = new Dial(c);
-        LayoutParams p = new LayoutParams(290 * d, 290 * d); p.setMargins(0, 44 * d, 0, 48 * d);
+        int s = Ui.px(c, 258);
+        LayoutParams p = new LayoutParams(s, s); p.setMargins(0, Ui.px(c, 28), 0, Ui.px(c, 26));
         addView(dial, p);
-        LinearLayout row = new LinearLayout(c);
-        row.setPadding(16 * d, 0, 16 * d, 0);
-        focus = button(c, "Focus"); vibrate = button(c, "Vibrate"); torch = button(c, "Torch"); wifi = button(c, "Internet");
-        for (TextView b : new TextView[]{focus, vibrate, torch, wifi}) {
-            LayoutParams l = new LayoutParams(0, 62 * d, 1); l.setMargins(4 * d, 0, 4 * d, 0);
-            row.addView(b, l);
-        }
-        addView(row, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
-        volume.setOnClickListener(v -> { light = false; refresh(); });
+        record = new Record(c);
+        LayoutParams rp = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT); rp.bottomMargin = Ui.px(c, 24);
+        addView(record, rp);
+        focus = Ui.button(c, "Focus"); vibrate = Ui.button(c, "Vibrate"); torch = Ui.button(c, "Torch");
+        TextView net = Ui.button(c, "Internet"), blue = Ui.button(c, "Bluetooth"), alerts = Ui.button(c, "Alerts"), battery = Ui.button(c, "Battery"), more = Ui.button(c, "Settings");
+        addView(row(c, 58, focus, vibrate, torch, alerts));
+        LinearLayout two = row(c, 58, net, blue, battery, more);
+        ((LayoutParams) two.getLayoutParams()).topMargin = Ui.px(c, 8);
+        addView(two);
+
+        volume.setOnClickListener(v -> { mode = 0; refresh(); });
+        ring.setOnClickListener(v -> { mode = 1; refresh(); });
         bright.setOnClickListener(v -> {
-            if (Settings.System.canWrite(c)) { light = true; refresh(); }
-            else open(new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.fromParts("package", c.getPackageName(), null)));
+            if (Settings.System.canWrite(c)) { mode = 2; refresh(); }
+            else Ui.go(c, new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.fromParts("package", c.getPackageName(), null)), null);
         });
         focus.setOnClickListener(v -> { focused = !focused; if (onFocus != null) onFocus.accept(focused); refresh(); });
         vibrate.setOnClickListener(v -> {
             boolean on = audio.getRingerMode() == AudioManager.RINGER_MODE_NORMAL;
             try { audio.setRingerMode(on ? AudioManager.RINGER_MODE_VIBRATE : AudioManager.RINGER_MODE_NORMAL); }
-            catch (SecurityException e) { say("Do Not Disturb is on, so Samsung controls this"); }
+            catch (SecurityException e) { Ui.say(c, "Turn off Do Not Disturb first"); }
             refresh();
         });
-        torch.setOnClickListener(v -> torch());
-        wifi.setOnClickListener(v -> open(new Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY)));
-        dial.onChange = v -> { if (light) setBrightness(v); else setVolume(v); };
+        torch.setOnClickListener(v -> { torch(c); refresh(); });
+        alerts.setOnClickListener(v -> shade(c));
+        net.setOnClickListener(v -> Ui.go(c, new Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY), null));
+        blue.setOnClickListener(v -> Ui.go(c, new Intent(Settings.ACTION_BLUETOOTH_SETTINGS), null));
+        battery.setOnClickListener(v -> Ui.go(c, new Intent(Intent.ACTION_POWER_USAGE_SUMMARY), null));
+        more.setOnClickListener(v -> { if (onSettings != null) onSettings.run(); });
+        dial.onChange = this::turned;
     }
-    private TextView button(Context c, String s) {
-        TextView t = new TextView(c);
-        t.setText(s); t.setTypeface(Art.bold); t.setTextSize(15); t.setGravity(Gravity.CENTER); t.setMaxLines(1);
-        paint(t, false);
-        return t;
-    }
-    private void paint(TextView t, boolean on) {
-        GradientDrawable g = on ? new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFFF4F4F6, 0xFFA9A9AF}) : new GradientDrawable();
-        if (!on) { g.setColor(0xFF0A0A0B); g.setStroke(Math.round(Art.dp(getContext(), 1)), 0xFF29292C); }
-        g.setCornerRadius(Art.dp(getContext(), 20));
-        t.setBackground(g); t.setTextColor(on ? 0xFF0B0B0C : 0xFFB5B5BA); t.setSelected(on);
+    private static LinearLayout row(Context c, int height, TextView... all) {
+        LinearLayout r = new LinearLayout(c);
+        r.setPadding(Ui.px(c, 16), 0, Ui.px(c, 16), 0);
+        for (TextView b : all) { LayoutParams l = new LayoutParams(0, Ui.px(c, height), 1); l.setMargins(Ui.px(c, 4), 0, Ui.px(c, 4), 0); b.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 14); b.setPadding(0, 0, 0, 0); r.addView(b, l); }
+        r.setLayoutParams(new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+        return r;
     }
     void refresh() {
-        if (light && !Settings.System.canWrite(getContext())) light = false;
-        paint(volume, !light); paint(bright, light); paint(focus, focused); paint(torch, torchOn);
-        paint(vibrate, audio.getRingerMode() != AudioManager.RINGER_MODE_NORMAL);
-        int s = AudioManager.STREAM_MUSIC;
-        if (light) dial.set(Math.round((float) Math.pow(Settings.System.getInt(getContext().getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, 128) / 255f, 1 / 2.2) * 100));
-        else dial.set(Math.round(100f * audio.getStreamVolume(s) / audio.getStreamMaxVolume(s)));
+        if (mode == 2 && !Settings.System.canWrite(getContext())) mode = 0;
+        Ui.paint(volume, mode == 0); Ui.paint(ring, mode == 1); Ui.paint(bright, mode == 2);
+        Ui.paint(focus, focused); Ui.paint(torch, torchOn); Ui.paint(vibrate, audio.getRingerMode() != AudioManager.RINGER_MODE_NORMAL);
+        if (mode == 2) dial.set(Math.round((float) Math.pow(Settings.System.getInt(getContext().getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, 128) / 255f, 1 / 2.2) * 100));
+        else dial.set(Math.round(100f * audio.getStreamVolume(stream()) / audio.getStreamMaxVolume(stream())));
+        record.refresh();
     }
-    private void setVolume(int v) {
-        int s = AudioManager.STREAM_MUSIC, to = Math.round(v / 100f * audio.getStreamMaxVolume(s));
-        if (to != audio.getStreamVolume(s)) audio.setStreamVolume(s, to, 0);
-    }
-    private void setBrightness(int v) {
+    private int stream() { return mode == 1 ? AudioManager.STREAM_RING : AudioManager.STREAM_MUSIC; }
+    private void turned(int v) {
         try {
-            Settings.System.putInt(getContext().getContentResolver(), Settings.System.SCREEN_BRIGHTNESS_MODE, Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL);
-            Settings.System.putInt(getContext().getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, Math.max(2, Math.round((float) Math.pow(v / 100f, 2.2) * 255)));
-        } catch (SecurityException e) { light = false; refresh(); }
+            if (mode == 2) {
+                Settings.System.putInt(getContext().getContentResolver(), Settings.System.SCREEN_BRIGHTNESS_MODE, Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL);
+                Settings.System.putInt(getContext().getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, Math.max(2, Math.round((float) Math.pow(v / 100f, 2.2) * 255)));
+            } else {
+                int to = Math.round(v / 100f * audio.getStreamMaxVolume(stream()));
+                if (mode == 1) to = Math.max(1, to); // silence belongs to the Vibrate button
+                if (to != audio.getStreamVolume(stream())) audio.setStreamVolume(stream(), to, 0);
+            }
+        } catch (SecurityException e) { Ui.say(getContext(), "Turn off Do Not Disturb first"); refresh(); }
     }
-    private void torch() {
-        CameraManager m = getContext().getSystemService(CameraManager.class);
+    static void torch(Context c) {
+        CameraManager m = c.getSystemService(CameraManager.class);
         try {
             for (String id : m.getCameraIdList()) {
                 if (!Boolean.TRUE.equals(m.getCameraCharacteristics(id).get(CameraCharacteristics.FLASH_INFO_AVAILABLE))) continue;
                 m.setTorchMode(id, !torchOn);
                 torchOn = !torchOn;
-                refresh();
                 return;
             }
-        } catch (CameraAccessException | IllegalArgumentException e) { say("The torch is busy right now"); }
+            Ui.say(c, "No torch found");
+        } catch (CameraAccessException | IllegalArgumentException e) { Ui.say(c, "The torch is busy right now"); }
     }
-    private void open(Intent i) { try { getContext().startActivity(i); } catch (ActivityNotFoundException e) { say("This phone has no such page"); } }
-    private void say(String s) { Toast.makeText(getContext(), s, Toast.LENGTH_SHORT).show(); }
+    /** Opens the phone's own notification shade. */
+    @SuppressLint("WrongConstant")
+    static void shade(Context c) {
+        try { Class.forName("android.app.StatusBarManager").getMethod("expandNotificationsPanel").invoke(c.getSystemService("statusbar")); }
+        catch (ReflectiveOperationException | RuntimeException e) { Ui.say(c, "Swipe down twice from the very top"); }
+    }
 }

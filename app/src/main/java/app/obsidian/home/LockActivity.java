@@ -8,23 +8,19 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.BatteryManager;
 import android.os.Bundle;
-import android.text.format.DateFormat;
+import android.provider.MediaStore;
 import android.view.WindowInsets;
-import android.view.WindowInsetsController;
-import java.util.Date;
-import java.util.Locale;
 
-/** The vault. It sits above the phone's own lock, and asks that lock to open. It never replaces it. */
-public final class LockActivity extends Activity {
+/** The vault. It sits above the phone's own lock and asks that lock to open. It never replaces it. */
+public final class LockActivity extends Activity implements LockView.Host {
     private LockView view;
-    private boolean asking, leaving;
+    private boolean asking, leaving, plugged;
+    private int level;
 
     private final BroadcastReceiver events = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
-            String a = i.getAction();
-            if (Intent.ACTION_USER_PRESENT.equals(a)) open();
-            else if (Intent.ACTION_BATTERY_CHANGED.equals(a)) battery(i);
-            else tick();
+            if (Intent.ACTION_USER_PRESENT.equals(i.getAction())) open();
+            else { if (Intent.ACTION_BATTERY_CHANGED.equals(i.getAction())) battery(i); tick(); }
         }
     };
 
@@ -33,7 +29,7 @@ public final class LockActivity extends Activity {
         super.onCreate(b);
         setShowWhenLocked(true);
         getWindow().setDecorFitsSystemWindows(false);
-        view = new LockView(this, this::ask);
+        view = new LockView(this, this);
         setContentView(view);
         IntentFilter f = new IntentFilter(Intent.ACTION_USER_PRESENT);
         f.addAction(Intent.ACTION_TIME_TICK); f.addAction(Intent.ACTION_TIME_CHANGED); f.addAction(Intent.ACTION_BATTERY_CHANGED);
@@ -43,11 +39,7 @@ public final class LockActivity extends Activity {
     }
     @Override protected void onResume() {
         super.onResume();
-        WindowInsetsController w = getWindow().getInsetsController();
-        if (w != null) {
-            w.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-            w.hide(WindowInsets.Type.systemBars());
-        }
+        Ui.hideBars(this, WindowInsets.Type.systemBars());
         tick();
         if (!asking && !leaving) view.reset();
         view.run(true);
@@ -59,17 +51,17 @@ public final class LockActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() { /* a lock does not go back */ }
 
-    private void tick() {
-        Date now = new Date();
-        view.setTime(DateFormat.format(DateFormat.is24HourFormat(this) ? "H:mm" : "h:mm", now),
-            DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEdMMMM"), now));
-    }
     private void battery(Intent i) {
-        int level = 100 * i.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) / Math.max(1, i.getIntExtra(BatteryManager.EXTRA_SCALE, 100));
-        view.setBattery(level, i.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0);
+        level = 100 * i.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) / Math.max(1, i.getIntExtra(BatteryManager.EXTRA_SCALE, 100));
+        plugged = i.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0;
+    }
+    private void tick() {
+        String alarm = Clock.alarm(this);
+        view.set(Clock.time(this), Clock.day() + "\n" + (plugged ? "Charging, " : "") + level + "%" + (alarm == null ? "" : "   Alarm " + alarm), level, plugged, Media.playing(this));
     }
 
-    private void ask() {
+    @Override public void camera() { Ui.go(this, new Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA_SECURE), null); view.reset(); }
+    @Override public void unlock() {
         KeyguardManager k = getSystemService(KeyguardManager.class);
         if (!k.isKeyguardLocked()) { open(); return; }
         asking = true;
@@ -83,7 +75,6 @@ public final class LockActivity extends Activity {
     private void open() {
         if (leaving) return;
         leaving = true;
-        if (!view.isAttachedToWindow() || !hasWindowFocus() && !view.isShown()) { finish(); return; }
         setTranslucent(true); // lets the app behind show through as the doors part
         getWindow().setBackgroundDrawable(null);
         view.open(() -> { finish(); overridePendingTransition(0, 0); });

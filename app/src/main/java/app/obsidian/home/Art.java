@@ -91,13 +91,4 @@ final class Art {
     private static Shader ramp(float x0, float x1, float s, int a, int b, float end) {
         return new LinearGradient(x0, 0, x1, s, new int[]{a, b, b}, new float[]{0, end, 1}, Shader.TileMode.CLAMP);
     }
-
-    /** A soft, bright version of an app's colour, for the light inside the wall. */
-    static int glow(int color, String pkg) {
-        int[] own = {0xFF7CC7FF, 0xFF8FE3A9, 0xFFFFB27A, 0xFFFF9DB0, 0xFFE2E2E6};
-        float[] h = new float[3];
-        Color.colorToHSV(color, h);
-        if (color == 0 || h[1] < .15f) return own[Math.floorMod(pkg.hashCode(), own.length)];
-        return Color.HSVToColor(new float[]{h[0], Math.min(h[1], .5f), 1f});
-    }
 }

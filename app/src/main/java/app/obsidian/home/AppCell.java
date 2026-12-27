@@ -12,7 +12,9 @@ import android.view.animation.PathInterpolator;
 /** An icon with its name. The light is two finished pictures being blended, so it stays cheap at 120 Hz. */
 final class AppCell extends View {
     static final int TILE_DP = 62;
+    static boolean labels = true;
     AppItem item;
+    private boolean canAdd;
     private final int tile;
     private final Paint pic = new Paint(Paint.FILTER_BITMAP_FLAG), dot = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
@@ -29,7 +31,9 @@ final class AppCell extends View {
     }
     static int tilePx(Context c) { return Math.round(Art.dp(c, TILE_DP)); }
 
-    void bind(AppItem a) { item = a; setContentDescription(a == null ? null : a.label); fit(); invalidate(); }
+    void bind(AppItem a) { item = a; setContentDescription(a == null ? "Empty place. Tap to add an app" : a.label); fit(); invalidate(); }
+    /** An empty place on the home screen that can be filled. */
+    void empty() { canAdd = true; }
     void setDot(int color) { if (dotColor != color) { dotColor = color; invalidate(); } }
     void setLight(float a, float b) {
         int l = Math.round(a * 255), r = Math.round(b * 255);
@@ -49,8 +53,8 @@ final class AppCell extends View {
     }
 
     @Override protected void onDraw(Canvas k) {
-        if (item == null) return;
-        float d = Art.dp(getContext(), 1), x = (getWidth() - tile) / 2f, y = (getHeight() - tile - 23 * d) / 2f;
+        if (item == null) { if (canAdd) plus(k); return; }
+        float d = Art.dp(getContext(), 1), x = (getWidth() - tile) / 2f, y = (getHeight() - tile - (labels ? 23 * d : 0)) / 2f;
         Bitmap[] l = item.lit;
         if (l != null) {
             draw(k, l[0], 255, x, y); draw(k, l[1], left, x, y); draw(k, l[2], right, x, y);
@@ -60,7 +64,12 @@ final class AppCell extends View {
             dot.setAlpha(70); k.drawCircle(x + tile - 4 * d, y + 4 * d, 9 * d, dot);
             dot.setAlpha(255); k.drawCircle(x + tile - 4 * d, y + 4 * d, 5 * d, dot);
         }
-        k.drawText(label, getWidth() / 2f, y + tile + 19 * d, text);
+        if (labels) k.drawText(label, getWidth() / 2f, y + tile + 19 * d, text);
+    }
+    private void plus(Canvas k) {
+        float d = Art.dp(getContext(), 1), x = getWidth() / 2f, y = getHeight() / 2f - (labels ? 11 * d : 0);
+        dot.setColor(0xFF3A3A3E); dot.setStrokeWidth(1.5f * d); dot.setStrokeCap(Paint.Cap.ROUND);
+        k.drawLine(x - 7 * d, y, x + 7 * d, y, dot); k.drawLine(x, y - 7 * d, x, y + 7 * d, dot);
     }
     private void draw(Canvas k, Bitmap b, int alpha, float x, float y) {
         if (alpha == 0) return;

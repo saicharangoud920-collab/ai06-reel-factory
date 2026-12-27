@@ -12,9 +12,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Finds installed apps and remembers which 16 are on the home screen. */
+/** Finds installed apps and remembers where they are on the three home pages. */
 final class Apps {
-    static final int SLOTS = 16;
+    static final int PAGE = 16, SLOTS = 48;
     private static final Map<String, Integer> GLYPH = new HashMap<>();
     private static final String[] WISH = {
         "com.samsung.android.dialer", "com.google.android.dialer", "com.samsung.android.messaging", "com.google.android.apps.messaging",
@@ -62,24 +62,31 @@ final class Apps {
     static AppItem[] home(Context c, List<AppItem> all) {
         SharedPreferences sp = prefs(c);
         AppItem[] out = new AppItem[SLOTS];
+        boolean[] keep = new boolean[SLOTS];
         List<AppItem> used = new ArrayList<>();
         for (int i = 0; i < SLOTS; i++) {
             String k = sp.getString("slot" + i, null);
+            keep[i] = k != null && k.isEmpty();
             if (k != null) for (AppItem a : all) if (a.key().equals(k)) { out[i] = a; used.add(a); break; }
         }
         List<AppItem> spare = new ArrayList<>();
         for (String p : WISH) for (AppItem a : all) if (a.pkg().equals(p) && !used.contains(a) && !spare.contains(a)) { spare.add(a); break; }
         for (AppItem a : all) if (!used.contains(a) && !spare.contains(a)) spare.add(a);
         int n = 0;
-        for (int i = 0; i < SLOTS; i++) if (out[i] == null && n < spare.size()) out[i] = spare.get(n++);
+        for (int i = 0; i < PAGE; i++) if (out[i] == null && !keep[i] && n < spare.size()) out[i] = spare.get(n++);
         return out;
     }
 
     /** Saves every place, so choosing one app never moves the others. */
     static void save(Context c, AppItem[] home) {
         SharedPreferences.Editor e = prefs(c).edit();
-        for (int i = 0; i < SLOTS; i++) if (home[i] != null) e.putString("slot" + i, home[i].key());
+        for (int i = 0; i < SLOTS; i++) e.putString("slot" + i, home[i] == null ? "" : home[i].key());
         e.apply();
     }
-    private static SharedPreferences prefs(Context c) { return c.getSharedPreferences("home", Context.MODE_PRIVATE); }
+    static void reset(Context c) {
+        SharedPreferences.Editor e = prefs(c).edit();
+        for (int i = 0; i < SLOTS; i++) e.remove("slot" + i);
+        e.apply();
+    }
+    private static SharedPreferences prefs(Context c) { return Prefs.of(c); }
 }

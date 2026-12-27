@@ -1,9 +1,7 @@
 package app.obsidian.home;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.*;
-import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Choreographer;
 import android.view.Gravity;
@@ -16,20 +14,21 @@ import android.widget.TextView;
 
 /** Two black doors, a clock, and a stone you hold to unlock. Black liquid rises while charging. */
 final class LockView extends ViewGroup {
-    private static final PathInterpolator SOFT = new PathInterpolator(.22f, 1, .36f, 1), DOOR = new PathInterpolator(.65f, 0, .2f, 1);
+    interface Host { void unlock(); void camera(); }
+    private static final PathInterpolator DOOR = new PathInterpolator(.65f, 0, .2f, 1);
     private final View left, right, beam;
+    private final View[] front;
     private final Liquid liquid;
     private final Stone stone;
-    private final TextView time, date, hint;
-    private final Runnable ask;
+    private final Record record;
+    private final TextView time, date, hint, torch, camera;
+    private final Host host;
     private final float d;
-    private boolean opening, running, plugged;
-    private int level;
-    private CharSequence day = "";
+    private boolean opening, running, plugged, music;
 
-    LockView(Context c, Runnable ask) {
+    LockView(Context c, Host h) {
         super(c);
-        this.ask = ask;
+        host = h;
         d = Art.dp(c, 1);
         left = new View(c); left.setBackground(Art.wall(c));
         right = new View(c); right.setBackground(Art.wall(c));
@@ -37,62 +36,64 @@ final class LockView extends ViewGroup {
         beam.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, Color.WHITE, Color.WHITE, 0}));
         liquid = new Liquid(c);
         stone = new Stone(c);
-        time = text(c, 112, Art.thin, Art.INK); time.setLetterSpacing(-.04f);
-        date = text(c, 18, Art.regular, Art.DIM);
-        hint = text(c, 16, Art.regular, 0xFFB4B4B9); hint.setText("Hold to unlock");
-        for (View v : new View[]{left, right, liquid, time, date, stone, hint, beam}) addView(v);
+        time = Ui.text(c, 112, Art.thin, Art.INK); time.setLetterSpacing(-.04f); time.setGravity(Gravity.CENTER);
+        date = Ui.text(c, 18, Art.regular, 0xFFB4B4B9); date.setGravity(Gravity.CENTER); date.setLineSpacing(4 * d, 1);
+        hint = Ui.text(c, 16, Art.regular, 0xFFC4C4C9); hint.setGravity(Gravity.CENTER);
+        record = new Record(c);
+        torch = Ui.button(c, "Torch"); torch.setOnClickListener(v -> Panel.torch(c));
+        camera = Ui.button(c, "Camera"); camera.setOnClickListener(v -> host.camera());
+        front = new View[]{liquid, time, date, record, stone, hint, torch, camera};
+        addView(left); addView(right);
+        for (View v : front) addView(v);
+        addView(beam);
         reset();
     }
-    private static TextView text(Context c, int size, Typeface f, int color) {
-        TextView t = new TextView(c);
-        t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, size); t.setTypeface(f); t.setTextColor(color);
-        t.setGravity(Gravity.CENTER); t.setIncludeFontPadding(false);
-        return t;
+    void set(CharSequence t, CharSequence day, int level, boolean plugged, boolean music) {
+        this.plugged = plugged; this.music = music;
+        time.setText(t); date.setText(day);
+        liquid.set(level, plugged);
+        record.setVisibility(music ? VISIBLE : GONE);
+        record.refresh();
+        requestLayout();
     }
-    void setTime(CharSequence t, CharSequence day) { time.setText(t); this.day = day; words(); }
-    void setBattery(int level, boolean plugged) { this.level = level; this.plugged = plugged; liquid.set(level, plugged); words(); }
-    private void words() { date.setText(plugged ? day + "\nCharging, " + level + "%" : day + "\n" + level + "%"); requestLayout(); }
 
     @Override protected void onMeasure(int w, int h) { setMeasuredDimension(MeasureSpec.getSize(w), MeasureSpec.getSize(h)); }
-    private static void put(View v, int x, int y, int w, int h) {
-        v.measure(MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(h, MeasureSpec.EXACTLY));
-        v.layout(x, y, x + w, y + h);
-    }
-    private static int tall(View v, int w) {
-        v.measure(MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
-        return v.getMeasuredHeight();
-    }
     @Override protected void onLayout(boolean ch, int l, int t, int r, int b) {
-        int w = r - l, h = b - t, half = w / 2, y = Math.round(h * .15f), n = tall(time, w);
-        put(left, 0, 0, half, h);
-        put(right, half, 0, w - half, h);
-        put(liquid, 0, 0, w, h);
-        put(time, 0, y, w, n);
-        put(date, 0, y + n + Math.round(10 * d), w, tall(date, w));
-        int s = Math.round(190 * d), sy = Math.round(h * .9f) - s;
-        put(stone, (w - s) / 2, sy, s, s);
-        put(hint, 0, sy + s - Math.round(8 * d), w, tall(hint, w));
-        int bw = Math.max(2, Math.round(2 * d));
-        put(beam, half - bw / 2, 0, bw, h);
+        int w = r - l, h = b - t, half = w / 2, y = Math.round(h * .13f), n = HomeView.tall(time, w);
+        HomeView.put(left, 0, 0, half, h);
+        HomeView.put(right, half, 0, w - half, h);
+        HomeView.put(liquid, 0, 0, w, h);
+        HomeView.put(time, 0, y, w, n);
+        int dy = y + n + Math.round(10 * d), dh = HomeView.tall(date, w);
+        HomeView.put(date, 0, dy, w, dh);
+        if (music) HomeView.put(record, 0, dy + dh + Math.round(26 * d), w, Math.round(66 * d));
+        int s = stone.size(), sy = Math.round(h * .89f) - s;
+        HomeView.put(stone, (w - s) / 2, sy, s, s);
+        HomeView.put(hint, 0, sy + s - Math.round(18 * d), w, HomeView.tall(hint, w));
+        int bw = Math.round(84 * d), bh = Math.round(48 * d), by = h - bh - Math.round(30 * d);
+        HomeView.put(torch, Math.round(20 * d), by, bw, bh);
+        HomeView.put(camera, w - bw - Math.round(20 * d), by, bw, bh);
+        int line = Math.max(2, Math.round(2 * d));
+        HomeView.put(beam, half - line / 2, 0, line, h);
     }
 
     void reset() {
         opening = false;
-        for (View v : new View[]{left, right, beam, time, date, stone, hint, liquid}) v.animate().cancel();
+        for (View v : new View[]{left, right, beam}) v.animate().cancel();
         left.setTranslationX(0); right.setTranslationX(0);
         beam.setAlpha(0); beam.setScaleY(0);
-        for (View v : new View[]{time, date, stone, hint, liquid}) v.setAlpha(1);
+        for (View v : front) { v.animate().cancel(); v.setAlpha(1); }
         stone.release();
     }
     void open(Runnable done) {
         if (opening) return;
         opening = true;
-        for (View v : new View[]{time, date, stone, hint, liquid}) v.animate().alpha(0).setDuration(240).start();
+        for (View v : front) v.animate().alpha(0).setDuration(240).start();
         beam.setAlpha(1);
-        beam.animate().scaleY(1).setDuration(380).setInterpolator(SOFT).withEndAction(() -> {
+        beam.animate().scaleY(1).setDuration(360).setInterpolator(Ui.SOFT).withEndAction(() -> {
             beam.animate().alpha(0).setDuration(200).start();
-            left.animate().translationX(-left.getWidth() - d).setDuration(850).setInterpolator(DOOR).withLayer().start();
-            right.animate().translationX(right.getWidth() + d).setDuration(850).setInterpolator(DOOR).withLayer().withEndAction(done).start();
+            left.animate().translationX(-left.getWidth() - d).setDuration(820).setInterpolator(DOOR).withLayer().start();
+            right.animate().translationX(right.getWidth() + d).setDuration(820).setInterpolator(DOOR).withLayer().withEndAction(done).start();
         }).start();
     }
 
@@ -105,58 +106,26 @@ final class LockView extends ViewGroup {
     }
     private void step(long now) {
         if (!running) return;
-        if (!opening) { stone.turn(now); if (plugged) liquid.flow(now); }
+        if (!opening) { double t = Ui.seconds(now); stone.turn(t, 6); if (plugged) liquid.flow(t); }
         Choreographer.getInstance().postFrameCallback(frame);
     }
 
-    /** The polished stone. Holding it gathers light around the edge. */
-    private final class Stone extends View {
-        private final Paint edge = new Paint(Paint.ANTI_ALIAS_FLAG), ball = new Paint(Paint.ANTI_ALIAS_FLAG), full = new Paint(Paint.ANTI_ALIAS_FLAG), glow = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Drawable print;
-        private float angle, light;
-        private ValueAnimator charge;
-        private final Runnable held = () -> { performHapticFeedback(HapticFeedbackConstants.CONFIRM); ask.run(); };
-
+    /** Holding the stone gathers light around its edge. */
+    private final class Stone extends Orb {
+        private static final int HOLD = 560;
+        private final Runnable held = () -> { performHapticFeedback(HapticFeedbackConstants.CONFIRM); host.unlock(); };
         Stone(Context c) {
-            super(c);
-            print = c.getDrawable(R.drawable.g_finger);
-            full.setColor(Color.WHITE);
-            setContentDescription("Unlock");
-            setOnClickListener(v -> { }); // screen readers use performClick below
+            super(c, 66);
+            picture(c.getDrawable(R.drawable.g_finger));
+            setContentDescription("Hold to unlock");
         }
-        @Override public boolean performClick() { super.performClick(); ask.run(); return true; }
-        @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
-            float m = w / 2f, r = radius();
-            edge.setShader(new SweepGradient(m, m, new int[]{0, 0, 0xFF85858C, Color.WHITE, 0xFF85858C, 0, 0}, new float[]{0, .2f, .38f, .5f, .62f, .8f, 1}));
-            ball.setShader(new RadialGradient(m - r * .36f, m - r * .72f, r * 1.7f, new int[]{0xFF303035, 0xFF0E0E10, 0xFF030304}, new float[]{0, .4f, 1}, Shader.TileMode.CLAMP));
-            glow.setShader(new RadialGradient(m, m, m, new int[]{0x66FFFFFF, 0x66FFFFFF, 0x00FFFFFF}, new float[]{0, r / m, 1}, Shader.TileMode.CLAMP));
-            int p = Math.round(r * .5f), k = Math.round(m);
-            print.setBounds(k - p, k - p, k + p, k + p);
-        }
-        private float radius() { return 66 * d; }
-        void turn(long now) { angle = (now / 1_000_000 % 6000) * .06f; invalidate(); }
-        @Override protected void onDraw(Canvas k) {
-            float m = getWidth() / 2f, r = radius();
-            if (light > 0) { glow.setAlpha(Math.round(light * 255)); k.drawCircle(m, m, m, glow); }
-            int s = k.save();
-            k.rotate(angle, m, m); k.drawCircle(m, m, r, edge);
-            k.restoreToCount(s);
-            if (light > 0) { full.setAlpha(Math.round(light * 255)); k.drawCircle(m, m, r, full); }
-            k.drawCircle(m, m, r - (3 + 4 * light) * d, ball);
-            print.draw(k);
-        }
-        private void to(float v, int ms) {
-            if (charge != null) charge.cancel();
-            charge = ValueAnimator.ofFloat(light, v).setDuration(ms);
-            charge.addUpdateListener(a -> { light = (float) a.getAnimatedValue(); invalidate(); });
-            charge.start();
-        }
-        void release() { removeCallbacks(held); to(0, 280); hint.setText("Hold to unlock"); }
+        @Override public boolean performClick() { super.performClick(); host.unlock(); return true; } // for screen readers
+        void release() { removeCallbacks(held); lightTo(0, 280); hint.setText("Hold to unlock"); }
         @Override public boolean onTouchEvent(MotionEvent e) {
             if (opening) return true;
             int a = e.getActionMasked();
-            if (a == MotionEvent.ACTION_DOWN) { to(1, 600); hint.setText("Keep holding"); postDelayed(held, 620); }
-            else if (a == MotionEvent.ACTION_CANCEL || a == MotionEvent.ACTION_UP && e.getEventTime() - e.getDownTime() < 620) release();
+            if (a == MotionEvent.ACTION_DOWN) { lightTo(1, HOLD); hint.setText("Keep holding"); postDelayed(held, HOLD); }
+            else if (a == MotionEvent.ACTION_CANCEL || a == MotionEvent.ACTION_UP && e.getEventTime() - e.getDownTime() < HOLD) release();
             return true;
         }
     }
@@ -171,8 +140,8 @@ final class LockView extends ViewGroup {
             far.setColor(0xFF1E1E22);
             rim.setStyle(Paint.Style.STROKE); rim.setStrokeWidth(1.6f * d); rim.setColor(0xFFE2E2E6);
         }
-        void set(int level, boolean plugged) { target = .08f + level / 100f * .5f; if (!plugged) shown = 0; on = plugged; invalidate(); }
-        void flow(long now) { t = now / 1e9 % 10000; shown += (target - shown) * .025f; invalidate(); }
+        void set(int level, boolean plugged) { target = .06f + level / 100f * .5f; if (!plugged) shown = 0; on = plugged; invalidate(); }
+        void flow(double now) { t = now % 10000; shown += (target - shown) * .025f; invalidate(); }
         @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
             body.setShader(new LinearGradient(0, h * .4f, 0, h, new int[]{0xFF242428, 0xFF0C0C0E, 0xFF020203}, new float[]{0, .35f, 1}, Shader.TileMode.CLAMP));
         }

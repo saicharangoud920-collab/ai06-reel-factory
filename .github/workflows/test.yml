@@ -1,0 +1,38 @@
+name: Test Obsidian on a virtual phone
+on:
+  push: { branches: [obsidian-dev] }
+permissions: { contents: write }
+concurrency: { group: obsidian-test, cancel-in-progress: true }
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: |
+          keytool -genkeypair -storetype PKCS12 -keystore app/personal.p12 -alias obsidian -storepass obsidian -keyalg RSA -keysize 2048 -validity 100 -dname CN=Test
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk Obsidian.apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash tools/device-test.sh
+      - if: always()
+        run: |
+          mkdir -p out && cd out && git init -q -b shots && git add -A
+          git -c user.name=test -c user.email=noreply@anthropic.com commit -qm "Test photos" --allow-empty
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots:obsidian-shots
