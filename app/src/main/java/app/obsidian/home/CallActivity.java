@@ -244,7 +244,7 @@ public final class CallActivity extends Activity implements CallView.Slide {
         boolean pretend = why.equals(demoEnd);
         demoEnd = null;
         view.end(why, () -> {
-            if (CallHub.busy()) return;
+            if (CallHub.main() != null) { fresh(); view.run(true); CallHub.changed = changed; refresh(); return; } // another call began meanwhile
             if (!pretend && !Prefs.on(this, "fast", false) && Prefs.vaultReady(this) && getSystemService(KeyguardManager.class).isKeyguardLocked())
                 startActivity(new Intent(this, LockActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION));
             finishAndRemoveTask(); overridePendingTransition(0, 0);

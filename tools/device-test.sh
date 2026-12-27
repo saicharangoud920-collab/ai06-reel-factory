@@ -56,7 +56,7 @@ adb emu gsm accept 9812345678; shot 27-outgoing-live 3
 adb emu gsm call 9900112233; shot 27a-second 6; tap 360 140; shot 27aa-choose; sh_ input keyevent KEYCODE_BACK; sleep 1; adb emu gsm cancel 9900112233; sleep 3; sh_ input keyevent KEYCODE_ENDCALL; tap 360 1407; shot 27b-ended .7; sleep 4
 # a call while locked, then missed
 sh_ input keyevent KEYCODE_SLEEP; sleep 2; adb emu gsm call 9900112233; shot 28-incoming-locked 5
-adb emu gsm cancel 9900112233; shot 29-after-missed 4
+adb emu gsm cancel 9900112233; shot 29-after-missed 5
 sh_ input keyevent KEYCODE_WAKEUP; tap 360 1209; sleep 2; sh_ input text 1234; sh_ input keyevent KEYCODE_ENTER; sleep 2; home; shot 30-missed-wall 2
 sleep 8; sh_ locksettings clear --old 1234; sh_ input keyevent KEYCODE_WAKEUP; sh_ wm dismiss-keyguard; sleep 1
 sh_ am start -a android.intent.action.DIAL; shot 31-phone 3
@@ -65,7 +65,10 @@ home
 # one-touch fingerprint mode: the phone's lock first, then the doors
 F=/data/data/$P/shared_prefs/home.xml; sh_ am force-stop $P; sh_ "sed -i 's#</map>#<boolean name=\"fast\" value=\"true\" /></map>#' $F"; home; sleep 2
 sh_ settings put global animator_duration_scale 4
-sh_ input keyevent KEYCODE_SLEEP; sleep 2; sh_ input keyevent KEYCODE_WAKEUP; shot 40-fast-own-lock 2; sh_ wm dismiss-keyguard; shot 41-fast-doors 2.2; shot 42-fast-open 6
+sh_ cat $F > $O/prefs.txt; sh_ locksettings set-pin 1234
+sh_ input keyevent KEYCODE_SLEEP; sleep 3; sh_ input keyevent KEYCODE_WAKEUP; shot 40-fast-own-lock 2; sh_ input swipe 360 1200 360 300 300; sleep 5; sh_ input text 1234; sh_ input keyevent KEYCODE_ENTER
+shot 41-fast-doors 1; shot 41b-fast-doors .2; shot 41c-fast-doors .2; shot 42-fast-open 6
+sh_ locksettings clear --old 1234; sh_ input keyevent KEYCODE_SLEEP; sleep 1; sh_ input keyevent KEYCODE_WAKEUP; sh_ wm dismiss-keyguard
 sh_ settings put global animator_duration_scale 1; sh_ am force-stop $P; sh_ "sed -i 's#<boolean name=\"fast\" value=\"true\" />##' $F"; home
 sh_ dumpsys telecom | head -80 > $O/telecom.txt
 sh_ cmd role get-role-holders android.app.role.DIALER > $O/role.txt; sh_ cmd role get-role-holders android.app.role.HOME >> $O/role.txt
