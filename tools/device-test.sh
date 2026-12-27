@@ -38,11 +38,11 @@ home; home
 # lock without a PIN
 sh_ input keyevent KEYCODE_SLEEP; sleep 2; sh_ input keyevent KEYCODE_WAKEUP; shot 13-vault 2
 sh_ dumpsys battery set ac 1; shot 14-vault-charging 5
-hold 360 1209 900; shot 15-unlocked 3
+tap 360 1209; shot 15-unlocked 3
 sh_ dumpsys battery set ac 0; sleep 1; sh_ dumpsys battery set ac 1; shot 16-wall-charging 2; sh_ dumpsys battery set ac 0; sleep 8
 # lock with a PIN
 sh_ locksettings set-pin 1234; sh_ input keyevent KEYCODE_SLEEP; sleep 2; sh_ input keyevent KEYCODE_WAKEUP; shot 17-vault-pin 2
-hold 360 1209 900; shot 18-pin-asked 2.5
+tap 360 1209; shot 18-pin-asked 2.5
 sh_ input text 1234; sh_ input keyevent KEYCODE_ENTER; shot 19-pin-open 3
 # calls
 adb emu gsm call 9876543210; shot 20-incoming 4
@@ -57,10 +57,16 @@ adb emu gsm call 9900112233; shot 27a-second 6; tap 360 140; shot 27aa-choose; s
 # a call while locked, then missed
 sh_ input keyevent KEYCODE_SLEEP; sleep 2; adb emu gsm call 9900112233; shot 28-incoming-locked 5
 adb emu gsm cancel 9900112233; shot 29-after-missed 4
-sh_ input keyevent KEYCODE_WAKEUP; hold 360 1209 900; sleep 2; sh_ input text 1234; sh_ input keyevent KEYCODE_ENTER; sleep 2; home; shot 30-missed-wall 2
+sh_ input keyevent KEYCODE_WAKEUP; tap 360 1209; sleep 2; sh_ input text 1234; sh_ input keyevent KEYCODE_ENTER; sleep 2; home; shot 30-missed-wall 2
 sleep 8; sh_ locksettings clear --old 1234; sh_ input keyevent KEYCODE_WAKEUP; sh_ wm dismiss-keyguard; sleep 1
 sh_ am start -a android.intent.action.DIAL; shot 31-phone 3
 tap 133 1473; shot 32-recents; tap 360 1473; shot 33-contacts; tap 587 1473; shot 34-keypad
+home
+# one-touch fingerprint mode: the phone's lock first, then the doors
+F=/data/data/$P/shared_prefs/home.xml; sh_ am force-stop $P; sh_ "sed -i 's#</map>#<boolean name=\"fast\" value=\"true\" /></map>#' $F"; home; sleep 2
+sh_ settings put global animator_duration_scale 4
+sh_ input keyevent KEYCODE_SLEEP; sleep 2; sh_ input keyevent KEYCODE_WAKEUP; shot 40-fast-own-lock 2; sh_ wm dismiss-keyguard; shot 41-fast-doors 2.2; shot 42-fast-open 6
+sh_ settings put global animator_duration_scale 1; sh_ am force-stop $P; sh_ "sed -i 's#<boolean name=\"fast\" value=\"true\" />##' $F"; home
 sh_ dumpsys telecom | head -80 > $O/telecom.txt
 sh_ cmd role get-role-holders android.app.role.DIALER > $O/role.txt; sh_ cmd role get-role-holders android.app.role.HOME >> $O/role.txt
 sh_ am start -n $P/.CallActivity --es demo in; shot 35-demo-in 3; sh_ input swipe 360 515 640 515 500 & sleep .25; shot 36-sliding 0; wait

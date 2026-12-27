@@ -13,6 +13,7 @@ import android.view.WindowInsets;
 
 /** The vault. It sits above the phone's own lock and asks that lock to open. It never replaces it. */
 public final class LockActivity extends Activity implements LockView.Host {
+    static final String OPEN = "open";
     private LockView view;
     private boolean asking, leaving, plugged;
     private int level;
@@ -43,9 +44,11 @@ public final class LockActivity extends Activity implements LockView.Host {
         tick();
         if (!asking && !leaving) view.reset();
         view.run(true);
+        // One-touch fingerprint: the phone is already unlocked, so only the doors are left to open.
+        if (getIntent().getBooleanExtra(OPEN, false)) view.post(this::open);
     }
     /** The screen went off again: forget any half-finished unlock and close the doors. */
-    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); asking = false; leaving = false; view.reset(); }
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); asking = false; leaving = false; view.reset(); }
     @Override protected void onPause() { view.run(false); super.onPause(); }
     @Override protected void onDestroy() { unregisterReceiver(events); super.onDestroy(); }
     @SuppressWarnings("deprecation")

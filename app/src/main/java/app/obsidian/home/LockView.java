@@ -12,7 +12,7 @@ import android.view.ViewGroup;
 import android.view.animation.PathInterpolator;
 import android.widget.TextView;
 
-/** Two black doors, a clock, and a stone you hold to unlock. Black liquid rises while charging. */
+/** Two black doors, a clock, and a stone you touch to unlock. Black liquid rises while charging. */
 final class LockView extends ViewGroup {
     interface Host { void unlock(); void camera(); }
     private static final PathInterpolator DOOR = new PathInterpolator(.65f, 0, .2f, 1);
@@ -111,24 +111,32 @@ final class LockView extends ViewGroup {
         Choreographer.getInstance().postFrameCallback(frame);
     }
 
-    /** Holding the stone gathers light around its edge. */
+    /** One touch lights the stone and hands over to the phone's own unlock screen, where the real scanner is. */
     private final class Stone extends Orb {
-        private static final int HOLD = 560;
-        private final Runnable held = () -> { performHapticFeedback(HapticFeedbackConstants.CONFIRM); host.unlock(); };
         Stone(Context c) {
             super(c, 66);
             picture(c.getDrawable(R.drawable.g_finger));
-            setContentDescription("Hold to unlock");
+            setContentDescription("Unlock");
         }
-        @Override public boolean performClick() { super.performClick(); host.unlock(); return true; } // for screen readers
-        void release() { removeCallbacks(held); lightTo(0, 280); hint.setText("Hold to unlock"); }
+        @Override public boolean performClick() { super.performClick(); go(); return true; } // also for screen readers
+        void release() { lightTo(0, 280); hint.setText("Touch to unlock"); }
         @Override public boolean onTouchEvent(MotionEvent e) {
-            if (opening) return true;
-            int a = e.getActionMasked();
-            if (a == MotionEvent.ACTION_DOWN) { lightTo(1, HOLD); hint.setText("Keep holding"); postDelayed(held, Ui.ms(HOLD)); }
-            else if (a == MotionEvent.ACTION_CANCEL || a == MotionEvent.ACTION_UP && e.getEventTime() - e.getDownTime() < Ui.ms(HOLD)) release();
+            if (e.getActionMasked() == MotionEvent.ACTION_DOWN && !opening) performClick();
             return true;
         }
+    }
+    private void go() {
+        if (opening) return;
+        stone.lightTo(1, 200); hint.setText("Use your fingerprint or PIN");
+        stone.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
+        host.unlock();
+    }
+    private float downY;
+    /** A swipe up anywhere unlocks too. */
+    @Override public boolean onTouchEvent(MotionEvent e) {
+        if (e.getActionMasked() == MotionEvent.ACTION_DOWN) downY = e.getY();
+        else if (e.getActionMasked() == MotionEvent.ACTION_UP && downY - e.getY() > 90 * d) go();
+        return true;
     }
 
     /** Black liquid with a silver edge, as high as the battery level. */

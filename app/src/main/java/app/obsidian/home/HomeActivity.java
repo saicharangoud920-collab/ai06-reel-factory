@@ -96,8 +96,13 @@ public final class HomeActivity extends Activity implements HomeView.Host {
         view.relabel(); view.refreshPanel(); view.light(6000);
         missed();
     }
+    /** The reminder stays until the vault and calls are on, or until it is held to dismiss it. */
+    private boolean unfinished() {
+        return !Prefs.on(this, "later", false) && (Prefs.on(this, "vault", true) && !Prefs.vaultReady(this) || !PhoneActivity.ours(this));
+    }
+    @Override public void pillHeld() { if (!CallHub.busy() && SettingsActivity.isHome(this)) { Prefs.set(this, "later", true); pillText(); Ui.say(this, "Hidden. Everything is still in Settings"); } }
     void pillText() {
-        view.setPill(CallHub.busy() ? "Return to call" : !SettingsActivity.isHome(this) ? "Make Obsidian my home screen" : !Prefs.on(this, "seen", false) ? "Finish setting up" : null);
+        view.setPill(CallHub.busy() ? "Return to call" : !SettingsActivity.isHome(this) ? "Make Obsidian my home screen" : unfinished() ? "Finish setting up" : null);
     }
     void missed() { for (Note n : new ArrayList<>(CallHub.missed)) view.show(n); CallHub.missed.clear(); }
     /** The phone's status bar stays away here unless Settings says otherwise. */

@@ -23,7 +23,7 @@ import java.util.ArrayDeque;
 final class HomeView extends ViewGroup {
     interface Host {
         void launch(AppItem a, View from); void place(int slot, AppItem a); void swap(int a, int b);
-        void menu(int slot, AppItem a); void pill(); void clock(); void settings();
+        void menu(int slot, AppItem a); void pill(); void pillHeld(); void clock(); void settings();
     }
 
     private static final float TOP = .31f;
@@ -68,6 +68,7 @@ final class HomeView extends ViewGroup {
         dots = new Dots(c); bottom.addView(dots);
         pill = Ui.button(c, ""); pill.setVisibility(GONE);
         pill.setOnClickListener(v -> host.pill());
+        pill.setOnLongClickListener(v -> { host.pillHeld(); return true; });
         bottom.addView(pill);
         line = new View(c); line.setAlpha(0);
         drawer = new Drawer(c); drawer.setVisibility(INVISIBLE);

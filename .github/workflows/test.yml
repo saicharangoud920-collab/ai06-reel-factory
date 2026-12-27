@@ -33,7 +33,7 @@ jobs:
           ram-size: 4096M
           disable-animations: false
           emulator-options: -no-window -no-snapshot -no-metrics -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: timeout 480 bash tools/device-test.sh && timeout 330 bash tools/record.sh
+          script: timeout 480 bash tools/device-test.sh
       - if: steps.first.outcome == 'failure'
         uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 15
@@ -46,7 +46,7 @@ jobs:
           ram-size: 4096M
           disable-animations: false
           emulator-options: -no-window -no-snapshot -no-metrics -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: timeout 480 bash tools/device-test.sh && timeout 330 bash tools/record.sh
+          script: timeout 480 bash tools/device-test.sh
       - if: always()
         run: |
           mkdir -p out && cd out && git init -q -b shots && git add -A

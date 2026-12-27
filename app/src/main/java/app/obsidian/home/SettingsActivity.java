@@ -62,6 +62,7 @@ public final class SettingsActivity extends Activity {
         head("Set up");
         row("Home screen", "Use Obsidian when you press home", isHome(this) ? "On" : "Turn on", isHome(this), () -> role(RoleManager.ROLE_HOME));
         row("Vault lock", "Black doors above your normal lock. Your fingerprint and PIN stay in charge", vault ? "On" : "Turn on", vault, () -> vault(!vault));
+        if (vault) toggle("One-touch fingerprint", "Samsung's lock reads your finger first, then the doors open. Off: the black vault comes first and takes one extra touch", "fast", false);
         row("Black calls", phone ? "Obsidian shows your incoming and outgoing calls" : "Replaces Samsung's call screen. Samsung call recording and spam labels do not work with it", phone ? "On" : "Turn on", phone, () -> {
             if (phone) Ui.go(this, new Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS), null); else role(RoleManager.ROLE_DIALER);
         });
@@ -178,7 +179,7 @@ public final class SettingsActivity extends Activity {
     private void guide() {
         Map<String, Runnable> m = Sheet.items();
         for (String s : new String[]{"Swipe up: all apps", "Swipe down: dial and controls", "Swipe left or right: three home pages", "Hold an icon: menu", "Hold an icon and drag: move it, even to another page",
-            "Tap a plus: add an app there", "Tap the clock: alarms", "Hold the clock: see the wall open", "Hold the stone: unlock", "Swipe from the very top, twice: Samsung notifications"}) m.put(s, null);
+            "Tap a plus: add an app there", "Tap the clock: alarms", "Hold the clock: see the wall open", "Touch the stone or swipe up: unlock", "Swipe from the very top, twice: Samsung notifications"}) m.put(s, null);
         Sheet.show(this, "Gestures", m);
     }
 }
