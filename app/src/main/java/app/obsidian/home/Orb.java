@@ -39,28 +39,29 @@ class Orb extends View {
     void turn(double seconds, float period) { angle = (float) (seconds % period / period * 360); invalidate(); }
 
     private void bounds() {
-        if (picture == null || getWidth() == 0) return;
-        int p = Math.round(radius * .5f), m = getWidth() / 2;
-        picture.setBounds(m - p, m - p, m + p, m + p);
+        if (picture == null) return;
+        int p = Math.round(radius * .5f);
+        picture.setBounds(-p, -p, p, p);
     }
     @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
-        float m = w / 2f, r = radius;
-        edge.setShader(new SweepGradient(m, m, new int[]{0, 0, 0xFF85858C, Color.WHITE, 0xFF85858C, 0, 0}, new float[]{0, .2f, .38f, .5f, .62f, .8f, 1}));
-        ball.setShader(new RadialGradient(m - r * .36f, m - r * .72f, r * 1.7f, new int[]{0xFF303035, 0xFF0E0E10, 0xFF030304}, new float[]{0, .4f, 1}, Shader.TileMode.CLAMP));
-        glow.setShader(new RadialGradient(m, m, m, new int[]{0x59FFFFFF, 0x59FFFFFF, 0x00FFFFFF}, new float[]{0, r / m, 1}, Shader.TileMode.CLAMP));
-        full.setShader(new RadialGradient(m, m, r, new int[]{0xFF1C1C1F, 0xFF1C1C1F, 0xFF8C8C92, Color.WHITE, Color.WHITE}, new float[]{0, .55f, .86f, .96f, 1}, Shader.TileMode.CLAMP));
+        float m = Math.min(w, h) / 2f, r = radius;
+        if (m <= 0) return;
+        edge.setShader(new SweepGradient(0, 0, new int[]{0, 0, 0xFF85858C, Color.WHITE, 0xFF85858C, 0, 0}, new float[]{0, .2f, .38f, .5f, .62f, .8f, 1}));
+        ball.setShader(new RadialGradient(-r * .36f, -r * .72f, r * 1.7f, new int[]{0xFF303035, 0xFF0E0E10, 0xFF030304}, new float[]{0, .4f, 1}, Shader.TileMode.CLAMP));
+        glow.setShader(new RadialGradient(0, 0, m, new int[]{0x59FFFFFF, 0x59FFFFFF, 0x00FFFFFF}, new float[]{0, Math.min(.95f, r / m), 1}, Shader.TileMode.CLAMP));
+        full.setShader(new RadialGradient(0, 0, r, new int[]{0xFF1C1C1F, 0xFF1C1C1F, 0xFF8C8C92, Color.WHITE, Color.WHITE}, new float[]{0, .55f, .86f, .96f, 1}, Shader.TileMode.CLAMP));
         bounds();
     }
     @Override protected void onDraw(Canvas k) {
-        float m = getWidth() / 2f, r = radius;
+        float r = radius;
         int a = Math.round(Math.max(0, Math.min(1, light)) * 255);
-        if (a > 0) { glow.setAlpha(a); k.drawCircle(m, m, m, glow); }
-        k.save(); k.rotate(angle, m, m); k.drawCircle(m, m, r, edge); k.restore();
-        if (a > 0) { full.setAlpha(a); k.drawCircle(m, m, r, full); }
-        k.save(); k.translate(slide, 0);
-        k.drawCircle(m, m, r - 3 * d, ball);
-        if (picture != null) picture.draw(k);
-        else k.drawText(label, m, m + text.getTextSize() * .34f, text);
+        k.save(); k.translate(getWidth() / 2f, getHeight() / 2f);
+        if (a > 0) { glow.setAlpha(a); k.drawCircle(0, 0, Math.min(getWidth(), getHeight()) / 2f, glow); }
+        k.save(); k.rotate(angle); k.drawCircle(0, 0, r, edge); k.restore();
+        if (a > 0) { full.setAlpha(a); k.drawCircle(0, 0, r, full); }
+        k.translate(slide, 0);
+        k.drawCircle(0, 0, r - 3 * d, ball);
+        if (picture != null) picture.draw(k); else k.drawText(label, 0, text.getTextSize() * .34f, text);
         k.restore();
     }
 }

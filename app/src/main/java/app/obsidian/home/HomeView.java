@@ -196,7 +196,7 @@ final class HomeView extends ViewGroup {
         bottom.edge.setBackground(glow(clear, n.color, n.color, clear));
         line.setScaleX(0); line.setAlpha(1);
         line.animate().scaleX(1).setDuration(480).setInterpolator(Ui.CUT).start();
-        postDelayed(open, 390);
+        postDelayed(open, Ui.ms(390));
         postDelayed(close, 9000);
     }
     private static GradientDrawable glow(int... c) { return new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, c); }
@@ -218,7 +218,7 @@ final class HomeView extends ViewGroup {
         bottom.animate().translationY(0).setDuration(700).setInterpolator(Ui.SOFT).withLayer().start();
         top.edge.animate().alpha(0).setDuration(600).start();
         bottom.edge.animate().alpha(0).setDuration(600).withEndAction(() -> { if (showing == null) slot.setVisibility(INVISIBLE); }).start();
-        postDelayed(next, 760);
+        postDelayed(next, Ui.ms(760));
     }
     private void waiting() { if (!busy && !queue.isEmpty()) postDelayed(() -> { if (!busy && !queue.isEmpty()) show(queue.poll()); }, 700); }
     /** Leaving the home screen: put everything back. */

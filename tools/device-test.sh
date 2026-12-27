@@ -26,13 +26,13 @@ sh_ input swipe 540 1900 540 300 200; shot 04-settings-end
 home; shot 05-home 2
 hold 250 480 900; shot 06-wall 1.6; sleep 9
 sh_ input swipe 540 1700 540 700 200; shot 07-apps
-tap 400 330; sleep 1; sh_ input text ca; shot 08-search
+tap 400 425; sleep 1.5; sh_ input text ca; shot 08-search
 sh_ input keyevent KEYCODE_BACK; sleep 1; sh_ input keyevent KEYCODE_BACK; sleep 1; sh_ input keyevent KEYCODE_BACK; sleep 1
 sh_ input swipe 540 900 540 1900 200; shot 09-controls
 sh_ input swipe 540 1500 540 500 200; sleep 1
 hold 160 900 900; shot 10-menu
 sh_ input keyevent KEYCODE_BACK; sleep 1
-sh_ input draganddrop 160 900 660 1660 1800; shot 11-dragged
+sh_ "input motionevent DOWN 160 900; sleep 1; input motionevent MOVE 200 1000; input motionevent MOVE 500 1500; input motionevent MOVE 660 1660"; shot 11a-dragging .5; sh_ input motionevent UP 660 1660; shot 11b-dropped
 sh_ input swipe 900 1300 150 1300 150; shot 12-page-two
 home; home
 # lock without a PIN
@@ -47,22 +47,26 @@ sh_ input text 1234; sh_ input keyevent KEYCODE_ENTER; shot 19-pin-open 3
 # calls
 adb emu gsm call 9876543210; shot 20-incoming 4
 sh_ input swipe 540 772 950 772 500; shot 21-answered 3
-adb emu gsm call 9812345678; shot 22-second-call 4
-adb emu gsm cancel 9812345678; sleep 2
-tap 855 1900; shot 23-in-call 1
+adb emu gsm call 9812345678; shot 22-second-call 7
+tap 540 210; shot 22b-choose; sh_ input keyevent KEYCODE_BACK
+adb emu gsm cancel 9812345678; sleep 3
+tap 890 1700; shot 23-keypad 1.5; sh_ input keyevent KEYCODE_BACK; sleep 1
 adb emu gsm cancel 9876543210; shot 24-ended .6; shot 25-after-call 3
 sh_ am start -a android.intent.action.CALL -d tel:9812345678; shot 26-outgoing 3
 adb emu gsm accept 9812345678; shot 27-outgoing-live 3
-adb emu gsm cancel 9812345678; sleep 3
+tap 540 2110; shot 27b-ended .7; sleep 4
 # a call while locked, then missed
 sh_ input keyevent KEYCODE_SLEEP; sleep 2; adb emu gsm call 9900112233; shot 28-incoming-locked 5
 adb emu gsm cancel 9900112233; shot 29-after-missed 4
 sh_ input keyevent KEYCODE_WAKEUP; hold 540 1813 900; sleep 2; sh_ input text 1234; sh_ input keyevent KEYCODE_ENTER; sleep 2; home; shot 30-missed-wall 2
-sleep 8
+sleep 8; sh_ locksettings clear --old 1234; sh_ input keyevent KEYCODE_WAKEUP; sh_ wm dismiss-keyguard; sleep 1
 sh_ am start -a android.intent.action.DIAL; shot 31-phone 3
 tap 200 2210; shot 32-recents; tap 540 2210; shot 33-contacts; tap 880 2210; shot 34-keypad
 sh_ dumpsys telecom | head -80 > $O/telecom.txt
 sh_ cmd role get-role-holders android.app.role.DIALER > $O/role.txt; sh_ cmd role get-role-holders android.app.role.HOME >> $O/role.txt
+sh_ am start -n $P/.CallActivity --es demo in; shot 35-demo-in 3; sh_ input swipe 540 772 760 772 300 & sleep .25; shot 36-sliding 0; wait
+sleep 2; shot 37-demo-live; tap 540 2110; sleep 3
+sh_ am start -n $P/.CallActivity --es demo out; shot 38-demo-out 2.5; sh_ input keyevent KEYCODE_HOME
 adb logcat -d > $O/log.txt
 grep -A25 -E "FATAL EXCEPTION" $O/log.txt > $O/crashes.txt; echo "crashes: $(grep -c 'FATAL EXCEPTION' $O/crashes.txt)"
 exit 0

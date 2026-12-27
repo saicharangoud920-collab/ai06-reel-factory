@@ -37,7 +37,7 @@ public final class SettingsActivity extends Activity {
         getWindow().setDecorFitsSystemWindows(false);
         Prefs.set(this, "seen", true);
         scroll = new ScrollView(this);
-        scroll.setBackground(Art.wall(this)); scroll.setVerticalScrollBarEnabled(false); scroll.setClipToPadding(false);
+        scroll.setBackground(Art.wall(this)); scroll.setVerticalScrollBarEnabled(false); scroll.setClipToPadding(true);
         col = new LinearLayout(this); col.setOrientation(LinearLayout.VERTICAL);
         scroll.addView(col);
         scroll.setOnApplyWindowInsetsListener((v, in) -> {

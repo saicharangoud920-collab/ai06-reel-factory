@@ -124,8 +124,8 @@ final class LockView extends ViewGroup {
         @Override public boolean onTouchEvent(MotionEvent e) {
             if (opening) return true;
             int a = e.getActionMasked();
-            if (a == MotionEvent.ACTION_DOWN) { lightTo(1, HOLD); hint.setText("Keep holding"); postDelayed(held, HOLD); }
-            else if (a == MotionEvent.ACTION_CANCEL || a == MotionEvent.ACTION_UP && e.getEventTime() - e.getDownTime() < HOLD) release();
+            if (a == MotionEvent.ACTION_DOWN) { lightTo(1, HOLD); hint.setText("Keep holding"); postDelayed(held, Ui.ms(HOLD)); }
+            else if (a == MotionEvent.ACTION_CANCEL || a == MotionEvent.ACTION_UP && e.getEventTime() - e.getDownTime() < Ui.ms(HOLD)) release();
             return true;
         }
     }

@@ -1,6 +1,7 @@
 package app.obsidian.home;
 
 import android.app.Activity;
+import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -238,12 +239,19 @@ public final class CallActivity extends Activity implements CallView.Slide {
     }
     @SuppressWarnings("deprecation")
     private void leave(String why) {
-        near(false); stopDemo(); Sheet.close(this);
-        view.end(why, () -> { if (!CallHub.busy()) { finishAndRemoveTask(); overridePendingTransition(0, 0); } });
+        near(false); if (demo != null) demoEnd = why; stopDemo(); Sheet.close(this);
+        boolean pretend = why.equals(demoEnd);
+        demoEnd = null;
+        view.end(why, () -> {
+            if (CallHub.busy()) return;
+            if (!pretend && Prefs.vaultReady(this) && getSystemService(KeyguardManager.class).isKeyguardLocked())
+                startActivity(new Intent(this, LockActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION));
+            finishAndRemoveTask(); overridePendingTransition(0, 0);
+        });
     }
 
     // ---- the demo call ----
-    private String demo; private long demoSince;
+    private String demo, demoEnd; private long demoSince;
     private final Runnable demoTick = this::demoScreen;
     static void demo(Context c, boolean incoming) { c.startActivity(new Intent(c, CallActivity.class).putExtra(DEMO, incoming ? "in" : "out")); }
     private void demo(Intent i) {

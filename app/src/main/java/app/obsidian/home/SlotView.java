@@ -66,6 +66,7 @@ final class SlotView extends LinearLayout {
     void bind(Note n) {
         color = n.color;
         yes.setText(n.button);
+        no.setVisibility(n.action == null ? GONE : VISIBLE);
         app.setText(n.app); app.setTextColor(color);
         title.setText(n.title);
         text.setText(n.text); text.setVisibility(n.text.isEmpty() ? GONE : VISIBLE);

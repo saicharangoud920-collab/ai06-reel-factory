@@ -39,7 +39,7 @@ public final class LockActivity extends Activity implements LockView.Host {
     }
     @Override protected void onResume() {
         super.onResume();
-        Ui.hideBars(this, WindowInsets.Type.systemBars());
+        Ui.hideBars(this, WindowInsets.Type.statusBars());
         tick();
         if (!asking && !leaving) view.reset();
         view.run(true);

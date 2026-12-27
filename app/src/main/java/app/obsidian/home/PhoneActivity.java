@@ -92,11 +92,13 @@ public final class PhoneActivity extends Activity {
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); take(i); if (!number.isEmpty()) open(2); }
     private void take(Intent i) { Uri u = i.getData(); if (u != null && "tel".equals(u.getScheme()) && u.getSchemeSpecificPart() != null) number = u.getSchemeSpecificPart(); }
     @Override public void onRequestPermissionsResult(int r, String[] p, int[] g) { load(); }
-    @Override protected void onResume() { super.onResume(); load(); }
+    @Override protected void onResume() { super.onResume(); load(); if (People.may(this, Manifest.permission.READ_CALL_LOG)) getContentResolver().registerContentObserver(android.provider.CallLog.Calls.CONTENT_URI, true, log); }
+    @Override protected void onPause() { getContentResolver().unregisterContentObserver(log); super.onPause(); }
     @Override protected void onDestroy() { work.shutdownNow(); super.onDestroy(); }
 
+    private final android.database.ContentObserver log = new android.database.ContentObserver(new android.os.Handler(android.os.Looper.getMainLooper())) { @Override public void onChange(boolean self) { load(); } };
     private void load() {
-        work.execute(() -> {
+        if (!work.isShutdown()) work.execute(() -> {
             List<People.Row> a = People.recents(this), b = People.contacts(this);
             runOnUiThread(() -> { recents = a; contacts = b; if (tab == 0) open(0); else if (tab == 1 && rows != null) filter(); });
         });

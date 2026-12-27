@@ -131,8 +131,6 @@ final class CallView extends ViewGroup {
     private final class Stone extends Orb {
         private float from; private boolean told;
         Stone(Context c) { super(c, 94); }
-        @Override protected void onSizeChanged(int w, int h, int ow, int oh) { super.onSizeChanged(h, h, oh, oh); }
-        @Override protected void onDraw(Canvas k) { k.save(); k.translate((getWidth() - getHeight()) / 2f, 0); super.onDraw(k); k.restore(); }
         void settle() { slide(0); }
         @Override public boolean onTouchEvent(MotionEvent e) {
             if (!ringing || ended) return false;
@@ -149,7 +147,7 @@ final class CallView extends ViewGroup {
                 case MotionEvent.ACTION_UP:
                     if (dx > 84 * d) { back(dx); slide.answer(); return true; }
                     if (dx < -84 * d) { back(dx); slide.decline(); return true; }
-                    // fall through: not far enough, so roll back
+                    back(dx); lightTo(live ? 1 : 0, 240); hint.setText("Slide the stone: right to answer, left to decline"); return true;
                 default: back(dx); lightTo(live ? 1 : 0, 240); hint.setText("Slide the stone: right to answer, left to decline"); return true;
             }
         }

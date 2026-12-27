@@ -33,7 +33,7 @@ final class Ui {
         TextView t = text(c, 15, Art.bold, Art.INK);
         t.setText(s); t.setGravity(Gravity.CENTER); t.setMaxLines(1); t.setEllipsize(TextUtils.TruncateAt.END);
         t.setPadding(px(c, 8), 0, px(c, 8), 0);
-        t.setClickable(true);
+        t.setClickable(true); t.setDefaultFocusHighlightEnabled(false);
         paint(t, false);
         return t;
     }
@@ -49,6 +49,8 @@ final class Ui {
         float s = ValueAnimator.getDurationScale();
         return s <= 0 ? 0 : frameNanos / 1e9 / s;
     }
+    /** A pause that keeps step with the animations around it. */
+    static long ms(long n) { return (long) (n * ValueAnimator.getDurationScale()); }
     static void hideBars(Activity a, int which) {
         WindowInsetsController w = a.getWindow().getInsetsController();
         if (w == null) return;

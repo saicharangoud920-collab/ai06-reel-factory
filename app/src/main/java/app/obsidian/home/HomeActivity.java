@@ -102,7 +102,10 @@ public final class HomeActivity extends Activity implements HomeView.Host {
         if (Prefs.on(this, "hidebar", true)) Ui.hideBars(this, WindowInsets.Type.statusBars());
         else { WindowInsetsController w = getWindow().getInsetsController(); if (w != null) w.show(WindowInsets.Type.statusBars()); }
     }
-    private void battery() { level = getSystemService(BatteryManager.class).getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY); }
+    private void battery() { 
+        Intent i = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED), Context.RECEIVER_NOT_EXPORTED);
+        if (i != null) level = 100 * i.getIntExtra(BatteryManager.EXTRA_LEVEL, 0) / Math.max(1, i.getIntExtra(BatteryManager.EXTRA_SCALE, 100));
+    }
     @Override protected void onPause() { live = null; view.still(); super.onPause(); }
     @Override protected void onDestroy() {
         unregisterReceiver(clock); unregisterReceiver(packages); unregisterReceiver(power);
