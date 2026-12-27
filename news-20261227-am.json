@@ -1,0 +1,21 @@
+{
+  "id": "news-20261227-am",
+  "day": 27,
+  "slot": "extra",
+  "title": "Meghalaya: a banned mine, nine dead",
+  "status": "ready",
+  "problems": [],
+  "words": 217,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 680,
+  "duration": 85.3,
+  "size_mb": 54.8,
+  "caption": "Meghalaya coal mine blast: at least 9 workers dead at an illegal rat-hole mine\nThe blast hit a mine in East Jaintia Hills over Christmas, and more workers are feared trapped. Assam Police reportedly say 10 of the dead are from Assam. NDRF and SDRF teams have been called in. Rat-hole mining has been banned by the National Green Tribunal since 2014, and in February another illegal mine blast in the same district killed at least 25.\n\nTell me: what should change so this never happens again? \ud83d\udc47",
+  "hashtags": [
+    "#indianews",
+    "#meghalaya",
+    "#coalmine",
+    "#eastjaintiahills"
+  ]
+}
