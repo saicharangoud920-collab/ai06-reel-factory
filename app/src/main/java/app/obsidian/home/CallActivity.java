@@ -29,6 +29,7 @@ import java.util.concurrent.Executors;
 /** The black call screen. Also plays a demo call from Settings, which never touches the network. */
 public final class CallActivity extends Activity implements CallView.Slide {
     static final String DEMO = "demo";
+    static boolean shown;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService work = Executors.newSingleThreadExecutor();
     private final Map<String, String> names = new HashMap<>();
@@ -56,8 +57,8 @@ public final class CallActivity extends Activity implements CallView.Slide {
         if (CallHub.busy()) { stopDemo(); CallHub.changed = changed; refresh(); } else demo(i);
         view.run(true);
     }
-    @Override protected void onResume() { super.onResume(); Ui.hideBars(this, WindowInsets.Type.statusBars()); view.run(true); if (demo == null) refresh(); }
-    @Override protected void onPause() { view.run(false); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); shown = true; Ui.hideBars(this, WindowInsets.Type.statusBars()); view.run(true); if (demo == null) refresh(); }
+    @Override protected void onPause() { shown = false; view.run(false); super.onPause(); }
     @Override protected void onDestroy() {
         if (CallHub.changed == changed) CallHub.changed = null;
         main.removeCallbacksAndMessages(null); work.shutdown(); near(false);
@@ -198,7 +199,7 @@ public final class CallActivity extends Activity implements CallView.Slide {
         return t;
     }
     private void row(int height, TextView... all) {
-        LinearLayout r = new LinearLayout(this);
+        LinearLayout r = new LinearLayout(this); r.setBaselineAligned(false);
         for (TextView t : all) { LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, Ui.px(this, height), 1); l.setMargins(Ui.px(this, 4), Ui.px(this, 4), Ui.px(this, 4), Ui.px(this, 4)); r.addView(t, l); }
         view.buttons.addView(r);
     }

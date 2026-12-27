@@ -58,6 +58,7 @@ public final class PhoneActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().setDecorFitsSystemWindows(false);
+        People.init(this);
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackground(Art.wall(this));
@@ -231,7 +232,7 @@ public final class PhoneActivity extends Activity {
         String keys = "123456789*0#";
         for (int row = 0; row < 4; row++) {
             LinearLayout r = new LinearLayout(this);
-            r.setPadding(Ui.px(this, 28), 0, Ui.px(this, 28), 0);
+            r.setBaselineAligned(false); r.setPadding(Ui.px(this, 28), 0, Ui.px(this, 28), 0);
             for (int i = 0; i < 3; i++) {
                 int n = row * 3 + i; char k = keys.charAt(n);
                 android.text.SpannableStringBuilder s = new android.text.SpannableStringBuilder(String.valueOf(k));

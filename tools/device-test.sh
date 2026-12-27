@@ -48,13 +48,12 @@ sh_ input text 1234; sh_ input keyevent KEYCODE_ENTER; shot 19-pin-open 3
 adb emu gsm call 9876543210; shot 20-incoming 4
 sh_ input swipe 540 772 950 772 500; shot 21-answered 3
 adb emu gsm call 9812345678; shot 22-second-call 7
-tap 540 210; shot 22b-choose; sh_ input keyevent KEYCODE_BACK
 adb emu gsm cancel 9812345678; sleep 3
-tap 890 1700; shot 23-keypad 1.5; sh_ input keyevent KEYCODE_BACK; sleep 1
+tap 960 1740; shot 23-keypad 1.5; sh_ input keyevent KEYCODE_BACK; sleep 1; home; shot 23b-return-pill; tap 540 2170; shot 23c-back-in-call 2
 adb emu gsm cancel 9876543210; shot 24-ended .6; shot 25-after-call 3
 sh_ am start -a android.intent.action.CALL -d tel:9812345678; shot 26-outgoing 3
 adb emu gsm accept 9812345678; shot 27-outgoing-live 3
-tap 540 2110; shot 27b-ended .7; sleep 4
+adb emu gsm call 9900112233; shot 27a-second 6; tap 540 210; shot 27aa-choose; sh_ input keyevent KEYCODE_BACK; sleep 1; adb emu gsm cancel 9900112233; sleep 3; sh_ input keyevent KEYCODE_ENDCALL; tap 540 2110; shot 27b-ended .7; sleep 4
 # a call while locked, then missed
 sh_ input keyevent KEYCODE_SLEEP; sleep 2; adb emu gsm call 9900112233; shot 28-incoming-locked 5
 adb emu gsm cancel 9900112233; shot 29-after-missed 4
@@ -64,7 +63,7 @@ sh_ am start -a android.intent.action.DIAL; shot 31-phone 3
 tap 200 2210; shot 32-recents; tap 540 2210; shot 33-contacts; tap 880 2210; shot 34-keypad
 sh_ dumpsys telecom | head -80 > $O/telecom.txt
 sh_ cmd role get-role-holders android.app.role.DIALER > $O/role.txt; sh_ cmd role get-role-holders android.app.role.HOME >> $O/role.txt
-sh_ am start -n $P/.CallActivity --es demo in; shot 35-demo-in 3; sh_ input swipe 540 772 760 772 300 & sleep .25; shot 36-sliding 0; wait
+sh_ am start -n $P/.CallActivity --es demo in; shot 35-demo-in 3; sh_ input swipe 540 772 960 772 500 & sleep .25; shot 36-sliding 0; wait
 sleep 2; shot 37-demo-live; tap 540 2110; sleep 3
 sh_ am start -n $P/.CallActivity --es demo out; shot 38-demo-out 2.5; sh_ input keyevent KEYCODE_HOME
 adb logcat -d > $O/log.txt

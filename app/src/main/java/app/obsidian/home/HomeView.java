@@ -340,7 +340,7 @@ final class HomeView extends ViewGroup {
     // ---- touch ----
     private static final int NONE = 0, UPDOWN = 1, SIDE = 2;
     private int mode;
-    private float downX, downY, startScroll;
+    private float downX, downY, rawX, startScroll;
     private VelocityTracker speed;
     @Override public boolean dispatchTouchEvent(MotionEvent e) {
         fx = e.getX(); fy = e.getY();
@@ -354,7 +354,7 @@ final class HomeView extends ViewGroup {
         }
         if (a == MotionEvent.ACTION_DOWN) {
             if (speed == null) speed = VelocityTracker.obtain(); else speed.clear();
-            downX = fx; downY = fy; mode = NONE; startScroll = scroll;
+            downX = rawX = fx; downY = fy; mode = NONE; startScroll = scroll;
             if (settle != null && settle.isRunning()) settle.cancel();
         }
         if (speed != null) speed.addMovement(e);
@@ -386,7 +386,8 @@ final class HomeView extends ViewGroup {
             if (speed != null) { speed.computeCurrentVelocity(1000); vx = speed.getXVelocity(); }
             if (mode == SIDE) {
                 int from = Math.round(startScroll / getWidth()), to = Math.round(scroll / getWidth());
-                if (to == from && Math.abs(vx) > 420 * d) to = from + (vx < 0 ? 1 : -1);
+                float all = fx - rawX;
+                if (to == from && Math.abs(all) > 40 * d && (Math.abs(all) > getWidth() * .3f || Math.abs(vx) > 300 * d && vx * all > 0)) to = from + (all < 0 ? 1 : -1);
                 toPage(to);
             } else if (mode == UPDOWN && Math.abs(dy) > 48 * d) {
                 if (panelOpen) closePanel();

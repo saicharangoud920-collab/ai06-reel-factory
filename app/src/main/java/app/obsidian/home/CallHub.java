@@ -15,7 +15,7 @@ final class CallHub {
 
     static boolean busy() { return !calls.isEmpty(); }
     static int state(Call c) { return c.getDetails().getState(); }
-    static void tell() { if (changed != null) changed.run(); }
+    static void tell() { if (changed != null) changed.run(); if (HomeActivity.live != null) HomeActivity.live.pillText(); }
     static Call with(int... states) { for (int s : states) for (Call c : calls) if (c.getParent() == null && state(c) == s) return c; return null; }
     /** The call to show large: one being talked on first, then one being made, then one ringing. */
     static Call main() {

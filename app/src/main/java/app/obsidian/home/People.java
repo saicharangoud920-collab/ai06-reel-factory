@@ -23,10 +23,17 @@ final class People {
         Row(String name, String number, String note, boolean missed) { this.name = name; this.number = number; this.note = note; this.missed = missed; }
         String title() { return name == null || name.isEmpty() ? number.isEmpty() ? "Private number" : pretty(number) : name; }
     }
+    static String country = "IN";
+    /** Numbers are written the way the SIM's country writes them. */
+    static void init(Context c) {
+        String s = c.getSystemService(android.telephony.TelephonyManager.class).getSimCountryIso();
+        if (s == null || s.isEmpty()) s = Locale.getDefault().getCountry();
+        if (!s.isEmpty()) country = s.toUpperCase(Locale.ROOT);
+    }
     private People() { }
     static boolean may(Context c, String permission) { return c.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED; }
     static String pretty(String n) {
-        String f = PhoneNumberUtils.formatNumber(n, Locale.getDefault().getCountry().isEmpty() ? "IN" : Locale.getDefault().getCountry());
+        String f = PhoneNumberUtils.formatNumber(n, country);
         return f == null ? n : f;
     }
 
@@ -60,10 +67,14 @@ final class People {
                 if (name == null || name.isEmpty()) name = name(c, number);
                 boolean missed = type == CallLog.Calls.MISSED_TYPE || type == CallLog.Calls.REJECTED_TYPE;
                 String kind = type == CallLog.Calls.OUTGOING_TYPE ? "Outgoing" : type == CallLog.Calls.MISSED_TYPE ? "Missed" : type == CallLog.Calls.REJECTED_TYPE ? "Declined" : type == CallLog.Calls.BLOCKED_TYPE ? "Blocked" : "Incoming";
-                out.add(new Row(name, number, kind + ", " + DateUtils.getRelativeTimeSpanString(q.getLong(3), System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS), missed));
+                out.add(new Row(name, number, kind + ", " + ago(q.getLong(3)), missed));
             }
         }
         return out;
+    }
+    private static String ago(long t) {
+        long now = System.currentTimeMillis();
+        return now - t < DateUtils.MINUTE_IN_MILLIS ? "just now" : DateUtils.getRelativeTimeSpanString(t, now, DateUtils.MINUTE_IN_MILLIS).toString();
     }
     /** The saved name for a number, or null. */
     static String name(Context c, String number) {

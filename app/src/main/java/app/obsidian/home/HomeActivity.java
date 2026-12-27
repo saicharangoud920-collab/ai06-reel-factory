@@ -92,9 +92,12 @@ public final class HomeActivity extends Activity implements HomeView.Host {
         live = this;
         if (reload) { reload = false; load(); }
         bars(); battery(); tick();
-        view.setPill(!SettingsActivity.isHome(this) ? "Make Obsidian my home screen" : !Prefs.on(this, "seen", false) ? "Finish setting up" : null);
+        pillText();
         view.relabel(); view.refreshPanel(); view.light(6000);
         missed();
+    }
+    void pillText() {
+        view.setPill(CallHub.busy() ? "Return to call" : !SettingsActivity.isHome(this) ? "Make Obsidian my home screen" : !Prefs.on(this, "seen", false) ? "Finish setting up" : null);
     }
     void missed() { for (Note n : new ArrayList<>(CallHub.missed)) view.show(n); CallHub.missed.clear(); }
     /** The phone's status bar stays away here unless Settings says otherwise. */
@@ -217,7 +220,8 @@ public final class HomeActivity extends Activity implements HomeView.Host {
     @Override public void settings() { startActivity(new Intent(this, SettingsActivity.class)); view.postDelayed(view::closeDrawer, 500); }
     @SuppressWarnings("deprecation")
     @Override public void pill() {
-        if (SettingsActivity.isHome(this)) settings();
+        if (CallHub.busy()) startActivity(new Intent(this, CallActivity.class));
+        else if (SettingsActivity.isHome(this)) settings();
         else startActivityForResult(getSystemService(RoleManager.class).createRequestRoleIntent(RoleManager.ROLE_HOME), 1);
     }
 }
