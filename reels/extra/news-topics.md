@@ -13,3 +13,4 @@
 - 2026-12-26 · news-20261226-am · Awami League says Sheikh Hasina returns from India on 28 Dec via Petrapole-Benapole; Bangladesh govt warns of arrest, 48-hour lockdown call
 - 2026-12-26 · news-20261226-pm · Kashmir snow: all Srinagar flights cancelled for 2nd day (40 on Sat), Vaishno Devi yatra suspended, Jammu-Srinagar highway shut, 170+ Himachal roads closed
 - 2026-12-27 · news-20261227-am · Meghalaya illegal rat-hole coal mine blast in East Jaintia Hills: at least 9 dead (Assam Police: 10 Assam workers), more feared trapped, NDRF/SDRF called; banned since 2014, 2nd deadly blast in the district this year
+- 2026-12-27 · news-20261227-pm · Shafali Verma 61* off 45 in Benoni: first woman to 1,000 T20I runs in a calendar year; India beat South Africa by 5 wickets, lead series 1-0

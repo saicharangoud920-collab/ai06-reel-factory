@@ -1,0 +1,145 @@
+{
+  "id": "news-20261227-pm",
+  "day": 27,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "SPORTS",
+  "strap": "BIG NEWS",
+  "title": "Shafali hits 1,000 in a year",
+  "format": "Trending news",
+  "ticker": "SHAFALI VERMA: FIRST WOMAN TO 1,000 T20I RUNS IN A YEAR   ●   61 NOT OUT OFF 45, PLAYER OF THE MATCH   ●   INDIA BEAT SOUTH AFRICA BY 5 WICKETS   ●   INDIA LEAD SERIES 1-0   ●   2ND T20I: DEC 29, POTCHEFSTROOM",
+  "highlights": [
+    "Shafali",
+    "1,000",
+    "first",
+    "Benoni"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "IND",
+      "voice": "You've never seen a woman do this: 1,000 T20 runs in one year.",
+      "params": {
+        "headline": "1,000 runs in one year",
+        "accent": [
+          "1,000"
+        ],
+        "sub": "A world first"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Last night in Benoni, South Africa, India's opener Shafali Verma walked in needing just nine runs to make history. South Africa had posted one fifty seven for nine.",
+      "params": {
+        "query": "cricket stadium night",
+        "label": "Benoni, 1st T20I",
+        "accent": [
+          "Benoni"
+        ],
+        "stat": "South Africa 157/9",
+        "tag": "BENONI"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "IND",
+      "voice": "She got those nine runs, and kept going. Sixty one not out off forty five balls, and Player of the Match. That made her the first woman ever to score one thousand T20 international runs in a single calendar year.",
+      "params": {
+        "label": "T20I runs in 2026",
+        "accent": [
+          "runs"
+        ],
+        "value": 1000,
+        "suffix": "+",
+        "sub": "First woman ever"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "IND",
+      "voice": "How big is that? In September, she broke the old record for a calendar year, eight hundred twenty four runs, held by South Africa's Laura Wolvaardt. Now she has gone past a thousand.",
+      "params": {
+        "left": {
+          "title": "Old best",
+          "points": [
+            "824 runs",
+            "Wolvaardt"
+          ]
+        },
+        "right": {
+          "title": "Shafali",
+          "points": [
+            "1,000+ runs",
+            "Year 2026"
+          ]
+        },
+        "leftColor": "NEWS",
+        "rightColor": "IND"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "And the finish? Captain Harmanpreet Kaur added thirty four, and Richa Ghosh hit a six to win it in the eighteenth over. India chased one fifty eight with fifteen balls to spare.",
+      "params": {
+        "query": "cricket ball bat",
+        "label": "India win by 5 wickets",
+        "accent": [
+          "5 wickets"
+        ],
+        "stat": "159/5 in 17.3 overs",
+        "tag": "RESULT"
+      }
+    },
+    {
+      "template": "statement",
+      "team": "IND",
+      "voice": "India now lead the three match series one nil. The second game is on December twenty nine in Potchefstroom.",
+      "params": {
+        "headline": "India lead 1-0",
+        "lines": [
+          "Won by 5 wickets",
+          "Shafali: Player of Match",
+          "Next: Dec 29"
+        ],
+        "accent": "green",
+        "accentWords": [
+          "1-0"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "team": "IND",
+      "voice": "A first for women's cricket, and a thousand runs in one year. Will she reach twelve hundred? Tell me below.",
+      "params": {
+        "text": "First woman to 1,000 a year",
+        "accent": [
+          "1,000"
+        ],
+        "next": "Next news: 8 AM"
+      }
+    }
+  ],
+  "caption": "Shafali Verma makes women's cricket history: first woman to 1,000 T20I runs in a calendar year\nHer unbeaten 61 off 45 balls in Benoni won Player of the Match as India beat South Africa by 5 wickets, chasing 158 with 15 balls to spare. India lead the three-match T20I series 1-0, and the second game is on December 29 in Potchefstroom.\n\nTell me: how many runs will Shafali finish 2026 with? 👇",
+  "hashtags": [
+    "#indianews",
+    "#shafaliverma",
+    "#womenscricket",
+    "#indwvssaw"
+  ],
+  "first_comment": "1,000 T20I runs in one year: is this the best year by an Indian batter? Tell me below 👇",
+  "research": {
+    "why": "Top sports story of the last 12 h: Shafali Verma 61* in Benoni makes her the first woman to 1,000 T20I runs in a calendar year; India beat South Africa by 5 wickets. Carried by ANI, Tribune, Free Press Journal, Statesman, Asianet. Different topic from the last two reels (weather, mine blast); Hasina return already covered on Dec 26 with no big new development yet.",
+    "sources": [
+      "https://www.tribuneindia.com/news/1000-runs-calendar-year/shafali-verma-scripts-indias-five-wicket-win-over-proteas-becomes-1st-woman-to-score-1000-t20-runs-in-a-calendar-year",
+      "https://www.freepressjournal.in/sports/shafali-vermas-record-breaking-knock-powers-india-to-five-wicket-victory-over-south-africa-in-t20i-series-opener",
+      "https://www.patrika.com/cricket-news/shafali-verma-9-runs-away-from-1000-wt20i-runs-in-2026-vs-south-africa-21311758",
+      "https://crictoday.com/news/shafali-verma-smashes-wt20i-calendar-year-runs-world-record-12563076"
+    ]
+  }
+}
