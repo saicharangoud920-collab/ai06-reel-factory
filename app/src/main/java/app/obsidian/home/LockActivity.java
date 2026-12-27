@@ -20,10 +20,15 @@ public final class LockActivity extends Activity implements LockView.Host {
 
     private final BroadcastReceiver events = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
-            if (Intent.ACTION_USER_PRESENT.equals(i.getAction())) open();
+            if (Intent.ACTION_USER_PRESENT.equals(i.getAction())) { if (trulyOpen(c)) open(); }
             else { if (Intent.ACTION_BATTERY_CHANGED.equals(i.getAction())) battery(i); tick(); }
         }
     };
+
+    /** The unlock signal can arrive late, after the phone was locked again. */
+    static boolean trulyOpen(Context c) {
+        return c.getSystemService(android.os.PowerManager.class).isInteractive() && !c.getSystemService(KeyguardManager.class).isKeyguardLocked();
+    }
 
     @SuppressWarnings("deprecation")
     @Override protected void onCreate(Bundle b) {
