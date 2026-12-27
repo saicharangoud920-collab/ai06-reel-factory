@@ -7,6 +7,10 @@ A matte black home screen for Android 13 and later, made for the Galaxy A55.
 - Matte black home screen with 16 of your real apps, and a light that follows your finger
 - Swipe up for all apps, with search. Swipe down to close
 - Press and hold a home icon to change it. Press and hold an app in the list for its settings
+- Vault lock: black doors above the phone's own lock. Hold the stone, then use your fingerprint or PIN as usual
+- Black liquid on the vault while charging
+- Swipe down for the control dial: volume, brightness, Focus, Vibrate, Torch, Internet
+- Options: black wallpapers, vault on or off, Samsung notification settings
 - Press and hold the clock to see the notification wall with a sample message
 
 ## Install
@@ -23,6 +27,6 @@ The signing key is created by the first build and kept in the GitHub Actions cac
 
 ## Not built yet
 
-Real notifications (needs a Play Store testing release), Control dial, music player, charging screen, Focus and Silent, then the call screens.
+Real notifications (needs a Play Store testing release), Music player and the call screens.
 
 The Urbanist font is used under its Open Font License (`app/src/main/assets/Urbanist-LICENSE.txt`).

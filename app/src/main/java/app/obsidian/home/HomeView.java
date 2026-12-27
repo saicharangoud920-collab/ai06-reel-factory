@@ -30,9 +30,10 @@ final class HomeView extends ViewGroup {
     private final TextView time, date, pill;
     private final AppCell[] cells = new AppCell[Apps.SLOTS];
     final Drawer drawer;
+    private final Panel panel;
     private Insets bars = Insets.NONE;
     private final float d;
-    private boolean drawerOpen;
+    private boolean drawerOpen, panelOpen, focus;
     private int picking = -1;
 
     HomeView(Context c, Host h) {
@@ -47,7 +48,7 @@ final class HomeView extends ViewGroup {
         for (int i = 0; i < cells.length; i++) {
             final int n = i;
             AppCell a = cells[i] = new AppCell(c);
-            a.setOnClickListener(v -> { if (a.item != null && !busy) host.launch(a.item, a); });
+            a.setOnClickListener(v -> { if (a.item != null && !busy && (n < 4 || !focus)) host.launch(a.item, a); });
             a.setOnLongClickListener(v -> { v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); pick(n); return true; });
             bottom.addView(a);
         }
@@ -72,7 +73,9 @@ final class HomeView extends ViewGroup {
         slot.onSwipe = this::shut;
         slot.no.setOnClickListener(v -> shut());
         slot.yes.setOnClickListener(v -> { Note n = showing; shut(); if (n != null) host.openNote(n); });
-        addView(slot); addView(bottom); addView(top); addView(line); addView(drawer);
+        panel = new Panel(c); panel.setVisibility(INVISIBLE);
+        panel.onFocus = on -> { focus = on; for (int i = 4; i < cells.length; i++) cells[i].animate().alpha(on ? .12f : 1f).setDuration(700).start(); };
+        addView(slot); addView(bottom); addView(top); addView(line); addView(panel); addView(drawer);
         setOnApplyWindowInsetsListener((v, in) -> {
             Insets now = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
             int keys = in.getInsets(WindowInsets.Type.ime()).bottom;
@@ -124,6 +127,8 @@ final class HomeView extends ViewGroup {
         put(line, 0, seam - hair, w, 2 * hair);
         put(drawer, 0, 0, w, h);
         if (drawer.getVisibility() != VISIBLE) drawer.setTranslationY(h);
+        put(panel, 0, 0, w, h);
+        if (panel.getVisibility() != VISIBLE) panel.setTranslationY(-h);
         if (lx == 0) { lx = tx = w / 2f; ly = ty = h * .6f; paintLight(); }
     }
 
@@ -212,10 +217,27 @@ final class HomeView extends ViewGroup {
         light(3000);
     }
 
-    // ---- touch: swipe up for all apps, down to put them away ----
+    // ---- controls ----
+    private void openPanel() {
+        if (busy || drawerOpen || panelOpen) return;
+        panelOpen = true;
+        panel.refresh();
+        panel.setVisibility(VISIBLE);
+        panel.animate().translationY(0).setDuration(720).setInterpolator(SOFT).start();
+    }
+    void closePanel() {
+        if (!panelOpen) return;
+        panelOpen = false;
+        panel.animate().translationY(-getHeight()).setDuration(520).setInterpolator(SOFT)
+            .withEndAction(() -> { if (!panelOpen) panel.setVisibility(INVISIBLE); }).start();
+        light(3000);
+    }
+    void refreshPanel() { if (panelOpen) panel.refresh(); }
+
+    // ---- touch: down for controls, swipe up for all apps, down to put them away ----
     private float downX, downY;
     @Override public boolean dispatchTouchEvent(MotionEvent e) {
-        if (!drawerOpen && !busy) { tx = e.getX(); ty = e.getY(); touchAt = System.nanoTime(); light(2500); }
+        if (!drawerOpen && !panelOpen && !busy) { tx = e.getX(); ty = e.getY(); touchAt = System.nanoTime(); light(2500); }
         return super.dispatchTouchEvent(e);
     }
     @Override public boolean onInterceptTouchEvent(MotionEvent e) {
@@ -223,13 +245,16 @@ final class HomeView extends ViewGroup {
         if (e.getActionMasked() != MotionEvent.ACTION_MOVE || busy) return false;
         float dy = e.getY() - downY, far = ViewConfiguration.get(getContext()).getScaledTouchSlop() * 1.5f;
         if (Math.abs(dy) < far || Math.abs(dy) < Math.abs(e.getX() - downX)) return false;
-        return drawerOpen ? dy > 0 && downY > drawer.grid.getTop() && !drawer.grid.canScrollVertically(-1) : dy < 0;
+        if (!drawerOpen) return !panelOpen || dy < 0;
+        return dy > 0 && downY > drawer.grid.getTop() && !drawer.grid.canScrollVertically(-1);
     }
     @Override public boolean onTouchEvent(MotionEvent e) {
         if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { downX = e.getX(); downY = e.getY(); }
         if (e.getActionMasked() == MotionEvent.ACTION_UP && !busy) {
             float dy = e.getY() - downY;
-            if (!drawerOpen && dy < -48 * d) { picking = -1; openDrawer("All apps"); }
+            if (panelOpen) { if (dy < -48 * d) closePanel(); }
+            else if (!drawerOpen && dy > 48 * d) openPanel();
+            else if (!drawerOpen && dy < -48 * d) { picking = -1; openDrawer("All apps"); }
             else if (drawerOpen && dy > 48 * d) closeDrawer();
         }
         return true;
@@ -247,7 +272,7 @@ final class HomeView extends ViewGroup {
     }
     private void step(long now) {
         if (now > until) { running = false; return; }
-        if (!busy && !drawerOpen) {
+        if (!busy && !drawerOpen && !panelOpen) {
             float dt = last == 0 ? 8 : Math.min(50, (now - last) / 1e6f), t = now / 1e6f;
             boolean finger = now - touchAt < 1_800_000_000L;
             if (!finger) {
