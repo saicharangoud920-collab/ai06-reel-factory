@@ -1,0 +1,143 @@
+{
+  "id": "ipl-048",
+  "day": 25,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "89 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "262 chased: Punjab's world-record night at Eden Gardens",
+  "highlights": [
+    "262",
+    "Bairstow",
+    "Shashank",
+    "record"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "262 to win, and you'd give up. Punjab didn't.",
+      "params": {
+        "headline": "262. Chased.",
+        "accent": [
+          "Chased."
+        ],
+        "sub": "IPL history"
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "compare",
+      "voice": "Twenty sixth April, twenty twenty four, Eden Gardens. Kolkata batted first and made two hundred sixty one for six. Phil Salt hit seventy five, Sunil Narine seventy one. Punjab needed two hundred sixty two.",
+      "params": {
+        "left": {
+          "title": "KKR",
+          "points": [
+            "261/6",
+            "Salt 75",
+            "Narine 71"
+          ]
+        },
+        "right": {
+          "title": "PBKS",
+          "points": [
+            "Need 262",
+            "120 balls"
+          ]
+        },
+        "leftColor": "KKR",
+        "rightColor": "PBKS"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "How they did it. One, Prabhsimran Singh, fifty in just eighteen balls, out for fifty four. Two, Jonny Bairstow, a hundred in forty five balls, one hundred and eight not out. Three, Shashank Singh, sixty eight from twenty eight balls, with eight sixes.",
+      "params": {
+        "title": "How Punjab did it",
+        "accent": [
+          "Punjab"
+        ],
+        "steps": [
+          "Prabhsimran 54",
+          "Bairstow 108*",
+          "Shashank 68 off 28"
+        ]
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Before that night, people thought two sixty was impossible to chase. But the T twenty record was South Africa's two hundred fifty nine against West Indies. Punjab beat it, by eight wickets, with eight balls to spare.",
+      "params": {
+        "myth": "260 can't be chased",
+        "fact": "Punjab won with 8 balls to spare"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "photo",
+      "voice": "The numbers from that match: forty two sixes, twenty four of them by Punjab, and five hundred twenty three runs in one evening.",
+      "params": {
+        "query": "cricket stadium floodlights night",
+        "label": "42 sixes, 523 runs",
+        "accent": [
+          "42"
+        ],
+        "stat": "24 sixes by PBKS",
+        "tag": "EDEN GARDENS"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "So the record list changed. Before: South Africa, two fifty nine. Twenty twenty four: Punjab, two sixty two, the highest successful chase in any T twenty match, still talked about today.",
+      "params": {
+        "title": "Highest T20 chases",
+        "accent": "amber",
+        "events": [
+          {
+            "year": "Before",
+            "label": "South Africa 259"
+          },
+          {
+            "year": "2024",
+            "label": "Punjab Kings 262"
+          }
+        ]
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: after 262, no total feels safe. Will someone chase two seventy in IPL twenty twenty seven? Comment yes or no. Tomorrow at eleven, fresh IPL news.",
+      "params": {
+        "text": "262 chased, 8 balls left",
+        "accent": [
+          "262"
+        ],
+        "next": "Tomorrow 11 AM: fresh IPL news"
+      },
+      "team": "PBKS"
+    }
+  ],
+  "caption": "IPL history: Punjab Kings chased 262 against KKR, the highest successful chase in T20 cricket\n\n📅 26 April 2024, Eden Gardens. KKR 261/6 (Salt 75, Narine 71).\n🔥 Punjab 262 with 8 balls to spare: Bairstow 108*, Shashank 68 off 28, Prabhsimran 54.\n💥 42 sixes in the match, 24 by Punjab. 523 runs in one evening. Old record: South Africa's 259.\n\nTell me: Will someone chase 270 in IPL 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplhistory",
+    "#punjabkings"
+  ],
+  "first_comment": "Which team is most likely to chase 270 in IPL 2027? 👇",
+  "research": {
+    "why": "History: the world-record 262 chase by Punjab Kings at Eden Gardens in IPL 2024",
+    "sources": [
+      "https://www.espncricinfo.com/story/forty-two-sixes-523-runs-and-a-world-record-t20-chase-1431051",
+      "https://www.skysports.com/cricket/news/13123542/indian-premier-league-jonny-bairstow-fires-unbeaten-century-as-punjab-kings-chase-down-262-in-record-t20-chase"
+    ]
+  },
+  "ticker": "KKR 261/6   ●   PBKS 262/2 WITH 8 BALLS LEFT   ●   BAIRSTOW 108*   ●   SHASHANK 68 OFF 28   ●   42 SIXES, 523 RUNS"
+}

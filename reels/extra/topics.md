@@ -43,3 +43,7 @@
 - 2026-12-27 · ipl-042 · Gujarat Titans squad check: smallest purse, No. 4 open
 - 2026-12-27 · ipl-043 · Strategic timeout: who picks the over, and when
 - 2026-12-27 · ipl-044 · Last in 2008, champions in 2009: the Deccan Chargers story
+- 2026-12-28 · ipl-045 · Nehal Wadhera to KKR: "110 percent", but not the finisher
+- 2026-12-28 · ipl-046 · Lucknow squad check: Pooran captain, one pace seat open
+- 2026-12-28 · ipl-047 · Slow over-rate rule: the fielder you lose mid-match
+- 2026-12-28 · ipl-048 · 262 chased: Punjab's world-record night at Eden Gardens

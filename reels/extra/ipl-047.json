@@ -1,0 +1,145 @@
+{
+  "id": "ipl-047",
+  "day": 25,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "89 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Slow over-rate rule: the fielder you lose mid-match",
+  "highlights": [
+    "ninety minutes",
+    "fielder",
+    "demerit",
+    "circle"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Your captain bowls slow? You lose twelve lakh and a fielder.",
+      "params": {
+        "headline": "Bowl slow, lose a fielder",
+        "accent": [
+          "fielder"
+        ],
+        "sub": "IPL rules explained"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "The rule first. The twentieth over must finish within ninety minutes. That includes both strategic timeouts. DRS reviews and injuries are not counted.",
+      "params": {
+        "headline": "20 overs in 90 minutes",
+        "accent": "amber",
+        "accentWords": [
+          "90"
+        ],
+        "lines": [
+          "2 timeouts included",
+          "DRS time not counted",
+          "Injuries not counted"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Most fans think it's just a fine after the game. But the punishment starts during the match. Fall behind, and one boundary fielder must come inside the thirty yard circle. In twenty twenty five, Mumbai bowled the last over of Gujarat's chase like that.",
+      "params": {
+        "myth": "Slow over-rate = just a fine",
+        "fact": "Extra fielder inside the circle, mid-match"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "Then the money. One, first offence, the captain pays twelve lakh. Two, second offence, twenty four lakh. Three, every other player then pays six lakh or a quarter of his match fee.",
+      "params": {
+        "title": "Then the fines",
+        "accent": [
+          "fines"
+        ],
+        "steps": [
+          "1st: captain ₹12 lakh",
+          "2nd: captain ₹24 lakh",
+          "Team: ₹6 lakh or 25%"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "The ban story. In twenty twenty four, Hardik Pandya's third offence meant a one match ban. So in twenty twenty five, he missed Mumbai's opener against Chennai. Then the BCCI scrapped captain bans for slow overs.",
+      "params": {
+        "title": "The last captain banned",
+        "accent": "red",
+        "events": [
+          {
+            "year": "2024",
+            "label": "Hardik's 3rd offence"
+          },
+          {
+            "year": "2025",
+            "label": "Misses MI opener"
+          },
+          {
+            "year": "2025",
+            "label": "Captain bans scrapped"
+          }
+        ]
+      },
+      "team": "MI"
+    },
+    {
+      "template": "statement",
+      "voice": "Now it works like the ICC code. An offence means a fine plus demerit points, which stay on record for three years. Collect enough, and a ban can still come.",
+      "params": {
+        "headline": "Now: demerit points",
+        "accent": "purple",
+        "accentWords": [
+          "demerit"
+        ],
+        "lines": [
+          "Fine + points",
+          "Points last 3 years",
+          "Too many = ban"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: losing a fielder in the last over hurts more than any fine. Should slow captains face bans again? Comment yes or no. Next, at six PM, the night Punjab chased two hundred sixty two.",
+      "params": {
+        "text": "Slow overs cost a fielder",
+        "accent": [
+          "fielder"
+        ],
+        "next": "6 PM: the 262 chase"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL rules explained: what happens when a captain bowls slow (slow over-rate rule)\n\n⏱️ The 20th over must finish within 90 minutes. Both strategic timeouts count; DRS reviews and injuries don't.\n🚫 Fall behind and one boundary fielder must come inside the 30-yard circle, during the match.\n💸 Fines: captain ₹12 lakh first time, ₹24 lakh second time; teammates ₹6 lakh or 25% of the match fee.\n📋 Since 2025 no captain bans: demerit points that last 3 years instead. Hardik Pandya was the last captain banned.\n\nTell me: Should slow captains be banned again? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplrules",
+    "#cricketrules"
+  ],
+  "first_comment": "Which captain do you think is the slowest in the IPL? 👇",
+  "research": {
+    "why": "Explainer: the IPL slow over-rate rule, the mid-match fielder penalty, fines and demerit points",
+    "sources": [
+      "https://www.espncricinfo.com/story/ipl-2025-over-rate-offences-not-to-result-in-captain-s-suspension-anymore-1477445",
+      "https://www.crictracker.com/cricket-news/ipl-2025-bcci-introduces-revised-rules-for-slow-over-rate-offence-captains-will-not-face-immediate-ban",
+      "https://www.espn.com/cricket/story/_/id/45033570/ipl-2025-mi-vs-gt-ashish-nehra-fined-handed-demerit-point-hardik-pandya-fined-slow-rate-again",
+      "https://www.sportsboom.com/cricket/indian-premier-league/what-is-slow-over-rate-in-ipl/"
+    ]
+  },
+  "ticker": "20 OVERS IN 90 MINUTES   ●   LATE = FIELDER INSIDE CIRCLE   ●   CAPTAIN ₹12 LAKH, THEN ₹24 LAKH   ●   NO CAPTAIN BANS SINCE 2025   ●   DEMERIT POINTS LAST 3 YEARS"
+}

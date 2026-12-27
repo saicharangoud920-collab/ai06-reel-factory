@@ -1,0 +1,130 @@
+{
+  "id": "ipl-045",
+  "day": 25,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "89 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "KKR's ₹6 crore signing Nehal Wadhera: not a finisher",
+  "highlights": [
+    "Wadhera",
+    "finisher",
+    "Nayar",
+    "anywhere"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "KKR paid six crore for Nehal Wadhera, but you won't see him finish.",
+      "params": {
+        "headline": "₹6 Cr, not a finisher",
+        "accent": [
+          "finisher"
+        ],
+        "sub": "KKR news"
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "counter",
+      "voice": "At the Goa auction this month, Kolkata Knight Riders bought Nehal Wadhera for six crore. Before this, he played for Mumbai Indians and Punjab Kings.",
+      "params": {
+        "label": "Nehal Wadhera",
+        "value": 6,
+        "prefix": "₹",
+        "suffix": " Cr",
+        "sub": "Goa auction"
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "statement",
+      "voice": "Yesterday he spoke to JioStar for the first time as a Knight Rider. He said, I am very excited to play for KKR in the IPL. And, I will give my hundred and ten percent on the ground.",
+      "params": {
+        "headline": "\"110 percent\"",
+        "accent": "amber",
+        "accentWords": [
+          "110"
+        ],
+        "lines": [
+          "Very excited for KKR",
+          "110% on the ground"
+        ]
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "mythfact",
+      "voice": "So is he the new finisher? Head coach Abhishek Nayar says no. His words: we do not see him in the finisher role. Rinku and Ramandeep Singh do that job. Actually, Nayar calls Wadhera an X factor in the middle order, who can bat anywhere.",
+      "params": {
+        "myth": "Wadhera = KKR's finisher",
+        "fact": "Middle-order X-factor, bats anywhere"
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "steps",
+      "voice": "Three things help him settle. One, he knows Cameron Green from Mumbai Indians. Two, he knows Ramandeep Singh too. Three, he says five IPL years gave him no trophy, so he is hungry.",
+      "params": {
+        "title": "Why he'll settle fast",
+        "accent": [
+          "settle"
+        ],
+        "steps": [
+          "Knows Cameron Green",
+          "Knows Ramandeep",
+          "5 years, no trophy"
+        ]
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "photo",
+      "voice": "His new home is Eden Gardens. Kolkata have won the IPL three times, and this twentieth season they want number four.",
+      "params": {
+        "query": "Eden Gardens Kolkata stadium",
+        "label": "Chasing title No. 4",
+        "accent": [
+          "No. 4"
+        ],
+        "stat": "3 IPL titles",
+        "tag": "HOME GROUND"
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: a batter who can bat anywhere gives captain Ben Stokes options, even if he doesn't finish. Where should Wadhera bat for KKR? Comment the number. Next, at two PM, Lucknow's squad check.",
+      "params": {
+        "text": "Middle order, not finisher",
+        "accent": [
+          "Middle"
+        ],
+        "next": "2 PM: Lucknow squad check"
+      },
+      "team": "KKR"
+    }
+  ],
+  "caption": "KKR news: Nehal Wadhera, Kolkata Knight Riders' ₹6 crore IPL 2027 signing, won't be the finisher\n\n💜 Bought for ₹6 Cr at the Goa auction. Earlier with Mumbai Indians and Punjab Kings.\n🎙️ To JioStar: \"I will give my 110 percent on the ground.\"\n🧠 Head coach Abhishek Nayar: \"We do not see him in the finisher role.\" Rinku and Ramandeep do that job; Wadhera is the middle-order X-factor who can bat anywhere.\n🏆 KKR have 3 titles and want No. 4.\n\nTell me: Where should Wadhera bat for KKR? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#kkr",
+    "#iplnews"
+  ],
+  "first_comment": "Wadhera at 3, 4 or 5 for KKR? 👇",
+  "research": {
+    "why": "Fresh news (27 Dec): KKR's Wadhera on his move, and coach Nayar says he is not the finisher",
+    "sources": [
+      "https://www.crictracker.com/cricket-news/we-will-give-our-best-to-bring-the-ipl-trophy-home-says-nehal-wadhera-on-joining-kkr-0686/",
+      "https://www.cricketnmore.com/cricket-news/i-will-give-my-110-percent-to-make-sure-kkr-get-their-hands-on-the-trophy-nehal-wadhera-211228",
+      "https://www.thehawk.in/news/sports/cricket/i-will-give-my-110-percent-to-make-sure-kkr-get-their-hands-on-the-trophy-nehal-wadhera",
+      "https://www.cricinfo.com/story/ipl-2027-ben-stokes-appointed-kolkata-knight-riders-captain-1567921"
+    ]
+  },
+  "ticker": "WADHERA → KKR ₹6 CR   ●   \"110 PERCENT ON THE GROUND\"   ●   NAYAR: NOT THE FINISHER   ●   RINKU + RAMANDEEP FINISH   ●   KKR CHASE TITLE NO. 4"
+}

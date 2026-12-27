@@ -1,0 +1,142 @@
+{
+  "id": "ipl-046",
+  "day": 25,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "89 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Lucknow squad check: new captain, one pace seat open",
+  "highlights": [
+    "Lucknow",
+    "Pooran",
+    "Kuldeep",
+    "pace"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Lucknow lost Pant and Marsh, then spent thirty four crore. You'll spot the gap.",
+      "params": {
+        "headline": "₹34 Cr spent. One gap.",
+        "accent": [
+          "gap."
+        ],
+        "sub": "LSG squad check"
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "steps",
+      "voice": "Where the money went. One, uncapped Indian Siddharth Joon, nineteen crore seventy five lakh. Two, Uday Saharan, six crore forty lakh. Three, Deepak Chahar, four crore. Sixteen crore eighty lakh is still unspent.",
+      "params": {
+        "title": "Where the ₹34 Cr went",
+        "accent": [
+          "₹34"
+        ],
+        "steps": [
+          "Joon · ₹19.75 Cr",
+          "Saharan · ₹6.4 Cr",
+          "Chahar · ₹4 Cr",
+          "₹16.8 Cr left"
+        ]
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "compare",
+      "voice": "The trades changed more. In came wrist spinner Kuldeep Yadav from Delhi, and all rounder Sam Curran from Rajasthan. Out went Rishabh Pant to Delhi, and Mohammed Shami to Rajasthan.",
+      "params": {
+        "left": {
+          "title": "In",
+          "points": [
+            "Kuldeep Yadav",
+            "Sam Curran"
+          ]
+        },
+        "right": {
+          "title": "Out",
+          "points": [
+            "Rishabh Pant",
+            "Mohammed Shami"
+          ]
+        }
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "statement",
+      "voice": "With Pant gone, Nicholas Pooran is the new captain. He joined Lucknow in twenty twenty three, and he is the franchise's leading run scorer. Owner Sanjiv Goenka said it was great to have Nicky lead the side.",
+      "params": {
+        "headline": "Pooran takes charge",
+        "accent": "green",
+        "accentWords": [
+          "Pooran"
+        ],
+        "lines": [
+          "Joined in 2023",
+          "LSG's top run-scorer",
+          "Led once in 2024"
+        ]
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Many fans think Lucknow's bowling is complete. Actually, the last pace seat is still open. Predicted line-ups pick between Mayank Yadav and Mohsin Khan, next to Chahar and Prince Yadav.",
+      "params": {
+        "myth": "LSG's bowling is complete",
+        "fact": "Last pace seat: Mayank or Mohsin?"
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "photo",
+      "voice": "At the Ekana in Lucknow, the top order looks strong: Aiden Markram, Pooran and Josh Inglis, with Ayush Badoni and Saharan in the middle.",
+      "params": {
+        "query": "Ekana Cricket Stadium Lucknow",
+        "label": "Strong top order",
+        "accent": [
+          "Strong"
+        ],
+        "stat": "Markram · Pooran · Inglis",
+        "tag": "HOME GROUND"
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: Kuldeep and Curran give Lucknow skill, so the last pace seat is the real gap. Mayank or Mohsin? Comment one name. Next, at four PM, why slow captains lose a fielder.",
+      "params": {
+        "text": "Strong top, one pace gap",
+        "accent": [
+          "gap"
+        ],
+        "next": "4 PM: the slow over-rate rule"
+      },
+      "team": "LSG"
+    }
+  ],
+  "caption": "LSG squad check for IPL 2027: Lucknow Super Giants have a new captain and one pace seat open\n\n💰 Spent ₹34.05 Cr in Goa: Siddharth Joon ₹19.75 Cr, Uday Saharan ₹6.4 Cr, Deepak Chahar ₹4 Cr. ₹16.8 Cr left.\n🔁 In: Kuldeep Yadav and Sam Curran. Out: Rishabh Pant and Mohammed Shami.\n🧢 Captain: Nicholas Pooran, LSG's leading run-scorer.\n❓ Gap: the last pace seat, Mayank Yadav or Mohsin Khan in predicted line-ups.\n\nTell me: Mayank or Mohsin for LSG? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#lsg",
+    "#iplauction"
+  ],
+  "first_comment": "Who partners Deepak Chahar with the new ball for LSG? 👇",
+  "research": {
+    "why": "Team deep-dive: Lucknow Super Giants after the IPL 2027 auction, Pooran captain, last pace seat open",
+    "sources": [
+      "https://www.crictracker.com/cricket-news/lucknow-super-giants-ipl-2027-auction-players-bought-remaining-purse-and-full-squad-2033?isMobileWebView=true",
+      "https://www.outlookindia.com/sports/cricket/lucknow-super-giants-full-squad-ipl-2027-auction-retained-traded-bought-players-price",
+      "https://www.mykhel.com/cricket/lsg-ipl-2027-best-playing-11-lucknow-super-giants-predicted-starting-xi-impact-players-462315.html",
+      "https://crictracker.com/cricket-news/nicholas-pooran-named-lucknow-super-giants-captain-for-ipl-2027",
+      "https://crictracker.com/cricket-news/why-siddharth-joon-is-ipl-2027-auctions-most-expensive-player-not-matheesha-pathirana-explained-4052"
+    ]
+  },
+  "ticker": "LSG SPENT ₹34.05 CR   ●   JOON ₹19.75 CR   ●   KULDEEP, CURRAN TRADED IN   ●   POORAN CAPTAIN   ●   ₹16.8 CR LEFT   ●   LAST PACE SEAT OPEN"
+}
