@@ -3,12 +3,10 @@ package app.obsidian.home;
 import android.app.Activity;
 import android.app.ActivityOptions;
 import android.app.AlertDialog;
-import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.role.RoleManager;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -27,16 +25,14 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public final class HomeActivity extends Activity implements HomeView.Host, NoteService.Sink {
+public final class HomeActivity extends Activity implements HomeView.Host {
     private final ExecutorService work = Executors.newSingleThreadExecutor();
     private HomeView view;
     private List<AppItem> all = new ArrayList<>();
     private AppItem[] home = new AppItem[Apps.SLOTS];
-    private boolean front;
 
     private final BroadcastReceiver clock = new BroadcastReceiver() { @Override public void onReceive(Context c, Intent i) { tick(); } };
     private final BroadcastReceiver packages = new BroadcastReceiver() { @Override public void onReceive(Context c, Intent i) { load(); } };
@@ -69,15 +65,11 @@ public final class HomeActivity extends Activity implements HomeView.Host, NoteS
     }
     @Override protected void onResume() {
         super.onResume();
-        front = true;
         tick(); nextStep();
-        NoteService.sink = this;
-        NoteService.refresh();
         view.light(6000);
     }
-    @Override protected void onPause() { front = false; view.still(); super.onPause(); }
+    @Override protected void onPause() { view.still(); super.onPause(); }
     @Override protected void onDestroy() {
-        if (NoteService.sink == this) NoteService.sink = null;
         unregisterReceiver(clock); unregisterReceiver(packages);
         work.shutdownNow();
         super.onDestroy();
@@ -97,7 +89,7 @@ public final class HomeActivity extends Activity implements HomeView.Host, NoteS
             List<AppItem> list = Apps.load(this);
             AppItem[] h = Apps.home(this, list);
             for (AppItem a : h) if (a != null) lights(a);
-            runOnUiThread(() -> { all = list; home = h; view.setHome(h); view.drawer.set(list); NoteService.refresh(); });
+            runOnUiThread(() -> { all = list; home = h; view.setHome(h); view.drawer.set(list); });
             int n = 0;
             for (AppItem a : list) {
                 if (Thread.interrupted()) return;
@@ -124,7 +116,7 @@ public final class HomeActivity extends Activity implements HomeView.Host, NoteS
         for (int i = 0; i < home.length; i++) if (home[i] == a) home[i] = old; // already on the home screen: swap places
         home[slot] = a;
         Apps.save(this, home);
-        work.execute(() -> { if (a.lit == null) lights(a); runOnUiThread(() -> { view.setHome(home); NoteService.refresh(); }); });
+        work.execute(() -> { if (a.lit == null) lights(a); runOnUiThread(() -> { view.setHome(home); }); });
     }
     @Override public void info(AppItem a) { go(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", a.pkg(), null)), null); }
     @Override public void clock() {
@@ -137,7 +129,6 @@ public final class HomeActivity extends Activity implements HomeView.Host, NoteS
                 ActivityOptions o = ActivityOptions.makeBasic();
                 if (Build.VERSION.SDK_INT >= 34) o.setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED);
                 n.open.send(this, 0, null, null, null, null, o.toBundle());
-                if (n.autoCancel) NoteService.done(n);
                 return;
             }
         } catch (PendingIntent.CanceledException e) { /* the app took it back: open the app instead */ }
@@ -158,19 +149,12 @@ public final class HomeActivity extends Activity implements HomeView.Host, NoteS
 
     // ---- setup, one button at a time ----
     private boolean isHome() { RoleManager r = getSystemService(RoleManager.class); return !r.isRoleAvailable(RoleManager.ROLE_HOME) || r.isRoleHeld(RoleManager.ROLE_HOME); }
-    private ComponentName listener() { return new ComponentName(this, NoteService.class); }
-    private boolean canRead() { return getSystemService(NotificationManager.class).isNotificationListenerAccessGranted(listener()); }
-    private void nextStep() { view.setStep(!isHome() ? "Make Obsidian my home screen" : !canRead() ? "Turn on notifications" : null); }
+    private void nextStep() { view.setStep(!isHome() ? "Make Obsidian my home screen" : null); }
     @SuppressWarnings("deprecation")
     @Override public void step() {
         try {
-            if (!isHome()) startActivityForResult(getSystemService(RoleManager.class).createRequestRoleIntent(RoleManager.ROLE_HOME), 1);
-            else startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
-                .putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME, listener().flattenToString()));
+            startActivityForResult(getSystemService(RoleManager.class).createRequestRoleIntent(RoleManager.ROLE_HOME), 1);
         } catch (ActivityNotFoundException e) { go(new Intent(Settings.ACTION_SETTINGS), null); }
     }
 
-    // ---- from the notification service ----
-    @Override public void posted(Note n) { if (front) view.show(n); }
-    @Override public void dots(Map<String, Integer> m) { view.setDots(m); }
 }
