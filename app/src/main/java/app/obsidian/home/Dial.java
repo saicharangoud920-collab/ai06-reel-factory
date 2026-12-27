@@ -24,12 +24,12 @@ final class Dial extends View {
     void set(int v) { value = Math.max(0, Math.min(100, v)); setContentDescription(Math.round(value) + " percent"); invalidate(); }
     @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
         float m = w / 2f, r = m * .76f;
-        ball.setShader(new RadialGradient(m - r * .36f, m - r * .72f, r * 1.8f, new int[]{0xFF2E2E32, 0xFF111113, 0xFF050506}, new float[]{0, .4f, 1}, Shader.TileMode.CLAMP));
+        ball.setShader(new RadialGradient(m - r * .36f, m - r * .72f, r * 1.8f, new int[]{0xFF38383D, 0xFF161618, 0xFF070708}, new float[]{0, .4f, 1}, Shader.TileMode.CLAMP));
     }
     @Override protected void onDraw(Canvas k) {
         float m = getWidth() / 2f, r = m * .76f;
         for (int i = 0; i <= 40; i++) {
-            tick.setColor(value > 0 && i * 2.5f <= value ? Color.WHITE : 0xFF36363A);
+            tick.setColor(value > 0 && i * 2.5f <= value ? Color.WHITE : 0xFF3E3E43);
             int s = k.save();
             k.rotate(-135 + i * 6.75f, m, m); k.drawLine(m, 3 * d, m, 14 * d, tick);
             k.restoreToCount(s);

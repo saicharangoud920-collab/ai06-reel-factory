@@ -60,6 +60,7 @@ final class LockView extends ViewGroup {
     @Override protected void onMeasure(int w, int h) { setMeasuredDimension(MeasureSpec.getSize(w), MeasureSpec.getSize(h)); }
     @Override protected void onLayout(boolean ch, int l, int t, int r, int b) {
         int w = r - l, h = b - t, half = w / 2, y = Math.round(h * .13f), n = HomeView.tall(time, w);
+        ((Wall) left.getBackground()).place(0, 0, w, h); ((Wall) right.getBackground()).place(-half, 0, w, h);
         HomeView.put(left, 0, 0, half, h);
         HomeView.put(right, half, 0, w - half, h);
         HomeView.put(liquid, 0, 0, w, h);
@@ -143,7 +144,7 @@ final class LockView extends ViewGroup {
         void set(int level, boolean plugged) { target = .06f + level / 100f * .5f; if (!plugged) shown = 0; on = plugged; invalidate(); }
         void flow(double now) { t = now % 10000; shown += (target - shown) * .025f; invalidate(); }
         @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
-            body.setShader(new LinearGradient(0, h * .4f, 0, h, new int[]{0xFF242428, 0xFF0C0C0E, 0xFF020203}, new float[]{0, .35f, 1}, Shader.TileMode.CLAMP));
+            body.setShader(new LinearGradient(0, h * .4f, 0, h, new int[]{0xFF2C2C31, 0xFF101013, 0xFF030304}, new float[]{0, .35f, 1}, Shader.TileMode.CLAMP));
         }
         private void shape(Path p, double phase, float amp, boolean close) {
             float w = getWidth(), h = getHeight(), y = h * (1 - shown), step = w / 40f;

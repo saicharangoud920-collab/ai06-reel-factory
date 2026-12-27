@@ -122,9 +122,7 @@ public final class PhoneActivity extends Activity {
             EditText e = new EditText(this);
             e.setHint("Search contacts"); e.setHintTextColor(0xFF8E8E92); e.setTextColor(Art.INK); e.setTypeface(Art.regular); e.setTextSize(17); e.setSingleLine(true);
             e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
-            g.setColor(0xFF0A0A0B); g.setStroke(Ui.px(this, 1), 0xFF29292C); g.setCornerRadius(Art.dp(this, 24));
-            e.setBackground(g); e.setPadding(Ui.px(this, 22), 0, Ui.px(this, 22), 0);
+            e.setBackground(Art.raised(this, 24)); e.setPadding(Ui.px(this, 22), 0, Ui.px(this, 22), 0);
             e.addTextChangedListener(new TextWatcher() {
                 @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
                 @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }

@@ -47,7 +47,7 @@ class Orb extends View {
         float m = Math.min(w, h) / 2f, r = radius;
         if (m <= 0) return;
         edge.setShader(new SweepGradient(0, 0, new int[]{0, 0, 0xFF85858C, Color.WHITE, 0xFF85858C, 0, 0}, new float[]{0, .2f, .38f, .5f, .62f, .8f, 1}));
-        ball.setShader(new RadialGradient(-r * .36f, -r * .72f, r * 1.7f, new int[]{0xFF303035, 0xFF0E0E10, 0xFF030304}, new float[]{0, .4f, 1}, Shader.TileMode.CLAMP));
+        ball.setShader(new RadialGradient(-r * .36f, -r * .72f, r * 1.7f, new int[]{0xFF3A3A40, 0xFF131316, 0xFF040405}, new float[]{0, .4f, 1}, Shader.TileMode.CLAMP));
         glow.setShader(new RadialGradient(0, 0, m, new int[]{0x59FFFFFF, 0x59FFFFFF, 0x00FFFFFF}, new float[]{0, Math.min(.95f, r / m), 1}, Shader.TileMode.CLAMP));
         full.setShader(new RadialGradient(0, 0, r, new int[]{0xFF1C1C1F, 0xFF1C1C1F, 0xFF8C8C92, Color.WHITE, Color.WHITE}, new float[]{0, .55f, .86f, .96f, 1}, Shader.TileMode.CLAMP));
         bounds();

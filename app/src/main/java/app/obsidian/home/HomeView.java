@@ -135,6 +135,7 @@ final class HomeView extends ViewGroup {
     @Override protected void onMeasure(int ws, int hs) { setMeasuredDimension(MeasureSpec.getSize(ws), MeasureSpec.getSize(hs)); }
     @Override protected void onLayout(boolean changed, int l, int t, int r, int b) {
         int w = r - l, h = b - t, seam = Math.round(h * TOP), hair = Math.max(1, Math.round(d)), side = Math.round(28 * d);
+        ((Wall) top.getBackground()).place(0, 0, w, h); ((Wall) bottom.getBackground()).place(0, -seam, w, h);
         put(slot, 0, seam - Math.round(60 * d), w, Math.round(226 * d));
         put(top, 0, 0, w, seam);
         int dh = tall(date, w - 2 * side), th = tall(time, w - 2 * side), dy = seam - Math.round(14 * d) - dh;

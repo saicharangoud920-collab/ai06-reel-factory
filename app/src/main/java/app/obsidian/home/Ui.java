@@ -39,10 +39,12 @@ final class Ui {
     }
     static void paint(TextView t, boolean on) {
         Context c = t.getContext();
-        GradientDrawable g = on ? new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFFF4F4F6, 0xFFA9A9AF}) : new GradientDrawable();
-        if (!on) { g.setColor(0xFF0A0A0B); g.setStroke(px(c, 1), 0xFF2C2C30); }
-        g.setCornerRadius(Art.dp(c, 24));
-        t.setBackground(g); t.setTextColor(on ? 0xFF0B0B0C : 0xFFDADADD); t.setSelected(on);
+        if (on) {
+            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFFF6F6F8, 0xFFD2D2D7, 0xFFABABB1});
+            g.setCornerRadius(Art.dp(c, 24)); g.setDither(true);
+            t.setBackground(g);
+        } else t.setBackground(Art.raised(c, 24));
+        t.setTextColor(on ? 0xFF0B0B0C : 0xFFDADADD); t.setSelected(on);
     }
     /** Continuous motion follows the phone's own animation speed setting, and stops when animations are off. */
     static double seconds(long frameNanos) {

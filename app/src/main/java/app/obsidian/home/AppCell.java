@@ -55,6 +55,8 @@ final class AppCell extends View {
     @Override protected void onDraw(Canvas k) {
         if (item == null) { if (canAdd) plus(k); return; }
         float d = Art.dp(getContext(), 1), x = (getWidth() - tile) / 2f, y = (getHeight() - tile - (labels ? 23 * d : 0)) / 2f;
+        int pad = tile / 3;
+        draw(k, Art.shadow(tile), 255, x - pad, y - pad);
         Bitmap[] l = item.lit;
         if (l != null) {
             draw(k, l[0], 255, x, y); draw(k, l[1], left, x, y); draw(k, l[2], right, x, y);

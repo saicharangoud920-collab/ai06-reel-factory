@@ -2,7 +2,6 @@ package app.obsidian.home;
 
 import android.app.Activity;
 import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -51,10 +50,8 @@ final class Sheet extends FrameLayout {
         body.addView(col);
         body.setClickable(true);
         body.setVerticalScrollBarEnabled(false);
-        GradientDrawable g = new GradientDrawable();
         float r = Art.dp(c, 30);
-        g.setColor(0xFF0C0C0D); g.setStroke(Ui.px(c, 1), 0xFF29292C); g.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
-        body.setBackground(g);
+        body.setBackground(Art.raised(c, r, r, r, r, 0, 0, 0, 0));
         addView(body, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
         setAlpha(0);
     }

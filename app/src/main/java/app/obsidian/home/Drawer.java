@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.GradientDrawable;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
@@ -57,9 +56,7 @@ final class Drawer extends LinearLayout {
         search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         search.setImeOptions(EditorInfo.IME_ACTION_GO | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         search.setOnEditorActionListener((v, a, e) -> { if (!shown.isEmpty() && search.length() > 0 && onEnter != null) onEnter.accept(shown.get(0)); return true; });
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(0xFF0A0A0B); g.setStroke(d, 0xFF29292C); g.setCornerRadius(24 * d);
-        search.setBackground(g);
+        search.setBackground(Art.raised(c, 24));
         search.setPadding(22 * d, 0, 22 * d, 0);
         LayoutParams s = new LayoutParams(LayoutParams.MATCH_PARENT, 48 * d);
         s.setMargins(20 * d, 0, 20 * d, 10 * d);

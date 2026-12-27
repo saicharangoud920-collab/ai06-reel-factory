@@ -4,9 +4,8 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.graphics.*;
 import android.graphics.drawable.AdaptiveIconDrawable;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import java.util.Random;
 
@@ -22,17 +21,39 @@ final class Art {
         thin = Typeface.createFromAsset(c.getAssets(), "thin.ttf");
         regular = Typeface.createFromAsset(c.getAssets(), "regular.ttf");
         bold = Typeface.createFromAsset(c.getAssets(), "bold.ttf");
-        int[] px = new int[128 * 128];
+        int[] px = new int[256 * 256];
         Random r = new Random(7);
-        for (int i = 0; i < px.length; i++) px[i] = Color.argb(r.nextInt(8), 255, 255, 255);
-        grain = Bitmap.createBitmap(px, 128, 128, Bitmap.Config.ARGB_8888);
+        for (int i = 0; i < px.length; i++) px[i] = r.nextBoolean() ? Color.argb(r.nextInt(7), 255, 255, 255) : Color.argb(r.nextInt(16), 0, 0, 0);
+        grain = Bitmap.createBitmap(px, 256, 256, Bitmap.Config.ARGB_8888);
     }
 
-    static Drawable wall(Context c) {
-        BitmapDrawable g = new BitmapDrawable(c.getResources(), grain);
-        g.setTileModeXY(Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
-        return new LayerDrawable(new Drawable[]{new ColorDrawable(WALL), g});
+    static Wall wall(Context c) { return new Wall(grain); }
+
+    /** A raised black surface: lighter at the top edge, darker below. For buttons, fields and menus. */
+    static Drawable raised(Context c, float... radii) {
+        GradientDrawable rim = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF3D3D43, 0xFF222226, 0xFF151517});
+        GradientDrawable face = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF19191C, 0xFF111113, 0xFF0B0B0C});
+        rim.setCornerRadii(radii); face.setCornerRadii(radii);
+        rim.setDither(true); face.setDither(true);
+        LayerDrawable l = new LayerDrawable(new Drawable[]{rim, face});
+        int one = Math.max(1, Math.round(dp(c, 1)));
+        l.setLayerInset(1, one, one, one, one);
+        return l;
     }
+    static Drawable raised(Context c, float radiusDp) { float r = dp(c, radiusDp); return raised(c, r, r, r, r, r, r, r, r); }
+
+    /** The soft shadow under every icon, painted once and shared. */
+    static Bitmap shadow(int tile) {
+        if (shadow != null && shadowFor == tile) return shadow;
+        int pad = tile / 3, n = tile + 2 * pad;
+        Bitmap b = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setColor(0xD9000000); p.setMaskFilter(new BlurMaskFilter(tile * .13f, BlurMaskFilter.Blur.NORMAL));
+        new Canvas(b).drawRoundRect(pad + tile * .03f, pad + tile * .12f, pad + tile * .97f, pad + tile * 1.1f, tile * .32f, tile * .32f, p);
+        shadow = b; shadowFor = tile;
+        return b;
+    }
+    private static Bitmap shadow; private static int shadowFor;
 
     static float dp(Context c, float v) { return v * c.getResources().getDisplayMetrics().density; }
 
@@ -44,7 +65,8 @@ final class Art {
         float x0 = mode == RIGHT ? s : 0, x1 = s - x0, rad = s * .32f, line = Math.max(1f, s / 64f);
         RectF box = new RectF(line / 2, line / 2, s - line / 2, s - line / 2);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        if (lit) p.setShader(ramp(x0, x1, s, 0xFF313135, 0xFF0E0E10, .7f)); else p.setColor(0xFF0A0A0B);
+        if (lit) p.setShader(ramp(x0, x1, s, 0xFF3A3A3F, 0xFF121214, .75f)); else p.setShader(new LinearGradient(0, 0, 0, s, new int[]{0xFF1B1B1E, 0xFF111113, 0xFF09090A}, new float[]{0, .5f, 1}, Shader.TileMode.CLAMP));
+        p.setDither(true);
         k.drawRoundRect(box, rad, rad, p);
 
         Drawable mono = null, icon = null;
@@ -63,7 +85,7 @@ final class Art {
             mono.draw(k);
             Paint ink = new Paint();
             ink.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-            if (lit) ink.setShader(ramp(x0, x1, s, 0xFFFFFFFF, 0xFF9D9DA3, 1f)); else ink.setColor(mode == FLAT ? 0xFFC4C4CA : 0xFF7D7D83);
+            if (lit) ink.setShader(ramp(x0, x1, s, 0xFFFFFFFF, 0xFF9D9DA3, 1f)); else ink.setColor(mode == FLAT ? 0xFFC4C4CA : 0xFF8B8B91);
             k.drawPaint(ink);
             k.restoreToCount(save);
         } else {
@@ -83,7 +105,7 @@ final class Art {
         Paint e = new Paint(Paint.ANTI_ALIAS_FLAG);
         e.setStyle(Paint.Style.STROKE);
         e.setStrokeWidth(line);
-        if (lit) e.setShader(ramp(x0, x1, s, 0xFFE2E2E6, 0xFF232326, .75f)); else e.setColor(mode == FLAT ? 0xFF2A2A2E : 0xFF1D1D20);
+        if (lit) e.setShader(ramp(x0, x1, s, 0xFFE2E2E6, 0xFF232326, .75f)); else e.setShader(new LinearGradient(0, 0, 0, s, new int[]{0xFF45454B, 0xFF232327, 0xFF141416}, new float[]{0, .45f, 1}, Shader.TileMode.CLAMP));
         k.drawRoundRect(box, rad, rad, e);
         return out;
     }
