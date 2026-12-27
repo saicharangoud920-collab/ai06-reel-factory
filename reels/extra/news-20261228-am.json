@@ -1,0 +1,126 @@
+{
+  "id": "news-20261228-am",
+  "day": 28,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "SPORTS",
+  "strap": "BIG NEWS",
+  "title": "501 runs in one night in Pune",
+  "format": "Trending news",
+  "ticker": "INDIA BEAT SRI LANKA BY 17 RUNS   ●   SERIES SWEPT 3-0   ●   501 RUNS IN ONE T20I   ●   INDIA 259/6, SRI LANKA 242 ALL OUT   ●   DASUN SHANAKA 76 OFF 29",
+  "highlights": [
+    "501",
+    "sixes",
+    "3-0",
+    "Pune"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "IND",
+      "voice": "India won by 17, but you'll remember the sixes: 501 runs in Pune.",
+      "params": {
+        "headline": "501 runs in one match",
+        "accent": [
+          "501"
+        ],
+        "sub": "Pune · 3rd T20I"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "Last night in Pune, captain Shreyas Iyer won the toss and batted. India smashed two fifty nine for six in twenty overs. Tilak Varma made fifty four, and Iyer himself hit fifty one off just twenty six balls.",
+      "params": {
+        "query": "cricket stadium night",
+        "label": "India bat first in Pune",
+        "accent": [
+          "Pune"
+        ],
+        "stat": "India 259/6",
+        "tag": "PUNE"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "NEWS",
+      "voice": "Sri Lanka did not give up. Captain Dasun Shanaka hit seventy six off only twenty nine balls, with seven sixes. They got to two forty two before they were all out, with two balls left.",
+      "params": {
+        "left": {
+          "title": "India",
+          "points": [
+            "259 for 6",
+            "Iyer 51 off 26"
+          ]
+        },
+        "right": {
+          "title": "Sri Lanka",
+          "points": [
+            "242 all out",
+            "Shanaka 76 off 29"
+          ]
+        },
+        "leftColor": "IND",
+        "rightColor": "NEWS"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "IND",
+      "voice": "Add both innings and you get five hundred and one runs in a single T20 match. Reports say that is the joint second highest total ever in men's T20 internationals, with thirty nine sixes on the night.",
+      "params": {
+        "label": "Runs in one T20I",
+        "accent": [
+          "Runs"
+        ],
+        "value": 501,
+        "sub": "Reportedly 39 sixes"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "So India won by seventeen runs and swept the series three nil. Siraj, Axar, Dube and Varun took two wickets each.",
+      "params": {
+        "query": "cricket fans stadium",
+        "label": "India sweep 3-0",
+        "accent": [
+          "3-0"
+        ],
+        "stat": "Won by 17 runs",
+        "tag": "RESULT"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "IND",
+      "voice": "Three wins out of three, and five hundred and one runs in Pune. Best match of the series? Tell me below.",
+      "params": {
+        "text": "501 runs, series 3-0",
+        "accent": [
+          "501"
+        ],
+        "next": "Next news: 8 PM"
+      }
+    }
+  ],
+  "caption": "India vs Sri Lanka 3rd T20I: India win by 17 runs in Pune and sweep the series 3-0 🏏\nIndia made 259 for 6, and Sri Lanka hit back with 242, led by Dasun Shanaka's 76 off 29. That's 501 runs in one match, reportedly the joint second-highest total in men's T20Is.\n\nTell me: was this the best match of the series? 👇",
+  "hashtags": [
+    "#indianews",
+    "#teamindia",
+    "#indvssl",
+    "#cricket"
+  ],
+  "first_comment": "501 runs in one T20: too easy for batters, or pure entertainment? Tell me below 👇",
+  "research": {
+    "why": "Top sports story of the last 12 h: India beat Sri Lanka by 17 runs in a 501-run 3rd T20I in Pune and swept the series 3-0. Carried by NewsX, Deccan Chronicle, m9, Outlook live blog. Hasina's border crossing had not happened at writing time (covered Dec 26); Kohli fan incident skipped as it centres on his children. Avoided naming the 15-year-old batter (minor).",
+    "sources": [
+      "https://www.newsx.com/sports/india-beat-sri-lanka-by-17-runs-in-3rd-t20i-complete-3-0-series-whitewash-after-record-breaking-run-fest-in-pune-301321/",
+      "https://www.m9.news/sports/india-sri-lanka-t20i-series-clean-sweep-2026/",
+      "https://www.deccanchronicle.com/sports/cricket/india-opt-to-bat-first-in-3rd-t20i-vs-sri-lanka-2017829"
+    ]
+  }
+}
