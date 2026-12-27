@@ -31,7 +31,7 @@ sh_ input keyevent KEYCODE_WAKEUP; tap 360 1209; sleep 2; sh_ input text 1234; s
 sleep 8; sh_ locksettings clear --old 1234; sh_ input keyevent KEYCODE_WAKEUP; sh_ wm dismiss-keyguard; sleep 1
 home
 # one-touch fingerprint mode: the phone's lock first, then the doors
-F=/data/data/$P/shared_prefs/home.xml; sh_ am force-stop $P; sh_ "sed -i 's#</map>#<boolean name=\"fast\" value=\"true\" /></map>#' $F"; home; sleep 2
+F=/data/data/$P/shared_prefs/home.xml; sh_ am start -n $P/.SettingsActivity; sleep 3; home; sh_ am force-stop $P; sh_ "sed -i 's#</map>#<boolean name=\"fast\" value=\"true\" /></map>#' $F"; home; sleep 2
 sh_ settings put global animator_duration_scale 4
 sh_ cat $F > $O/prefs.txt; sh_ locksettings set-pin 1234
 sh_ input keyevent KEYCODE_SLEEP; sleep 3; sh_ input keyevent KEYCODE_WAKEUP; shot 40-fast-own-lock 2; sh_ input swipe 360 1200 360 300 300; sleep 5; sh_ input text 1234; sh_ input keyevent KEYCODE_ENTER
