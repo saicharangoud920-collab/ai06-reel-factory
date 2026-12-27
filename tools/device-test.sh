@@ -2,7 +2,7 @@
 # Drives the real app on a virtual phone the size of a Galaxy A55 and photographs every screen.
 P=app.obsidian.home; O=out; mkdir -p $O
 sh_() { adb shell "$@"; }
-shot() { sleep "${2:-1.5}"; adb exec-out screencap -p > $O/$1.png; echo "shot $1"; }
+shot() { sleep "${2:-1.5}"; timeout 20 adb exec-out screencap -p > $O/$1.png; [ -s $O/$1.png ] || { echo "the virtual phone is gone at $1"; adb devices; exit 7; }; echo "shot $1"; }
 tap() { sh_ input tap $1 $2; }
 hold() { sh_ input swipe $1 $2 $1 $2 ${3:-800}; }
 home() { sh_ input keyevent KEYCODE_HOME; sleep 1.5; }
