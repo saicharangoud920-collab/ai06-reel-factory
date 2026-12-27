@@ -1,0 +1,134 @@
+{
+  "id": "day025-am",
+  "day": 25,
+  "slot": "am",
+  "level": "Trending",
+  "title": "Your AI chats can shape your feed",
+  "format": "Trending explained",
+  "research": {
+    "trend": "Meta's Muse Interests connector (rolling out from 18 Dec 2026, covered by Axios, The Next Web, PPC Land, Social Samosa 19-23 Dec): Muse turns your chats into a short summary of tastes and shopping preferences and shares only that summary with linked Instagram and Facebook profiles for content and shopping recommendations; Meta says ads won't use it before 31 March (2027). On by default for new Muse users with other profiles in their Meta account; existing users must switch it on. Meta says highly personal information (e.g. political beliefs, sexual orientation) is excluded. View/edit/disconnect in Muse Settings > Connectors > Interests; disconnecting stops future sharing but doesn't erase what Meta already received. Meta says 'most regions'; India not confirmed by name",
+    "why": "Every Instagram viewer is affected, it's a quiet holiday-week story still being covered, and it teaches how AI turns chats into an interest profile (plus a setting they can check)",
+    "sources": [
+      "https://thenextweb.com/news/meta-muse-interests-facebook-instagram-ads",
+      "https://muse.ai/blog/muse-interests-connector",
+      "https://ppc.land/muse-chat-summaries-head-to-instagram-with-ads-no-earlier-than-march-31/",
+      "https://www.socialsamosa.com/news-2/meta-muse-conversations-to-personalise-ads-on-instagram-facebook-12938854",
+      "https://allaboutcookies.org/meta-muse-ai-ad-targeting"
+    ]
+  },
+  "highlights": [
+    "summary",
+    "chit",
+    "Interests"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Nobody tells you your Meta AI chats can shape your Instagram feed. Here's how to check yours.",
+      "params": {
+        "headline": "Your AI chats, your feed?",
+        "accent": [
+          "feed?"
+        ],
+        "sub": "Meta's new Muse setting"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Picture a friend who hears all your plans for a Goa trip. Later, he passes a chit to the shop next door. Likes beaches, needs sunglasses. Not your chats, just the chit.",
+      "params": {
+        "headline": "The friend with a chit",
+        "accentWords": [
+          "chit"
+        ],
+        "accent": "purple",
+        "lines": [
+          "Hears your plans",
+          "Writes a short chit",
+          "Shares only the chit"
+        ]
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "Here's an example. Priya asks Muse, Meta's AI agent, to plan a Goa trip under fifteen thousand rupees. It helps, then quietly notes her taste.",
+      "params": {
+        "title": "Priya plans Goa",
+        "messages": [
+          {
+            "from": "user",
+            "text": "Plan a Goa trip under Rs 15,000"
+          },
+          {
+            "from": "ai",
+            "text": "Here's a 3-day beach plan"
+          },
+          {
+            "from": "ai",
+            "text": "Noted: likes beaches, budget trips"
+          }
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Muse turns your chats into a short summary of your tastes, like that chit. Meta calls this Interests. It flows to your linked Instagram and Facebook, so you may see more beach reels. Meta says ads will use it too, but not before March thirty first.",
+      "params": {
+        "title": "Chats become a chit",
+        "accent": [
+          "chit"
+        ],
+        "inputs": [
+          "Goa trip chat",
+          "Beach questions",
+          "Budget Rs 15,000"
+        ],
+        "box": "Muse",
+        "output": "Likes: beach trips"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "What happened? One, Meta started rolling out Interests on December eighteenth. Two, it's on by default for new Muse users with linked accounts. Older users must opt in. Three, Meta says highly personal topics are left out.",
+      "params": {
+        "title": "What happened",
+        "accent": [
+          "happened"
+        ],
+        "steps": [
+          "Launched Dec 18",
+          "On for new users",
+          "Personal topics excluded"
+        ]
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Does Meta share your whole chat? Meta says no. But actually, only the summary travels, and you can edit or disconnect it in Muse settings, under Connectors. One catch: turning it off doesn't erase what was already shared.",
+      "params": {
+        "myth": "Meta shares your whole chat",
+        "fact": "Only a summary, and you can disconnect"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, what you tell an AI can follow you into your feed. Tonight, training data versus test data.",
+      "params": {
+        "text": "Your chats can shape your feed",
+        "accent": [
+          "feed"
+        ],
+        "next": "Tonight: training vs test data"
+      }
+    }
+  ],
+  "caption": "Day 25: Your Meta AI chats can shape your Instagram feed. AI news on Meta's new Muse Interests setting, explained simply.\n\nMeta's AI agent, Muse, now turns your chats into a short summary of your tastes, called Interests.\nThat summary, not the full chat, goes to your linked Instagram and Facebook to shape the reels and shopping picks you see. Meta says ads won't use it before 31 March.\nIt's on by default for new Muse users with linked accounts. Meta says political beliefs and other highly personal topics are left out, and it hasn't named every country yet.\n\nCheck it: Muse Settings, then Connectors, then Interests. You can edit it or disconnect it, but turning it off doesn't erase what was already shared.\n\nWould you keep Interests on for better reels, or switch it off? 👇\n\nSend this to the friend who tells AI everything.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#metaai",
+    "#instagram",
+    "#dataprivacy",
+    "#learnai"
+  ],
+  "first_comment": "Would you keep Interests on for better reels, or switch it off? On or off?"
+}
