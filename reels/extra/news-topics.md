@@ -15,3 +15,4 @@
 - 2026-12-27 · news-20261227-am · Meghalaya illegal rat-hole coal mine blast in East Jaintia Hills: at least 9 dead (Assam Police: 10 Assam workers), more feared trapped, NDRF/SDRF called; banned since 2014, 2nd deadly blast in the district this year
 - 2026-12-27 · news-20261227-pm · Shafali Verma 61* off 45 in Benoni: first woman to 1,000 T20I runs in a calendar year; India beat South Africa by 5 wickets, lead series 1-0
 - 2026-12-28 · news-20261228-am · India beat Sri Lanka by 17 runs in Pune, sweep T20I series 3-0: 259/6 vs 242, 501 runs in the match (reportedly joint 2nd-highest men's T20I), Shanaka 76 off 29
+- 2026-12-28 · news-20261228-pm · Sheikh Hasina turned back at Petrapole: cleared Indian immigration, Bangladesh gate stayed shut at zero point; Dhaka says return only via extradition, she says new date soon

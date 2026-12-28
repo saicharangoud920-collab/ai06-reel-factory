@@ -1,0 +1,137 @@
+{
+  "id": "news-20261228-pm",
+  "day": 28,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "INDIA",
+  "strap": "BIG NEWS",
+  "title": "Hasina turned back at Petrapole",
+  "format": "Trending news",
+  "ticker": "HASINA TURNED BACK AT PETRAPOLE   ●   BANGLADESH GATE STAYED SHUT   ●   DHAKA: RETURN ONLY BY EXTRADITION   ●   HASINA: WILL TRY AGAIN   ●   NEW DATE TO BE ANNOUNCED",
+  "highlights": [
+    "Hasina",
+    "gate",
+    "border",
+    "extradition"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "Sheikh Hasina cleared India's immigration, but you'll see Bangladesh kept its gate shut.",
+      "params": {
+        "headline": "Ex-PM stopped at border",
+        "accent": [
+          "stopped"
+        ],
+        "sub": "Petrapole · today"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "This morning, Bangladesh's ousted prime minister reached Kolkata and went to the Petrapole land port in West Bengal. She finished immigration on the Indian side. But at the zero point, reports say Border Guard Bangladesh kept the gate closed, and her whole group came back to India.",
+      "params": {
+        "query": "border checkpoint gate",
+        "label": "Petrapole, West Bengal",
+        "accent": [
+          "Petrapole"
+        ],
+        "stat": "Gate stayed shut",
+        "tag": "PETRAPOLE"
+      }
+    },
+    {
+      "template": "timeline",
+      "team": "NEWS",
+      "voice": "Quick background. In twenty twenty four, she left for India after a student-led uprising. In November twenty twenty five, a Bangladesh tribunal sentenced her to death in absentia, meaning while she was not there. And today, she tried to go home.",
+      "params": {
+        "title": "How we got here",
+        "accent": "amber",
+        "events": [
+          {
+            "year": "2024",
+            "label": "Leaves for India"
+          },
+          {
+            "year": "2025",
+            "label": "Death sentence"
+          },
+          {
+            "year": "Dec 28",
+            "label": "Turned back"
+          }
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "team": "NEWS",
+      "voice": "Here are both sides. Hasina says she is ready to face anything, calls the case false, and wants the ban on her party lifted. Dhaka says she can come back only through extradition from India, and her party, the Awami League, stays banned.",
+      "params": {
+        "left": {
+          "title": "Hasina",
+          "points": [
+            "Will try again",
+            "Calls case false",
+            "Lift party ban"
+          ]
+        },
+        "right": {
+          "title": "Dhaka",
+          "points": [
+            "Only via extradition",
+            "Party stays banned"
+          ]
+        },
+        "leftColor": "NEWS",
+        "rightColor": "IND"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "So what happens next? Hasina says she will announce a new date and try again. India says Dhaka's extradition request is being processed, and it has asked Indians in Bangladesh to avoid protest areas.",
+      "params": {
+        "query": "Kolkata city",
+        "label": "What happens next",
+        "accent": [
+          "next"
+        ],
+        "stat": "New date soon",
+        "tag": "NEXT"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "One border, one shut gate, and this story is not over. Will she try again soon? Tell me below.",
+      "params": {
+        "text": "Turned back at the border",
+        "accent": [
+          "border"
+        ],
+        "next": "Next news: 8 AM"
+      }
+    }
+  ],
+  "caption": "Sheikh Hasina denied entry at the Bangladesh border in Petrapole\nThe ousted Bangladesh PM cleared Indian immigration today, but the gate on the Bangladesh side stayed shut and her group returned to India. Dhaka says she can return only through extradition; Hasina says she will announce a new date and try again.\n\nTell me: will she get home in 2027? 👇",
+  "hashtags": [
+    "#indianews",
+    "#sheikhhasina",
+    "#bangladesh",
+    "#petrapole"
+  ],
+  "first_comment": "One shut gate at Petrapole. What do you think happens next? Tell me below 👇",
+  "research": {
+    "why": "Top story of the last 12 h, a big new development on the Dec 26 reel: Hasina reached Petrapole on 28 Dec, cleared Indian immigration but was turned back at the zero point. Carried by ANI/Kathmandu Post, PTI/Deccan Herald, IANS, NDTV. Neutral: both sides' positions only; Hasina's unverified claims and clash casualties left out.",
+    "sources": [
+      "https://www.deccanherald.com/world/asia/sheikh-hasina-denied-entry-into-bangladesh-vows-to-try-again-and-again-to-return-home-4269748",
+      "https://kathmandupost.com/world/2026/12/28/hasina-turned-back-from-petrapole-after-being-denied-entry-into-bangladesh",
+      "https://enewstime.in/international/sheikh-hasina-return-bangladesh-bgb-benapole-border-112366.html"
+    ]
+  }
+}
