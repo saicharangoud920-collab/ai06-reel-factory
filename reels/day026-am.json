@@ -1,0 +1,130 @@
+{
+  "id": "day026-am",
+  "day": 26,
+  "slot": "am",
+  "level": "Trending",
+  "title": "Why AI still loses at jokes",
+  "format": "Trending explained",
+  "research": {
+    "trend": "Mercor study 'AI still can't win a caption contest' (run 22 Dec 2026, covered by Futurum 23 Dec, Kompozy 24 Dec, AI.info 27 Dec): OpenAI's GPT-6.2 Astra at max effort wrote captions for 141 New Yorker cartoons; 40 former contest finalists and winners, judging blind, preferred the published human finalist caption in 74% of pairs (US generalists: 62%). Human captions averaged 3.2 vs AI 2.2 on a 0-7 scale. AI entries did well on originality and wit but lost on brevity and clarity. AI judges (Claude, Gemini, Astra models) preferred AI captions far more than human judges did. Mercor says it doesn't know why the models fall short.",
+    "why": "Everyone uses AI to write Instagram captions; a fun, shareable surprise that teaches why short beats long and why AI shouldn't grade its own work",
+    "sources": [
+      "https://www.mercor.com/blog/ai-still-cant-win-a-caption-contest/",
+      "https://futurumgroup.com/insights/ai-still-cant-win-a-caption-contest-and-that-should-worry-the-industry/",
+      "https://kompozy.io/news/mercor-ai-caption-contest-study",
+      "https://ai.info/news/mercor-ai-cartoon-caption-contest-study"
+    ]
+  },
+  "highlights": [
+    "jokes",
+    "punchline",
+    "short"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Nobody tells you AI still loses at jokes, 74% of the time. A brand new test just showed it.",
+      "params": {
+        "headline": "AI still loses at jokes?",
+        "accent": [
+          "jokes?"
+        ],
+        "sub": "New caption test"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "Here's what happened. One, a US company called Mercor took 141 famous New Yorker magazine cartoons. Two, an AI from the company behind ChatGPT wrote its best funny caption for each. Three, forty past winners of that caption contest picked between AI and human captions, without knowing which was which.",
+      "params": {
+        "title": "The caption test",
+        "accent": [
+          "test"
+        ],
+        "steps": [
+          "141 cartoons",
+          "AI writes captions",
+          "40 experts judge blind"
+        ]
+      }
+    },
+    {
+      "template": "dial",
+      "voice": "The result? The experts picked the human caption seventy four percent of the time.",
+      "params": {
+        "label": "Experts picked human",
+        "accent": "green",
+        "value": 74,
+        "verdict": "Humans win"
+      },
+      "pause_after": 0.5
+    },
+    {
+      "template": "statement",
+      "voice": "But here's the surprise. The AI's ideas were original and witty. It lost on being short and clear. Think of the uncle at a wedding who tells a great joke, then explains it for two minutes. Same joke. Dead punchline.",
+      "params": {
+        "headline": "The wedding uncle problem",
+        "accentWords": [
+          "uncle"
+        ],
+        "accent": "amber",
+        "lines": [
+          "Good idea",
+          "Too long",
+          "Punchline dies"
+        ]
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "Try it yourself. Riya asks AI for a funny caption for her rainy day chai photo. It gives a long line. She says, shorter. Now it lands.",
+      "params": {
+        "title": "Riya's chai post",
+        "messages": [
+          {
+            "from": "user",
+            "text": "Funny caption for my chai pic"
+          },
+          {
+            "from": "ai",
+            "text": "When it rains, chai becomes my therapist, honestly"
+          },
+          {
+            "from": "user",
+            "text": "Shorter"
+          },
+          {
+            "from": "ai",
+            "text": "Chai: cheaper than therapy."
+          }
+        ]
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "One more twist. When AI models were the judges, they picked the AI captions far more often than people did. So the truth is, never let AI grade its own homework.",
+      "params": {
+        "myth": "AI can judge AI's jokes",
+        "fact": "AI judges favoured AI captions"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, AI brings the idea, you cut it short. Tonight, overfitting, when AI memorises instead of learning. Until then, keep your jokes short.",
+      "params": {
+        "text": "AI has ideas, you cut",
+        "accent": [
+          "cut"
+        ],
+        "next": "Tonight: overfitting"
+      }
+    }
+  ],
+  "caption": "Day 26: Why AI still loses at jokes. AI news: comedy experts judged ChatGPT maker OpenAI's funny captions against humans.\n\nMercor, a US company, had an OpenAI model write captions for 141 New Yorker cartoons. Then 40 past finalists and winners of the famous caption contest judged blind.\nThey picked the human caption 74% of the time.\nWhy? The AI's ideas were original and witty. Too long, though, and not clear enough. Plot twist: AI judges liked the AI captions far more than people did.\n\nUse AI for ideas. Cut the caption yourself.\n\nWhich caption wins: AI's long one or the short one? 👇\n\nSend this to the friend whose captions are all ChatGPT.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#chatgpt",
+    "#instagramcaptions",
+    "#aihumor"
+  ],
+  "first_comment": "Drop your best one-line chai caption. Human or AI, we'll guess 👇"
+}
