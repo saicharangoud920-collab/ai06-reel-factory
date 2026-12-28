@@ -1,0 +1,142 @@
+{
+  "id": "ipl-050",
+  "day": 26,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "88 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "CSK 2026 lookback: seven injuries, one Samson",
+  "highlights": [
+    "Chennai",
+    "injuries",
+    "Samson"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Chennai lost seven players to injury. You'll still blame the batting.",
+      "params": {
+        "headline": "7 injuries. 12 points.",
+        "accent": [
+          "7"
+        ],
+        "sub": "CSK 2026 lookback"
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "dial",
+      "voice": "First, the result. Six wins from fourteen games, about forty three percent, and twelve points. No playoffs, for the third season in a row.",
+      "params": {
+        "label": "Games won in 2026",
+        "accent": "red",
+        "value": 43,
+        "verdict": "No playoffs",
+        "tag": "WINS"
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "steps",
+      "voice": "Now the injuries. One, Dhoni missed the whole season. Two, Nathan Ellis was ruled out before it began, with a hamstring injury. Three, Khaleel Ahmed tore a thigh muscle, and Jamie Overton, Ayush Mhatre and Ramakrishna Ghosh went down too.",
+      "params": {
+        "title": "The injury list",
+        "accent": [
+          "injury"
+        ],
+        "steps": [
+          "Dhoni: whole season",
+          "Ellis: before start",
+          "Khaleel, Overton, more"
+        ]
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "compare",
+      "voice": "But the batting leaned on one man. Sanju Samson made four hundred seventy seven runs, at a strike rate of one sixty five, with Chennai's only hundred. Only captain Ruturaj Gaikwad also passed three hundred. Shivam Dube made two seventy.",
+      "params": {
+        "left": {
+          "title": "Samson",
+          "points": [
+            "477 runs",
+            "SR 165",
+            "CSK's only 100"
+          ]
+        },
+        "right": {
+          "title": "The rest",
+          "points": [
+            "Gaikwad 337",
+            "Dube 270",
+            "Brevis 151"
+          ]
+        }
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "statement",
+      "voice": "ESPNcricinfo expert Abhinav Mukund called it a very average season. Chennai's twelve points came from beating Delhi twice, Mumbai twice, Lucknow and Kolkata. No wins over the top teams.",
+      "params": {
+        "headline": "\"Very average season\"",
+        "accent": "amber",
+        "accentWords": [
+          "average"
+        ],
+        "lines": [
+          "Beat DC, MI twice",
+          "LSG, KKR once",
+          "No top-team wins"
+        ]
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "photo",
+      "voice": "The positives? Mukund says the Samson trade worked at the top, and young Kartik Sharma came along magnificently. And at the end, spinner Akeal Hosein took eight wickets in seven games.",
+      "params": {
+        "query": "Chepauk stadium Chennai",
+        "label": "Two bright spots",
+        "accent": [
+          "bright"
+        ],
+        "stat": "Samson · Kartik Sharma",
+        "tag": "HOME GROUND"
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: stay fit and find a second big scorer, and Chennai can climb back. Who backs up Samson in twenty twenty seven? Comment one name. Next, at four PM, why bowlers get two bouncers.",
+      "params": {
+        "text": "Samson alone isn't enough",
+        "accent": [
+          "Samson"
+        ],
+        "next": "4 PM: the two-bouncer rule"
+      },
+      "team": "CSK"
+    }
+  ],
+  "caption": "CSK lookback: what went wrong for Chennai Super Kings in IPL 2026, before IPL 2027\n\n📉 6 wins, 8 losses, 12 points. No playoffs for a third straight season.\n🩹 Injuries: Dhoni (whole season), Nathan Ellis, Khaleel Ahmed, Jamie Overton, Ayush Mhatre, Ramakrishna Ghosh.\n🏏 Sanju Samson 477 runs at SR 165, CSK's only century. Only Gaikwad (337) also passed 300.\n🌱 Bright spots: the Samson trade and young Kartik Sharma.\n\nTell me: Who backs up Samson for CSK in 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#csk",
+    "#chennaisuperkings"
+  ],
+  "first_comment": "Can CSK end the three-year playoff drought in IPL 2027? 👇",
+  "research": {
+    "why": "Team deep-dive (round 2): Chennai Super Kings' IPL 2026 season, injuries and one-man batting",
+    "sources": [
+      "https://khelnow.com/cricket/reasons-behind-csk-group-stage-exit-ipl-202605",
+      "https://africa.espn.com/cricket/story/_/id/48841277/ipl-2026-csk-season-lookback-eric-simons-abhinav-mukund-went-wrong-csk"
+    ]
+  },
+  "ticker": "CSK 2026: 6 WINS, 8 LOSSES, 12 POINTS   ●   THIRD STRAIGHT SEASON WITHOUT PLAYOFFS   ●   SAMSON 477 RUNS, SR 165   ●   SEVEN PLAYERS HIT BY INJURY"
+}

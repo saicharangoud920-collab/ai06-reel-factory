@@ -1,0 +1,163 @@
+{
+  "id": "ipl-052",
+  "day": 26,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "88 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Gayle's 175 not out: the IPL record 13 years old",
+  "highlights": [
+    "175",
+    "Gayle",
+    "thirty",
+    "record"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "One man made one seventy five. You still can't beat it.",
+      "params": {
+        "headline": "175*. Still unbeaten.",
+        "accent": [
+          "175*."
+        ],
+        "sub": "IPL record"
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "statement",
+      "voice": "Twenty third April, twenty thirteen, Bengaluru. Chris Gayle, for Royal Challengers, against Pune Warriors. A thirty three minute rain break was the only thing that stopped him.",
+      "params": {
+        "headline": "23 April 2013",
+        "accent": "red",
+        "accentWords": [
+          "2013"
+        ],
+        "lines": [
+          "RCB vs Pune Warriors",
+          "Bengaluru",
+          "33-min rain break"
+        ]
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "steps",
+      "voice": "The numbers. One, a hundred in just thirty balls, still the fastest in IPL history. Two, seventeen sixes, the most in a T twenty innings at the time. Three, one hundred seventy five not out, from sixty six balls.",
+      "params": {
+        "title": "Gayle's numbers",
+        "accent": [
+          "Gayle's"
+        ],
+        "steps": [
+          "100 in 30 balls",
+          "17 sixes",
+          "175* off 66"
+        ]
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "compare",
+      "voice": "Royal Challengers made two hundred sixty three for five, the highest T twenty total at the time. Pune Warriors made one thirty three for nine. Bangalore won by one hundred thirty runs.",
+      "params": {
+        "left": {
+          "title": "RCB",
+          "points": [
+            "263/5",
+            "21 sixes"
+          ]
+        },
+        "right": {
+          "title": "Pune Warriors",
+          "points": [
+            "133/9",
+            "Lost by 130"
+          ]
+        }
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Many fans think modern hitters have beaten it by now. Actually, nobody has. Thirteen seasons later, it is still the highest score in IPL history.",
+      "params": {
+        "myth": "Someone beat 175 by now",
+        "fact": "Still the IPL's highest score"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "The closest? Brendon McCullum's one fifty eight not out, on the first night of the IPL in twenty oh eight. And KL Rahul's one fifty two not out, for Delhi against Punjab, in April twenty twenty six.",
+      "params": {
+        "title": "Highest IPL scores",
+        "accent": "amber",
+        "events": [
+          {
+            "year": "2008",
+            "label": "McCullum 158*"
+          },
+          {
+            "year": "2013",
+            "label": "Gayle 175*"
+          },
+          {
+            "year": "2026",
+            "label": "KL Rahul 152*"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "photo",
+      "voice": "And then, Gayle bowled one over that night, and took two wickets for five runs.",
+      "params": {
+        "query": "Chinnaswamy Stadium",
+        "label": "Then he bowled",
+        "accent": [
+          "bowled"
+        ],
+        "stat": "1 over · 2 for 5",
+        "tag": "CHINNASWAMY"
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: with the impact player rule, one seventy five could finally fall. Will anyone beat it in IPL twenty twenty seven? Comment a name. Tomorrow at eleven, fresh IPL news.",
+      "params": {
+        "text": "175*: 13 years unbeaten",
+        "accent": [
+          "175*"
+        ],
+        "next": "Tomorrow 11 AM: fresh IPL news"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL history: Chris Gayle's 175 not out is still the highest score in IPL history\n\n📅 23 April 2013, Bengaluru: RCB vs Pune Warriors.\n💥 175* off 66 balls, a 30-ball hundred (still the IPL's fastest), 17 sixes.\n🏆 RCB 263/5, Pune 133/9. RCB won by 130 runs. Then Gayle took 2 for 5.\n📈 Closest since: McCullum 158* (2008), KL Rahul 152* (2026).\n\nTell me: Who will beat 175 first? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplhistory",
+    "#rcb"
+  ],
+  "first_comment": "Which current batter is most likely to break Gayle's 175? 👇",
+  "research": {
+    "why": "History: Chris Gayle's 175* off 66 balls in 2013, still the highest IPL score",
+    "sources": [
+      "https://africa.espn.com/cricket/series/8048/report/598027",
+      "https://www.espncricinfo.com/story/_/id/21990400/stats-gayle-175-not-17-sixes,-13-fours,-18-dots",
+      "https://www.crictracker.com/top-5-batsmen-with-highest-individual-scores-in-ipl-history/?amp=1",
+      "https://gulfnews.com/sport/cricket/ipl/ipl-2026-from-gayles-175-to-chahals-228-wickets-a-look-at-some-of-the-records-1.500487583"
+    ]
+  },
+  "ticker": "GAYLE 175* OFF 66   ●   100 IN 30 BALLS   ●   17 SIXES   ●   RCB 263/5, WON BY 130   ●   STILL THE HIGHEST IPL SCORE"
+}

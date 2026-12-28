@@ -1,0 +1,151 @@
+{
+  "id": "ipl-049",
+  "day": 26,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "88 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Hardik Pandya's IPL 2027: touch and go",
+  "highlights": [
+    "Hardik",
+    "Punjab",
+    "weeks"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Punjab paid eighteen crore for Hardik. You might not see him bowl.",
+      "params": {
+        "headline": "₹18 Cr. Touch and go?",
+        "accent": [
+          "go?"
+        ],
+        "sub": "Hardik fitness"
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "compare",
+      "voice": "First, the trade. Before the auction, Mumbai sent Hardik Pandya to Punjab Kings, at a new fee of eighteen crore. Before, he earned sixteen crore thirty five lakh. Arshdeep Singh went to Mumbai, also at eighteen crore.",
+      "params": {
+        "left": {
+          "title": "Punjab get",
+          "points": [
+            "Hardik Pandya",
+            "₹18 Cr fee"
+          ]
+        },
+        "right": {
+          "title": "Mumbai get",
+          "points": [
+            "Arshdeep Singh",
+            "₹18 Cr fee"
+          ]
+        },
+        "leftColor": "PBKS",
+        "rightColor": "MI"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "Now the worry. Sports Tak journalist Nitin Srivastav reports that Hardik needs about three more weeks before he can bowl his full ten overs. His words: IPL also touch and go.",
+      "params": {
+        "headline": "3 more weeks",
+        "accent": "red",
+        "accentWords": [
+          "3"
+        ],
+        "lines": [
+          "To bowl 10 overs",
+          "IPL: touch and go",
+          "Reported, not official"
+        ]
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "timeline",
+      "voice": "How did we get here? In March, he played the T twenty World Cup final for India. Then the IPL, his last competitive cricket. Since then: back spasms, a thigh strain, and a bone stress injury. Now, rehab in Bengaluru.",
+      "params": {
+        "title": "Hardik's 2026",
+        "accent": "amber",
+        "events": [
+          {
+            "year": "Mar",
+            "label": "T20 WC final"
+          },
+          {
+            "year": "IPL",
+            "label": "Last games played"
+          },
+          {
+            "year": "Since",
+            "label": "Back, thigh, bone"
+          },
+          {
+            "year": "Now",
+            "label": "Rehab in Bengaluru"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Some fans think he is already out of the IPL. Actually, nothing is official. As of yesterday, the BCCI, Punjab and Hardik had said nothing. But he did miss the Vijay Hazare Trophy, and India's January one day squad.",
+      "params": {
+        "myth": "Hardik is out of IPL",
+        "fact": "No official word yet"
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "photo",
+      "voice": "Reportedly, the board wants proof he can bowl full spells first. Punjab's season starts on twenty seventh March, eighty eight days from today.",
+      "params": {
+        "query": "PCA Stadium Mohali",
+        "label": "88 days to prove it",
+        "accent": [
+          "88"
+        ],
+        "stat": "Season starts 27 March",
+        "tag": "PBKS HOME"
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: a fit Hardik makes Punjab stronger, but rushing him back helps nobody. Will Hardik play IPL twenty twenty seven? Comment yes or no. Next, at two PM, what went wrong for Chennai.",
+      "params": {
+        "text": "Hardik: touch and go",
+        "accent": [
+          "Hardik"
+        ],
+        "next": "2 PM: CSK's 2026 lookback"
+      },
+      "team": "PBKS"
+    }
+  ],
+  "caption": "IPL 2027 news: Hardik Pandya's fitness puts his Punjab Kings season in doubt\n\n🔁 Traded from Mumbai Indians to Punjab Kings at ₹18 Cr. Arshdeep Singh went to MI.\n🩺 Reportedly needs about 3 more weeks to bowl 10 overs. IPL called \"touch and go\".\n📋 No official word yet from the BCCI, PBKS or Hardik. He missed the Vijay Hazare Trophy and India's January ODI squad.\n\nTell me: Will Hardik play IPL 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#hardikpandya",
+    "#punjabkings"
+  ],
+  "first_comment": "If Hardik misses IPL 2027, who should Punjab turn to? 👇",
+  "research": {
+    "why": "Fresh news: Hardik Pandya reportedly needs 3 more weeks to bowl 10 overs, IPL 2027 'touch and go' for PBKS",
+    "sources": [
+      "https://cricketaddictor.com/cricket-news/big-blow-for-punjab-kings-as-hardik-pandyas-ipl-2027-participation-in-doubt-after-fresh-fitness-scare-467531/",
+      "https://www.sportsdunia.com/ipl-news/will-hardik-pandya-play-ipl-2027-latest-update",
+      "https://www.espn.com/cricket/story/_/id/50795570/ipl-2027-played-march-27-30"
+    ]
+  },
+  "ticker": "HARDIK TRADED TO PBKS AT ₹18 CR   ●   3 MORE WEEKS TO BOWL 10 OVERS (REPORTED)   ●   IPL 'TOUCH AND GO'   ●   NO OFFICIAL WORD YET   ●   SEASON STARTS 27 MARCH"
+}

@@ -1,0 +1,146 @@
+{
+  "id": "ipl-051",
+  "day": 26,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "88 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Two bouncers an over: the IPL rule T20Is don't have",
+  "highlights": [
+    "bouncer",
+    "two",
+    "guessing"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Two bouncers, one over: the IPL rule you never noticed",
+      "params": {
+        "headline": "One bouncer? IPL says two.",
+        "accent": [
+          "two."
+        ],
+        "sub": "IPL rules explained"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "First, what's a bouncer? A short ball that rises above the batter's shoulder. In T twenty internationals, a bowler gets only one per over. One more is a no ball.",
+      "params": {
+        "headline": "What's a bouncer?",
+        "accent": "blue",
+        "accentWords": [
+          "bouncer?"
+        ],
+        "lines": [
+          "Above the shoulder",
+          "T20Is: 1 per over",
+          "Extra = no-ball"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "The IPL story. In the twenty twenty three to twenty four season, the BCCI tested two bouncers in the Syed Mushtaq Ali Trophy, India's home T twenty event. It went well, so from twenty twenty four, the IPL allowed two per over.",
+      "params": {
+        "title": "How it came in",
+        "accent": "amber",
+        "events": [
+          {
+            "year": "2023",
+            "label": "Domestic T20 trial"
+          },
+          {
+            "year": "2024",
+            "label": "IPL allows two"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Many fans think it's just one extra short ball. Actually, the real weapon is doubt. Bowler Mukesh Kumar said it keeps batters guessing when the second bouncer will come.",
+      "params": {
+        "myth": "Just one more short ball",
+        "fact": "It keeps batters guessing"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "Jaydev Unadkat called it a very small change with a huge impact. One, you can bowl a slow bouncer early, and still keep one more. Two, it adds options in the last overs. Three, a slower bouncer outside off makes the batter create his own pace.",
+      "params": {
+        "title": "How bowlers use it",
+        "accent": [
+          "bowlers"
+        ],
+        "steps": [
+          "Slow bouncer early",
+          "Death-over options",
+          "Slower one, off side"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "compare",
+      "voice": "But it's not free wickets. Analyst Dan Weston says short balls in T twenty usually cost ten or more runs an over. Mistime one, and it goes for six.",
+      "params": {
+        "left": {
+          "title": "Bowler gains",
+          "points": [
+            "Surprise",
+            "Plan the over"
+          ]
+        },
+        "right": {
+          "title": "Bowler risks",
+          "points": [
+            "Pulled for six",
+            "10+ an over"
+          ]
+        }
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: two bouncers give bowlers a fairer fight on flat pitches. Should T twenty internationals copy it? Comment yes or no. Next, at six PM, Chris Gayle's one seventy five.",
+      "params": {
+        "text": "IPL: two bouncers an over",
+        "accent": [
+          "two"
+        ],
+        "next": "6 PM: Gayle's 175 not out"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL rules explained: why IPL 2027 bowlers get 2 bouncers an over, but only 1 in T20Is\n\n🏏 A bouncer rises above the batter's shoulder. T20Is allow one per over; an extra one is a no-ball.\n🧪 Trialled in the Syed Mushtaq Ali Trophy, then allowed in the IPL from 2024.\n🎯 The real weapon is doubt: batters keep guessing when the second one comes.\n\nTell me: Should T20Is allow two bouncers an over too? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplrules",
+    "#cricketrules"
+  ],
+  "first_comment": "Which batter in IPL 2027 do you think struggles most against the short ball? 👇",
+  "research": {
+    "why": "Explainer: the two-bouncers-per-over rule in the IPL versus one in T20Is",
+    "sources": [
+      "https://www.espncricinfo.com/story/ipl-2024-to-allow-two-bouncers-per-over-1413422",
+      "https://crictracker.com/cricket-news/ipl-2024-introduces-two-bouncers-per-over-rule-for-bowlers",
+      "https://www.deccanherald.com/sports/cricket/ipl-2024-virat-kohli-andre-russel-rcb-kkr-two-bouncers-per-over-2959479",
+      "https://thenationalnews.com/sport/cricket/2024/03/23/ipl-2024-two-bouncers-per-over-rule",
+      "https://www.sportsboom.com/cricket/indian-premier-league/how-many-bouncers-are-allowed-in-an-over-bouncer-laws-in-cricket-explained/",
+      "https://danweston.substack.com/p/two-bouncers-in-an-over-in-the-ipl"
+    ]
+  },
+  "ticker": "IPL: 2 BOUNCERS PER OVER   ●   T20Is: 1 PER OVER   ●   TRIALLED IN SYED MUSHTAQ ALI TROPHY   ●   IN THE IPL SINCE 2024"
+}

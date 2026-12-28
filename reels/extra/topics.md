@@ -47,3 +47,7 @@
 - 2026-12-28 · ipl-046 · Lucknow squad check: Pooran captain, one pace seat open
 - 2026-12-28 · ipl-047 · Slow over-rate rule: the fielder you lose mid-match
 - 2026-12-28 · ipl-048 · 262 chased: Punjab's world-record night at Eden Gardens
+- 2026-12-29 · ipl-049 · Hardik Pandya's fitness: IPL 2027 "touch and go" for Punjab
+- 2026-12-29 · ipl-050 · CSK 2026 lookback: seven injuries, one Samson
+- 2026-12-29 · ipl-051 · Two bouncers an over: the IPL rule T20Is don't have
+- 2026-12-29 · ipl-052 · Gayle's 175 not out: still the highest IPL score
