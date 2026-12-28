@@ -10,7 +10,7 @@
   "words": 185,
   "scenes": 9,
   "music": "music/ai06-ambient-1.mp3",
-  "render_seconds": 381,
+  "render_seconds": 360,
   "duration": 93.3,
   "size_mb": 33.5,
   "caption": "Day 25: Training data vs test data\nWhy a machine learning model with a 100% score can still fail you.\n\nNeha practised the same 20 interview questions. Question 21 broke her.\nAI does this too, so builders hide some examples and test on those.\nTraining data is for learning. Test data is for checking.\n\nWhat interview or exam question caught you off guard? \ud83d\udc47\n\nFollow for Day 26. See it. Simplify it. Solve it. That's SSS.",
