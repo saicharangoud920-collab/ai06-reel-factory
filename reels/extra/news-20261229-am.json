@@ -1,0 +1,144 @@
+{
+  "id": "news-20261229-am",
+  "day": 29,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "WORLD",
+  "strap": "BIG NEWS",
+  "title": "US strikes Cuba, Cuba cuts ties",
+  "format": "Trending news",
+  "ticker": "US STRIKES PORT OF HAVANA   ●   TRUMP: 32 PRECISION BOMBS   ●   CUBA ENDS TIES WITH US   ●   INDIA: DEEPLY CONCERNING   ●   OIL BARELY MOVES",
+  "highlights": [
+    "Cuba",
+    "Havana",
+    "ties",
+    "India"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "32 bombs, one port, and Cuba just cut ties with America. Here's what you need to know.",
+      "params": {
+        "headline": "US bombs Cuba's port",
+        "accent": [
+          "Cuba's"
+        ],
+        "sub": "Havana · 28 December"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "On Monday, American F-35 fighter jets hit the Port of Havana, Cuba's capital. President Trump says thirty two precision bombs destroyed a military facility and a naval shipyard there.",
+      "params": {
+        "query": "Havana harbor",
+        "label": "Port of Havana",
+        "accent": [
+          "Havana"
+        ],
+        "stat": "32 bombs, says Trump",
+        "tag": "HAVANA"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "NEWS",
+      "voice": "Here are both sides. Washington says it hit Cuba's offensive drone and missile programme. Cuba says it has no offensive weapons, calls the strike limited, and reportedly says one person was injured.",
+      "params": {
+        "left": {
+          "title": "US says",
+          "points": [
+            "Hit drone programme",
+            "Missiles a threat",
+            "More could come"
+          ]
+        },
+        "right": {
+          "title": "Cuba says",
+          "points": [
+            "No offensive weapons",
+            "Strike was limited",
+            "Forces are ready"
+          ]
+        },
+        "leftColor": "NEWS",
+        "rightColor": "IND"
+      }
+    },
+    {
+      "template": "statement",
+      "team": "NEWS",
+      "voice": "Then the twist. Cuba's foreign minister ended diplomatic relations with the United States, and US diplomats will be given a deadline to leave. Trump warns that if Cuba hits back, a much more severe attack will follow.",
+      "params": {
+        "headline": "Cuba cuts ties with US",
+        "accent": "red",
+        "accentWords": [
+          "cuts"
+        ],
+        "lines": [
+          "Diplomats told to leave",
+          "Trump warns of more",
+          "Cuba: we're ready"
+        ]
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "So where does India stand? Our foreign ministry called it deeply concerning, and asked for restraint, respect for sovereignty, and a return to talks. Russia, China and Brazil condemned the strike too.",
+      "params": {
+        "query": "New Delhi city",
+        "label": "India's reaction",
+        "accent": [
+          "India's"
+        ],
+        "stat": "Deeply concerning",
+        "tag": "INDIA"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "NEWS",
+      "voice": "And your wallet? Brent crude stayed near ninety dollars a barrel, down just a fraction, so for now, no fuel shock.",
+      "params": {
+        "label": "Brent crude a barrel",
+        "value": 90,
+        "prefix": "$",
+        "sub": "Barely moved"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "One port, one strike, and ties are cut. Will this turn into a bigger war? Tell me below.",
+      "params": {
+        "text": "Strike hits, ties cut",
+        "accent": [
+          "ties"
+        ],
+        "next": "Next news: 8 PM"
+      }
+    }
+  ],
+  "caption": "US strikes Cuba: the Port of Havana hit, Cuba cuts diplomatic ties\nTrump says 32 precision bombs hit a military facility and naval shipyard, aimed at Cuba's drone and missile programme. Cuba says it has no offensive weapons and has ended relations with the US. India called it deeply concerning and urged restraint and dialogue.\n\nTell me: will this turn into a bigger war? 👇",
+  "hashtags": [
+    "#indianews",
+    "#cuba",
+    "#havana",
+    "#worldnews"
+  ],
+  "first_comment": "One port, one strike, ties cut. What do you think happens next? Tell me below 👇",
+  "research": {
+    "why": "Top world story of the last 12 h: US precision strike on the Port of Havana on 28 Dec, Cuba ends diplomatic ties, India's MEA says deeply concerning. Carried by Tribune, The Week, The Statesman, NBC, CNBC. Neutral: both sides' claims only; no named-person footage.",
+    "sources": [
+      "https://www.tribuneindia.com/news/india/india-expresses-deep-concern-over-us-strike-on-havana-port-in-cuba",
+      "https://www.theweek.in/news/india/2026/12/28/india-concerned-us-strikes-cuba.html",
+      "https://www.nbcmiami.com/news/national-international/live-updates-us-launches-strike-against-cuba/3904700/",
+      "https://www.riotimesonline.com/oil-barely-moves-after-us-strike-on-cuba-2026/"
+    ]
+  }
+}
