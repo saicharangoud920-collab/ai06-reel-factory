@@ -50,7 +50,7 @@
       "voice": "Quick background. In twenty twenty four, she left for India after a student-led uprising. In November twenty twenty five, a Bangladesh tribunal sentenced her to death in absentia, meaning while she was not there. And today, she tried to go home.",
       "params": {
         "title": "How we got here",
-        "accent": "amber",
+        "accent": ["here"],
         "events": [
           {
             "year": "2024",
