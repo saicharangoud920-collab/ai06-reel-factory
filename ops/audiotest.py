@@ -19,7 +19,10 @@ for name, path, p in [("permissions", "v25.0/me/permissions", {}),
         d = r.get("data", r)
         if name == "permissions": print("RESULT", name, [x["permission"] for x in d if x.get("status") == "granted"])
         else:
-            print("RESULT", name, len(d))
-            for x in d[:12]: print("RESULT   ", json.dumps({k: (v if len(str(v)) < 90 else "<url>") for k, v in x.items()}, ensure_ascii=False))
+            def short(v):
+                if isinstance(v, dict): return {k: short(x) for k, x in v.items()}
+                if isinstance(v, list): return [short(x) for x in v[:15]] + ([f"...{len(v)} total"] if len(v) > 15 else [])
+                return v if len(str(v)) < 90 else "<url>"
+            print("RESULT", name, json.dumps(short(d), ensure_ascii=False).replace(tok, "***")[:5000])
     except Exception as e:
         print("RESULT", name, "FAILED", str(e).replace(tok, "***")[:400])
