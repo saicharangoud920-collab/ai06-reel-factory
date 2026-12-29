@@ -80,7 +80,7 @@ for bi, b in enumerate(sc["beats"]):
         w0 = next((w for w in raw if norm(w["text"]).startswith(key)), raw[0]); s = T + w0["start"]; e = min(s + d, T + end)
         bigs.append((s, e)); size = 430 if len(text) <= 8 else 335; y = b.get('big_y', 760)
         ass.append(f"Dialogue: 2,{ts(s)},{ts(e)},Big,,0,0,0,,{{\\an5\\pos(540,{y})\\fs{size}\\fscx160\\fscy160\\alpha&HFF&\\t(0,90,\\fscx96\\fscy96\\alpha&H00&)\\t(90,170,\\fscx100\\fscy100)\\t(170,{int((e-s)*1000)},\\fscx106\\fscy106)}}{text}")
-        fx.append(("impact", s, .9))
+        fx.append(("hit", s, 1.0))
     if not b.get("end"):
         for gi, g in enumerate(groups):
             ge = groups[gi + 1][0]["start"] if gi + 1 < len(groups) else end
@@ -92,7 +92,6 @@ for bi, b in enumerate(sc["beats"]):
     else:
         for (txt, y, sty), w in zip((("SEE IT.", 520, "Big"), ("SIMPLIFY IT.", 760, "Big"), ("SOLVE IT.", 1000, "Big"), ("SSS", 1310, "Sss")), [groups[0][0], groups[1][0], groups[2][0], groups[-1][-1]]):
             ass.append(f"Dialogue: 2,{ts(T+w['start'])},{ts(T+end)},{sty},,0,0,0,,{{\\an5\\pos(540,{y})\\fs{260 if sty=='Big' else 430}\\fscx130\\fscy130\\t(0,100,\\fscx100\\fscy100)}}{txt}")
-            fx.append(("pop", T + w["start"], .6))
         ass.append(f"Dialogue: 2,{ts(T+groups[-1][-1]['start'])},{ts(T+end)},Tag,,0,0,0,,{{\\an5\\pos(540,1560)\\fs84}}@ai_engineer06")
     # shots
     n = len(b["shots"]); frames = round((T + end) * FPS) - round(T * FPS)
@@ -113,10 +112,15 @@ for bi, b in enumerate(sc["beats"]):
             f"eq=contrast=1.06:brightness={lift}:saturation=1.3:gamma={s.get('gamma', 1.25)},drawbox=c=black@{dark}:t=fill,vignette=PI/9,format=yuv420p",
             "-frames:v", str(nf), "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-r", str(FPS), seg)
         segs.append(seg)
-        if segs[1:]: fx.append(("whoosh", T + cuts[k] / FPS - .12, .35 if k else .5))
     for name in b.get("sfx", []): fx.append((name, T + .02, .5))
     voices.append((vp, T, end)); T += end
 total = T
+# soft sounds made here: a deep hit for big numbers, a real Indian phone ring, a slow low heartbeat under the music
+SND = {"hit": "aevalsrc='0.55*(sin(2*PI*55*t)+0.6*sin(2*PI*110*t)+0.25*sin(2*PI*165*t))*exp(-3.5*t)*min(1,t*120)':d=1.4:s=48000",
+       "ring": "aevalsrc='0.5*sin(2*PI*400*t)*(0.5+0.5*sin(2*PI*25*t))*between(mod(t,0.6),0,0.4)*min(1,min(mod(t,0.6)*60,max(0,0.4-mod(t,0.6))*60))':d=1.0:s=48000,lowpass=f=1800",
+       "pulse": f"aevalsrc='0.5*(sin(2*PI*60*mod(t,1.2))+0.5*sin(2*PI*120*mod(t,1.2)))*exp(-8*mod(t,1.2))*min(1,mod(t,1.2)*150)':d={total:.2f}:s=48000"}
+for name, src in SND.items():
+    run("-f", "lavfi", "-i", src, "-ac", "2", f"{work}/{name}.wav")
 open(f"{work}/list.txt", "w").write("".join(f"file '{os.path.abspath(s)}'\n" for s in segs))
 run("-f", "concat", "-safe", "0", "-i", f"{work}/list.txt", "-c", "copy", f"{work}/silent.mp4")
 ass.append(f"Dialogue: 0,{ts(0)},{ts(total)},Tag,,0,0,0,,{{\\an5\\pos(540,1700)\\fs40\\alpha&H50&}}Illustrative footage: Pixabay")
@@ -139,10 +143,10 @@ for i, (p, t, e) in enumerate(voices):
     ins += ["-i", p]; f.append(f"[{i}:a]atrim=0:{e:.3f},afade=t=out:st={e-.06:.3f}:d=0.06,aresample=48000,aformat=channel_layouts=stereo,adelay={int(t*1000)}:all=1[v{i}]"); vl.append(f"[v{i}]")
 k = len(voices)
 for j, (name, t, vol) in enumerate(fx):
-    ins += ["-i", f"{SFX}/{name}.wav"]; f.append(f"[{k+j}:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol*.55:.2f},adelay={max(0,int(t*1000))}:all=1[x{j}]"); xl.append(f"[x{j}]")
-m = k + len(fx); ins += ["-stream_loop", "-1", "-i", os.path.join(ROOT, "remotion/public/music/ai06-ambient-1.mp3"), "-i", f"{work}/silent.mp4"]
-f += ["".join(vl) + f"amix={len(vl)}:normalize=0,asplit[vo][key]", "".join(xl) + f"amix={len(xl)}:normalize=0[sx]",
-      f"[{m}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.5[mu]", "[mu][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[md]",
+    ins += ["-i", f"{work}/{name}.wav"]; f.append(f"[{k+j}:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol*.45:.2f},adelay={max(0,int(t*1000))}:all=1[x{j}]"); xl.append(f"[x{j}]")
+m = k + len(fx); ins += ["-stream_loop", "-1", "-i", os.path.join(ROOT, "remotion/public/music/ai06-ambient-1.mp3"), "-i", f"{work}/silent.mp4", "-i", f"{work}/pulse.wav"]
+f += ["".join(vl) + f"amix={len(vl)}:normalize=0,highpass=f=85,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=0.1:ratio=3:attack=8:release=120:makeup=1.6,asplit[vo][key]", "".join(xl) + f"amix={len(xl)}:normalize=0[sx]",
+      f"[{m}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.75[m0]", f"[{m+2}:a]volume=0.35[pu]", "[m0][pu]amix=2:normalize=0,afade=t=in:d=0.4[mu]", "[mu][key]sidechaincompress=threshold=0.04:ratio=4:attack=30:release=450[md]",
       f"[vo][sx][md]amix=3:normalize=0:duration=longest,atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]", f"[{m+1}:v]ass={work}/s.ass:fontsdir=fonts[v]"]
 run(*ins, "-filter_complex", ";".join(f), "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out)
 print(f"RESULT ok {total:.1f}s, {len(segs)} shots, average {total/len(segs):.1f}s; creators: {', '.join(sorted(users))}")
