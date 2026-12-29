@@ -58,7 +58,7 @@ jobs:
           npm install --no-audit --no-fund
           npx remotion browser ensure
 
-      - run: python -m factory.render "$(cat samples/next-reel.txt)" --out out
+      - run: python -m factory.render "$(head -1 samples/next-reel.txt)" --out out
       - run: |
           mkdir o && cp out/*/reel.mp4 out/*/reel.mp4.music.json out/*/report.json o/ && cd o && git init -q -b sample-out && git config user.name ai06-bot && git config user.email ai06-bot@users.noreply.github.com
           git add . && git commit -qm "next reel with the Music agent (not posted)"

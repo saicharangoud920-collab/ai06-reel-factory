@@ -2,6 +2,7 @@ import sys,copy
 import os; sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));import ops.music_agent as M
 lib=M.load(M.LIB,[]);R=[]
 def ck(n,b): R.append(b);print("PASS" if b else "FAIL",n)
+ck("reads the real stats folder, extra folders and all",isinstance(M.views_by_track([{"reel":"ipl-050","track":"x"}]),dict) and M.views_by_track([{"reel":"ipl-050","track":"x"}]).get("x"))
 M.views_by_track=lambda l:V
 V={}
 def use(l,log): o=M.load; M.load=lambda p,d: l if p==M.LIB else o(p,d); r=M.choose(S,log); M.load=o; return r

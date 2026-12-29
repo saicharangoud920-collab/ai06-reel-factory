@@ -64,7 +64,10 @@ def views_by_track(log):
     """Latest known views of every reel, grouped by the track it used."""
     seen, d = {}, path("stats")
     for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
-        for r in json.load(open(os.path.join(d, f))).get("reels", []):
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d\.json", f): continue  # other agents keep their own files here
+        try: day = json.load(open(os.path.join(d, f)))
+        except (OSError, ValueError): continue
+        for r in day.get("reels", []):
             if isinstance(r.get("views"), (int, float)): seen[r["id"]] = r["views"]
     out = {}
     for e in log:
