@@ -595,9 +595,15 @@
       "media_id": "18365179459170669",
       "permalink": "https://www.instagram.com/reel/DhiHSESy0K6/",
       "at": "2026-12-29T18:19+05:30"
+    },
+    "news-20261229-pm": {
+      "media_id": "18003779148018796",
+      "permalink": "https://www.instagram.com/reel/DhiULnjzcau/",
+      "at": "2026-12-29T20:12+05:30"
     }
   },
   "tg_offset": 566492252,
   "approval_mode": false,
-  "paused": null
+  "paused": null,
+  "no_video_alerted": []
 }
