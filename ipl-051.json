@@ -1,0 +1,24 @@
+{
+  "id": "ipl-051",
+  "day": 26,
+  "slot": "extra",
+  "title": "Two bouncers an over: the IPL rule T20Is don't have",
+  "status": "needs_review",
+  "problems": [
+    "length 93.0s, must be 60-90s"
+  ],
+  "words": 217,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 337,
+  "duration": 93.0,
+  "size_mb": 46.4,
+  "caption": "IPL rules explained: why IPL 2027 bowlers get 2 bouncers an over, but only 1 in T20Is\n\n\ud83c\udfcf A bouncer rises above the batter's shoulder. T20Is allow one per over; an extra one is a no-ball.\n\ud83e\uddea Trialled in the Syed Mushtaq Ali Trophy, then allowed in the IPL from 2024.\n\ud83c\udfaf The real weapon is doubt: batters keep guessing when the second one comes.\n\nTell me: Should T20Is allow two bouncers an over too? \ud83d\udc47",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplrules",
+    "#cricketrules"
+  ]
+}
