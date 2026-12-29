@@ -111,6 +111,9 @@ jobs:
       - name: Save to the previews branch
         if: success()
         run: |
+          if python -c "import json,sys;sys.exit(sys.argv[1] not in json.load(open('config/keep.json'))['ids'])" "$REEL_ID" 2>/dev/null; then
+            echo "$REEL_ID is approved and kept as it is (config/keep.json)"; exit 0
+          fi
           mkdir -p /tmp/prev
           cp "out/$REEL_ID/reel.mp4" "/tmp/prev/$REEL_ID.mp4"
           cp "out/$REEL_ID/thumb.jpg" "/tmp/prev/$REEL_ID.jpg"

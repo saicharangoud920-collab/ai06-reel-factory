@@ -53,6 +53,12 @@ def main():
         if e["at"][:10] == today and not e["id"].startswith("news-"):  # news reels are rendered by their own writer
             f = f"reels/extra/{e['id']}.json"
             (scripts if os.path.exists(path(f)) else missing).append(f if os.path.exists(path(f)) else e["id"])
+    # finished by hand and approved by the owner: never render over them
+    try:
+        keep = set(json.load(open(path("config/keep.json"))).get("ids", []))
+    except (FileNotFoundError, ValueError):
+        keep = set()
+    scripts = [f for f in scripts if os.path.basename(f)[:-5] not in keep]
     if missing:
         Telegram().send("⚠️ No script yet for: " + ", ".join(missing) + ". The weekly Claude task writes them; you can also ask Claude in the ai06 project.")
     out = os.environ.get("GITHUB_OUTPUT")
