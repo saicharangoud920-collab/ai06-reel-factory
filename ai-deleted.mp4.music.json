@@ -1,0 +1,175 @@
+{
+ "mood": "curious",
+ "mood_reason": "words: ai, inside, why",
+ "track": {
+  "id": "tech-live",
+  "title": "Tech Live",
+  "artist": "Kevin MacLeod",
+  "file": "assets/music/library/tech-live.mp3",
+  "moods": [
+   "curious"
+  ],
+  "status": "candidate",
+  "credit": "Music: \"Tech Live\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "measured": {
+   "bpm": 123,
+   "beat": 1.82,
+   "clash": 0.33,
+   "best_start": 0.0,
+   "seconds": 111
+  }
+ },
+ "score": 78.0,
+ "why": [
+  "123 BPM fits for curious",
+  "low clash with the voice",
+  "energy is close to the edit"
+ ],
+ "note": "",
+ "others": [
+  [
+   "Investigations",
+   54.3
+  ]
+ ],
+ "edit": {
+  "seconds": 45.2,
+  "cuts": [
+   1.3,
+   2.59,
+   4.66,
+   6.66,
+   8.16,
+   10.36,
+   14.59,
+   16.59,
+   18.59,
+   20.51,
+   22.61,
+   25.07,
+   26.41,
+   28.83,
+   32.13,
+   34.2,
+   36.24,
+   38.73
+  ],
+  "cuts_seen": 21,
+  "cuts_per_minute": 27.9,
+  "movement": 0.0219,
+  "light": 0.4,
+  "colour": 0.16,
+  "moments": [
+   2.03,
+   7.39,
+   18.25,
+   37.55
+  ],
+  "voice_gaps": [
+   [
+    5.83,
+    6.78
+   ],
+   [
+    8.38,
+    9.33
+   ],
+   [
+    10.12,
+    10.57
+   ],
+   [
+    10.94,
+    11.87
+   ],
+   [
+    14.35,
+    14.79
+   ],
+   [
+    20.2,
+    20.71
+   ],
+   [
+    21.69,
+    22.69
+   ],
+   [
+    24.26,
+    25.19
+   ],
+   [
+    26.77,
+    27.7
+   ],
+   [
+    28.61,
+    29.02
+   ],
+   [
+    31.23,
+    32.21
+   ],
+   [
+    33.9,
+    34.39
+   ],
+   [
+    36.64,
+    37.55
+   ],
+   [
+    38.5,
+    38.92
+   ],
+   [
+    39.29,
+    40.24
+   ],
+   [
+    40.94,
+    41.87
+   ],
+   [
+    42.31,
+    43.26
+   ],
+   [
+    44.05,
+    45.14
+   ]
+  ],
+  "energy": 0.96
+ },
+ "parts": [
+  {
+   "from": 0.0,
+   "to": 20.5,
+   "mood": "tense",
+   "track": "Volatile Reaction",
+   "why": [
+    "151 BPM fits for tense",
+    "medium clash with the voice",
+    "energy is close to the edit",
+    "you picked it"
+   ],
+   "moments_on_beat": 1.0,
+   "credit": "Music: \"Volatile Reaction\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened"
+  },
+  {
+   "from": 20.5,
+   "to": 45.2,
+   "mood": "curious",
+   "track": "Tech Live",
+   "why": [
+    "123 BPM fits for curious",
+    "low clash with the voice",
+    "energy is close to the edit"
+   ],
+   "moments_on_beat": 1.0,
+   "credit": "Music: \"Tech Live\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened"
+  }
+ ],
+ "caption_credit": "Music: \"Volatile Reaction\", \"Tech Live\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened"
+}
