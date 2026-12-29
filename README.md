@@ -68,4 +68,4 @@ Schedule and start date: `config/schedule.json`. Live state (approvals, posted r
 Telegram commands: `/approve [id]` · `/status` · `/pause` · `/resume` · `/auto` (stop asking) · `/manual` (ask again).
 Commands are read at the next run (within 3 hours, or at posting time).
 
-Secrets needed: `IG_TOKEN`, `IG_USER_ID`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
+Secrets needed: `IG_TOKEN`, `IG_USER_ID`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. Optional: `PIXABAY_API_KEY` (free stock video for footage scenes).

@@ -239,8 +239,42 @@ def _clip(src, dest, seconds=20):
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", dest], check=True)
 
 
+def _pixabay_video(query, dest, used, tmp, ua):
+    """Real (not animated) stock video from Pixabay. Needs PIXABAY_API_KEY."""
+    import urllib.parse
+    import urllib.request
+    q = urllib.parse.urlencode({"key": os.environ["PIXABAY_API_KEY"].strip(), "q": query[:100], "video_type": "film",
+                                "safesearch": "true", "per_page": 30})
+    hits = json.load(urllib.request.urlopen(urllib.request.Request(f"https://pixabay.com/api/videos/?{q}", headers=ua), timeout=30)).get("hits", [])
+
+    def best_file(h):
+        """Smallest version that fills a 1920 px tall reel without upscaling, else the tallest one."""
+        fs = [f for f in (h.get("videos") or {}).values() if f.get("url") and 0 < (f.get("size") or 0) <= 150_000_000]
+        full = [f for f in fs if f.get("height", 0) >= 1920]
+        if full:
+            return min(full, key=lambda f: f["height"])
+        return max(fs, key=lambda f: f.get("height", 0), default=None)
+
+    picks = [(h, best_file(h)) for h in hits if f"pixabay{h['id']}" not in used and h.get("duration", 0) >= 4]
+    picks = [(h, f) for h, f in picks if f and f.get("height", 0) >= 720]
+    # sharp enough for a full-screen reel first; otherwise keep Pixabay's own order
+    picks.sort(key=lambda hf: hf[1]["height"] < 1080)
+    for h, f in picks[:4]:
+        try:
+            with open(tmp, "wb") as fh:
+                fh.write(urllib.request.urlopen(urllib.request.Request(f["url"], headers=ua), timeout=180).read())
+            _clip(tmp, dest)
+        except Exception as e:
+            print("pixabay clip failed:", h["id"], e)
+            continue
+        used.add(f"pixabay{h['id']}")
+        return f"Video: {str(h.get('user') or 'Pixabay')[:40]} / Pixabay"
+    raise RuntimeError(f"no Pixabay video for '{query}'")
+
+
 def fetch_footage(query, dest, used):
-    """Free video for a 'footage' scene: Pexels (if PEXELS_API_KEY is set), else Wikimedia Commons video.
+    """Free video for a 'footage' scene: Pexels (if PEXELS_API_KEY is set), then Pixabay (if PIXABAY_API_KEY
+    is set), else Wikimedia Commons video.
     Saves a 20 s 1080x1920 clip and returns its credit line."""
     import html
     import tempfile
@@ -270,6 +304,14 @@ def fetch_footage(query, dest, used):
             used.add(f"pexels{v['id']}")
             who = (v.get("user") or {}).get("name", "Pexels")
             return f"Video: {who[:40]} / Pexels"
+    if os.environ.get("PIXABAY_API_KEY", "").strip():
+        for qv in _variants(query):
+            if len(query.split()) > 2 and " " not in qv:
+                continue  # one word out of a long query is too vague for stock video
+            try:
+                return _pixabay_video(qv, dest, used, tmp, ua)
+            except Exception as e:
+                print("pixabay:", qv, e)
     for qv in _variants(query):
         try:
             return _commons_video(qv, dest, used, tmp, ua)
@@ -344,12 +386,13 @@ def build(script, out_dir):
         highlights |= {clean(h) for h in sc.get("highlight", [])}
 
     # real free footage for "footage" scenes; falls back to a photo, then to a text card
+    used_clips = set()  # the same clip never appears twice in one reel
     for i, sc in enumerate(scenes_in, 1):
         if sc["template"] == "footage":
             vdir = os.path.join(PUBLIC, "footage", sid)
             os.makedirs(vdir, exist_ok=True)
             try:
-                credit = fetch_footage(sc["params"]["query"], os.path.join(vdir, f"v{i:02d}.mp4"), set())
+                credit = fetch_footage(sc["params"]["query"], os.path.join(vdir, f"v{i:02d}.mp4"), used_clips)
                 scenes_in[i - 1] = {**sc, "params": {**sc["params"], "src": f"footage/{sid}/v{i:02d}.mp4", "credit": credit}}
                 print(f"[{sid}] footage {i}: {credit}", flush=True)
             except Exception as e:
