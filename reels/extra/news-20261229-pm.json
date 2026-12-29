@@ -1,0 +1,143 @@
+{
+  "id": "news-20261229-pm",
+  "day": 29,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "INDIA",
+  "strap": "BIG NEWS",
+  "title": "10 banks hit by cyber attacks",
+  "format": "Trending news",
+  "ticker": "10 LENDERS REPORT CYBER INCIDENTS SINCE 14 DEC   ●   RS 92.54 CRORE SIPHONED AT BANK OF MAHARASHTRA   ●   384 INCIDENTS IN 2026 VS 181 IN 2025   ●   LOSSES UP FIVEFOLD   ●   FRAUD HELPLINE 1930",
+  "highlights": [
+    "banks",
+    "cyber",
+    "OTP",
+    "1930"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "Your savings at risk? 10 Indian banks hit by cyber attacks in 2 weeks. Here's what you need to know.",
+      "params": {
+        "headline": "10 banks hit in 2 weeks",
+        "accent": [
+          "10"
+        ],
+        "sub": "Cyber attacks · December"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Since December fourteenth, ten lenders, including SBI, Axis, Kotak, Bank of India and Bandhan, have reported cyber incidents: break-ins, suspicious activity, even customer data leaks. Several say their services were not affected.",
+      "params": {
+        "query": "bank building",
+        "label": "Banks under attack",
+        "accent": [
+          "attack"
+        ],
+        "stat": "10 lenders since 14 Dec",
+        "tag": "BANKS"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "NEWS",
+      "voice": "The biggest hit? At Bank of Maharashtra, fraudsters reportedly siphoned ninety two crore rupees, through over a thousand fake transfers to 57 banks, getting past OTP checks.",
+      "params": {
+        "label": "Siphoned at one bank",
+        "value": 92,
+        "prefix": "Rs ",
+        "suffix": " cr",
+        "sub": "1,113 fake transfers"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "NEWS",
+      "voice": "And today the government told Parliament the full picture. Cyber incidents at RBI-regulated firms jumped from 181 last year to 384 this year, and losses rose more than fivefold, to 419 crore rupees.",
+      "params": {
+        "left": {
+          "title": "2025",
+          "points": [
+            "181 incidents",
+            "Rs 76 cr lost"
+          ]
+        },
+        "right": {
+          "title": "2026",
+          "points": [
+            "384 incidents",
+            "Rs 419 cr lost"
+          ]
+        },
+        "leftColor": "NEWS",
+        "rightColor": "IND"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "So what's being done? The finance ministry told public sector banks to review their defences, and RBI warnings to banks have jumped from five to ten a month, to five to ten a week.",
+      "params": {
+        "query": "mobile banking phone",
+        "label": "Government on alert",
+        "accent": [
+          "alert"
+        ],
+        "stat": "RBI alerts now weekly",
+        "tag": "RBI"
+      }
+    },
+    {
+      "template": "steps",
+      "team": "NEWS",
+      "voice": "What should you do? One, check your December bank debits. Two, never share your OTP or PIN. Three, if money goes missing, call 1930, the cyber fraud helpline, right away.",
+      "params": {
+        "title": "Protect your money",
+        "accent": [
+          "money"
+        ],
+        "steps": [
+          "Check December debits",
+          "Never share OTP",
+          "Call 1930 fast"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "Ten banks, one lesson: guard your OTP. Is your bank on the list? Tell me below.",
+      "params": {
+        "text": "Banks hit, stay alert",
+        "accent": [
+          "alert"
+        ],
+        "next": "Next news: 8 AM"
+      }
+    }
+  ],
+  "caption": "Bank cyber attacks in India: 10 lenders hit in two weeks, losses up fivefold in 2026\nSBI, Axis, Kotak, Bank of India and Bandhan are among the lenders that reported cyber incidents since 14 December. In one cyber fraud, Bank of Maharashtra reportedly lost Rs 92.54 crore in 1,113 fake transfers. The government told Parliament incidents rose from 181 in 2025 to 384 this year.\n\nTell me: is your bank on the list? 👇",
+  "hashtags": [
+    "#indianews",
+    "#cybersecurity",
+    "#banking",
+    "#cyberfraud"
+  ],
+  "first_comment": "Ten banks, one lesson: guard your OTP. Has your bank sent you a warning yet? 👇",
+  "research": {
+    "why": "Top money story today: govt told Rajya Sabha on 29 Dec that cyber incidents at RBI-regulated entities rose to 384 in 2026 (181 in 2025), losses Rs 419.23 cr; 10 lenders incl. SBI, Axis, Kotak, BoI, Bandhan reported incidents since 14 Dec; Bank of Maharashtra Rs 92.54 cr fraud. Tribune/ANI, Outlook Money/PTI, Deccan Herald. No named-person footage.",
+    "sources": [
+      "https://www.tribuneindia.com/news/automation-cyber-attacks/cyber-incidents-at-rbi-regulated-entities-more-than-double-in-2026-financial-losses-surge-fivefold-govt",
+      "https://www.tribuneindia.com/news/business/ten-indian-lenders-report-cyber-incidents-in-fortnight-bandhan-bank-boi-and-axis-bank-say-operations-unaffected",
+      "https://www.outlookmoney.com/banking/finance-ministry-asks-public-sector-banks-to-strengthen-cybersecurity-amid-recent-attacks",
+      "https://www.deccanherald.com/business/companies/from-axis-bank-to-sbi-several-indian-banks-face-cyber-attack-in-december-4269610",
+      "https://www.thetechbag.com/blog/axis-bank-cyber-incident-services-unaffected"
+    ]
+  }
+}
