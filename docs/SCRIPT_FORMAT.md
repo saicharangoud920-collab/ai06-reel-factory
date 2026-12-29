@@ -97,3 +97,7 @@ The channel aims for 500K views per reel. Write for shares and saves: a scroll-s
 Colour language: data = blue, the AI = purple, answers = amber, right = green, wrong = red.
 
 See `reels/day001-am.json` for a complete, approved example.
+
+
+## accent values
+`accent` is always a list of words to highlight (e.g. `["record"]`). Only the `statement` template takes a colour name in `accent` (red, amber, green, blue, purple) and its highlighted words in `accentWords`. A colour name anywhere else used to crash the render; the renderer now drops it.
