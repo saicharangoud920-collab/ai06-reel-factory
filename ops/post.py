@@ -165,6 +165,9 @@ def main():
         print("extras failed:", e)
     if slot == "commands":
         return
+    if slot in (read_json("config/schedule.json") or {}).get("skip_slots", []):
+        print(f"slot {slot} is switched off in config/schedule.json; nothing to post")
+        return
     cfg, st = settings()
     day = day_number(cfg)
     if day < 1:

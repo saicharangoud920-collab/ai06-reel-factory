@@ -1,7 +1,7 @@
 # IPL series (extra reels on @ai_engineer06)
 
 Runs from 17 Dec 2026 until the day before IPL 2027 starts. The BCCI told franchises on 15 Dec 2026 that the
-season runs 27 March to 30 May 2027, so the last reels go out on 26 March 2027 (follow any later official change). Four reels a day at 11:00, 14:00, 16:00 and 18:00 IST. The 9 AM and 7 PM AI reels
+season runs 27 March to 30 May 2027, so the last reels go out on 26 March 2027 (follow any later official change). Two reels a day at 11:00 and 16:00 IST (cut from four on 29 Dec 2026: fewer, stronger reels). The 9 AM and 7 PM AI reels
 are a separate flow and are never touched by this series. The series stops on the first match day.
 
 ## How it runs
@@ -48,12 +48,12 @@ Same as docs/SCRIPT_FORMAT.md (Ryan voice, 150-220 words, 4-7 scenes, ≤5 hasht
   `python tools/ig/caption.py` VERDICT READY. Hashtags: #ipl2027 #ipl #cricket plus 2 topic tags (e.g. #csk #iplauction).
 - Numbers in the voice are written in words ("nineteen crore seventy five lakh"); on screen use ₹ and Cr.
 
-## What to post (mix for each day)
+## What to post (pick the 2 strongest for each day; captains, team stories, Dhoni and big-name angles got the most views)
 1. 11:00 the freshest real IPL news of the last 24-48 h (injuries, replacements, captains, schedule,
    venue, rule changes, coach changes, retirements, trades). If there is no real news, use slot 4's type.
-2. 14:00 a team deep-dive: one franchise's squad after the auction, best XI, strengths, gaps (rotate all 10).
-3. 16:00 an explainer or insight fans don't know (rules like the ₹18 Cr overseas cap, impact player,
+2. 16:00 a team deep-dive or the best of: an explainer, history or numbers: one franchise's squad after the auction, best XI, strengths, gaps (rotate all 10).
+   (other ideas) an explainer or insight fans don't know (rules like the ₹18 Cr overseas cap, impact player,
    RTM, purse maths, how the schedule is made, how a player is "uncapped").
-4. 18:00 history or numbers: records, legends, "this day in IPL", head-to-heads, 20 seasons of IPL.
+   (other ideas) history or numbers: records, legends, "this day in IPL", head-to-heads, 20 seasons of IPL.
 Facts must come from sources fetched that night; give only what they support. Say "reportedly" for reports.
 Opinions are allowed only as "My take:" and must be fair to every team.

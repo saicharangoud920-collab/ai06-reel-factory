@@ -35,7 +35,10 @@ def main():
     if used_spare:
         Telegram().send(f"🔁 The Researcher didn't deliver a trending script for {reel_id(day, 'am')}, so I used a spare evergreen script: <b>{used_spare}</b>.")
     if day >= 1:
+        skip = set(json.load(open(path("config/schedule.json"))).get("skip_slots", []))
         for s in ("am", "pm"):
+            if s in skip:
+                continue
             rid = reel_id(day, s)
             f = f"reels/{rid}.json"
             (scripts if os.path.exists(path(f)) else missing).append(f if os.path.exists(path(f)) else rid)
