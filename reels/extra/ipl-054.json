@@ -1,0 +1,157 @@
+{
+  "id": "ipl-054",
+  "day": 27,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "87 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Dhoni vs Rohit: ten trophies, two captains",
+  "highlights": [
+    "Dhoni",
+    "Rohit",
+    "five"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Ten IPL trophies, two captains. Here's what you never noticed.",
+      "params": {
+        "headline": "10 trophies. 2 captains.",
+        "accent": [
+          "captains."
+        ],
+        "sub": "Dhoni vs Rohit"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "compare",
+      "voice": "Chennai under Dhoni won in twenty ten, twenty eleven, twenty eighteen, twenty twenty one and twenty twenty three. Mumbai under Rohit won in twenty thirteen, fifteen, seventeen, nineteen and twenty twenty.",
+      "params": {
+        "left": {
+          "title": "Dhoni · CSK",
+          "points": [
+            "2010, 2011",
+            "2018, 2021",
+            "2023"
+          ]
+        },
+        "right": {
+          "title": "Rohit · MI",
+          "points": [
+            "2013, 2015",
+            "2017, 2019",
+            "2020"
+          ]
+        },
+        "leftColor": "CSK",
+        "rightColor": "MI"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "dial",
+      "voice": "First thing. The IPL has had nineteen seasons. These two men lifted the trophy in ten of them. That is fifty three percent.",
+      "params": {
+        "label": "Titles won by 2 men",
+        "accent": [
+          "2"
+        ],
+        "value": 53,
+        "verdict": "Over half",
+        "tag": "TITLES"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Second. You'd think every captain loses a final at some point. Actually, Rohit led Mumbai in five IPL finals, and won all five.",
+      "params": {
+        "myth": "Every captain loses a final",
+        "fact": "Rohit: 5 finals, 5 wins"
+      },
+      "team": "MI"
+    },
+    {
+      "template": "statement",
+      "voice": "Third, Dhoni's Chennai numbers. Two hundred seventy two games, the most for the franchise, and five thousand three hundred fourteen runs. In November, he ended his playing days and became Chennai's team mentor.",
+      "params": {
+        "headline": "272 games for CSK",
+        "accent": "amber",
+        "accentWords": [
+          "272"
+        ],
+        "lines": [
+          "5,314 runs",
+          "5 titles as captain",
+          "Now: team mentor"
+        ]
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "photo",
+      "voice": "And Rohit? In twenty twenty four, Mumbai made Hardik Pandya captain instead. Now Hardik is traded to Punjab, and Rohit, at thirty nine, leads Mumbai again.",
+      "params": {
+        "query": "Wankhede Stadium Mumbai",
+        "label": "Rohit is back",
+        "accent": [
+          "back"
+        ],
+        "stat": "MI captain again at 39",
+        "tag": "MI HOME"
+      },
+      "team": "MI"
+    },
+    {
+      "template": "steps",
+      "voice": "So, IPL twenty twenty seven. One, Dhoni guides Chennai from the dressing room. Two, Rohit leads Mumbai on the field. Three, both teams chase a record sixth title.",
+      "params": {
+        "title": "2027 storylines",
+        "accent": [
+          "2027"
+        ],
+        "steps": [
+          "Dhoni: CSK mentor",
+          "Rohit: MI captain",
+          "Race to title six"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: both are legends, and both did it their own way. Dhoni or Rohit, who's the better IPL captain? Comment one name. Tomorrow at eleven, fresh IPL news.",
+      "params": {
+        "text": "Two captains, 10 trophies",
+        "accent": [
+          "captains,"
+        ],
+        "next": "Tomorrow 11 AM: IPL news"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "Dhoni vs Rohit: the two IPL captains with five titles each\n\n🏆 MS Dhoni led CSK to titles in 2010, 2011, 2018, 2021 and 2023. Rohit Sharma led MI to titles in 2013, 2015, 2017, 2019 and 2020.\n📊 That's 10 of 19 IPL seasons. Rohit captained MI in five finals and won all five.\n🔁 IPL 2027: Dhoni is now CSK team mentor, Rohit is MI captain again.\n\nTell me: Dhoni or Rohit, who's the better IPL captain? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#msdhoni",
+    "#rohitsharma"
+  ],
+  "first_comment": "Which team gets to a sixth IPL title first: CSK or MI? 👇",
+  "research": {
+    "why": "Captains + Dhoni angle: Dhoni (now CSK mentor) and Rohit (MI captain again) won 10 of 19 IPL titles",
+    "sources": [
+      "https://www.espn.com/cricket/story/_/id/50611082/ipl-2027-rohit-sharma-captain-mumbai-indians-hardik-pandya-traded-pbks",
+      "https://swarajyamag.com/news-brief/indian-cricket-icon-ms-dhoni-retires-from-ipl-will-guide-chennai-super-kings-as-mentor-from-2027",
+      "https://www.oneindia.com/sports/cricket/big-change-at-csk-ms-dhoni-appointed-as-mentor-ahead-of-ipl-2027-8261903.html",
+      "https://en.wikipedia.org/wiki/Indian_Premier_League"
+    ]
+  },
+  "ticker": "DHONI: 5 TITLES WITH CSK   ●   ROHIT: 5 TITLES WITH MI   ●   10 OF 19 SEASONS   ●   ROHIT 5 FINALS, 5 WINS   ●   DHONI NOW CSK MENTOR, ROHIT MI CAPTAIN AGAIN"
+}

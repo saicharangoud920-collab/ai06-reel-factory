@@ -51,3 +51,5 @@
 - 2026-12-29 · ipl-050 · CSK 2026 lookback: seven injuries, one Samson
 - 2026-12-29 · ipl-051 · Two bouncers an over: the IPL rule T20Is don't have
 - 2026-12-29 · ipl-052 · Gayle's 175 not out: still the highest IPL score
+- 2026-12-30 · ipl-053 · Nahid Rana's ₹15 Cr: no formal NOC yet, Mustafizur memory
+- 2026-12-30 · ipl-054 · Dhoni vs Rohit: five titles each, 10 of 19 seasons
