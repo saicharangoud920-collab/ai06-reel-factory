@@ -1,0 +1,24 @@
+{
+  "id": "ipl-052",
+  "day": 26,
+  "slot": "extra",
+  "title": "Gayle's 175 not out: the IPL record 13 years old",
+  "status": "needs_review",
+  "problems": [
+    "length 97.3s, must be 60-90s"
+  ],
+  "words": 217,
+  "scenes": 9,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 356,
+  "duration": 97.3,
+  "size_mb": 49.0,
+  "caption": "IPL history: Chris Gayle's 175 not out is still the highest score in IPL history\n\n\ud83d\udcc5 23 April 2013, Bengaluru: RCB vs Pune Warriors.\n\ud83d\udca5 175* off 66 balls, a 30-ball hundred (still the IPL's fastest), 17 sixes.\n\ud83c\udfc6 RCB 263/5, Pune 133/9. RCB won by 130 runs. Then Gayle took 2 for 5.\n\ud83d\udcc8 Closest since: McCullum 158* (2008), KL Rahul 152* (2026).\n\nTell me: Who will beat 175 first? \ud83d\udc47",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplhistory",
+    "#rcb"
+  ]
+}
