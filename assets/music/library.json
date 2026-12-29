@@ -1,0 +1,193 @@
+[
+ {
+  "id": "volatile-reaction",
+  "title": "Volatile Reaction",
+  "artist": "Kevin MacLeod",
+  "file": "assets/music/library/volatile-reaction.mp3",
+  "moods": [
+   "tense"
+  ],
+  "status": "approved",
+  "favourite": true,
+  "credit": "Music: \"Volatile Reaction\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "measured": {
+   "bpm": 78,
+   "beat": 1.02,
+   "clash": 0.5,
+   "best_start": 0.0,
+   "seconds": 92
+  }
+ },
+ {
+  "id": "cipher",
+  "title": "Cipher",
+  "artist": "Kevin MacLeod",
+  "file": "assets/music/library/cipher.mp3",
+  "moods": [
+   "tense"
+  ],
+  "status": "candidate",
+  "credit": "Music: \"Cipher\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "measured": {
+   "bpm": 151,
+   "beat": 1.32,
+   "clash": 0.38,
+   "best_start": 11.0,
+   "seconds": 92
+  }
+ },
+ {
+  "id": "tech-live",
+  "title": "Tech Live",
+  "artist": "Kevin MacLeod",
+  "file": "assets/music/library/tech-live.mp3",
+  "moods": [
+   "curious"
+  ],
+  "status": "candidate",
+  "credit": "Music: \"Tech Live\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "measured": {
+   "bpm": 123,
+   "beat": 1.85,
+   "clash": 0.33,
+   "best_start": 0.0,
+   "seconds": 92
+  }
+ },
+ {
+  "id": "investigations",
+  "title": "Investigations",
+  "artist": "Kevin MacLeod",
+  "file": "assets/music/library/investigations.mp3",
+  "moods": [
+   "curious"
+  ],
+  "status": "candidate",
+  "credit": "Music: \"Investigations\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "measured": {
+   "bpm": 92,
+   "beat": 1.6,
+   "clash": 0.61,
+   "best_start": 36.9,
+   "seconds": 92
+  }
+ },
+ {
+  "id": "long-note-two",
+  "title": "Long Note Two",
+  "artist": "Kevin MacLeod",
+  "file": "assets/music/library/long-note-two.mp3",
+  "moods": [
+   "sad"
+  ],
+  "status": "candidate",
+  "credit": "Music: \"Long Note Two\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "measured": {
+   "bpm": 151,
+   "beat": 0.57,
+   "clash": 0.17,
+   "best_start": 0.0,
+   "seconds": 92
+  }
+ },
+ {
+  "id": "despair-and-triumph",
+  "title": "Despair and Triumph",
+  "artist": "Kevin MacLeod",
+  "file": "assets/music/library/despair-and-triumph.mp3",
+  "moods": [
+   "sad"
+  ],
+  "status": "candidate",
+  "credit": "Music: \"Despair and Triumph\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "measured": {
+   "bpm": 172,
+   "beat": 0.84,
+   "clash": 0.55,
+   "best_start": 2.0,
+   "seconds": 92
+  }
+ },
+ {
+  "id": "movement-proposition",
+  "title": "Movement Proposition",
+  "artist": "Kevin MacLeod",
+  "file": "assets/music/library/movement-proposition.mp3",
+  "moods": [
+   "sport"
+  ],
+  "status": "candidate",
+  "credit": "Music: \"Movement Proposition\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "measured": {
+   "bpm": 83,
+   "beat": 1.29,
+   "clash": 0.25,
+   "best_start": 43.9,
+   "seconds": 92
+  }
+ },
+ {
+  "id": "exhilarate",
+  "title": "Exhilarate",
+  "artist": "Kevin MacLeod",
+  "file": "assets/music/library/exhilarate.mp3",
+  "moods": [
+   "sport"
+  ],
+  "status": "candidate",
+  "credit": "Music: \"Exhilarate\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "measured": {
+   "bpm": 172,
+   "beat": 0.71,
+   "clash": 0.4,
+   "best_start": 45.9,
+   "seconds": 92
+  }
+ },
+ {
+  "id": "wallpaper",
+  "title": "Wallpaper",
+  "artist": "Kevin MacLeod",
+  "file": "assets/music/library/wallpaper.mp3",
+  "moods": [
+   "happy"
+  ],
+  "status": "candidate",
+  "credit": "Music: \"Wallpaper\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "measured": {
+   "bpm": 184,
+   "beat": 1.93,
+   "clash": 0.26,
+   "best_start": 0.0,
+   "seconds": 92
+  }
+ },
+ {
+  "id": "inspired",
+  "title": "Inspired",
+  "artist": "Kevin MacLeod",
+  "file": "assets/music/library/inspired.mp3",
+  "moods": [
+   "happy"
+  ],
+  "status": "candidate",
+  "credit": "Music: \"Inspired\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "measured": {
+   "bpm": 95,
+   "beat": 1.0,
+   "clash": 0.42,
+   "best_start": 0.0,
+   "seconds": 92
+  }
+ }
+]

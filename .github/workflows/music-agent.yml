@@ -1,0 +1,26 @@
+name: Music agent - watch Instagram audio
+on:
+  push:
+    branches: [sample/video-first]
+    paths: [ops/music_agent.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg)
+      - run: pip install -q numpy
+      - run: python3 ops/music_agent.py monitor
+      - name: Save today's list
+        run: |
+          git config user.name ai06-bot; git config user.email ai06-bot@users.noreply.github.com
+          git add music_watch && (git diff --cached --quiet || (git commit -qm "Music agent: trending list" && git pull -q --rebase && git push -q))

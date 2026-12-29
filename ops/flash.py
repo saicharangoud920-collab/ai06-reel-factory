@@ -115,10 +115,9 @@ for bi, b in enumerate(sc["beats"]):
     for name in b.get("sfx", []): fx.append((name, T + .02, .5))
     voices.append((vp, T, end)); T += end
 total = T
-# soft sounds made here: a deep hit for big numbers, a real Indian phone ring, a slow low heartbeat under the music
+# soft sounds made here: a deep hit for big numbers, a real Indian phone ring
 SND = {"hit": "aevalsrc='0.55*(sin(2*PI*55*t)+0.6*sin(2*PI*110*t)+0.25*sin(2*PI*165*t))*exp(-3.5*t)*min(1,t*120)':d=1.4:s=48000",
-       "ring": "aevalsrc='0.5*sin(2*PI*400*t)*(0.5+0.5*sin(2*PI*25*t))*between(mod(t,0.6),0,0.4)*min(1,min(mod(t,0.6)*60,max(0,0.4-mod(t,0.6))*60))':d=1.0:s=48000,lowpass=f=1800",
-       "pulse": f"aevalsrc='0.5*(sin(2*PI*60*mod(t,1.2))+0.5*sin(2*PI*120*mod(t,1.2)))*exp(-8*mod(t,1.2))*min(1,mod(t,1.2)*150)':d={total:.2f}:s=48000"}
+       "ring": "aevalsrc='0.5*sin(2*PI*400*t)*(0.5+0.5*sin(2*PI*25*t))*between(mod(t,0.6),0,0.4)*min(1,min(mod(t,0.6)*60,max(0,0.4-mod(t,0.6))*60))':d=1.0:s=48000,lowpass=f=1800"}
 for name, src in SND.items():
     run("-f", "lavfi", "-i", src, "-ac", "2", f"{work}/{name}.wav")
 open(f"{work}/list.txt", "w").write("".join(f"file '{os.path.abspath(s)}'\n" for s in segs))
@@ -144,13 +143,14 @@ for i, (p, t, e) in enumerate(voices):
 k = len(voices)
 for j, (name, t, vol) in enumerate(fx):
     ins += ["-i", f"{work}/{name}.wav"]; f.append(f"[{k+j}:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol*.45:.2f},adelay={max(0,int(t*1000))}:all=1[x{j}]"); xl.append(f"[x{j}]")
-m = k + len(fx); ins += ["-stream_loop", "-1", "-i", os.path.join(ROOT, "remotion/public/music/ai06-ambient-1.mp3"), "-i", f"{work}/silent.mp4", "-i", f"{work}/pulse.wav"]
-f += ["".join(vl) + f"amix={len(vl)}:normalize=0,highpass=f=85,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=0.1:ratio=3:attack=8:release=120:makeup=1.6,asplit[vo][key]", "".join(xl) + f"amix={len(xl)}:normalize=0[sx]",
-      f"[{m}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.75[m0]", f"[{m+2}:a]volume=0.35[pu]", "[m0][pu]amix=2:normalize=0,afade=t=in:d=0.4[mu]", "[mu][key]sidechaincompress=threshold=0.04:ratio=4:attack=30:release=450[md]",
-      f"[vo][sx][md]amix=3:normalize=0:duration=longest,atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]", f"[{m+1}:v]ass={work}/s.ass:fontsdir=fonts[v]"]
-run(*ins, "-filter_complex", ";".join(f), "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out)
-# separate voice and effects tracks, so music can be tried without a new render
-sub = [x for x in f if re.match(r"\[\d+:a\]", x) and re.search(r"\[[vx]\d+\]$", x)]
-sub += ["".join(vl) + f"amix={len(vl)}:normalize=0,highpass=f=85,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=0.1:ratio=3:attack=8:release=120:makeup=1.6,apad,atrim=0:{total:.3f}[vo]", "".join(xl) + f"amix={len(xl)}:normalize=0,apad,atrim=0:{total:.3f}[sx]"]
-run(*ins, "-filter_complex", ";".join(sub), "-map", "[vo]", f"{work}/voice.flac", "-map", "[sx]", f"{work}/sfx.flac")
+# voice and effects first, then the Music agent picks and mixes the track
+stems = f + ["".join(vl) + f"amix={len(vl)}:normalize=0,highpass=f=85,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=0.1:ratio=3:attack=8:release=120:makeup=1.6,apad,atrim=0:{total:.3f}[vo]", "".join(xl) + f"amix={len(xl)}:normalize=0,apad,atrim=0:{total:.3f}[sx]"]
+run(*ins, "-filter_complex", ";".join(stems), "-map", "[vo]", f"{work}/voice.flac", "-map", "[sx]", f"{work}/sfx.flac")
+from ops import music_agent as agent
+pick = agent.choose(sc); track = pick["track"]
+music = os.path.join(ROOT, track["file"] if track else "remotion/public/music/ai06-ambient-1.mp3")
+run("-i", f"{work}/silent.mp4", "-i", f"{work}/voice.flac", "-i", f"{work}/sfx.flac", "-stream_loop", "-1", "-i", music,
+    "-filter_complex", f"[0:v]ass={work}/s.ass:fontsdir=fonts[v];" + agent.mix_filter(1, 2, 3, total), "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}",
+    "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out)
+print(f"RESULT music: {pick['mood']} ({pick['mood_reason']}) -> {track['title'] if track else 'house music'}; {', '.join(pick.get('why', [])) or pick['note']}; caption credit: {track['credit'] if track else 'none needed'}")
 print(f"RESULT ok {total:.1f}s, {len(segs)} shots, average {total/len(segs):.1f}s; creators: {', '.join(sorted(users))}")
