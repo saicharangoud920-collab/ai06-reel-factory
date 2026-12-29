@@ -1,0 +1,21 @@
+name: Sample - shot scout
+on:
+  push:
+    branches: [sample/video-first]
+    paths: [ops/scout.py, samples/scout.json]
+permissions:
+  contents: write
+jobs:
+  scout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg)
+      - run: python3 ops/scout.py samples/scout.json
+      - run: |
+          cd scout && rm -rf t && git init -q -b sample-scout && git config user.name ai06-bot && git config user.email ai06-bot@users.noreply.github.com
+          git add . && git commit -qm "shot options"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' '${{ github.token }}' | base64 -w0)" push -qf https://github.com/${{ github.repository }} sample-scout

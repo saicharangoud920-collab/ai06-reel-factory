@@ -12,11 +12,11 @@
   "credit": "Music: \"Volatile Reaction\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "measured": {
-   "bpm": 78,
-   "beat": 1.02,
-   "clash": 0.5,
+   "bpm": 151,
+   "beat": 0.94,
+   "clash": 0.53,
    "best_start": 0.0,
-   "seconds": 92
+   "seconds": 136
   }
  },
  {
@@ -32,10 +32,10 @@
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "measured": {
    "bpm": 151,
-   "beat": 1.32,
-   "clash": 0.38,
+   "beat": 1.27,
+   "clash": 0.39,
    "best_start": 11.0,
-   "seconds": 92
+   "seconds": 150
   }
  },
  {
@@ -51,10 +51,10 @@
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "measured": {
    "bpm": 123,
-   "beat": 1.85,
+   "beat": 1.82,
    "clash": 0.33,
    "best_start": 0.0,
-   "seconds": 92
+   "seconds": 111
   }
  },
  {
@@ -70,10 +70,10 @@
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "measured": {
    "bpm": 92,
-   "beat": 1.6,
+   "beat": 1.59,
    "clash": 0.61,
    "best_start": 36.9,
-   "seconds": 92
+   "seconds": 93
   }
  },
  {
@@ -88,11 +88,11 @@
   "credit": "Music: \"Long Note Two\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "measured": {
-   "bpm": 151,
-   "beat": 0.57,
-   "clash": 0.17,
+   "bpm": 123,
+   "beat": 0.83,
+   "clash": 0.32,
    "best_start": 0.0,
-   "seconds": 92
+   "seconds": 150
   }
  },
  {
@@ -107,11 +107,11 @@
   "credit": "Music: \"Despair and Triumph\" Kevin MacLeod (incompetech.com), CC BY 4.0, shortened",
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "measured": {
-   "bpm": 172,
-   "beat": 0.84,
-   "clash": 0.55,
-   "best_start": 2.0,
-   "seconds": 92
+   "bpm": 129,
+   "beat": 1.15,
+   "clash": 0.58,
+   "best_start": 101.8,
+   "seconds": 150
   }
  },
  {
@@ -127,10 +127,10 @@
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "measured": {
    "bpm": 83,
-   "beat": 1.29,
-   "clash": 0.25,
+   "beat": 1.34,
+   "clash": 0.26,
    "best_start": 43.9,
-   "seconds": 92
+   "seconds": 138
   }
  },
  {
@@ -146,10 +146,10 @@
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "measured": {
    "bpm": 172,
-   "beat": 0.71,
-   "clash": 0.4,
-   "best_start": 45.9,
-   "seconds": 92
+   "beat": 0.72,
+   "clash": 0.39,
+   "best_start": 49.9,
+   "seconds": 105
   }
  },
  {
@@ -165,10 +165,10 @@
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "measured": {
    "bpm": 184,
-   "beat": 1.93,
+   "beat": 1.85,
    "clash": 0.26,
    "best_start": 0.0,
-   "seconds": 92
+   "seconds": 150
   }
  },
  {
@@ -184,10 +184,10 @@
   "licence": "https://creativecommons.org/licenses/by/4.0/",
   "measured": {
    "bpm": 95,
-   "beat": 1.0,
-   "clash": 0.42,
+   "beat": 0.97,
+   "clash": 0.43,
    "best_start": 0.0,
-   "seconds": 92
+   "seconds": 150
   }
  }
 ]
