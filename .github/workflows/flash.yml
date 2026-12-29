@@ -2,7 +2,7 @@ name: Sample - video-first reel (not posted)
 on:
   push:
     branches: [sample/video-first]
-    paths: [samples/bank-hits.json, samples/king.json, samples/shafali.json, ops/flash.py]
+    paths: [.github/workflows/flash.yml, samples/bank-hits.json, samples/king.json, samples/shafali.json, ops/flash.py]
 permissions:
   contents: write
 jobs:
@@ -17,6 +17,6 @@ jobs:
       - run: pip install -q -r requirements.txt numpy
       - run: for n in bank-hits shafali king; do python3 ops/flash.py samples/$n.json $n.mp4 || exit 1; done
       - run: |
-          mkdir o \&\& mv bank-hits.mp4 shafali.mp4 king.mp4 *.music.json o/ \&\& cd o && git init -q -b sample-out && git config user.name ai06-bot && git config user.email ai06-bot@users.noreply.github.com
+          mkdir o && mv bank-hits.mp4 shafali.mp4 king.mp4 *.music.json o/ && cd o && git init -q -b sample-out && git config user.name ai06-bot && git config user.email ai06-bot@users.noreply.github.com
           git add . && git commit -qm "video-first sample (not posted)"
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' '${{ github.token }}' | base64 -w0)" push -qf https://github.com/${{ github.repository }} sample-out
