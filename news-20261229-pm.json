@@ -1,0 +1,23 @@
+{
+  "id": "news-20261229-pm",
+  "day": 29,
+  "slot": "extra",
+  "title": "10 banks hit by cyber attacks",
+  "status": "needs_review",
+  "problems": [
+    "length 92.1s, must be 60-90s"
+  ],
+  "words": 194,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 463,
+  "duration": 92.1,
+  "size_mb": 46.4,
+  "caption": "Bank cyber attacks in India: 10 lenders hit in two weeks, losses up fivefold in 2026\nSBI, Axis, Kotak, Bank of India and Bandhan are among the lenders that reported cyber incidents since 14 December. In one cyber fraud, Bank of Maharashtra reportedly lost Rs 92.54 crore in 1,113 fake transfers. The government told Parliament incidents rose from 181 in 2025 to 384 this year.\n\nTell me: is your bank on the list? \ud83d\udc47",
+  "hashtags": [
+    "#indianews",
+    "#cybersecurity",
+    "#banking",
+    "#cyberfraud"
+  ]
+}
