@@ -32,8 +32,7 @@ def save(p, o):
 
 
 def mood_of(script):
-    """The writer's own "mood" wins. Otherwise count mood words; any death makes the reel sad, never upbeat or action."""
-    if script.get("mood") in WORDS: return script["mood"], "the writer set it"
+    """Any death makes the reel sad, whatever else is said. Then the writer's own "mood" wins. Otherwise count mood words."""
     parts = script.get("beats") or script.get("scenes") or []
     text = " ".join([str(script.get("title", ""))] * 3 + [p.get("voice", "") for p in parts]).lower()
     # not a death in the story: cricket's "death overs", or a court's death sentence
@@ -41,6 +40,7 @@ def mood_of(script):
     hits = {m: re.findall(rf"\b(?:{w})\b", text) for m, w in WORDS.items()}
     sports = len(hits["sport"])
     if hits["sad"] and sports < 4: return "sad", "words: " + ", ".join(sorted(set(hits["sad"]))[:3])
+    if script.get("mood") in WORDS: return script["mood"], "the writer set it"
     if str(script.get("id", "")).startswith("ipl-"): return "sport", "IPL series"  # by id: news reels share the "ipl" look
     if sports >= 3: return "sport", "words: " + ", ".join(sorted(set(hits["sport"]))[:3])
     m = max((k for k in WORDS if k != "sad"), key=lambda k: len(hits[k]))
@@ -192,18 +192,58 @@ def mix_filter(edit, music, secs, moments=(), out="a"):
             f"[mu][key]sidechaincompress=threshold=0.03:ratio=4:attack=15:release=280,volume='{lift}':eval=frame[md];[vo][md]amix=2:normalize=0:duration=first,atrim=0:{secs:.3f},alimiter=limit=0.84:level=0,volume=1dB[{out}]")
 
 
+def parts_of(script, timeline, secs):
+    """The story's parts with their own mood, as the writer marked them: [(start, end, mood)]. Parts under 6 s join the one before."""
+    marks = [(float(t), m) for t, m in (timeline or {}).get("parts", []) if m in WORDS]
+    if not marks or mood_of(script)[0] == "sad": return []
+    out = []
+    for t, m in marks:
+        if out and (out[-1][1] == m or t - out[-1][0] < 6 or secs - t < 6): continue
+        out.append((t if out else 0.0, m))
+    return [(t, out[k + 1][0] if k + 1 < len(out) else secs, m) for k, (t, m) in enumerate(out)] if len(out) > 1 else []
+
+
+def bed(script, edit, parts, file, preview=False):
+    """One soundtrack from several tracks: each part gets music for its own mood, changing over exactly on a cut."""
+    ins, f, used, info, X = [], [], [], [], .5
+    for k, (a, b, mood) in enumerate(parts):
+        near = min(edit["cuts"] or [a], key=lambda c: abs(c - a)); a = near if k and abs(near - a) < .6 else a
+        parts[k] = (a, b, mood)
+        if k: parts[k - 1] = (parts[k - 1][0], a, parts[k - 1][2])
+    for k, (a, b, mood) in enumerate(parts):
+        p = choose({"id": "part", "mood": mood}, log=used, edit=edit, preview=preview); t = p["track"]
+        if not t: return None
+        sub = {"seconds": b - a, "moments": [round(m - a, 2) for m in edit["moments"] if a <= m < b], "cuts": [round(c - a, 2) for c in edit["cuts"] if a < c < b]}
+        start, hit = line_up(path(t["file"]), sub); n = b - a + (X if k + 1 < len(parts) else 0)
+        ins += ["-ss", str(start), "-t", f"{n:.3f}", "-i", path(t["file"])]
+        f.append(f"[{k}:a]loudnorm=I=-19:TP=-3:LRA=7,aresample=48000,aformat=channel_layouts=stereo,atrim=0:{n:.3f},apad=whole_dur={n:.3f}" + (f",afade=t=out:st={n-X:.3f}:d={X}" if k + 1 < len(parts) else "") + (",afade=t=in:d=0.06" if k else "") + f",adelay={int(a*1000)}:all=1[p{k}]")
+        info.append({"from": round(a, 1), "to": round(b, 1), "mood": mood, "track": t["title"], "why": p["why"], "moments_on_beat": hit, "credit": t["credit"]}); used.append({"reel": "part", "track": t["id"]})
+    f.append("".join(f"[p{k}]" for k in range(len(parts))) + f"amix={len(parts)}:normalize=0:duration=longest[o]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(f), "-map", "[o]", file], check=True)
+    return info
+
+
 def add(video, script, out, timeline=None, preview=False):
     """The whole job. A reel always comes out: chosen track, else house music, else the edit as it is."""
     try: edit = study(video, timeline)
     except Exception as e: print("could not study the edit:", type(e).__name__, str(e)[:120]); edit = None
     secs = edit["seconds"] if edit else float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
     pick = choose(script, edit=edit, preview=preview); t = pick["track"]; house = path("remotion/public/music/ai06-ambient-1.mp3")
-    for music in ([path(t["file"])] if t else []) + [house]:
+    parts, story = [], None
+    try:
+        parts = parts_of(script, timeline, secs) if edit else []
+        if parts:
+            story = tempfile.mktemp(suffix=".wav"); info = bed(script, edit, parts, story, preview)
+            if not info: story = None
+    except Exception as e: print("part-by-part music failed, using one track:", type(e).__name__, str(e)[:120]); story = None
+    for music in ([story] if story else []) + ([path(t["file"])] if t else []) + [house]:
         try:
-            start, on_beat = line_up(music, edit) if edit and music != house else (0.0, None)
+            start, on_beat = line_up(music, edit) if edit and music not in (house, story) else (0.0, None)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-ss", str(start), "-stream_loop", "-1", "-i", music, "-filter_complex", mix_filter(0, 1, secs, edit["moments"] if edit else ()),
                             "-map", "0:v", "-map", "[a]", "-t", f"{secs:.3f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
             if music == house: pick = pick | {"track": None}
+            if music == story:
+                pick |= {"edit": edit, "parts": info, "caption_credit": 'Music: ' + ", ".join(dict.fromkeys(f'"{i["track"]}"' for i in info)) + " Kevin MacLeod (incompetech.com), CC BY 4.0, shortened"}; break
             pick |= {"edit": edit, "start": start, "moments_on_beat": on_beat, "caption_credit": pick["track"]["credit"] if pick["track"] else ""}; break
         except Exception as e: print("mix failed:", os.path.basename(music), type(e).__name__)
     else:
@@ -214,6 +254,7 @@ def add(video, script, out, timeline=None, preview=False):
 
 def explain(p):
     t, e = p["track"], p.get("edit") or {}
+    if p.get("parts"): return "\n".join(["music follows the story:"] + [f"{i['from']}-{i['to']}s {i['mood']}: {i['track']} ({', '.join(i['why'])}; big moments on a beat: {i['moments_on_beat']})" for i in p["parts"]])
     return "\n".join([f"mood: {p['mood']} ({p['mood_reason']})", f"edit: {len(e.get('cuts', []))} cuts, {e.get('cuts_per_minute')}/min, movement {e.get('movement')}, light {e.get('light')}, energy {e.get('energy')}, {len(e.get('voice_gaps', []))} voice gaps, {len(e.get('moments', []))} big moments",
                       f"track: {t['title'] if t else 'house music'}" + (f", score {p.get('score')}, from {p.get('start')}s, big moments on a beat: {p.get('moments_on_beat')}" if t else ""), "why: " + (", ".join(p.get("why", [])) or p.get("note", "")), f"next best: {p.get('others')}"])
 

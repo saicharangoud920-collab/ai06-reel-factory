@@ -27,6 +27,9 @@ ck("not approved: refused",one(status="candidate") is None)
 ck("broken library: house music, no crash",use([{"status":"approved"}],[])["track"] is None and use(5,[])["track"] is None)
 o=M.load; M.load=lambda p,d: {"enabled":False} if p=="config/music.json" else o(p,d); ck("off switch works",M.choose(S,[])["track"] is None); M.load=o
 import re; src=open(M.__file__).read(); ck("no code that posts to Instagram",not re.search(r"media_publish|publish_reel|/media\b|\.comment\(|DELETE",src) and '"POST"' not in src)
+ck("a death beats the writer's happy mood",M.mood_of({"id":"n","mood":"happy","title":"Nine dead"})[0]=="sad")
+ck("parts: short ones join, moods switch once",[(a,b,m) for a,b,m in M.parts_of({"id":"n","title":"AI story"},{"parts":[[0,"tense"],[3,"happy"],[20,"curious"],[43,"happy"]]},45)]==[(0.0,20.0,"tense"),(20.0,45,"curious")])
+ck("no part-by-part music in a story with a death",M.parts_of({"id":"n","title":"Nine dead"},{"parts":[[0,"tense"],[20,"happy"]]},45)==[])
 import subprocess as sp, tempfile, json
 d=tempfile.mkdtemp(); ed=d+"/e.mp4"
 sp.run(["ffmpeg","-v","error","-y","-f","lavfi","-i","color=red:s=270x480:d=2:r=30","-f","lavfi","-i","color=white:s=270x480:d=2:r=30","-f","lavfi","-i","color=blue:s=270x480:d=2:r=30","-f","lavfi","-i","sine=300:d=6","-filter_complex","[0][1][2]concat=n=3[v]","-map","[v]","-map","3:a",ed],check=True)

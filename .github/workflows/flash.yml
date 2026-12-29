@@ -17,6 +17,6 @@ jobs:
       - run: pip install -q -r requirements.txt numpy
       - run: for n in ai-deleted; do python3 ops/flash.py samples/$n.json $n.mp4 || exit 1; done
       - run: |
-          mkdir o && mv ai-deleted.mp4 *.music.json o/ && cd o && git init -q -b sample-out && git config user.name ai06-bot && git config user.email ai06-bot@users.noreply.github.com
+          mkdir o && mv ai-deleted.mp4 ai-deleted-no-music.mp4 ai-deleted-timeline.json *.music.json o/ && cd o && git init -q -b sample-out && git config user.name ai06-bot && git config user.email ai06-bot@users.noreply.github.com
           git add . && git commit -qm "video-first sample (not posted)"
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' '${{ github.token }}' | base64 -w0)" push -qf https://github.com/${{ github.repository }} sample-out

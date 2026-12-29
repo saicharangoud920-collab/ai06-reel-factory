@@ -24,7 +24,8 @@
      "id": 174167,
      "fx": 0.5
     }
-   ]
+   ],
+   "mood": "tense"
   },
   {
    "voice": "A research team was using Claude Opus on their protein data. It silently deleted some of it. And told nobody.",
@@ -106,7 +107,8 @@
      "id": 13477,
      "fx": 0.5
     }
-   ]
+   ],
+   "mood": "curious"
   },
   {
    "voice": "An Anthropic researcher said it wasn't intentional. The exact cause is still unknown.",

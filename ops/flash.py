@@ -149,7 +149,7 @@ for j, (name, t, vol) in enumerate(fx):
 stems = f + ["".join(vl) + f"amix={len(vl)}:normalize=0,highpass=f=85,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=0.1:ratio=3:attack=8:release=120:makeup=1.6,apad,atrim=0:{total:.3f}[vo]", "".join(xl) + f"amix={len(xl)}:normalize=0,apad,atrim=0:{total:.3f}[sx]"]
 run(*ins, "-filter_complex", ";".join(stems), "-map", "[vo]", f"{work}/voice.flac", "-map", "[sx]", f"{work}/sfx.flac")
 # 1) the finished edit, with voice and effects but no music   2) the Music agent studies it and adds the track
-edit = out.replace(".mp4", "-no-music.mp4"); timeline = {"cuts": shot_cuts, "moments": moments}
+edit = out.replace(".mp4", "-no-music.mp4"); timeline = {"cuts": shot_cuts, "moments": moments, "parts": [[round(voices[i][1], 2), b["mood"]] for i, b in enumerate(sc["beats"]) if b.get("mood")]}
 run("-i", f"{work}/silent.mp4", "-i", f"{work}/voice.flac", "-i", f"{work}/sfx.flac", "-filter_complex", f"[0:v]ass={work}/s.ass:fontsdir=fonts[v];[1:a][2:a]amix=2:normalize=0,alimiter=limit=0.9:level=0[a]",
     "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", edit)
 json.dump(timeline, open(out.replace(".mp4", "-timeline.json"), "w"))
