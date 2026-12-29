@@ -9,13 +9,5 @@ def save(name, u):
         assert b[:3] == b"ID3" or b[0] == 0xFF, "not an mp3"
         open(f"music/{name}.mp3", "wb").write(b); print("RESULT music", name, len(b)); return True
     except Exception as e: print("RESULT music failed", name, u, type(e).__name__, str(e)[:80])
-for t in ("Cipher", "Crypto", "Volatile Reaction", "Echoes of Time v2", "Hitman", "Harmful or Fatal", "Tech Live"):
+for t in ("Carefree", "Wallpaper", "Life of Riley", "Funkorama", "Heartbreaking", "Despair and Triumph", "Long Note Two", "At Rest", "Movement Proposition", "Clash Defiant", "Exhilarate", "Five Armies", "Rynos Theme", "Investigations", "Marty Gots a Plan", "Mystery Bazaar", "Inspired", "Local Forecast - Elevator"):
     save("KM " + t, "https://incompetech.com/music/royalty-free/mp3-royaltyfree/" + urllib.parse.quote(t) + ".mp3")
-for n, u in (("SE Low Energy Tension 3", "https://ende.app/en/song/13571-low-energy-tension-vol-3"), ("SE Breaking News 5", "https://filmmusic.io/en/song/5973-breaking-news-5"), ("SE Breaking News 2", "https://filmmusic.io/en/song/5951-breaking-news-2")):
-    try:
-        h = get(u).decode("utf8", "replace")
-        links = list(dict.fromkeys(re.findall(r"""["'(]([^"'()\s]+?\.mp3[^"'()\s]*)""", h)))
-        print("RESULT links", n, links[:4])
-        for l in links[:2]:
-            if save(n, urllib.parse.urljoin(u, l.replace("&amp;", "&").replace("\\/", "/"))): break
-    except Exception as e: print("RESULT page failed", n, type(e).__name__, str(e)[:80])

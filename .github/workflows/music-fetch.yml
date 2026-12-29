@@ -1,0 +1,18 @@
+name: Sample - fetch free music
+on:
+  push:
+    branches: [sample/video-first]
+    paths: [ops/getmusic.py]
+permissions:
+  contents: write
+jobs:
+  m:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ops/getmusic.py
+      - run: |
+          cd music && git init -q -b sample-music && git config user.name ai06-bot && git config user.email ai06-bot@users.noreply.github.com
+          git add . && git commit -qm "free music candidates"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' '${{ github.token }}' | base64 -w0)" push -qf https://github.com/${{ github.repository }} sample-music
