@@ -85,10 +85,26 @@ def score(t, mood, log, views):
     return round(s, 1), why
 
 
+def usable(t):
+    """Guardrails for a single track: the owner's yes, a licence with its credit, the file itself, little clash with the voice."""
+    return (t.get("status") == "approved" and bool(t.get("licence")) and bool(t.get("credit"))
+            and os.path.exists(path(t.get("file", "?"))) and t.get("measured", {}).get("clash", 1) <= 0.70)
+
+
 def choose(script, log=None):
+    """Never raises: any problem means the calm house music, so music can never stop a reel."""
+    house = {"mood": "none", "mood_reason": "-", "track": None}
+    try:
+        if not load("config/music.json", {"enabled": True}).get("enabled", True): return house | {"note": "music agent is switched off"}
+        return _choose(script, log)
+    except Exception as e:
+        return house | {"note": f"music agent failed ({type(e).__name__}): using the calm house music"}
+
+
+def _choose(script, log=None):
     lib, log = load(LIB, []), load(LOG, []) if log is None else log
     mood, reason = mood_of(script)
-    ok = [t for t in lib if t["status"] == "approved"]
+    ok = [t for t in lib if usable(t)]
     pool, note = [t for t in ok if mood in t["moods"]], ""
     if not pool and mood != "sad":
         pool = [t for t in ok if "neutral" in t["moods"]]; note = f"no approved {mood} track yet"
