@@ -1,0 +1,23 @@
+{
+  "id": "day026-am",
+  "day": 26,
+  "slot": "am",
+  "title": "Why AI still loses at jokes",
+  "status": "needs_review",
+  "problems": [
+    "length 93.3s, must be 60-90s"
+  ],
+  "words": 205,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 219,
+  "duration": 93.3,
+  "size_mb": 36.3,
+  "caption": "Day 26: Why AI still loses at jokes. AI news: comedy experts judged ChatGPT maker OpenAI's funny captions against humans.\n\nMercor, a US company, had an OpenAI model write captions for 141 New Yorker cartoons. Then 40 past finalists and winners of the famous caption contest judged blind.\nThey picked the human caption 74% of the time.\nWhy? The AI's ideas were original and witty. Too long, though, and not clear enough. Plot twist: AI judges liked the AI captions far more than people did.\n\nUse AI for ideas. Cut the caption yourself.\n\nWhich caption wins: AI's long one or the short one? \ud83d\udc47\n\nSend this to the friend whose captions are all ChatGPT.\n\nFollow for tonight's lesson. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#chatgpt",
+    "#instagramcaptions",
+    "#aihumor"
+  ]
+}
