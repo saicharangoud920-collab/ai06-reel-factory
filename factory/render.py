@@ -439,11 +439,15 @@ def build(script, out_dir):
         print(f"[{sid}] scene {i}/{len(scenes_in)} {sc['template']}: {dur / FPS:.1f}s", flush=True)
         t += dur
 
+    agent_on = os.environ.get("MUSIC_AGENT") == "1"  # the editor hands over an edit without music; the Music agent adds it last
+    if agent_on:
+        sfx = [x for x in sfx if not any(n in json.dumps(x) for n in ("whoosh", "riser"))]
+
     look = script.get("look") or ("news" if str(script.get("level", "")).lower() == "trending" else "class")
     src = ((script.get("research") or {}).get("sources") or [None])[0]
     source = re.sub(r"^https?://(www\.)?", "", src).split("/")[0] if src else None
     props = {"id": sid, "day": script["day"], "total": t, "scenes": scenes, "words": words_global,
-             "sfx": sfx, "music": pick_music(sid), "look": look, "source": source,
+             "sfx": sfx, "music": None if agent_on else pick_music(sid), "look": look, "source": source,
              "badge": script.get("badge"), "badgeSub": script.get("badge_sub"), "strap": script.get("strap"), "team": script.get("team"), "ticker": script.get("ticker")}
     props_path = os.path.join(work, "props.json")
     with open(props_path, "w") as f:
@@ -458,8 +462,21 @@ def build(script, out_dir):
 
     final_dir = os.path.join(out_dir, sid)
     reel = os.path.join(final_dir, "reel.mp4")
-    edit.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
-              "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", reel])
+    pick = None
+    if agent_on:
+        from ops import music_agent
+        hits = []
+        for sc in scenes:
+            c = sc["cues"]
+            k = c.get("hit") or c.get("reveal") or c.get("bust") or (c.get("steps") or c.get("events") or c.get("words") or [0])[0]
+            if k and int(k) < sc["dur"]:
+                hits.append(round((sc["from"] + int(k)) / FPS, 2))
+        timeline = {"cuts": [round(sc["from"] / FPS, 2) for sc in scenes[1:]], "moments": hits}
+        pick = music_agent.add(raw, script, reel, timeline, preview=os.environ.get("MUSIC_PREVIEW") == "1")
+        print("RESULT " + music_agent.explain(pick).replace("\n", "\nRESULT "), flush=True)
+    else:
+        edit.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                  "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", reel])
     edit.thumbnail(reel, os.path.join(final_dir, "thumb.jpg"), at=1.6)
 
     # review frames at the moments that matter (for checking the look without watching)
@@ -484,6 +501,10 @@ def build(script, out_dir):
         "render_seconds": round(time.time() - t0), **info,
         "caption": script.get("caption", ""), "hashtags": script.get("hashtags", []),
     }
+    if pick:
+        report["music"] = pick["track"]["title"] if pick["track"] else "house music"
+        if pick.get("caption_credit"):  # the licence asks for this line
+            report["caption"] = report["caption"].rstrip() + "\n\n🎵 " + pick["caption_credit"]
     with open(os.path.join(final_dir, "report.json"), "w") as f:
         json.dump(report, f, indent=2)
     shutil.rmtree(voice_dir, ignore_errors=True)
