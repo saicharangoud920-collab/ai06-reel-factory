@@ -1,0 +1,127 @@
+{
+ "id": "sample-shafali",
+ "title": "Shafali hits 1,000 in a year",
+ "mood": "sport",
+ "subs": {
+  "one thousand": "1,000",
+  "sixty one": "61",
+  "forty five": "45",
+  "eight hundred twenty four": "824",
+  "a thousand": "1,000"
+ },
+ "beats": [
+  {
+   "voice": "One thousand T20 runs. In a single year. No woman had ever done it.",
+   "big": [
+    [
+     "1,000 RUNS",
+     "one",
+     1.8
+    ]
+   ],
+   "shots": [
+    {
+     "id": 189868,
+     "fx": 0.6
+    },
+    {
+     "id": 110945,
+     "fx": 0.5
+    },
+    {
+     "id": 141750,
+     "fx": 0.55
+    }
+   ]
+  },
+  {
+   "voice": "Until Shafali Verma.",
+   "shots": [
+    {
+     "id": 109413,
+     "fx": 0.62
+    }
+   ]
+  },
+  {
+   "voice": "In South Africa, India's opener needed just nine more.",
+   "shots": [
+    {
+     "id": 302174,
+     "fx": 0.5
+    },
+    {
+     "id": 138691,
+     "fx": 0.5
+    }
+   ]
+  },
+  {
+   "voice": "She got them. And kept going. Sixty one not out, off forty five balls.",
+   "big": [
+    [
+     "61 NOT OUT",
+     "sixty",
+     2.0
+    ]
+   ],
+   "shots": [
+    {
+     "id": 281621,
+     "fx": 0.35
+    },
+    {
+     "id": 138868,
+     "fx": 0.6
+    },
+    {
+     "id": 17725,
+     "fx": 0.5
+    }
+   ]
+  },
+  {
+   "voice": "The old record? Eight hundred twenty four. She is past a thousand.",
+   "big": [
+    [
+     "OLD BEST 824",
+     "eight",
+     2.4
+    ]
+   ],
+   "shots": [
+    {
+     "id": 39549,
+     "fx": 0.35
+    },
+    {
+     "id": 187509,
+     "fx": 0.45
+    }
+   ]
+  },
+  {
+   "voice": "Then Richa Ghosh finished it with a six. India won by five wickets.",
+   "shots": [
+    {
+     "id": 189845,
+     "fx": 0.5
+    },
+    {
+     "id": 303115,
+     "fx": 0.5
+    }
+   ]
+  },
+  {
+   "voice": "See it. Simplify it. Solve it. That's SSS.",
+   "shots": [
+    {
+     "id": 32826,
+     "fx": 0.5
+    }
+   ],
+   "end": true
+  }
+ ]
+}

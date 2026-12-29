@@ -26,4 +26,12 @@ ck("not approved: refused",one(status="candidate") is None)
 ck("broken library: house music, no crash",use([{"status":"approved"}],[])["track"] is None and use(5,[])["track"] is None)
 o=M.load; M.load=lambda p,d: {"enabled":False} if p=="config/music.json" else o(p,d); ck("off switch works",M.choose(S,[])["track"] is None); M.load=o
 import re; src=open(M.__file__).read(); ck("no code that posts to Instagram",not re.search(r"media_publish|publish_reel|/media\b|\.comment\(|DELETE",src) and '"POST"' not in src)
+import subprocess as sp, tempfile, json
+d=tempfile.mkdtemp(); ed=d+"/e.mp4"
+sp.run(["ffmpeg","-v","error","-y","-f","lavfi","-i","color=red:s=270x480:d=2:r=30","-f","lavfi","-i","color=white:s=270x480:d=2:r=30","-f","lavfi","-i","color=blue:s=270x480:d=2:r=30","-f","lavfi","-i","sine=300:d=6","-filter_complex","[0][1][2]concat=n=3[v]","-map","[v]","-map","3:a",ed],check=True)
+e=M.study(ed); ck("sees both cuts at 2 s and 4 s",len(e["cuts"])==2 and abs(e["cuts"][0]-2)<.15 and abs(e["cuts"][1]-4)<.15)
+bad=copy.deepcopy(lib[:1]); open(d+"/bad.mp3","w").write("x"); bad[0]["file"]=d+"/bad.mp3"
+o=M.load; M.load=lambda p,q: bad if p==M.LIB else o(p,q); r=M.add(ed,{"id":"n","title":"cyber attack"},d+"/o.mp4"); M.load=o
+ck("a broken track still gives a finished reel with house music",os.path.getsize(d+"/o.mp4")>1000 and r["track"] is None)
+M.study=lambda *a:1/0; r=M.add(ed,{"id":"n","title":"cyber attack"},d+"/o2.mp4"); ck("cannot study the edit: still finishes",os.path.getsize(d+"/o2.mp4")>1000)
 sys.exit(not all(R))

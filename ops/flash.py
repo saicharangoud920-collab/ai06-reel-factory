@@ -7,7 +7,7 @@ UA = {"User-Agent": "ai06-reel-factory/1.0 (github.com/saicharangoud920-collab)"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SFX = os.path.join(ROOT, "remotion/public/sfx")
 W, H, FPS = 1080, 1920, 30
-work = "out/flash"; os.makedirs(work, exist_ok=True)
+work = "out/" + os.path.basename(sys.argv[2]).replace(".mp4", ""); os.makedirs(work, exist_ok=True)
 run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 
@@ -59,6 +59,7 @@ def ts(t):
 
 sc = json.load(open(sys.argv[1])); out = sys.argv[2]
 T, segs, voices, fx, ass, users = 0.0, [], [], [], [], set()
+shot_cuts, moments = [], []
 for bi, b in enumerate(sc["beats"]):
     vp = f"{work}/v{bi}.mp3"; raw = speak(b["voice"], vp)
     end = raw[-1]["end"] + (1.1 if b.get("end") else 0.22)
@@ -78,9 +79,9 @@ for bi, b in enumerate(sc["beats"]):
     bigs = []
     for text, key, d in b.get("big", []):
         w0 = next((w for w in raw if norm(w["text"]).startswith(key)), raw[0]); s = T + w0["start"]; e = min(s + d, T + end)
-        bigs.append((s, e)); size = 430 if len(text) <= 8 else 335; y = b.get('big_y', 760)
+        bigs.append((s, e)); size = 430 if len(text) <= 8 else min(335, int(3350 / len(text))); y = b.get('big_y', 760)
         ass.append(f"Dialogue: 2,{ts(s)},{ts(e)},Big,,0,0,0,,{{\\an5\\pos(540,{y})\\fs{size}\\fscx160\\fscy160\\alpha&HFF&\\t(0,90,\\fscx96\\fscy96\\alpha&H00&)\\t(90,170,\\fscx100\\fscy100)\\t(170,{int((e-s)*1000)},\\fscx106\\fscy106)}}{text}")
-        fx.append(("hit", s, 1.0))
+        fx.append(("hit", s, 1.0)); moments.append(round(s, 2))
     if not b.get("end"):
         for gi, g in enumerate(groups):
             ge = groups[gi + 1][0]["start"] if gi + 1 < len(groups) else end
@@ -112,6 +113,7 @@ for bi, b in enumerate(sc["beats"]):
             f"eq=contrast=1.06:brightness={lift}:saturation=1.3:gamma={s.get('gamma', 1.25)},drawbox=c=black@{dark}:t=fill,vignette=PI/9,format=yuv420p",
             "-frames:v", str(nf), "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-r", str(FPS), seg)
         segs.append(seg)
+        if len(segs) > 1: shot_cuts.append(round(T + cuts[k] / FPS, 2))
     for name in b.get("sfx", []): fx.append((name, T + .02, .5))
     voices.append((vp, T, end)); T += end
 total = T
@@ -146,11 +148,11 @@ for j, (name, t, vol) in enumerate(fx):
 # voice and effects first, then the Music agent picks and mixes the track
 stems = f + ["".join(vl) + f"amix={len(vl)}:normalize=0,highpass=f=85,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=0.1:ratio=3:attack=8:release=120:makeup=1.6,apad,atrim=0:{total:.3f}[vo]", "".join(xl) + f"amix={len(xl)}:normalize=0,apad,atrim=0:{total:.3f}[sx]"]
 run(*ins, "-filter_complex", ";".join(stems), "-map", "[vo]", f"{work}/voice.flac", "-map", "[sx]", f"{work}/sfx.flac")
+# 1) the finished edit, with voice and effects but no music   2) the Music agent studies it and adds the track
+edit = out.replace(".mp4", "-no-music.mp4"); timeline = {"cuts": shot_cuts, "moments": moments}
+run("-i", f"{work}/silent.mp4", "-i", f"{work}/voice.flac", "-i", f"{work}/sfx.flac", "-filter_complex", f"[0:v]ass={work}/s.ass:fontsdir=fonts[v];[1:a][2:a]amix=2:normalize=0,alimiter=limit=0.9:level=0[a]",
+    "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", edit)
+json.dump(timeline, open(out.replace(".mp4", "-timeline.json"), "w"))
 from ops import music_agent as agent
-pick = agent.choose(sc); track = pick["track"]
-music = os.path.join(ROOT, track["file"] if track else "remotion/public/music/ai06-ambient-1.mp3")
-run("-i", f"{work}/silent.mp4", "-i", f"{work}/voice.flac", "-i", f"{work}/sfx.flac", "-stream_loop", "-1", "-i", music,
-    "-filter_complex", f"[0:v]ass={work}/s.ass:fontsdir=fonts[v];" + agent.mix_filter(1, 2, 3, total), "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}",
-    "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out)
-print(f"RESULT music: {pick['mood']} ({pick['mood_reason']}) -> {track['title'] if track else 'house music'}; {', '.join(pick.get('why', [])) or pick['note']}; caption credit: {track['credit'] if track else 'none needed'}")
+print("RESULT " + agent.explain(agent.add(edit, sc, out, timeline, preview=True)).replace("\n", "\nRESULT "))
 print(f"RESULT ok {total:.1f}s, {len(segs)} shots, average {total/len(segs):.1f}s; creators: {', '.join(sorted(users))}")

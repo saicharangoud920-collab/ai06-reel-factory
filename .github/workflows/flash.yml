@@ -2,21 +2,21 @@ name: Sample - video-first reel (not posted)
 on:
   push:
     branches: [sample/video-first]
-    paths: [samples/bank-hits.json]
+    paths: [samples/bank-hits.json, samples/king.json, samples/shafali.json, ops/flash.py]
 permissions:
   contents: write
 jobs:
   flash:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg)
       - run: pip install -q -r requirements.txt numpy
-      - run: python3 ops/flash.py samples/bank-hits.json sample.mp4
+      - run: for n in bank-hits shafali king; do python3 ops/flash.py samples/$n.json $n.mp4 || exit 1; done
       - run: |
-          mkdir o && mv sample.mp4 o/ && cp out/flash/*.flac o/ && cd o && git init -q -b sample-out && git config user.name ai06-bot && git config user.email ai06-bot@users.noreply.github.com
+          mkdir o \&\& mv bank-hits.mp4 shafali.mp4 king.mp4 *.music.json o/ \&\& cd o && git init -q -b sample-out && git config user.name ai06-bot && git config user.email ai06-bot@users.noreply.github.com
           git add . && git commit -qm "video-first sample (not posted)"
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' '${{ github.token }}' | base64 -w0)" push -qf https://github.com/${{ github.repository }} sample-out

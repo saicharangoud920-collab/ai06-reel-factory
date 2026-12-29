@@ -1,4 +1,7 @@
-"""ai06 Music agent: watches Instagram's trending audio, matches a mood, scores tracks, mixes the winner, learns from views.
+"""ai06 Music agent: gets the FINISHED edit (no music), studies it, picks a track, lines it up with the edit and adds it.
+It also watches Instagram's trending audio and learns from views.
+
+python ops/music_agent.py add edit.mp4 script.json out.mp4 [timeline.json]   the main job
 
 python ops/music_agent.py monitor              save today's trending + mood ideas from Instagram, tell Telegram
 python ops/music_agent.py choose script.json   show the pick and the reasons
@@ -69,12 +72,14 @@ def views_by_track(log):
     return out
 
 
-def score(t, mood, log, views):
+def score(t, mood, log, views, edit=None):
     m, why, s = t["measured"], [], 0.0
     lo, hi = TEMPO[mood]; bpm = m["bpm"]
     ok = any(lo <= b <= hi for b in (bpm, bpm * 2, bpm / 2)); s += 20 if ok else 6; why.append(f"{bpm} BPM " + ("fits" if ok else "is off") + f" for {mood}")
     s += 30 * max(0, min(1, (0.75 - m["clash"]) / 0.45)); why.append(f"{'low' if m['clash'] < .4 else 'medium' if m['clash'] < .55 else 'high'} clash with the voice")
     s += 15 * min(1, m["beat"] / 1.5) if mood != "sad" else 15
+    if edit:
+        gap = abs(track_energy(m) - edit["energy"]); s += 20 * (1 - gap); why.append("energy " + ("matches" if gap < .2 else "is close to" if gap < .4 else "differs from") + " the edit")
     if t.get("favourite"): s += 25; why.append("you picked it")
     used = [e["track"] for e in log]
     if t["id"] in used[-3:]: s -= 30; why.append("used in the last 3 reels")
@@ -85,31 +90,31 @@ def score(t, mood, log, views):
     return round(s, 1), why
 
 
-def usable(t):
+def usable(t, preview=False):
     """Guardrails for a single track: the owner's yes, a licence with its credit, the file itself, little clash with the voice."""
-    return (t.get("status") == "approved" and bool(t.get("licence")) and bool(t.get("credit"))
+    return ((t.get("status") == "approved" or (preview and t.get("status") == "candidate")) and bool(t.get("licence")) and bool(t.get("credit"))
             and os.path.exists(path(t.get("file", "?"))) and t.get("measured", {}).get("clash", 1) <= 0.70)
 
 
-def choose(script, log=None):
+def choose(script, log=None, edit=None, preview=False):
     """Never raises: any problem means the calm house music, so music can never stop a reel."""
     house = {"mood": "none", "mood_reason": "-", "track": None}
     try:
         if not load("config/music.json", {"enabled": True}).get("enabled", True): return house | {"note": "music agent is switched off"}
-        return _choose(script, log)
+        return _choose(script, log, edit, preview)
     except Exception as e:
         return house | {"note": f"music agent failed ({type(e).__name__}): using the calm house music"}
 
 
-def _choose(script, log=None):
+def _choose(script, log=None, edit=None, preview=False):
     lib, log = load(LIB, []), load(LOG, []) if log is None else log
     mood, reason = mood_of(script)
-    ok = [t for t in lib if usable(t)]
+    ok = [t for t in lib if usable(t, preview)]
     pool, note = [t for t in ok if mood in t["moods"]], ""
     if not pool and mood != "sad":
         pool = [t for t in ok if "neutral" in t["moods"]]; note = f"no approved {mood} track yet"
     if not pool: return {"mood": mood, "mood_reason": reason, "track": None, "note": f"no approved {mood} track yet: using the calm house music"}
-    views = views_by_track(log); ranked = sorted(((score(t, mood, log, views), t) for t in pool), key=lambda x: -x[0][0])
+    views = views_by_track(log); ranked = sorted(((score(t, mood, log, views, edit), t) for t in pool), key=lambda x: -x[0][0])
     (s, why), t = ranked[0]
     return {"mood": mood, "mood_reason": reason, "track": t, "score": s, "why": why, "note": note, "others": [(x[1]["title"], x[0][0]) for x in ranked[1:4]]}
 
@@ -120,11 +125,94 @@ def remember(reel, pick):
     save(LOG, log[-300:])
 
 
-def mix_filter(voice, sfx, music, secs, out="a"):
-    """Music starts on its beat, drops under the voice, fades out at the end."""
-    return (f"[{voice}:a]loudnorm=I=-15:TP=-2,aresample=48000,aformat=channel_layouts=stereo,asplit[vo][key];[{sfx}:a]aresample=48000,volume=0.8[sx];"
+def onsets(file, secs=None):
+    """How strongly the sound hits at each moment (43 values a second)."""
+    import numpy as np
+    x = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", file, *(["-t", str(secs)] if secs else []), "-vn", "-ac", "1", "-ar", "22050", "-f", "f32le", "-"]), np.float32)
+    n = len(x) // 512; X = x[:n * 512].reshape(n, 512); S = np.log1p(20 * np.abs(np.fft.rfft(X * np.hanning(512), axis=1)))
+    return np.r_[0, np.maximum(np.diff(S, axis=0), 0).sum(1)], np.sqrt((X ** 2).mean(1)), 22050 / 512
+
+
+def study(video, timeline=None):
+    """Watch the finished edit: cuts, movement, light, colour, big moments and gaps in the voice."""
+    import numpy as np
+    w, h, fps = 54, 96, 15
+    v = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", video, "-an", "-vf", f"fps={fps},scale={w}:{h}", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"]), np.uint8).reshape(-1, h, w, 3).astype(np.float32) / 255
+    g = v[:, : int(h * .6)].mean(3); d = np.abs(np.diff(g, axis=0)).mean((1, 2))  # upper part: captions would look like movement
+    hist = np.stack([np.histogram(f, 24, (0, 1))[0] for f in g]) / g[0].size; hd = np.abs(np.diff(hist, axis=0)).sum(1)
+    peak = d / (np.median(d) + .004) ; cuts = []
+    for k in np.argsort(-(hd + d * 4)):
+        if (hd[k] > .45 or d[k] > .12) and all(abs(k - c) > fps * .5 for c in cuts): cuts.append(int(k))
+    cuts = sorted(cuts); still = np.ones(len(d), bool)
+    for c in cuts: still[max(0, c - 1):c + 4] = False
+    secs = len(v) / fps; move = float(d[still].mean()) if still.any() else 0.0
+    sat = float((v.max(3) - v.min(3)).mean()); light = float(g.mean())
+    _, r, af = onsets(video); quiet = r < .12 * np.percentile(r, 90); gaps, start = [], None
+    for k, q in enumerate(np.r_[quiet, False]):
+        if q and start is None: start = k
+        elif not q and start is not None:
+            if (k - start) / af > .35: gaps.append([round(start / af, 2), round(k / af, 2)])
+            start = None
+    pace = len(cuts) / secs * 60
+    tl = timeline or {}
+    return {"seconds": round(secs, 2), "cuts": tl.get("cuts") or [round((c + 1) / fps, 2) for c in cuts], "cuts_seen": len(cuts), "cuts_per_minute": round(pace, 1), "movement": round(move, 4),
+            "light": round(light, 2), "colour": round(sat, 2), "moments": tl.get("moments", []), "voice_gaps": gaps,
+            "energy": round(max(0, min(1, .55 * min(1, pace / 30) + .45 * min(1, move / .02))), 2)}
+
+
+def track_energy(m):
+    b = m["bpm"] * 2 if m["bpm"] < 85 else m["bpm"]
+    return max(0, min(1, .6 * (b - 75) / 95 + .4 * m["beat"] / 1.8))
+
+
+def line_up(music, edit):
+    """Slide the track along the edit until its strongest beats land on the big moments and cuts. Returns (start, share of moments on a beat)."""
+    import numpy as np
+    env, loud, fps = onsets(music); env = env / (np.percentile(env, 98) + 1e-6)
+    near = np.minimum(1.5, np.maximum.reduce([np.roll(env, k) for k in (-1, 0, 1)]))
+    marks = [(0.0, 2.0)] + [(m, 3.0) for m in edit["moments"]] + [(c, 1.0) for c in edit["cuts"]]
+    marks = [(int(t * fps), w) for t, w in marks if t < edit["seconds"] - .2]; need = int(edit["seconds"] * fps); last = len(env) - need - 2
+    if last <= 0: return 0.0, None
+    csum = np.r_[0, np.cumsum(loud)]; avg = (csum[need:need + last] - csum[:last]) / need; floor = .85 * np.median(avg)
+    tot = np.zeros(last)
+    for t, w in marks: tot += w * near[t:t + last]
+    tot[avg < floor] = -1; o = int(np.argmax(tot))
+    hit = [near[o + int(m * fps)] > .5 for m in edit["moments"] if m < edit["seconds"] - .2]
+    return round(max(0, o / fps - .02), 3), (round(sum(hit) / len(hit), 2) if hit else None)
+
+
+def mix_filter(edit, music, secs, moments=(), out="a"):
+    """Music drops under the voice, lifts for a moment at each big number, and fades out at the end."""
+    lift = "+".join(["1"] + [f"0.5*gte(t,{m:.2f})*exp(-3*(t-{m:.2f}))" for m in moments])
+    return (f"[{edit}:a]loudnorm=I=-15:TP=-2,aresample=48000,aformat=channel_layouts=stereo,asplit[vo][key];"
             f"[{music}:a]loudnorm=I=-19:TP=-3:LRA=7,aresample=48000,aformat=channel_layouts=stereo,equalizer=f=2200:t=q:w=0.8:g=-4,afade=t=in:d=0.15,afade=t=out:st={secs-1.6:.2f}:d=1.6[mu];"
-            f"[mu][key]sidechaincompress=threshold=0.03:ratio=4:attack=15:release=280[md];[vo][sx][md]amix=3:normalize=0:duration=first,atrim=0:{secs:.3f},alimiter=limit=0.84:level=0,volume=1dB[{out}]")
+            f"[mu][key]sidechaincompress=threshold=0.03:ratio=4:attack=15:release=280,volume='{lift}':eval=frame[md];[vo][md]amix=2:normalize=0:duration=first,atrim=0:{secs:.3f},alimiter=limit=0.84:level=0,volume=1dB[{out}]")
+
+
+def add(video, script, out, timeline=None, preview=False):
+    """The whole job. A reel always comes out: chosen track, else house music, else the edit as it is."""
+    try: edit = study(video, timeline)
+    except Exception as e: print("could not study the edit:", type(e).__name__, str(e)[:120]); edit = None
+    secs = edit["seconds"] if edit else float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
+    pick = choose(script, edit=edit, preview=preview); t = pick["track"]; house = path("remotion/public/music/ai06-ambient-1.mp3")
+    for music in ([path(t["file"])] if t else []) + [house]:
+        try:
+            start, on_beat = line_up(music, edit) if edit and music != house else (0.0, None)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-ss", str(start), "-stream_loop", "-1", "-i", music, "-filter_complex", mix_filter(0, 1, secs, edit["moments"] if edit else ()),
+                            "-map", "0:v", "-map", "[a]", "-t", f"{secs:.3f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+            if music == house: pick = pick | {"track": None}
+            pick |= {"edit": edit, "start": start, "moments_on_beat": on_beat, "caption_credit": pick["track"]["credit"] if pick["track"] else ""}; break
+        except Exception as e: print("mix failed:", os.path.basename(music), type(e).__name__)
+    else:
+        import shutil; shutil.copy(video, out); pick = pick | {"track": None, "note": "no music could be added"}
+    json.dump(pick, open(out + ".music.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    return pick
+
+
+def explain(p):
+    t, e = p["track"], p.get("edit") or {}
+    return "\n".join([f"mood: {p['mood']} ({p['mood_reason']})", f"edit: {len(e.get('cuts', []))} cuts, {e.get('cuts_per_minute')}/min, movement {e.get('movement')}, light {e.get('light')}, energy {e.get('energy')}, {len(e.get('voice_gaps', []))} voice gaps, {len(e.get('moments', []))} big moments",
+                      f"track: {t['title'] if t else 'house music'}" + (f", score {p.get('score')}, from {p.get('start')}s, big moments on a beat: {p.get('moments_on_beat')}" if t else ""), "why: " + (", ".join(p.get("why", [])) or p.get("note", "")), f"next best: {p.get('others')}"])
 
 
 def telegram(text):
@@ -172,6 +260,7 @@ def monitor():
 def main():
     cmd, *a = sys.argv[1:] or ["help"]
     if cmd == "monitor": monitor()
+    elif cmd == "add": print(explain(add(a[0], json.load(open(a[1])), a[2], json.load(open(a[3])) if len(a) > 3 else None)))
     elif cmd == "choose":
         s = json.load(open(a[0])); p = choose(s); t = p["track"]
         print(f"{s.get('title') or s['id']}\n  mood  {p['mood']} ({p['mood_reason']})\n  track {t['title'] + ' · score ' + str(p['score']) if t else '-'}\n  why   {', '.join(p.get('why', [])) or p['note']}")

@@ -1,0 +1,139 @@
+{
+ "id": "sample-king",
+ "title": "King day 1: Rs 99 crore worldwide",
+ "mood": "happy",
+ "subs": {
+  "ninety nine crore": "₹99 crore",
+  "thirty percent": "30%",
+  "seventy four percent": "74%",
+  "a hundred crore": "₹100 crore",
+  "ninety five lakh": "₹95 lakh"
+ },
+ "beats": [
+  {
+   "voice": "Ninety nine crore rupees. Worldwide. On day one.",
+   "big": [
+    [
+     "₹99 CRORE",
+     "ninety",
+     2.0
+    ]
+   ],
+   "shots": [
+    {
+     "id": 187511,
+     "fx": 0.5
+    },
+    {
+     "id": 396173,
+     "fx": 0.5
+    }
+   ]
+  },
+  {
+   "voice": "That's the reported opening for Shah Rukh Khan's King.",
+   "shots": [
+    {
+     "id": 80685,
+     "fx": 0.5
+    },
+    {
+     "id": 1630,
+     "fx": 0.5
+    }
+   ]
+  },
+  {
+   "voice": "But the day started slow. Hindi morning shows were just thirty percent full.",
+   "big": [
+    [
+     "30% FULL",
+     "thirty",
+     1.5
+    ]
+   ],
+   "shots": [
+    {
+     "id": 246231,
+     "fx": 0.5
+    },
+    {
+     "id": 9615,
+     "fx": 0.5
+    },
+    {
+     "id": 197970,
+     "fx": 0.4
+    }
+   ]
+  },
+  {
+   "voice": "By night? Reportedly seventy four percent.",
+   "big": [
+    [
+     "74% FULL",
+     "seventy",
+     1.6
+    ]
+   ],
+   "shots": [
+    {
+     "id": 2742,
+     "fx": 0.5
+    },
+    {
+     "id": 236098,
+     "fx": 0.5
+    }
+   ]
+  },
+  {
+   "voice": "It is his third biggest opening in India, behind only Jawan and Pathaan.",
+   "shots": [
+    {
+     "id": 24544,
+     "fx": 0.3,
+     "ss": 4
+    },
+    {
+     "id": 386734,
+     "fx": 0.5
+    },
+    {
+     "id": 15936,
+     "fx": 0.55
+    }
+   ]
+  },
+  {
+   "voice": "And it missed a hundred crore by just ninety five lakh. So close!",
+   "big": [
+    [
+     "₹95 LAKH SHORT",
+     "ninety",
+     2.0
+    ]
+   ],
+   "shots": [
+    {
+     "id": 5154,
+     "fx": 0.5
+    },
+    {
+     "id": 110366,
+     "fx": 0.5
+    }
+   ]
+  },
+  {
+   "voice": "See it. Simplify it. Solve it. That's SSS.",
+   "shots": [
+    {
+     "id": 32826,
+     "fx": 0.5
+    }
+   ],
+   "end": true
+  }
+ ]
+}
