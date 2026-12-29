@@ -10,7 +10,7 @@
   "words": 195,
   "scenes": 9,
   "music": "music/ai06-ambient-1.mp3",
-  "render_seconds": 372,
+  "render_seconds": 294,
   "duration": 93.6,
   "size_mb": 33.8,
   "caption": "Day 26: Overfitting: memorising instead of learning\nWhat overfitting means in machine learning: when AI memorises instead of learning.\n\nRaju memorised the red car. Salim learned the temple.\nNext morning the car was gone, and only Salim found the house.\nAn AI that memorises the noise aces practice and fails on new data.\n\nAre you a Raju or a Salim when you give directions? \ud83d\udc47\n\nFollow for Day 27. See it. Simplify it. Solve it. That's SSS.",
