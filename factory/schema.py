@@ -54,6 +54,20 @@ def validate(script):
         for k in REQUIRED[t]:
             if k not in s.get("params", {}):
                 errs.append(f"scene {i} ({t}): missing param '{k}'")
+        prm = s.get("params", {})
+        # value types the animation code relies on (a wrong type crashes the whole render)
+        for k in ("accent", "accentWords", "lines", "steps", "events", "points"):
+            v = prm.get(k)
+            if v is None or (k == "accent" and t == "statement"):
+                continue
+            if not isinstance(v, list):
+                errs.append(f"scene {i} ({t}): '{k}' must be a list, got {type(v).__name__} {v!r}")
+        for side in ("left", "right"):
+            if side in prm and not isinstance(prm[side], dict):
+                errs.append(f"scene {i} ({t}): '{side}' must be an object with title and points")
+        for k in ("value",):
+            if k in prm and not isinstance(prm[k], (int, float)):
+                errs.append(f"scene {i} ({t}): '{k}' must be a number, got {prm[k]!r}")
     tags = script.get("hashtags", [])
     if len(tags) > 5:
         errs.append(f"{len(tags)} hashtags; Instagram counts at most 5 (use 3-5 specific topic tags)")
