@@ -38,8 +38,9 @@
    "voice": "Until Shafali Verma.",
    "shots": [
     {
-     "id": 109413,
-     "fx": 0.62
+     "id": 189868,
+     "fx": 0.3,
+     "ss": 12
     }
    ]
   },
@@ -117,7 +118,7 @@
    "voice": "See it. Simplify it. Solve it. That's SSS.",
    "shots": [
     {
-     "id": 32826,
+     "id": 187511,
      "fx": 0.5
     }
    ],
