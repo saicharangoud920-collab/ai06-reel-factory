@@ -1,0 +1,158 @@
+{
+  "id": "ipl-053",
+  "day": 27,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "87 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Nahid Rana: Rajasthan's ₹15 crore question",
+  "highlights": [
+    "Nahid",
+    "NOC",
+    "Rajasthan"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Rajasthan paid fifteen crore for Nahid. You might not see him play.",
+      "params": {
+        "headline": "₹15 Cr. Will he play?",
+        "accent": [
+          "play?"
+        ],
+        "sub": "Nahid Rana · RR"
+      },
+      "team": "RR"
+    },
+    {
+      "template": "counter",
+      "voice": "At the Goa auction, Rajasthan Royals bought Bangladesh fast bowler Nahid Rana for fifteen crore. That's the most ever paid for a Bangladeshi player in the IPL.",
+      "params": {
+        "label": "Nahid Rana to RR",
+        "value": 15,
+        "prefix": "₹",
+        "suffix": " Cr",
+        "sub": "Bangladesh record"
+      },
+      "team": "RR"
+    },
+    {
+      "template": "timeline",
+      "voice": "So why are fans worried? Remember Mustafizur Rahman. In December twenty twenty five, Kolkata bought him for nine crore twenty lakh, the old record. In January, amid India Bangladesh tensions, the BCCI told Kolkata to release him.",
+      "params": {
+        "title": "The Mustafizur story",
+        "accent": [
+          "Mustafizur"
+        ],
+        "events": [
+          {
+            "year": "Dec'25",
+            "label": "KKR buy ₹9.2 Cr"
+          },
+          {
+            "year": "Jan'26",
+            "label": "BCCI: release him"
+          },
+          {
+            "year": "Dec'26",
+            "label": "RR buy Rana ₹15 Cr"
+          },
+          {
+            "year": "Now",
+            "label": "Fans worried again"
+          }
+        ]
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "statement",
+      "voice": "This time looks different. Rajasthan coach Kumar Sangakkara says they have clarity on his availability, from the IPL Governing Council and the Bangladesh board. The BCCI secretary reportedly says the board checked with the Indian government first.",
+      "params": {
+        "headline": "This time: clarity",
+        "accent": "green",
+        "accentWords": [
+          "clarity"
+        ],
+        "lines": [
+          "IPL council: clear",
+          "Bangladesh board: clear",
+          "Govt consulted (reported)"
+        ]
+      },
+      "team": "RR"
+    },
+    {
+      "template": "mythfact",
+      "voice": "Some fans think he's fully cleared. Actually, no formal NOC, the board's permission letter, has been issued yet, per the latest reports.",
+      "params": {
+        "myth": "Rana is fully cleared",
+        "fact": "No formal NOC issued yet"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "And two more hurdles. One, fitness: a side strain in July, and reportedly dengue in November. Two, the calendar: Bangladesh play a Test at Lord's from twenty eighth May, two days before the IPL final.",
+      "params": {
+        "title": "Two more hurdles",
+        "accent": [
+          "hurdles"
+        ],
+        "steps": [
+          "Side strain, dengue",
+          "Lord's Test 28 May",
+          "IPL final 30 May"
+        ]
+      },
+      "team": "RR"
+    },
+    {
+      "template": "photo",
+      "voice": "Rajasthan's season starts on twenty seventh March, eighty seven days from today.",
+      "params": {
+        "query": "Sawai Mansingh Stadium Jaipur",
+        "label": "87 days to clear it",
+        "accent": [
+          "87"
+        ],
+        "stat": "Season starts 27 March",
+        "tag": "RR HOME"
+      },
+      "team": "RR"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: if both boards stay on the same page, Rajasthan get a rare fast bowler. Will Nahid Rana play IPL twenty twenty seven? Comment yes or no. Next, at four PM: two captains, ten trophies.",
+      "params": {
+        "text": "₹15 Cr, one NOC pending",
+        "accent": [
+          "NOC"
+        ],
+        "next": "4 PM: Dhoni vs Rohit, 10 titles"
+      },
+      "team": "RR"
+    }
+  ],
+  "caption": "IPL 2027 news: will Nahid Rana play for Rajasthan Royals?\n\n💰 Rajasthan Royals bought the Bangladesh pacer for ₹15 Cr, a record for a Bangladeshi player.\n📜 In January 2026, KKR released Mustafizur Rahman on BCCI instructions. This time, Kumar Sangakkara says RR have clarity from the IPL Governing Council and the BCB.\n⏳ No formal NOC yet, per the latest reports. Fitness and a Lord's Test from 28 May are the other hurdles.\n\nTell me: Will Nahid Rana play IPL 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#rajasthanroyals",
+    "#nahidrana"
+  ],
+  "first_comment": "If Nahid Rana can't play the full season, who should Rajasthan bring in? 👇",
+  "research": {
+    "why": "Fresh report (29 Dec): RR's ₹15 Cr Nahid Rana still awaits a formal NOC; fans recall KKR's Mustafizur release",
+    "sources": [
+      "https://cricketaddictor.com/cricket-news/nahid-rana-could-face-mustafizur-rahmans-fate-in-ipl-2027-amid-political-tensions-467541/",
+      "https://www.dailywaadaa.com/cricket/2026/12/16/weve-got-clarity-in-terms-of-his-availability-both-from-the-ipl-governing-council-and-bcb-sangakkara-on-ranas-noc",
+      "https://www.newsonair.gov.in/kkr-releases-bangladesh-pacer-mustafizur-rahman-following-bcci-instructions"
+    ]
+  },
+  "ticker": "NAHID RANA → RR ₹15 CR   ●   BANGLADESH RECORD   ●   'CLARITY' FROM IPL GC AND BCB: SANGAKKARA   ●   NO FORMAL NOC YET (REPORTED)   ●   SEASON STARTS 27 MARCH"
+}
