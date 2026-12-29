@@ -1,0 +1,24 @@
+{
+  "id": "ipl-054",
+  "day": 27,
+  "slot": "extra",
+  "title": "Dhoni vs Rohit: ten trophies, two captains",
+  "status": "needs_review",
+  "problems": [
+    "length 99.8s, must be 60-90s"
+  ],
+  "words": 203,
+  "scenes": 9,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 607,
+  "duration": 99.8,
+  "size_mb": 56.7,
+  "caption": "Dhoni vs Rohit: the two IPL captains with five titles each\n\n\ud83c\udfc6 MS Dhoni led CSK to titles in 2010, 2011, 2018, 2021 and 2023. Rohit Sharma led MI to titles in 2013, 2015, 2017, 2019 and 2020.\n\ud83d\udcca That's 10 of 19 IPL seasons. Rohit captained MI in five finals and won all five.\n\ud83d\udd01 IPL 2027: Dhoni is now CSK team mentor, Rohit is MI captain again.\n\nTell me: Dhoni or Rohit, who's the better IPL captain? \ud83d\udc47",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#msdhoni",
+    "#rohitsharma"
+  ]
+}
