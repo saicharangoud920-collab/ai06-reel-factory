@@ -313,8 +313,24 @@ def _commons_video(query, dest, used, tmp, ua):
     raise RuntimeError(f"no free footage found for '{query}'")
 
 
+def normalize(script):
+    """Writers sometimes give `accent` as a colour name. Only `statement` takes a colour there;
+    every other template wants a list of words, so a string would crash the render."""
+    for sc in script.get("scenes", []):
+        p = sc.get("params", {})
+        for k in ("accent", "accentWords"):
+            v = p.get(k)
+            if v is None or isinstance(v, list):
+                continue
+            if sc.get("template") == "statement" and k == "accent":
+                continue
+            p[k] = [] if k == "accent" and v.lower() in ("red", "amber", "green", "blue", "purple", "gold") else [str(v)]
+    return script
+
+
 def build(script, out_dir):
     from .tts import synthesize
+    normalize(script)
     lang = script.get("lang", "en")
 
     sid = script["id"]
