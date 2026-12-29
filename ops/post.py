@@ -140,8 +140,29 @@ def post_extras(tg, cfg, st):
     ig = Instagram()
     if not ig.ok:
         return
-    for e in sorted(due, key=lambda e: e["at"])[:2]:
-        post_one(tg, ig, st, e["id"])
+    # One bad reel must never block the ones behind it: skip reels with no video, and carry on after a failed post.
+    alerted = st.setdefault("no_video_alerted", [])
+    live = 0
+    for e in sorted(due, key=lambda e: e["at"]):
+        rid = e["id"]
+        if not os.path.exists(os.path.join(PREVIEWS, f"{rid}.mp4")):
+            print(f"{rid} has no video; skipped")
+            if rid not in alerted:  # one alert per reel, not one per run
+                alerted.append(rid)
+                del alerted[:-50]
+                save("state/state.json", st)
+                try:
+                    tg.send(f"⚠️ {rid} has no video, so I skipped it and moved on to the next reel. "
+                            "It will still post if the video is ready within 6 hours of its time.")
+                except Exception as err:
+                    print("alert failed:", err)
+            continue
+        try:
+            live += bool(post_one(tg, ig, st, rid))
+        except Exception as err:  # post_one already told Telegram
+            print(f"posting {rid} failed:", err)
+        if live == 2:  # at most two extras per run
+            break
 
 
 def main():
