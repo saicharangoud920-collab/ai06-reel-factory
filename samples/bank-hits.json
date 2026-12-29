@@ -1,20 +1,177 @@
-{"id":"sample-bank-hits",
- "subs":{"ninety two crore rupees":"₹92 crore","four hundred nineteen crore":"₹419 crore","one nine three zero":"1930","five times":"5 times","a thousand":"1,000"},
- "beats":[
-  {"voice":"Ten Indian banks. Hit by cyber attacks. In just two weeks.","big":[["10 BANKS","ten",1.5]],
-   "shots":[{"id":218536,"fx":0.5},{"id":289001,"fx":0.48},{"id":384501,"fx":0.72}],"sfx":["impact","glitch"]},
-  {"voice":"SBI, Axis, Kotak, Bank of India. All of them reported incidents.",
-   "shots":[{"id":24544,"fx":0.45},{"id":47023,"fx":0.42},{"id":201748,"fx":0.65}]},
-  {"voice":"At one bank, fraudsters reportedly took ninety two crore rupees. In over a thousand fake transfers.","big":[["₹92 CRORE","ninety",2.2]],
-   "shots":[{"id":289008,"fx":0.45},{"id":396173,"fx":0.5},{"id":380334,"fx":0.5}]},
-  {"voice":"And they reportedly got past the OTP.",
-   "shots":[{"id":169445,"fx":0.55}],"sfx":["chime"]},
-  {"voice":"This year, cyber losses at RBI regulated firms hit four hundred nineteen crore. More than five times last year.","big":[["₹419 CRORE","four",2.4]],
-   "shots":[{"id":132378,"fx":0.5},{"id":33805,"fx":0.45},{"id":391370,"fx":0.5}]},
-  {"voice":"So tonight, do three things.","shots":[{"id":8698,"fx":0.35}]},
-  {"voice":"One. Check your December bank debits.","shots":[{"id":202987,"fx":0.55}]},
-  {"voice":"Two. Never share your OTP.","shots":[{"id":204527,"fx":0.5}]},
-  {"voice":"Three. Money gone? Call one nine three zero. Immediately.","big":[["CALL 1930","one",2.0]],
-   "shots":[{"id":204421,"fx":0.25},{"id":304045,"fx":0.45}]},
-  {"voice":"See it. Simplify it. Solve it. That's SSS.","shots":[{"id":153283,"fx":0.5}],"end":true}
- ]}
+{
+ "id": "sample-bank-hits",
+ "subs": {
+  "ninety two crore rupees": "₹92 crore",
+  "four hundred nineteen crore": "₹419 crore",
+  "one nine three zero": "1930",
+  "five times": "5 times",
+  "a thousand": "1,000"
+ },
+ "beats": [
+  {
+   "voice": "Ten Indian banks. Hit by cyber attacks. In just two weeks.",
+   "big": [
+    [
+     "10 BANKS",
+     "ten",
+     1.5
+    ]
+   ],
+   "shots": [
+    {
+     "id": 218536,
+     "fx": 0.5
+    },
+    {
+     "id": 238453,
+     "fx": 0.3
+    },
+    {
+     "id": 384501,
+     "fx": 0.72
+    }
+   ],
+   "sfx": [
+    "impact",
+    "glitch"
+   ],
+   "big_y": 1000
+  },
+  {
+   "voice": "SBI, Axis, Kotak, Bank of India. All reported incidents.",
+   "shots": [
+    {
+     "id": 24544,
+     "fx": 0.3,
+     "ss": 4
+    },
+    {
+     "id": 169446,
+     "fx": 0.4
+    },
+    {
+     "id": 201748,
+     "fx": 0.65
+    }
+   ]
+  },
+  {
+   "voice": "At one bank, fraudsters reportedly took ninety two crore rupees. In over a thousand fake transfers.",
+   "big": [
+    [
+     "₹92 CRORE",
+     "ninety",
+     2.2
+    ]
+   ],
+   "shots": [
+    {
+     "id": 289008,
+     "fx": 0.45
+    },
+    {
+     "id": 396173,
+     "fx": 0.5
+    },
+    {
+     "id": 380334,
+     "fx": 0.5
+    }
+   ]
+  },
+  {
+   "voice": "And they reportedly got past the OTP.",
+   "shots": [
+    {
+     "id": 169445,
+     "fx": 0.55
+    }
+   ],
+   "sfx": [
+    "chime"
+   ]
+  },
+  {
+   "voice": "This year, cyber losses at RBI regulated firms hit four hundred nineteen crore. More than five times last year.",
+   "big": [
+    [
+     "₹419 CRORE",
+     "four",
+     2.4
+    ]
+   ],
+   "shots": [
+    {
+     "id": 132378,
+     "fx": 0.5
+    },
+    {
+     "id": 33805,
+     "fx": 0.45
+    },
+    {
+     "id": 391370,
+     "fx": 0.5
+    }
+   ]
+  },
+  {
+   "voice": "So do this tonight.",
+   "shots": [
+    {
+     "id": 8698,
+     "fx": 0.35
+    }
+   ]
+  },
+  {
+   "voice": "One. Check your December debits.",
+   "shots": [
+    {
+     "id": 202987,
+     "fx": 0.55
+    }
+   ]
+  },
+  {
+   "voice": "Two. Never share your OTP.",
+   "shots": [
+    {
+     "id": 204527,
+     "fx": 0.5
+    }
+   ]
+  },
+  {
+   "voice": "Three. Money gone? Call one nine three zero, fast.",
+   "big": [
+    [
+     "CALL 1930",
+     "one",
+     2.0
+    ]
+   ],
+   "shots": [
+    {
+     "id": 204421,
+     "fx": 0.25,
+     "ss": 5
+    },
+    {
+     "id": 304045,
+     "fx": 0.45
+    }
+   ]
+  },
+  {
+   "voice": "See it. Simplify it. Solve it. That's SSS.",
+   "shots": [
+    {
+     "id": 153283,
+     "fx": 0.5
+    }
+   ],
+   "end": true
+  }
+ ]
+}

@@ -71,15 +71,15 @@ for bi, b in enumerate(sc["beats"]):
         if k >= 0: pos = k + len(w["text"]); w["stop"] = src[pos:pos + 1] in ".?,"
     ends = {round(w["end"], 3) for w in raw if w["stop"]}
     for w in words:
-        if g and (len(g) == 3 or sum(len(x["text"]) for x in g) + len(w["text"]) > 15): groups.append(g); g = []
+        if g and (len(g) == 3 or sum(len(x["text"]) for x in g) + len(w["text"]) > 14): groups.append(g); g = []
         g.append(w)
         if round(w["end"], 3) in ends: groups.append(g); g = []
     if g: groups.append(g)
     bigs = []
     for text, key, d in b.get("big", []):
         w0 = next((w for w in raw if norm(w["text"]).startswith(key)), raw[0]); s = T + w0["start"]; e = min(s + d, T + end)
-        bigs.append((s, e)); size = 230 if len(text) <= 9 else 200
-        ass.append(f"Dialogue: 2,{ts(s)},{ts(e)},Big,,0,0,0,,{{\\an5\\pos(540,800)\\fs{size}\\fscx160\\fscy160\\alpha&HFF&\\t(0,90,\\fscx96\\fscy96\\alpha&H00&)\\t(90,170,\\fscx100\\fscy100)\\t(170,{int((e-s)*1000)},\\fscx106\\fscy106)}}{text}")
+        bigs.append((s, e)); size = 430 if len(text) <= 8 else 335; y = b.get('big_y', 760)
+        ass.append(f"Dialogue: 2,{ts(s)},{ts(e)},Big,,0,0,0,,{{\\an5\\pos(540,{y})\\fs{size}\\fscx160\\fscy160\\alpha&HFF&\\t(0,90,\\fscx96\\fscy96\\alpha&H00&)\\t(90,170,\\fscx100\\fscy100)\\t(170,{int((e-s)*1000)},\\fscx106\\fscy106)}}{text}")
         fx.append(("impact", s, .9))
     if not b.get("end"):
         for gi, g in enumerate(groups):
@@ -90,10 +90,10 @@ for bi, b in enumerate(sc["beats"]):
                 pop = "\\fscx88\\fscy88\\t(0,70,\\fscx100\\fscy100)" if wi == 0 else ""
                 ass.append(f"Dialogue: 1,{ts(s)},{ts(e)},Cap,,0,0,0,,{{\\an5\\pos(540,1310){pop}}}{line}")
     else:
-        for (txt, y, sty), w in zip((("SEE IT.", 620, "Big"), ("SIMPLIFY IT.", 800, "Big"), ("SOLVE IT.", 980, "Big"), ("SSS", 1230, "Sss")), [groups[0][0], groups[1][0], groups[2][0], groups[-1][-1]]):
-            ass.append(f"Dialogue: 2,{ts(T+w['start'])},{ts(T+end)},{sty},,0,0,0,,{{\\an5\\pos(540,{y})\\fs{170 if sty=='Big' else 300}\\fscx130\\fscy130\\t(0,100,\\fscx100\\fscy100)}}{txt}")
+        for (txt, y, sty), w in zip((("SEE IT.", 520, "Big"), ("SIMPLIFY IT.", 760, "Big"), ("SOLVE IT.", 1000, "Big"), ("SSS", 1310, "Sss")), [groups[0][0], groups[1][0], groups[2][0], groups[-1][-1]]):
+            ass.append(f"Dialogue: 2,{ts(T+w['start'])},{ts(T+end)},{sty},,0,0,0,,{{\\an5\\pos(540,{y})\\fs{260 if sty=='Big' else 430}\\fscx130\\fscy130\\t(0,100,\\fscx100\\fscy100)}}{txt}")
             fx.append(("pop", T + w["start"], .6))
-        ass.append(f"Dialogue: 2,{ts(T+groups[-1][-1]['start'])},{ts(T+end)},Tag,,0,0,0,,{{\\an5\\pos(540,1430)\\fs58}}@ai_engineer06")
+        ass.append(f"Dialogue: 2,{ts(T+groups[-1][-1]['start'])},{ts(T+end)},Tag,,0,0,0,,{{\\an5\\pos(540,1560)\\fs84}}@ai_engineer06")
     # shots
     n = len(b["shots"]); frames = round((T + end) * FPS) - round(T * FPS)
     cuts = [round(frames * k / n) for k in range(n + 1)]
@@ -106,11 +106,11 @@ for bi, b in enumerate(sc["beats"]):
         ss = s.get("ss", min(1.0, max(0, dur(src_p) - d - .3)))
         seg = f"{work}/s{len(segs):02d}.mp4"
         z = f"(1.02+0.07*t/{d:.3f}+0.10*exp(-t*12))"
-        dark = 0.45 if b.get("end") else 0.10
+        dark = 0.45 if b.get("end") else 0.0; lift = s.get("lift", 0.05)
         run("-stream_loop", "-1", "-ss", f"{ss:.2f}", "-i", src_p, "-an", "-vf",
             f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-{W})*{s.get('fx', .5)}:(ih-{H})/2,setsar=1,"
             f"scale=w='2*trunc({W}*{z}/2)':h='2*trunc({H}*{z}/2)':eval=frame:flags=bicubic,crop={W}:{H},"
-            f"eq=contrast=1.08:saturation=1.12:gamma=1.04,drawbox=c=black@{dark}:t=fill,vignette=PI/5,format=yuv420p",
+            f"eq=contrast=1.06:brightness={lift}:saturation=1.3:gamma={s.get('gamma', 1.25)},drawbox=c=black@{dark}:t=fill,vignette=PI/9,format=yuv420p",
             "-frames:v", str(nf), "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-r", str(FPS), seg)
         segs.append(seg)
         if segs[1:]: fx.append(("whoosh", T + cuts[k] / FPS - .12, .35 if k else .5))
@@ -119,7 +119,7 @@ for bi, b in enumerate(sc["beats"]):
 total = T
 open(f"{work}/list.txt", "w").write("".join(f"file '{os.path.abspath(s)}'\n" for s in segs))
 run("-f", "concat", "-safe", "0", "-i", f"{work}/list.txt", "-c", "copy", f"{work}/silent.mp4")
-ass.append(f"Dialogue: 0,{ts(0)},{ts(total)},Tag,,0,0,0,,{{\\an5\\pos(540,1560)\\fs30\\alpha&H60&}}Illustrative footage: Pixabay")
+ass.append(f"Dialogue: 0,{ts(0)},{ts(total)},Tag,,0,0,0,,{{\\an5\\pos(540,1700)\\fs40\\alpha&H50&}}Illustrative footage: Pixabay")
 open(f"{work}/s.ass", "w").write(f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -127,7 +127,7 @@ PlayResY: {H}
 WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Poppins,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,1,7,4,5,40,40,0,1
+Style: Cap,Poppins,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,1,10,5,5,40,40,0,1
 Style: Big,Anton,220,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,2,0,1,8,8,5,20,20,0,1
 Style: Sss,Anton,300,&H000B9EF5,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,6,0,1,8,8,5,20,20,0,1
 Style: Tag,Poppins,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,1,3,1,5,20,20,0,1
