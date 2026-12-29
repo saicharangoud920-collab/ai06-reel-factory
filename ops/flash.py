@@ -149,4 +149,8 @@ f += ["".join(vl) + f"amix={len(vl)}:normalize=0,highpass=f=85,equalizer=f=250:t
       f"[{m}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.75[m0]", f"[{m+2}:a]volume=0.35[pu]", "[m0][pu]amix=2:normalize=0,afade=t=in:d=0.4[mu]", "[mu][key]sidechaincompress=threshold=0.04:ratio=4:attack=30:release=450[md]",
       f"[vo][sx][md]amix=3:normalize=0:duration=longest,atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]", f"[{m+1}:v]ass={work}/s.ass:fontsdir=fonts[v]"]
 run(*ins, "-filter_complex", ";".join(f), "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out)
+# separate voice and effects tracks, so music can be tried without a new render
+sub = [x for x in f if re.match(r"\[\d+:a\]", x) and re.search(r"\[[vx]\d+\]$", x)]
+sub += ["".join(vl) + f"amix={len(vl)}:normalize=0,highpass=f=85,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=0.1:ratio=3:attack=8:release=120:makeup=1.6,apad,atrim=0:{total:.3f}[vo]", "".join(xl) + f"amix={len(xl)}:normalize=0,apad,atrim=0:{total:.3f}[sx]"]
+run(*ins, "-filter_complex", ";".join(sub), "-map", "[vo]", f"{work}/voice.flac", "-map", "[sx]", f"{work}/sfx.flac")
 print(f"RESULT ok {total:.1f}s, {len(segs)} shots, average {total/len(segs):.1f}s; creators: {', '.join(sorted(users))}")
