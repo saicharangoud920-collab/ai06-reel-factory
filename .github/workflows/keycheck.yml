@@ -1,0 +1,24 @@
+name: Pixabay key check
+on:
+  push:
+    branches: [sample/video-first]
+    paths: [.github/workflows/keycheck.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+    steps:
+      - run: |
+          if [ -z "$PIXABAY_API_KEY" ]; then echo "RESULT key missing"; exit 0; fi
+          python3 - <<'P'
+          import json,os,urllib.parse,urllib.request
+          q=urllib.parse.urlencode({"key":os.environ["PIXABAY_API_KEY"].strip(),"q":"mumbai traffic","per_page":5})
+          try:
+              d=json.load(urllib.request.urlopen(urllib.request.Request("https://pixabay.com/api/videos/?"+q,headers={"User-Agent":"ai06-reel-factory/1.0"}),timeout=30))
+              print("RESULT ok, videos found:",d.get("totalHits"))
+          except Exception as e: print("RESULT failed:",type(e).__name__,getattr(e,"code",""))
+          P
