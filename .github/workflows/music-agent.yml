@@ -1,9 +1,6 @@
 name: Music agent - watch Instagram audio
 on:
-  push:
-    branches: [sample/video-first]
-    paths: [ops/music_agent.py]
-  workflow_dispatch:
+  workflow_dispatch:   # turn on a daily timer only after the owner approves the samples
 permissions:
   contents: write
 jobs:
