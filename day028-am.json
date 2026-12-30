@@ -1,0 +1,24 @@
+{
+  "id": "day028-am",
+  "day": 28,
+  "slot": "am",
+  "title": "Claude's hidden device check, explained",
+  "status": "needs_review",
+  "problems": [
+    "length 94.2s, must be 60-90s"
+  ],
+  "words": 212,
+  "scenes": 7,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 319,
+  "duration": 94.2,
+  "size_mb": 36.4,
+  "caption": "Day 28: AI news, Claude's hidden device check explained. How apps recognise your laptop without your name \ud83d\udcbb\n\nAnthropic, the company behind Claude, quietly tested a device check in Claude's desktop app from 15 to 27 December, on under 10% of personal accounts.\nDevelopers say the code could ask up to 136 questions about a computer (Anthropic hasn't confirmed that number).\nAnthropic says it was meant to catch fake, resold accounts, never read chats, is now switched off, and the data is being deleted.\n\nShould apps have to tell you every detail they check on your device? Yes or no \ud83d\udc47\n\nSend this to the friend who thinks a password is all an app knows \ud83d\ude05\n\nFollow for tomorrow's AI story. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#claude",
+    "#privacy",
+    "#cybersecurity",
+    "#learnai"
+  ]
+}
