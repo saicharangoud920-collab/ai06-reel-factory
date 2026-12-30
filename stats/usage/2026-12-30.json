@@ -1,0 +1,22 @@
+[
+  {
+    "routine": "morning-repair",
+    "session": "65119e7a-bbc6-5df8-936f-6a5e6c343ef5",
+    "start": "2026-12-30T00:37:38.906Z",
+    "end": "2026-12-30T00:37:54.102Z",
+    "model_calls": 4,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "tokens": {
+      "input_tokens": 8,
+      "output_tokens": 1106,
+      "cache_creation_input_tokens": 21566,
+      "cache_read_input_tokens": 340286
+    },
+    "tokens_total": 362966,
+    "tools": {
+      "Bash": 4
+    }
+  }
+]
