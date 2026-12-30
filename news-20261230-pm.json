@@ -1,0 +1,21 @@
+{
+  "id": "news-20261230-pm",
+  "day": 30,
+  "slot": "extra",
+  "title": "Delhi freezes at 2.8\u00b0C",
+  "status": "ready",
+  "problems": [],
+  "words": 181,
+  "scenes": 7,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 379,
+  "duration": 78.4,
+  "size_mb": 44.1,
+  "caption": "Delhi cold wave: Palam hits 2.8\u00b0C, the coldest morning of the season \ud83e\udd76\nIMD has declared a cold wave in Delhi. Dense fog made 123 flights late and 13 cancelled at Delhi airport, and 31 trains ran late. Relief is likely from January 2. Check your flight or train status before you leave.\n\nTell me: how cold is it where you are right now? \ud83d\udc47",
+  "hashtags": [
+    "#indianews",
+    "#delhicoldwave",
+    "#delhiweather",
+    "#coldwave"
+  ]
+}
