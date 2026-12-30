@@ -18,5 +18,30 @@
     "tools": {
       "Bash": 4
     }
+  },
+  {
+    "routine": "researcher",
+    "session": "25a0e097-c93c-5cfa-ab63-e9f6ad870806",
+    "start": "2026-12-30T15:53:41.857Z",
+    "end": "2026-12-30T16:07:48.023Z",
+    "model_calls": 35,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "tokens": {
+      "input_tokens": 74,
+      "output_tokens": 14872,
+      "cache_creation_input_tokens": 111928,
+      "cache_read_input_tokens": 5175724
+    },
+    "tokens_total": 5302598,
+    "tools": {
+      "Bash": 15,
+      "ToolSearch": 2,
+      "WebSearch": 22,
+      "WebFetch": 22,
+      "Skill": 1,
+      "Write": 1
+    }
   }
 ]
