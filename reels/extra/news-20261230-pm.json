@@ -1,0 +1,117 @@
+{
+  "id": "news-20261230-pm",
+  "day": 30,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "INDIA",
+  "strap": "BIG NEWS",
+  "title": "Delhi freezes at 2.8°C",
+  "format": "Trending news",
+  "ticker": "DELHI 2.8°C AT PALAM: COLDEST MORNING OF THE SEASON   ●   IMD DECLARES COLD WAVE   ●   123 FLIGHTS LATE, 13 CANCELLED   ●   31 TRAINS LATE   ●   RELIEF LIKELY FROM 2 JANUARY",
+  "highlights": [
+    "2.8",
+    "cold",
+    "flights",
+    "January"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "Delhi just hit 2.8 degrees. Your New Year plans could get frozen.",
+      "params": {
+        "headline": "Delhi: 2.8°C",
+        "accent": [
+          "2.8°C"
+        ],
+        "sub": "Coldest morning · 30 Dec"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "On Wednesday morning, Palam in Delhi recorded just two point eight degrees Celsius. That is the coldest morning of this winter so far. Safdarjung was not far behind at five point two.",
+      "params": {
+        "query": "foggy winter morning city",
+        "label": "Palam, Wednesday",
+        "accent": [
+          "Palam"
+        ],
+        "stat": "Coldest morning this winter",
+        "tag": "COLD WAVE"
+      }
+    },
+    {
+      "template": "statement",
+      "team": "NEWS",
+      "voice": "The weather office, IMD, has declared a cold wave. That means it is four and a half to six degrees colder than normal, at two or more stations, for two days in a row. And it may last about two days.",
+      "params": {
+        "headline": "Cold wave declared",
+        "lines": [
+          "4.5°C+ below normal",
+          "2+ stations",
+          "2 days in a row"
+        ],
+        "accent": "blue",
+        "accentWords": [
+          "Cold wave"
+        ]
+      }
+    },
+    {
+      "template": "counter",
+      "team": "NEWS",
+      "voice": "Dense fog came with it. At Delhi airport, one hundred and twenty three flights ran late and thirteen were cancelled. Thirty one trains in the Delhi division were also running late.",
+      "params": {
+        "label": "Flights late at Delhi airport",
+        "value": 123,
+        "sub": "13 cancelled · 31 trains late"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "It is not just Delhi. IMD has fog warnings for Haryana, Punjab, Uttar Pradesh and Bihar. Some areas may see visibility drop below fifty metres.",
+      "params": {
+        "query": "fog highway cars",
+        "label": "North India in fog",
+        "accent": [
+          "fog"
+        ],
+        "stat": "Visibility under 50 m",
+        "tag": "NORTH INDIA"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "The good news? A fresh western disturbance may push temperatures up from January second. Until then, check your flight or train before leaving. Next news at 8 AM. Where are you, and how cold is it? Tell me below.",
+      "params": {
+        "text": "Relief likely from Jan 2",
+        "accent": [
+          "Jan 2"
+        ],
+        "next": "Next news: 8 AM"
+      }
+    }
+  ],
+  "caption": "Delhi cold wave: Palam hits 2.8°C, the coldest morning of the season 🥶\nIMD has declared a cold wave in Delhi. Dense fog made 123 flights late and 13 cancelled at Delhi airport, and 31 trains ran late. Relief is likely from January 2. Check your flight or train status before you leave.\n\nTell me: how cold is it where you are right now? 👇",
+  "hashtags": [
+    "#indianews",
+    "#delhicoldwave",
+    "#delhiweather",
+    "#coldwave"
+  ],
+  "first_comment": "New Year's Eve in this cold: going out or staying in? 👇",
+  "research": {
+    "why": "Fresh top weather story today: Delhi's coldest morning of the season (2.8°C at Palam), IMD cold wave, 123 flights late and 13 cancelled",
+    "sources": [
+      "https://apnlive.com/india-news/delhi-temperature-2-8-degrees-cold-wave-declared/",
+      "https://udaipurkiran.com/delhi-coldest-morning-palam-2-8-degrees-123-flights-late-december-30-2026",
+      "https://particle.news/story/very-dense-fog-disrupts-travel-across-north-india"
+    ]
+  }
+}

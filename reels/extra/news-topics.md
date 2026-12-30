@@ -18,3 +18,4 @@
 - 2026-12-28 · news-20261228-pm · Sheikh Hasina turned back at Petrapole: cleared Indian immigration, Bangladesh gate stayed shut at zero point; Dhaka says return only via extradition, she says new date soon
 - 2026-12-29 · news-20261229-am · US precision strike on Port of Havana (Trump: 32 bombs, drone/missile programme); Cuba denies, ends diplomatic ties; India MEA 'deeply concerning'; oil barely moved
 - 2026-12-29 · news-20261229-pm · Bank cyber attacks: 10 lenders (SBI, Axis, Kotak, BoI, Bandhan) report incidents since 14 Dec; govt tells Rajya Sabha 384 incidents in 2026 vs 181, losses Rs 419 cr (5x); Bank of Maharashtra Rs 92.54 cr fraud
+- 2026-12-30 · news-20261230-pm · Delhi cold wave: Palam 2.8°C, coldest morning of season; IMD declares cold wave, 123 flights late and 13 cancelled, 31 trains late, relief likely from 2 Jan
