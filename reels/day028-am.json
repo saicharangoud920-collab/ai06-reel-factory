@@ -1,0 +1,128 @@
+{
+  "id": "day028-am",
+  "day": 28,
+  "slot": "am",
+  "level": "Trending",
+  "title": "Claude's hidden device check, explained",
+  "format": "Trending explained",
+  "research": {
+    "trend": "Anthropic's 'Umber Finch' device check in Claude Desktop (found 27 Dec 2026, Anthropic account 29 Dec): a hidden fraud test ran 15-27 Dec on fewer than 10% of Free/Pro/Max/Ultra desktop accounts to catch account farms and resellers. Anthropic says it collected hashed machine IDs, hardware serials, security-chip keys, hardware/security/VPN/time zone/language/country info, never chats or typed content; the code was 'broader than the test required'. Turned off, data being deleted, similar code in iOS/Android apps switched off. Researchers (LiteLoaderCC) say the code could ask 153 queries / 136 fields in an offline Windows test; Anthropic has not confirmed that figure. Addy Osmani: 'That wasn't okay at all'",
+    "why": "Freshest viral AI privacy story (Dec 27-30), and it teaches device fingerprinting: how every app can recognise your phone or laptop without your name",
+    "sources": [
+      "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+      "https://analyticsindiamag.com/ai-news/anthropic-engineer-admits-company-put-claudes-pc-detective-to-work",
+      "https://www.macobserver.com/news/anthropic-quietly-tested-device-checks-in-claude-desktop-then-disabled-them-after-backlash/",
+      "https://github.com/LiteLoaderCC/claude-risk-control-report"
+    ]
+  },
+  "highlights": [
+    "fingerprint",
+    "details",
+    "password"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop thinking apps know you only by your password. Your laptop gives you away. This week, a hidden check in an AI app was caught asking computers about themselves.",
+      "params": {
+        "headline": "Your laptop gives you away",
+        "accent": [
+          "away"
+        ],
+        "sub": "This week's AI story"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Think of your dhobi. He never stitches your name on your shirt, but he still knows it's yours. Blue, size forty, one missing button. Each detail is common. Together, they're only you.",
+      "params": {
+        "headline": "How the dhobi knows",
+        "accent": "blue",
+        "accentWords": [
+          "dhobi"
+        ],
+        "lines": [
+          "Blue shirt",
+          "Size 40",
+          "Missing button",
+          "= Only yours"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "Apps can do the same with your laptop. Windows version, sixteen GB memory, India time zone, Hindi and English. Mix them, scramble them into a code, and you get a device fingerprint.",
+      "params": {
+        "title": "Your device fingerprint",
+        "accent": [
+          "fingerprint"
+        ],
+        "inputs": [
+          "Windows 11",
+          "16 GB memory",
+          "India time zone",
+          "Hindi + English"
+        ],
+        "box": "Scramble",
+        "output": "Device ID 7F3A"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "So what happened? One, from fifteen to twenty seven December, Anthropic, the company behind Claude, quietly tested a device check in Claude's computer app, on under ten percent of personal accounts. Two, developers say the code could ask up to one hundred thirty six questions, a number Anthropic hasn't confirmed. Three, after the backlash, it was switched off.",
+      "params": {
+        "title": "What happened",
+        "accent": [
+          "happened"
+        ],
+        "steps": [
+          "Hidden test, 13 days",
+          "136 questions claimed",
+          "Switched off"
+        ]
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Why? To catch account farms, people making fake accounts and reselling them. Anthropic says it never read chats, and it's deleting the data. But it admits the code was broader than needed.",
+      "params": {
+        "left": {
+          "title": "The reason",
+          "points": [
+            "Catch fake accounts",
+            "No chats read"
+          ]
+        },
+        "right": {
+          "title": "The problem",
+          "points": [
+            "Users not told",
+            "Code too broad",
+            "Data being deleted"
+          ]
+        }
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, fraud checks are normal. Hidden ones aren't. Keep your apps updated, because to an app, you are more than your password. Tomorrow, another big AI story, explained.",
+      "params": {
+        "text": "Your device has a fingerprint",
+        "accent": [
+          "fingerprint"
+        ],
+        "next": "Tomorrow: the next AI story"
+      }
+    }
+  ],
+  "caption": "Day 28: AI news, Claude's hidden device check explained. How apps recognise your laptop without your name 💻\n\nAnthropic, the company behind Claude, quietly tested a device check in Claude's desktop app from 15 to 27 December, on under 10% of personal accounts.\nDevelopers say the code could ask up to 136 questions about a computer (Anthropic hasn't confirmed that number).\nAnthropic says it was meant to catch fake, resold accounts, never read chats, is now switched off, and the data is being deleted.\n\nShould apps have to tell you every detail they check on your device? Yes or no 👇\n\nSend this to the friend who thinks a password is all an app knows 😅\n\nFollow for tomorrow's AI story. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#claude",
+    "#privacy",
+    "#cybersecurity",
+    "#learnai"
+  ],
+  "first_comment": "Should apps have to tell you every detail they check on your device? Yes or no?"
+}
