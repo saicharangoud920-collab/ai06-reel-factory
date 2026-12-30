@@ -1,0 +1,141 @@
+{
+  "id": "ipl-055",
+  "day": 28,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "86 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "Rishabh Pant's ₹12 Cr pay cut: \"call me back\"",
+  "highlights": [
+    "Pant",
+    "Delhi",
+    "batting"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Pant took a twelve crore pay cut. You'd never guess why.",
+      "params": {
+        "headline": "₹12 Cr pay cut. Why?",
+        "accent": [
+          "Why?"
+        ],
+        "sub": "Rishabh Pant · DC"
+      },
+      "team": "DC"
+    },
+    {
+      "template": "counter",
+      "voice": "Rewind. In twenty twenty five, Lucknow bought Rishabh Pant for twenty seven crore, the highest winning bid in IPL history. This June, Delhi traded him back at fifteen crore.",
+      "params": {
+        "label": "Lucknow's record bid",
+        "value": 27,
+        "prefix": "₹",
+        "suffix": " Cr",
+        "sub": "Now ₹15 Cr at DC"
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "statement",
+      "voice": "And Lucknow? Two hard years. Pant made two hundred sixty nine runs, then three hundred twelve. Lucknow finished seventh, then tenth.",
+      "params": {
+        "headline": "Two hard years",
+        "accent": "red",
+        "accentWords": [
+          "hard"
+        ],
+        "lines": [
+          "2025: 269 runs, 7th",
+          "2026: 312 runs, 10th"
+        ]
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "photo",
+      "voice": "Now Delhi co-owner Parth Jindal has told Dainik Jagran how the move began. Pant reportedly asked him directly: bhaiya, call me back to Delhi.",
+      "params": {
+        "query": "Arun Jaitley Stadium Delhi",
+        "label": "\"Call me back\"",
+        "accent": [
+          "back"
+        ],
+        "stat": "Pant to Parth Jindal",
+        "tag": "DC HOME"
+      },
+      "team": "DC"
+    },
+    {
+      "template": "mythfact",
+      "voice": "You might think he's back as captain. Actually, KL Rahul leads Delhi. Jindal says they want Pant to focus completely on his batting, not captaincy.",
+      "params": {
+        "myth": "Pant returns as captain",
+        "fact": "KL Rahul leads, Pant just bats"
+      },
+      "team": "DC"
+    },
+    {
+      "template": "timeline",
+      "voice": "Delhi is home. He captained them in twenty twenty one, twenty two and twenty four, and his three thousand two hundred eighty four runs are the most by anyone for Delhi.",
+      "params": {
+        "title": "Pant's road home",
+        "accent": [
+          "home"
+        ],
+        "events": [
+          {
+            "year": "2021",
+            "label": "DC captain"
+          },
+          {
+            "year": "2025",
+            "label": "LSG, ₹27 Cr"
+          },
+          {
+            "year": "2026",
+            "label": "Traded back"
+          },
+          {
+            "year": "2027",
+            "label": "Batter only"
+          }
+        ]
+      },
+      "team": "DC"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: free of captaincy, Pant could be Delhi's biggest weapon. Was the pay cut worth it? Comment yes or no. Next, at four PM: which captains have won the IPL.",
+      "params": {
+        "text": "₹12 Cr less, back home",
+        "accent": [
+          "home"
+        ],
+        "next": "4 PM: the title-winning captains"
+      },
+      "team": "DC"
+    }
+  ],
+  "caption": "Rishabh Pant IPL 2027: why he took a ₹12 Cr pay cut to rejoin Delhi Capitals\n\n💰 Lucknow Super Giants bought Pant for ₹27 Cr in 2025, the highest winning bid in IPL history. In June 2026 Delhi traded him back at ₹15 Cr, with Kuldeep Yadav going to LSG.\n📞 DC co-owner Parth Jindal told Dainik Jagran that Pant reportedly asked him to bring him back.\n🏏 KL Rahul is Delhi's captain. Jindal wants Pant to focus only on batting. He has 3,284 runs for DC, the most by anyone.\n\nTell me: Was Pant's pay cut worth it? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#rishabhpant",
+    "#delhicapitals"
+  ],
+  "first_comment": "Where should Pant bat for Delhi in IPL 2027: opener or middle order? 👇",
+  "research": {
+    "why": "Big name + team story: DC owner Parth Jindal reveals Pant asked to come back; ₹27 Cr to ₹15 Cr, batter only under KL Rahul",
+    "sources": [
+      "https://outlookindia.com/sports/cricket/parth-jindal-rishabh-pant-delhi-capitals-return-ipl-2027",
+      "https://www.iplt20.com/news/4379/rishabh-pant-and-kuldeep-yadav-complete-high-profile-trade-between-dc-and-lsg",
+      "https://en.wikipedia.org/wiki/2027_Indian_Premier_League"
+    ]
+  },
+  "ticker": "PANT BACK AT DC   ●   ₹27 CR → ₹15 CR   ●   KULDEEP TO LSG   ●   KL RAHUL CAPTAIN   ●   3,284 RUNS FOR DC, MOST EVER"
+}

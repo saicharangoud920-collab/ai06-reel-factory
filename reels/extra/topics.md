@@ -53,3 +53,5 @@
 - 2026-12-29 · ipl-052 · Gayle's 175 not out: still the highest IPL score
 - 2026-12-30 · ipl-053 · Nahid Rana's ₹15 Cr: no formal NOC yet, Mustafizur memory
 - 2026-12-30 · ipl-054 · Dhoni vs Rohit: five titles each, 10 of 19 seasons
+- 2026-12-31 · ipl-055 · Rishabh Pant: ₹12 Cr pay cut, "call me back" to Delhi, batter only
+- 2026-12-31 · ipl-056 · 10 IPL 2027 captains, only 3 champions: Rohit, Patidar, Iyer

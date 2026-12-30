@@ -1,0 +1,160 @@
+{
+  "id": "ipl-056",
+  "day": 28,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "86 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "title": "IPL 2027 captains: only three have won the title",
+  "highlights": [
+    "Rohit",
+    "Patidar",
+    "Iyer"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Ten IPL captains, only three champions. Can you name them?",
+      "params": {
+        "headline": "10 captains. 3 champions.",
+        "accent": [
+          "champions."
+        ],
+        "sub": "IPL 2027 captains"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "dial",
+      "voice": "Here's the number. Of the ten men leading teams in IPL twenty twenty seven, only three have lifted the trophy as captain. That's thirty percent.",
+      "params": {
+        "label": "Captains with a title",
+        "accent": [
+          "title"
+        ],
+        "value": 30,
+        "verdict": "Only 3",
+        "tag": "CAPTAINS"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "Number one, Rohit Sharma of Mumbai. Five titles, from twenty thirteen to twenty twenty. He reached five finals and won all five.",
+      "params": {
+        "headline": "Rohit: 5 titles",
+        "accent": "amber",
+        "accentWords": [
+          "5"
+        ],
+        "lines": [
+          "2013, 2015, 2017",
+          "2019, 2020",
+          "5 finals, 5 wins"
+        ]
+      },
+      "team": "MI"
+    },
+    {
+      "template": "photo",
+      "voice": "Number two, Rajat Patidar. Bengaluru lost three finals before he won it in twenty twenty five, then again in twenty twenty six. His words: our focus is how we can do three in a row.",
+      "params": {
+        "query": "Chinnaswamy Stadium",
+        "label": "Patidar: back-to-back",
+        "accent": [
+          "back-to-back"
+        ],
+        "stat": "2025 + 2026",
+        "tag": "RCB HOME"
+      },
+      "team": "RCB"
+    },
+    {
+      "template": "timeline",
+      "voice": "Number three, Shreyas Iyer, now at Punjab. He's the first captain to take three different teams to an IPL final. Delhi in twenty twenty, Kolkata in twenty twenty four, where he won, and Punjab in twenty twenty five.",
+      "params": {
+        "title": "Iyer's three finals",
+        "accent": [
+          "three"
+        ],
+        "events": [
+          {
+            "year": "2020",
+            "label": "DC, lost"
+          },
+          {
+            "year": "2024",
+            "label": "KKR, champions"
+          },
+          {
+            "year": "2025",
+            "label": "PBKS, lost"
+          }
+        ]
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "compare",
+      "voice": "The other seven, Gill, Cummins, Rahul, Gaikwad, Stokes, Pooran and Parag, have zero titles as captain. Gill came closest, losing last season's final to Bengaluru.",
+      "params": {
+        "left": {
+          "title": "Have won",
+          "points": [
+            "Rohit: 5",
+            "Patidar: 2",
+            "Iyer: 1"
+          ]
+        },
+        "right": {
+          "title": "Still waiting",
+          "points": [
+            "Gill, Cummins",
+            "Rahul, Gaikwad",
+            "Stokes, Pooran",
+            "Parag"
+          ]
+        },
+        "leftColor": "RCB",
+        "rightColor": "GT"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: one of these seven can still become a champion. Which captain wins his first title this year? Comment one name. Tomorrow at eleven, fresh IPL news.",
+      "params": {
+        "text": "3 champions, 7 still waiting",
+        "accent": [
+          "champions,"
+        ],
+        "next": "Tomorrow 11 AM: IPL news"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "IPL 2027 captains: only 3 of the 10 have won the IPL title\n\n🏆 Rohit Sharma (MI) has 5 titles and won all 5 finals. Rajat Patidar won back-to-back titles with RCB in 2025 and 2026.\n🏏 Shreyas Iyer (PBKS) won with KKR in 2024 and is the first captain to take three teams to an IPL final.\n⏳ Gill, Cummins, Rahul, Gaikwad, Stokes, Pooran and Parag are still waiting for a first title as captain.\n\nTell me: Which captain wins his first IPL title in 2027? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#iplcaptains",
+    "#rohitsharma"
+  ],
+  "first_comment": "Can Patidar make RCB the first team to win three IPL titles in a row? 👇",
+  "research": {
+    "why": "Captains angle: only Rohit (5), Patidar (2) and Iyer (1) of the 10 IPL 2027 captains have won the title",
+    "sources": [
+      "https://en.wikipedia.org/wiki/List_of_Indian_Premier_League_captains",
+      "https://en.wikipedia.org/wiki/2027_Indian_Premier_League",
+      "https://en.wikipedia.org/wiki/Indian_Premier_League",
+      "https://www.tribuneindia.com/news/sports/our-focus-will-be-on-how-we-can-do-three-in-a-row-rajat-patidar-following-rcbs-back-to-back-ipl-title-win/",
+      "https://www.latestly.com/socially/sports/cricket/shreyas-iyer-becomes-first-captain-to-lead-three-different-teams-to-ipl-finals-achieves-feat-as-punjab-kings-enter-ipl-2025-summit-clash-vs-rcb-6898487.html",
+      "https://www.ap7am.com/en/140385/roles-changed-but-goal-hasnt-pollard-on-reuniting-with-rohit-at-mi-for-ipl-2027"
+    ]
+  },
+  "ticker": "10 CAPTAINS, 3 CHAMPIONS   ●   ROHIT 5 TITLES   ●   PATIDAR 2 IN A ROW   ●   IYER: 3 TEAMS TO A FINAL   ●   SEVEN STILL WAITING"
+}
