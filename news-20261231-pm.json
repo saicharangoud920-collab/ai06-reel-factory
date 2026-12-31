@@ -1,0 +1,23 @@
+{
+  "id": "news-20261231-pm",
+  "day": 31,
+  "slot": "extra",
+  "title": "No SMS for small UPI payments",
+  "status": "needs_review",
+  "problems": [
+    "length 91.7s, must be 60-90s"
+  ],
+  "words": 204,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 654,
+  "duration": 91.7,
+  "size_mb": 49.2,
+  "caption": "UPI SMS alerts change from 1 January: banks can skip SMS for payments of Rs 500 or less\nUnder new RBI rules, an instant SMS is required only above Rs 500. HDFC Bank stops UPI SMS up to Rs 500 from 1 Jan and ICICI from 7 Jan. Email alerts continue for every amount, so make sure your email is registered with your bank. Also: tonight, 31 December, is the last day to file a belated ITR.\n\nTell me: do you actually read every bank SMS? \ud83d\udc47",
+  "hashtags": [
+    "#indianews",
+    "#upisms",
+    "#upi",
+    "#banking"
+  ]
+}
