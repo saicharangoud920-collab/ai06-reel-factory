@@ -19,3 +19,4 @@
 - 2026-12-29 · news-20261229-am · US precision strike on Port of Havana (Trump: 32 bombs, drone/missile programme); Cuba denies, ends diplomatic ties; India MEA 'deeply concerning'; oil barely moved
 - 2026-12-29 · news-20261229-pm · Bank cyber attacks: 10 lenders (SBI, Axis, Kotak, BoI, Bandhan) report incidents since 14 Dec; govt tells Rajya Sabha 384 incidents in 2026 vs 181, losses Rs 419 cr (5x); Bank of Maharashtra Rs 92.54 cr fraud
 - 2026-12-30 · news-20261230-pm · Delhi cold wave: Palam 2.8°C, coldest morning of season; IMD declares cold wave, 123 flights late and 13 cancelled, 31 trains late, relief likely from 2 Jan
+- 2026-12-31 · news-20261231-pm · From 1 Jan banks may skip SMS for payments of Rs 500 or less (RBI rule; HDFC UPI 1 Jan, ICICI 7 Jan, Canara SMS above Rs 200 debits), email alerts stay; tonight last day for belated ITR (fee Rs 1,000/5,000)

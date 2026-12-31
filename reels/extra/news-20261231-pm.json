@@ -1,0 +1,141 @@
+{
+  "id": "news-20261231-pm",
+  "day": 31,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "INDIA",
+  "strap": "BIG NEWS",
+  "title": "No SMS for small UPI payments",
+  "format": "Trending news",
+  "ticker": "FROM 1 JAN: SMS ALERTS OPTIONAL FOR PAYMENTS OF RS 500 OR LESS   ●   HDFC STOPS UPI SMS UP TO RS 500 FROM 1 JAN   ●   ICICI FROM 7 JAN   ●   EMAIL ALERTS CONTINUE   ●   TONIGHT: LAST DAY FOR BELATED ITR",
+  "highlights": [
+    "SMS",
+    "500",
+    "email",
+    "ITR"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "Pay 200 rupees on UPI tomorrow and you may get no SMS. Here is why.",
+      "params": {
+        "headline": "No SMS under Rs 500?",
+        "accent": [
+          "Rs 500"
+        ],
+        "sub": "From 1 January"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Under new RBI rules, from January first, banks must send an instant SMS only for electronic payments above five hundred rupees. For five hundred or less, the SMS is now the bank's choice.",
+      "params": {
+        "query": "phone payment shop",
+        "label": "Your UPI payment",
+        "accent": [
+          "UPI"
+        ],
+        "stat": "SMS optional up to Rs 500",
+        "tag": "NEW RULE"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "NEWS",
+      "voice": "So your chai, your auto, your small recharge might not ping your phone. Big payments still get the SMS, every time.",
+      "params": {
+        "left": {
+          "title": "Over Rs 500",
+          "points": [
+            "SMS must come",
+            "Email too"
+          ]
+        },
+        "right": {
+          "title": "Rs 500 or less",
+          "points": [
+            "SMS optional",
+            "Email still comes"
+          ]
+        }
+      }
+    },
+    {
+      "template": "statement",
+      "team": "NEWS",
+      "voice": "HDFC Bank stops these UPI SMS from January first. ICICI from January seventh. Canara keeps SMS for debits above two hundred. And SBI, Axis and Kotak are reportedly set to cut small alerts too.",
+      "params": {
+        "headline": "Which banks?",
+        "lines": [
+          "HDFC: 1 Jan",
+          "ICICI: 7 Jan",
+          "Canara: above Rs 200",
+          "SBI, Axis: reportedly"
+        ],
+        "accent": "amber",
+        "accentWords": [
+          "banks"
+        ]
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "Why? RBI has stopped banks from charging you for these alerts, so banks are cutting SMS costs. But email alerts continue for every amount. So check your email is registered in your bank app.",
+      "params": {
+        "query": "email inbox laptop",
+        "label": "Email alerts stay",
+        "accent": [
+          "Email"
+        ],
+        "stat": "Every amount, by email",
+        "tag": "DO THIS"
+      }
+    },
+    {
+      "template": "counter",
+      "team": "NEWS",
+      "voice": "One more thing. Tonight is the last day to file a late income tax return. Miss it and the late fee is one thousand rupees, or five thousand if your income is above five lakh.",
+      "params": {
+        "label": "Late ITR fee",
+        "value": 5000,
+        "prefix": "Rs ",
+        "sub": "Rs 1,000 up to 5 lakh"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "So tonight: update your email, file your return. Then watch your SMS less and your bank app more. Next news at 8 AM. Tell me below: do you read every bank SMS?",
+      "params": {
+        "text": "No SMS? Check email",
+        "accent": [
+          "email"
+        ],
+        "next": "Next news: 8 AM"
+      }
+    }
+  ],
+  "caption": "UPI SMS alerts change from 1 January: banks can skip SMS for payments of Rs 500 or less\nUnder new RBI rules, an instant SMS is required only above Rs 500. HDFC Bank stops UPI SMS up to Rs 500 from 1 Jan and ICICI from 7 Jan. Email alerts continue for every amount, so make sure your email is registered with your bank. Also: tonight, 31 December, is the last day to file a belated ITR.\n\nTell me: do you actually read every bank SMS? 👇",
+  "hashtags": [
+    "#indianews",
+    "#upisms",
+    "#upi",
+    "#banking"
+  ],
+  "first_comment": "Which bank are you with, and did you get their SMS about this? 👇",
+  "research": {
+    "why": "New Year's Eve money trend: from 1 Jan 2027 banks can drop SMS alerts for payments of Rs 500 or less (HDFC 1 Jan, ICICI 7 Jan), plus tonight is the belated ITR deadline",
+    "sources": [
+      "https://www.business-standard.com/finance/news/banks-stop-sms-alerts-transactions-500-or-less-january-2027-rbi-notice-126120900222_1.html",
+      "https://www.caclubindia.com/articles/upi-new-rules-for-small-transactions-from-1st-january-2027-56996.asp",
+      "https://sundayguardianlive.com/trending/7-big-new-rules-coming-into-effect-from-january-01-2027-banking-upi-lpg-prices-more-check-what-will-change-338786/",
+      "https://www.goodreturns.in/personal-finance/december-31-tax-deadlines-today-last-chance-for-belated-itr-foreign-asset-disclosure-gst-filing-1557007.html"
+    ]
+  }
+}
