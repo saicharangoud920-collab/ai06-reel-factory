@@ -1,0 +1,121 @@
+{
+  "id": "day029-am",
+  "day": 29,
+  "slot": "am",
+  "level": "Trending",
+  "title": "Why AI cakes can't be baked",
+  "format": "Trending explained",
+  "research": {
+    "trend": "The Guardian (28 Dec 2026, covered by Digital Trends 28 Dec): bakers worldwide are turning away AI-generated cake 'inspo' that can't physically be made. Melbourne cake-maker Hayley Hatsi: 'Ninety per cent of the inspo I receive now from customers is AI and most of them are unrealistic.' Ohio baker Dustin Todd Rennells (Parlor Bakery & Cafe) was asked for a Nutcracker music box cake with lights and a dancing ballerina on a $75 budget; he said it would take weeks and thousands of dollars and has stopped accepting AI cake designs. London baker Reshmi Bennett was asked for a cake that glows from within.",
+    "why": "Fun, shareable story on New Year's Day (party cakes, AI greeting images everywhere) that teaches how image AI works: it learns how things look, not how they stand",
+    "sources": [
+      "https://www.theguardian.com/food/2026/dec/28/bakers-bemoan-impossible-cake-designs-inspired-by-ai",
+      "https://digitaltrends.com/computing/ai-generated-cake-designs-frustrate-bakers"
+    ]
+  },
+  "highlights": [
+    "cake",
+    "looks",
+    "physics"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop showing your baker AI cake photos. Here's why they can't be made. This week, bakers said it out loud.",
+      "params": {
+        "headline": "This AI cake can't exist",
+        "accent": [
+          "can't"
+        ],
+        "sub": "This week's AI story"
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "A cake maker in Melbourne told The Guardian that ninety percent of the cake photos customers send her are now AI. Most, she says, are unrealistic.",
+      "params": {
+        "label": "Cake photos made by AI",
+        "value": 90,
+        "suffix": "%",
+        "sub": "One baker's inbox"
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "In Ohio, a customer wanted a Nutcracker music box cake, with lights and a dancing ballerina inside. Budget? Seventy five dollars. The baker said weeks of work, and thousands.",
+      "params": {
+        "headline": "The impossible order",
+        "accent": "red",
+        "accentWords": [
+          "impossible"
+        ],
+        "lines": [
+          "Music box cake",
+          "Lights inside",
+          "Dancing ballerina",
+          "Budget: 75 dollars"
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "So why does AI draw cakes that can't stand? One, it has seen millions of cake photos. Two, it starts from random dots, like TV static. Three, step by step, it turns those dots into something that looks right.",
+      "params": {
+        "title": "How AI draws a cake",
+        "accent": [
+          "draws"
+        ],
+        "steps": [
+          "Sees millions of photos",
+          "Starts from static",
+          "Paints what looks right"
+        ]
+      }
+    },
+    {
+      "template": "mythfact",
+      "voice": "Think of the old cinema hoarding painter. He paints a hero lifting a truck, and it looks real. Nobody checks the truck. AI is that painter. Actually, it only knows how cakes look, not how they stand.",
+      "params": {
+        "myth": "AI knows how cakes work",
+        "fact": "It only knows how cakes look"
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "So ordering a New Year cake today? Use the AI photo for colours and mood. Then ask your baker what can really be made.",
+      "params": {
+        "title": "Ordering a New Year cake",
+        "accent": [
+          "cake"
+        ],
+        "inputs": [
+          "AI photo",
+          "Colours",
+          "Mood"
+        ],
+        "box": "Your baker",
+        "output": "A cake that stands"
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "Remember, AI paints how things look, not how they work. Tomorrow, another big AI story, explained. Until then, trust your baker over the AI cake.",
+      "params": {
+        "text": "AI paints looks, not physics",
+        "accent": [
+          "looks"
+        ],
+        "next": "Tomorrow: the next AI story"
+      }
+    }
+  ],
+  "caption": "Day 29: AI news, why AI cake photos can't be baked. How AI image generators work, and why they ignore physics 🎂\n\nBakers told The Guardian that customers keep bringing AI cake photos that can't really be made.\nOne Melbourne cake maker says 90% of the photos she gets are now AI, and most are unrealistic.\nAI learns how cakes look from millions of photos, not how a cake stands up, so it happily draws the impossible.\n\nHave you ever been sent an AI picture that looked real but couldn't exist? Yes or no 👇\n\nSend this to the friend ordering a New Year cake from an AI photo 😅\n\nFollow for tomorrow's AI story. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#aiart",
+    "#cakedesign",
+    "#generativeai",
+    "#learnai"
+  ],
+  "first_comment": "Have you ever been sent an AI picture that looked real but couldn't exist? Yes or no?"
+}
