@@ -55,3 +55,5 @@
 - 2026-12-30 · ipl-054 · Dhoni vs Rohit: five titles each, 10 of 19 seasons
 - 2026-12-31 · ipl-055 · Rishabh Pant: ₹12 Cr pay cut, "call me back" to Delhi, batter only
 - 2026-12-31 · ipl-056 · 10 IPL 2027 captains, only 3 champions: Rohit, Patidar, Iyer
+- 2027-01-01 · ipl-057 · Sooryavanshi turns 16 on IPL 2027 opening day: 17-ball fifty, 1,000 List A runs
+- 2027-01-01 · ipl-058 · Ayush Mhatre's CSK comeback plan: two hamstring injuries, surgery, Dhoni's calm

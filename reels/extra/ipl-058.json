@@ -1,0 +1,141 @@
+{
+  "id": "ipl-058",
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "85 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "day": 29,
+  "title": "Ayush Mhatre's comeback plan for CSK",
+  "highlights": [
+    "Mhatre",
+    "hamstring",
+    "surgery"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Two hamstring injuries, one surgery. You won't believe Chennai's comeback plan.",
+      "params": {
+        "headline": "Two injuries. One surgery.",
+        "accent": [
+          "surgery."
+        ],
+        "sub": "Ayush Mhatre · CSK"
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "timeline",
+      "voice": "First, how he got here. In twenty twenty five, Chennai signed Ayush Mhatre, then seventeen, for thirty lakh, to replace injured captain Ruturaj Gaikwad. On eighteen April twenty twenty six, he hurt his hamstring against Sunrisers. Then on eleven October, back for Mumbai in the Ranji Trophy, he suffered a grade four tear of his right hamstring.",
+      "params": {
+        "title": "Two hits in six months",
+        "accent": [
+          "six"
+        ],
+        "events": [
+          {
+            "year": "2025",
+            "label": "Signed at 17"
+          },
+          {
+            "year": "APR 26",
+            "label": "Hurt vs SRH"
+          },
+          {
+            "year": "OCT 26",
+            "label": "Grade 4 tear"
+          }
+        ]
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "statement",
+      "voice": "Why Chennai care. Before that first injury, he had two hundred and one runs in six games, batting at number three, with two fifties. His strike rate was nearly one seventy eight, meaning one seventy eight runs for every hundred balls.",
+      "params": {
+        "headline": "201 runs in 6 games",
+        "accent": "amber",
+        "accentWords": [
+          "201"
+        ],
+        "lines": [
+          "Strike rate 177.87",
+          "Two fifties",
+          "Batting at No. 3"
+        ]
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "steps",
+      "voice": "Now the comeback plan. One, surgery by Doctor Dinshaw Pardiwala in Mumbai. Two, rehab with Chennai physio Ashish Koushik. Three, head coach Zaheer Khan, who he says calls him once every five days.",
+      "params": {
+        "title": "The comeback plan",
+        "accent": [
+          "comeback"
+        ],
+        "steps": [
+          "Surgery in Mumbai",
+          "Rehab with CSK physio",
+          "Calls from Zaheer"
+        ]
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "mythfact",
+      "voice": "So is he out of IPL twenty twenty seven? Actually, he says no. His words: I am expected to be fit before the IPL.",
+      "params": {
+        "myth": "He'll miss IPL 2027",
+        "fact": "\"Expected to be fit before the IPL\""
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "photo",
+      "voice": "And one line he shared from Dhoni: when you captain, it's important to keep your mind calm. Calm is what a long rehab needs.",
+      "params": {
+        "query": "Chepauk stadium Chennai",
+        "label": "Dhoni's advice",
+        "accent": [
+          "calm"
+        ],
+        "stat": "Keep your mind calm",
+        "tag": "CSK HOME"
+      },
+      "team": "CSK"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: two injuries mean no rush. Should Chennai bring him straight back, or wait? Comment back or wait. Tomorrow at eleven, fresh IPL news.",
+      "params": {
+        "text": "Fit before the IPL, he says",
+        "accent": [
+          "Fit"
+        ],
+        "next": "Tomorrow 11 AM: IPL news"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "Ayush Mhatre's CSK comeback plan after two hamstring injuries and surgery\n\n🩹 Hurt his hamstring vs SRH on 18 April 2026, then a grade 4 tear of his right hamstring in the Ranji Trophy on 11 October.\n🏏 Before the first injury: 201 runs in 6 IPL 2026 games at No. 3, strike rate 177.87, two fifties.\n🔁 Surgery by Dr Dinshaw Pardiwala, rehab with CSK physio Ashish Koushik, and calls from Zaheer Khan every five days. His words: \"I am expected to be fit before the IPL.\"\n\nTell me: Should CSK bring Mhatre straight back, or wait? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#csk",
+    "#chennaisuperkings"
+  ],
+  "first_comment": "Who bats at No. 3 for Chennai until Mhatre is back? 👇",
+  "research": {
+    "why": "CSK team story: Ayush Mhatre targets IPL 2027 after two hamstring injuries and surgery, with Dhoni's advice",
+    "sources": [
+      "https://www.crictracker.com/cricket-news/ayush-mhatre-targets-ipl-2027-comeback-after-seven-month-hamstring-injury-layoff/",
+      "https://global.espn.com/cricket/story/_/id/44671502/ipl-2025-ayush-mhatre-replaces-ruturaj-gaikwad-csk-r-smaran-replaces-adam-zampa-srh"
+    ]
+  },
+  "ticker": "MHATRE: TWO HAMSTRING INJURIES   ●   GRADE 4 TEAR, SURGERY   ●   201 RUNS IN 6 GAMES   ●   \"FIT BEFORE THE IPL\"   ●   ZAHEER CALLS EVERY 5 DAYS"
+}

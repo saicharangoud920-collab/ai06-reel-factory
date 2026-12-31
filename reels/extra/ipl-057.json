@@ -1,0 +1,135 @@
+{
+  "id": "ipl-057",
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "85 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "day": 29,
+  "title": "Sooryavanshi turns 16 on IPL 2027 opening day",
+  "highlights": [
+    "Sooryavanshi",
+    "sixteen",
+    "birthday"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "IPL twenty twenty seven starts on his sixteenth birthday. You know him already.",
+      "params": {
+        "headline": "IPL starts on his birthday",
+        "accent": [
+          "birthday"
+        ],
+        "sub": "Sooryavanshi · RR"
+      },
+      "team": "RR"
+    },
+    {
+      "template": "timeline",
+      "voice": "Look at the dates. Vaibhav Sooryavanshi was born on twenty seven March, twenty eleven. He first played for India in July twenty twenty six. And IPL twenty twenty seven opens on twenty seven March. Rajasthan's opener turns sixteen on opening day.",
+      "params": {
+        "title": "Same date, 16 years",
+        "accent": [
+          "16"
+        ],
+        "events": [
+          {
+            "year": "2011",
+            "label": "Born, 27 March"
+          },
+          {
+            "year": "2026",
+            "label": "India debut"
+          },
+          {
+            "year": "2027",
+            "label": "IPL opens 27 March"
+          }
+        ]
+      },
+      "team": "RR"
+    },
+    {
+      "template": "statement",
+      "voice": "Now this week's news. Last Sunday in Pune, he hit sixty six off twenty five balls against Sri Lanka. His fifty came in just seventeen balls, and one over went for thirty three runs. India won by seventeen runs and swept the series three nil.",
+      "params": {
+        "headline": "66 off 25 in Pune",
+        "accent": "amber",
+        "accentWords": [
+          "66"
+        ],
+        "lines": [
+          "50 in 17 balls",
+          "33 runs in one over",
+          "India sweep 3-0"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "Two days later, no rest. He made forty five for Bihar in the Vijay Hazare Trophy, India's fifty over domestic cup. That took him to one thousand and twenty nine List A runs, meaning fifty over games. His record list: one, youngest ever to play for India. Two, youngest to hit an international fifty. Three, a thousand List A runs before sixteen.",
+      "params": {
+        "title": "Before turning 16",
+        "accent": [
+          "16"
+        ],
+        "steps": [
+          "Youngest India player",
+          "Youngest intl fifty",
+          "1,029 List A runs"
+        ]
+      },
+      "team": "RR"
+    },
+    {
+      "template": "photo",
+      "voice": "So when Rajasthan walk out in March, their opener will be sixteen years old, and already an India player.",
+      "params": {
+        "query": "Sawai Mansingh Stadium Jaipur",
+        "label": "Sixteen on day one",
+        "accent": [
+          "Sixteen"
+        ],
+        "stat": "27 March",
+        "tag": "RR HOME"
+      },
+      "team": "RR"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: what a birthday present a fifty would be. Will he score one in his first game at sixteen? Comment yes or no. Next, at four PM, Chennai's comeback kid.",
+      "params": {
+        "text": "Sixteen on opening day",
+        "accent": [
+          "Sixteen"
+        ],
+        "next": "4 PM: CSK's comeback kid"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "Vaibhav Sooryavanshi turns 16 on IPL 2027 opening day, 27 March\n\n🎂 Born 27 March 2011. The IPL 2027 season opens 27 March 2027.\n🏏 Last Sunday in Pune: 66 off 25 vs Sri Lanka, a 17-ball fifty, as India swept the T20I series 3-0.\n📈 Then 45 for Bihar in the Vijay Hazare Trophy, taking him past 1,000 List A runs (1,029 at a strike rate of 183).\n\nTell me: Will Sooryavanshi score a fifty in his first IPL 2027 game? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#rajasthanroyals",
+    "#vaibhavsooryavanshi"
+  ],
+  "first_comment": "Youngest India player, youngest international fifty. What record does he break next? 👇",
+  "research": {
+    "why": "Big-name RR story: Sooryavanshi turns 16 on IPL 2027 opening day, after a 17-ball fifty for India and 1,000 List A runs this week",
+    "sources": [
+      "https://www.khaleejtimes.com/sports/cricket/india-sweep-sri-lanka-t20-seriesas-sooryavanshi-shines-in-pune-runfest",
+      "https://www.rajasthanroyals.com/latest-news/vaibhav-sooryavanshi-1000-runs-list-a-cricket-vijay-hazare-trophy-2026-27",
+      "https://sports.yahoo.com/general/articles/no-rest-vaibhav-sooryavanshi-just-161600824.html",
+      "https://en.wikipedia.org/wiki/Vaibhav_Sooryavanshi",
+      "https://www.espn.co.uk/cricket/story/_/id/50795570/ipl-2027-played-march-27-30"
+    ]
+  },
+  "ticker": "SOORYAVANSHI TURNS 16 ON 27 MARCH   ●   IPL 2027 OPENS 27 MARCH   ●   66 OFF 25 VS SRI LANKA   ●   17-BALL FIFTY   ●   1,029 LIST A RUNS"
+}
