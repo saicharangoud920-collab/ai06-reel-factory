@@ -1,0 +1,68 @@
+{
+  "date": "2027-01-01",
+  "day": 29,
+  "reels": [
+    {
+      "id": "news-20261231-pm",
+      "title": "news-20261231-pm",
+      "views": 21,
+      "reach": 14,
+      "likes": 0,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    },
+    {
+      "id": "ipl-056",
+      "title": "ipl-056",
+      "views": 2,
+      "reach": 2,
+      "likes": 0,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    },
+    {
+      "id": "day028-am",
+      "title": "Researcher picks a trending AI topic",
+      "views": 30,
+      "reach": 30,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
+    },
+    {
+      "id": "ipl-055",
+      "title": "ipl-055",
+      "views": 104,
+      "reach": 101,
+      "likes": 0,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    },
+    {
+      "id": "news-20261230-pm",
+      "title": "news-20261230-pm",
+      "views": 123,
+      "reach": 112,
+      "likes": 1,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    },
+    {
+      "id": "ipl-054",
+      "title": "ipl-054",
+      "views": 117,
+      "reach": 106,
+      "likes": 2,
+      "comments": 1,
+      "saved": 1,
+      "shares": 0
+    }
+  ],
+  "followers": 8,
+  "media_count": 134
+}
