@@ -1,0 +1,24 @@
+{
+  "id": "day029-am",
+  "day": 29,
+  "slot": "am",
+  "title": "Why AI cakes can't be baked",
+  "status": "needs_review",
+  "problems": [
+    "length 90.8s, must be 60-90s"
+  ],
+  "words": 200,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 315,
+  "duration": 90.8,
+  "size_mb": 36.1,
+  "caption": "Day 29: AI news, why AI cake photos can't be baked. How AI image generators work, and why they ignore physics \ud83c\udf82\n\nBakers told The Guardian that customers keep bringing AI cake photos that can't really be made.\nOne Melbourne cake maker says 90% of the photos she gets are now AI, and most are unrealistic.\nAI learns how cakes look from millions of photos, not how a cake stands up, so it happily draws the impossible.\n\nHave you ever been sent an AI picture that looked real but couldn't exist? Yes or no \ud83d\udc47\n\nSend this to the friend ordering a New Year cake from an AI photo \ud83d\ude05\n\nFollow for tomorrow's AI story. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#aiart",
+    "#cakedesign",
+    "#generativeai",
+    "#learnai"
+  ]
+}
