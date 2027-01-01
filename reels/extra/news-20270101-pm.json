@@ -1,0 +1,135 @@
+{
+  "id": "news-20270101-pm",
+  "day": 1,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "INDIA",
+  "strap": "BIG NEWS",
+  "title": "Gurez avalanche: a village cut off",
+  "format": "Trending news",
+  "ticker": "GUREZ AVALANCHE, BANDIPORA, J&K   ●   AT LEAST 36 DEAD, SOME REPORTS SAY 41   ●   107 RESCUED OF ABOUT 163   ●   ARMY TEAMS TREKKED ~10 HOURS   ●   IAF CHINOOKS AIRLIFT PEOPLE TO SRINAGAR",
+  "highlights": [
+    "Gurez",
+    "avalanche",
+    "107",
+    "snow"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "A whole Kashmir village was cut off for days, and you may not know. Here's what happened in Gurez.",
+      "params": {
+        "headline": "Gurez: a village cut off",
+        "accent": [
+          "cut off"
+        ],
+        "sub": "North Kashmir · Avalanche"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "On December twenty seven, an avalanche hit G G Sheikh village in the Gurez valley of Bandipora, in north Kashmir. Snow was reportedly up to twelve feet deep, roads were blocked and phone links were down.",
+      "params": {
+        "query": "snowy mountain village",
+        "label": "Gurez valley, Bandipora",
+        "accent": [
+          "Gurez"
+        ],
+        "stat": "Snow up to 12 ft",
+        "tag": "GUREZ"
+      }
+    },
+    {
+      "template": "statement",
+      "team": "NEWS",
+      "voice": "The shock? Officials reportedly got the full picture only days later, after a villager from a nearby hamlet reached a spot with mobile signal and raised the alarm.",
+      "params": {
+        "headline": "Why so late?",
+        "lines": [
+          "Roads blocked",
+          "Phones down",
+          "Alarm raised days later"
+        ],
+        "accent": "amber",
+        "accentWords": [
+          "late"
+        ]
+      }
+    },
+    {
+      "template": "counter",
+      "team": "NEWS",
+      "voice": "By Friday afternoon, at least thirty six people had died, and some reports said forty one by evening. Others are still missing under the snow.",
+      "params": {
+        "label": "Lives lost, at least",
+        "value": 36,
+        "sub": "Some reports: 41"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "IND",
+      "voice": "Eight Army teams trekked nearly ten hours through deep snow to reach the village. Air Force Chinook helicopters reportedly airlifted seventy seven people to Srinagar. The Army says one hundred seven of about one hundred sixty three people there were rescued.",
+      "params": {
+        "query": "helicopter snow mountains",
+        "label": "Army and IAF rescue",
+        "accent": [
+          "rescue"
+        ],
+        "stat": "107 rescued of ~163",
+        "tag": "RESCUE"
+      }
+    },
+    {
+      "template": "statement",
+      "team": "NEWS",
+      "voice": "And a safety note if you're in Kashmir this winter. Srinagar Police have warned people not to walk or drive on the frozen Dal Lake.",
+      "params": {
+        "headline": "Winter safety note",
+        "lines": [
+          "Frozen Dal Lake",
+          "Don't walk on it",
+          "Don't drive on it"
+        ],
+        "accent": "red",
+        "accentWords": [
+          "safety"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "A village cut off, and rescuers who walked through the snow to reach it. Next news at 8 AM. Tell me below: should every remote village have an emergency phone?",
+      "params": {
+        "text": "Cut off, then reached",
+        "accent": [
+          "reached"
+        ],
+        "next": "Next news: 8 AM"
+      }
+    }
+  ],
+  "caption": "Gurez avalanche in Kashmir: a village in Bandipora was cut off for days\nThe avalanche hit GG Sheikh village on 27 December. At least 36 people have died, with some reports saying 41, and others are missing. Army teams trekked about 10 hours through deep snow, IAF helicopters airlifted the injured, and the Army says 107 of about 163 people were rescued. Stay safe this winter.\n\nTell me: should every remote village have an emergency phone? 👇",
+  "hashtags": [
+    "#indianews",
+    "#gurez",
+    "#kashmir",
+    "#avalanche"
+  ],
+  "first_comment": "If you have family in Gurez or Bandipora, we hope they are safe. 🙏",
+  "research": {
+    "why": "Top India story on 1 Jan 2027: Gurez (Bandipora, J&K) avalanche of 27 Dec, village cut off for days; death toll 36-41, 107 of ~163 rescued by Army/IAF",
+    "sources": [
+      "https://www.deccanherald.com/india/jammu-and-kashmir/gurez-avalanche-41-bodies-recovered-army-iaf-battle-harsh-weather-as-rescue-operation-continues-4274101",
+      "https://www.thehawk.in/news/states-and-uts/jammu-and-kashmir/gurez-avalanche-tragedy-gg-sheikh-village-death-toll-rises-to-36-seven-children-rescued",
+      "https://www.outlookindia.com/national/breaking-news-india-live-updates-jammu-and-kashmir-avalanche-gurez-new-year-2027-wishes-imd-up-election-delimitation-commission-jan-1",
+      "https://newsable.asianetnews.com/india/death-toll-reaches-31-in-gurez-sector-following-devastating-avalanche-articleshow-q2yfpmz"
+    ]
+  }
+}
