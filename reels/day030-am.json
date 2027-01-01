@@ -1,0 +1,133 @@
+{
+  "id": "day030-am",
+  "day": 30,
+  "slot": "am",
+  "level": "Trending",
+  "title": "Did Grok copy Claude's homework?",
+  "format": "Trending explained",
+  "research": {
+    "trend": "The New York Times (30 Dec 2026, citing current and former employees) reports SpaceX engineers used Anthropic's Claude to help train Musk's Grok for more than a year (distillation, against Anthropic's terms); one project reportedly aimed for 1 million step-by-step coding answers and stopped near 100,000. After Anthropic complained, SpaceX and Tesla staff lost Claude access; Tesla got it back within days, Grok training teams did not; Anthropic reportedly won the right to audit SpaceX's use. Musk on X (30 Dec): 'Some microscopic number of Anthropic coding examples is irrelevant.' SpaceX did not respond to the NYT; Anthropic declined to comment.",
+    "why": "Freshest viral AI story (Musk, Grok, Claude), and it teaches distillation: how one AI learns by copying another AI's answers",
+    "sources": [
+      "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/",
+      "https://www.androidheadlines.com/2026/12/spacex-used-anthropic-claude-train-grok-ai-distillation.html",
+      "https://pasqualepillitteri.it/en/news/50643/grok-trained-on-claude-musk-confirms-cutoff-nyt"
+    ]
+  },
+  "highlights": [
+    "homework",
+    "distillation",
+    "copy"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Nobody tells you AI can copy another AI's homework, and Grok reportedly did. Here's how.",
+      "params": {
+        "headline": "Grok copied Claude's homework?",
+        "accent": [
+          "homework?"
+        ],
+        "sub": "AI news, explained"
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "So what happened? One, the New York Times reports that engineers at Elon Musk's SpaceX used Claude, the AI from Anthropic, to help train Grok for over a year. Two, Anthropic's rules don't allow that. Three, after Anthropic complained, the Grok teams lost Claude access.",
+      "params": {
+        "title": "What happened",
+        "accent": [
+          "happened"
+        ],
+        "steps": [
+          "Claude trained Grok",
+          "Against the rules",
+          "Access cut off"
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Think of a coaching class in Kota. The topper writes perfect, step by step answers. You photocopy the topper's notebook and practise until your answers look exactly like theirs. You improve fast, without years of study.",
+      "params": {
+        "headline": "The topper's notebook",
+        "accent": "amber",
+        "accentWords": [
+          "topper's"
+        ],
+        "lines": [
+          "Perfect answers",
+          "You copy the style",
+          "Skip the years"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "AI does the same. It's called distillation. Ask the teacher AI a coding question, save its step by step answer, then train the student AI to match it. Repeat thousands of times.",
+      "params": {
+        "title": "How distillation works",
+        "accent": [
+          "distillation"
+        ],
+        "inputs": [
+          "Coding question",
+          "Claude's answer",
+          "Grok's try"
+        ],
+        "box": "Match it",
+        "output": "Grok gets better"
+      }
+    },
+    {
+      "template": "counter",
+      "voice": "One project reportedly aimed for ten lakh answers, and stopped near one lakh.",
+      "params": {
+        "label": "Claude answers collected",
+        "value": 100000,
+        "sub": "Reportedly, per NYT"
+      }
+    },
+    {
+      "template": "compare",
+      "voice": "Musk replied on X that it was a microscopic number of coding examples, and irrelevant. SpaceX did not answer the Times, and Anthropic declined to comment.",
+      "params": {
+        "left": {
+          "title": "The report",
+          "points": [
+            "Over a year",
+            "Against the rules",
+            "Access cut"
+          ]
+        },
+        "right": {
+          "title": "Musk says",
+          "points": [
+            "Tiny number",
+            "Irrelevant"
+          ]
+        }
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, the fastest way to teach an AI is to let it copy a smarter AI. That's why AI companies guard their answers like exam papers. Tomorrow, another big AI story, explained. Until then, do your own homework.",
+      "params": {
+        "text": "AI can copy AI's answers",
+        "accent": [
+          "copy"
+        ],
+        "next": "Tomorrow: the next AI story"
+      }
+    }
+  ],
+  "caption": "Day 30: Did Grok copy Claude's homework? AI news on AI distillation, the trick where one AI learns from another AI's answers.\n\nThe New York Times reports SpaceX engineers used Claude to help train Elon Musk's Grok for over a year. Anthropic's rules don't allow that, and the Grok teams lost Claude access.\nOne project reportedly aimed for 10 lakh coding answers and stopped near 1 lakh.\nMusk says it was a \"microscopic\" number of examples and irrelevant.\n\nIs an AI copying another AI fair, or cheating? 👇\n\nSend this to the friend who still has the topper's notes 😅\n\nFollow for tomorrow's AI story. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#grok",
+    "#claudeai",
+    "#elonmusk",
+    "#learnai"
+  ],
+  "first_comment": "Is copying another AI's answers fair, or cheating? Tell me below."
+}
