@@ -1,0 +1,151 @@
+{
+  "id": "ipl-059",
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "84 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "day": 30,
+  "title": "Ben Stokes: 59 and 3/28 before his KKR captaincy",
+  "highlights": [
+    "Stokes",
+    "captain",
+    "Kolkata"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Fifty nine runs and three wickets. Your new Kolkata captain is ready.",
+      "params": {
+        "headline": "59 runs. 3 wickets.",
+        "accent": [
+          "3",
+          "wickets."
+        ],
+        "sub": "Ben Stokes · KKR"
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "statement",
+      "voice": "New Year's Eve, at the Adelaide Oval, in Australia's Big Bash League. Ben Stokes opened the batting for Adelaide Strikers and made fifty nine off forty six balls, with five fours and one six. His team finished on one sixty seven for five.",
+      "params": {
+        "headline": "59 off 46 balls",
+        "accent": "amber",
+        "accentWords": [
+          "59"
+        ],
+        "lines": [
+          "5 fours, 1 six",
+          "Opened the batting",
+          "Strikers 167/5"
+        ]
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "steps",
+      "voice": "Then he took the ball. One, Finn Allen, out leg before wicket. Two, Matthew Spoors, bowled. Three, Craig Overton, gone the very next ball. Three for twenty eight in four overs, and Melbourne Stars were all out for one hundred and three.",
+      "params": {
+        "title": "3 for 28",
+        "accent": [
+          "28"
+        ],
+        "steps": [
+          "Finn Allen LBW",
+          "Spoors bowled",
+          "Overton next ball"
+        ]
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "counter",
+      "voice": "Why Kolkata fans care. On sixteen December, Kolkata bought him for fourteen crore at the auction in Goa, and then made him captain.",
+      "params": {
+        "label": "KKR bought Stokes",
+        "value": 14,
+        "prefix": "₹",
+        "suffix": " Cr",
+        "sub": "Goa auction"
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "timeline",
+      "voice": "It's a comeback too. His last IPL was twenty twenty three, for Chennai. In forty five IPL games, he has nine hundred thirty five runs and twenty eight wickets. Twenty twenty seven is his first season in Kolkata colours.",
+      "params": {
+        "title": "Back after 3 years",
+        "accent": [
+          "Back"
+        ],
+        "events": [
+          {
+            "year": "2023",
+            "label": "Last IPL, CSK"
+          },
+          {
+            "year": "DEC 16",
+            "label": "KKR buy him"
+          },
+          {
+            "year": "DEC 31",
+            "label": "59 and 3/28"
+          },
+          {
+            "year": "2027",
+            "label": "Captain in Kolkata"
+          }
+        ]
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "photo",
+      "voice": "Kolkata have three titles. His words: together, we can bring that fourth trophy to Kolkata.",
+      "params": {
+        "query": "Eden Gardens Kolkata stadium",
+        "label": "Chasing title No. 4",
+        "accent": [
+          "No. 4"
+        ],
+        "stat": "KKR: 3 titles",
+        "tag": "KKR HOME"
+      },
+      "team": "KKR"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: one match proves little, but it's perfect timing for a new captain. Will Stokes win Kolkata a fourth title? Comment yes or no. Next, at four PM, the IPL's new stadium in Varanasi.",
+      "params": {
+        "text": "Captain in form: 59 & 3/28",
+        "accent": [
+          "form"
+        ],
+        "next": "4 PM: Varanasi's new stadium"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "Ben Stokes in form before IPL 2027: 59 runs and 3 wickets for the new KKR captain\n\n🏏 New Year's Eve, BBL, Adelaide Oval: 59 off 46 balls (five fours, one six) as Adelaide Strikers made 167/5.\n🎯 Then 3/28 in four overs: Finn Allen LBW, Matthew Spoors and Craig Overton off back-to-back balls. Melbourne Stars all out for 103, Strikers won by 64 runs.\n💜 KKR bought him for ₹14 Cr in Goa and named him captain. His last IPL was 2023 with CSK: 935 runs and 28 wickets in 45 IPL games.\n\nTell me: Will Ben Stokes win KKR a fourth IPL title? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#kkr",
+    "#benstokes"
+  ],
+  "first_comment": "Who should open with Stokes for KKR? 👇",
+  "research": {
+    "why": "New KKR captain Ben Stokes made 59 and took 3/28 in the BBL on 31 Dec, his first IPL season since 2023 is next",
+    "sources": [
+      "https://www.crictracker.com/cricket-news/kkr-captain-ben-stokes-delivers-match-winning-performance-in-bbl/",
+      "https://www.onmanorama.com/sports/cricket/2026/12/31/ben-stokes-inspires-adelaide-strikers-victory-bbl.html",
+      "https://news24online.com/sports/ben-stokes-bbl-performance-59-runs-3-wickets-kkr-ipl-2027/967659/",
+      "https://aljazeera.com/sports/2026/12/22/ben-stokes-named-kolkata-knight-riders-captain-for-2027-ipl-season"
+    ]
+  },
+  "ticker": "STOKES 59 OFF 46   ●   3/28 IN FOUR OVERS   ●   STRIKERS WIN BY 64 RUNS   ●   KKR BOUGHT HIM FOR ₹14 CR   ●   FIRST IPL SINCE 2023"
+}

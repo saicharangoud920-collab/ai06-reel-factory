@@ -57,3 +57,5 @@
 - 2026-12-31 · ipl-056 · 10 IPL 2027 captains, only 3 champions: Rohit, Patidar, Iyer
 - 2027-01-01 · ipl-057 · Sooryavanshi turns 16 on IPL 2027 opening day: 17-ball fifty, 1,000 List A runs
 - 2027-01-01 · ipl-058 · Ayush Mhatre's CSK comeback plan: two hamstring injuries, surgery, Dhoni's calm
+- 2027-01-02 · ipl-059 · Ben Stokes, new KKR captain: 59 and 3/28 in the BBL, first IPL since 2023
+- 2027-01-02 · ipl-060 · Varanasi's ₹450 Cr stadium: two LSG home games possible, not confirmed

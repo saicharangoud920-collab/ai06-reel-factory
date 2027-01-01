@@ -1,0 +1,147 @@
+{
+  "id": "ipl-060",
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "84 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "day": 30,
+  "title": "Varanasi's ₹450 Cr stadium: two LSG games in IPL 2027?",
+  "highlights": [
+    "Varanasi",
+    "stadium",
+    "Lucknow"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Four hundred fifty crore. Your next IPL stadium could be in Varanasi.",
+      "params": {
+        "headline": "₹450 Cr. New IPL home?",
+        "accent": [
+          "New",
+          "IPL",
+          "home?"
+        ],
+        "sub": "Varanasi · LSG"
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "photo",
+      "voice": "Here's the plan. Lucknow Super Giants play their home games at Ekana Stadium in Lucknow. But reports say two of their home games in twenty twenty seven could move to a new stadium in Varanasi.",
+      "params": {
+        "query": "Ekana Cricket Stadium Lucknow",
+        "label": "LSG's home: Ekana",
+        "accent": [
+          "Ekana"
+        ],
+        "stat": "2 games to Varanasi?",
+        "tag": "HOME GROUND"
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "steps",
+      "voice": "Why is it special? One, floodlight towers shaped like a trident. Two, a crescent shaped roof. Three, a media centre shaped like a damru drum. Four, drainage that reportedly makes the ground ready twenty to twenty five minutes after heavy rain.",
+      "params": {
+        "title": "Built like Kashi",
+        "accent": [
+          "Kashi"
+        ],
+        "steps": [
+          "Trident floodlights",
+          "Crescent roof",
+          "Damru media centre",
+          "Fast drainage"
+        ]
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "statement",
+      "voice": "The numbers. Thirty one acres, an estimated four hundred fifty crore, nine main pitches and five practice pitches, and about thirty thousand seats.",
+      "params": {
+        "headline": "31 acres, 9 pitches",
+        "accent": "amber",
+        "accentWords": [
+          "31",
+          "9"
+        ],
+        "lines": [
+          "5 practice pitches",
+          "About 30,000 seats",
+          "Est. ₹450 Cr"
+        ]
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "timeline",
+      "voice": "How it got here. September twenty twenty three, the foundation stone. December twenty twenty six, its first match, an under nineteen game, Uttar Pradesh against Puducherry. And on sixteen January, Prime Minister Modi is reportedly likely to open it.",
+      "params": {
+        "title": "From stone to stadium",
+        "accent": [
+          "stadium"
+        ],
+        "events": [
+          {
+            "year": "SEP 23",
+            "label": "Foundation stone"
+          },
+          {
+            "year": "DEC 26",
+            "label": "First U-19 match"
+          },
+          {
+            "year": "JAN 16",
+            "label": "Opening, reportedly"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "mythfact",
+      "voice": "So is IPL in Varanasi confirmed? Actually, not yet. IPL chairman Arun Dhumal says a domestic match comes first, and it also depends on the franchises. Lucknow owner Shashwat Goenka says: that is possible once the stadium is ready.",
+      "params": {
+        "myth": "IPL in Varanasi is confirmed",
+        "fact": "Possible, once the stadium is ready"
+      },
+      "team": "LSG"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: a new city means new fans for every team. Would you travel to Varanasi for an IPL game? Comment yes or no. Tomorrow at eleven, fresh IPL news.",
+      "params": {
+        "text": "Varanasi: possible, not final",
+        "accent": [
+          "Varanasi"
+        ],
+        "next": "Tomorrow 11 AM: IPL news"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "Varanasi cricket stadium: could Lucknow Super Giants play two IPL 2027 home games there?\n\n🏟️ New stadium at Ganjari, Varanasi: 31 acres, an estimated ₹450 Cr, nine main pitches, about 30,000 seats.\n🔱 Trident floodlights, a crescent roof, a damru-shaped media centre, and drainage reportedly ready 20-25 minutes after heavy rain.\n📅 Foundation stone Sept 2023, first U-19 match Dec 2026, opening by PM Modi reportedly likely on 16 January. IPL games are possible, not confirmed: LSG's Shashwat Goenka says \"that is possible once the stadium is ready.\"\n\nTell me: Would you travel to Varanasi for an IPL game? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#lsg",
+    "#varanasi"
+  ],
+  "first_comment": "Which team should LSG play in Varanasi? 👇",
+  "research": {
+    "why": "LSG team story: the new ₹450 Cr Varanasi stadium may host two LSG home games in IPL 2027; opening reportedly on 16 Jan",
+    "sources": [
+      "https://www.mykhel.com/cricket/varanasi-stadium-narendra-modi-to-unveil-ipl-2027-stadium-as-dates-revealed-for-inauguration-463337.html",
+      "https://www.deccanchronicle.com/sports/ipl-2027-to-begin-on-march-27-varanasi-set-for-hosting-debut-2014404",
+      "https://www.newkerala.com/news/a/beautiful-stadium-coming-up-dhumal-hints-varanasi-hosting-823.htm",
+      "https://www.mykhel.com/cricket/ipl-2027-varanasi-to-host-two-lsg-home-matches-461967.html"
+    ]
+  },
+  "ticker": "VARANASI STADIUM: EST. ₹450 CR   ●   31 ACRES, 9 MAIN PITCHES   ●   TRIDENT FLOODLIGHTS   ●   OPENING REPORTEDLY 16 JAN   ●   2 LSG GAMES POSSIBLE, NOT CONFIRMED"
+}
