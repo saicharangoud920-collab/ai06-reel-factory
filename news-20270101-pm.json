@@ -1,0 +1,21 @@
+{
+  "id": "news-20270101-pm",
+  "day": 1,
+  "slot": "extra",
+  "title": "Gurez avalanche: a village cut off",
+  "status": "ready",
+  "problems": [],
+  "words": 204,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 390,
+  "duration": 80.2,
+  "size_mb": 53.3,
+  "caption": "Gurez avalanche in Kashmir: a village in Bandipora was cut off for days\nThe avalanche hit GG Sheikh village on 27 December. At least 36 people have died, with some reports saying 41, and others are missing. Army teams trekked about 10 hours through deep snow, IAF helicopters airlifted the injured, and the Army says 107 of about 163 people were rescued. Stay safe this winter.\n\nTell me: should every remote village have an emergency phone? \ud83d\udc47",
+  "hashtags": [
+    "#indianews",
+    "#gurez",
+    "#kashmir",
+    "#avalanche"
+  ]
+}
