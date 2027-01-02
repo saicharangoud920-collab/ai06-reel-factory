@@ -1,0 +1,165 @@
+{
+  "id": "ipl-062",
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "83 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "day": 31,
+  "title": "Sports Ministry meets all 10 IPL teams on 13 January: why?",
+  "highlights": [
+    "Ministry",
+    "13 January",
+    "teams"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Ten IPL teams, one government meeting, a first. You should know why.",
+      "params": {
+        "headline": "Government calls all 10",
+        "accent": [
+          "all",
+          "10"
+        ],
+        "sub": "13 Jan · New Delhi"
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "statement",
+      "voice": "Here's the news. The Sports Ministry will reportedly meet all ten IPL franchises in New Delhi on thirteen January. Reports call it the ministry's first direct meeting with the teams.",
+      "params": {
+        "headline": "13 Jan, New Delhi",
+        "accent": "amber",
+        "accentWords": [
+          "13"
+        ],
+        "lines": [
+          "All 10 franchises",
+          "Sports Ministry",
+          "First direct meeting"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "chat",
+      "voice": "How did teams find out? Reports say the IPL's chief operating officer, Hemang Amin, sent two emails. First, the meeting itself. Second, asking who will attend. Owners or senior managers? Not clear yet.",
+      "params": {
+        "title": "Two emails",
+        "messages": [
+          {
+            "from": "user",
+            "text": "Meeting on 13 January"
+          },
+          {
+            "from": "user",
+            "text": "Who will attend?"
+          },
+          {
+            "from": "ai",
+            "text": "Owners or managers? Not clear"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "steps",
+      "voice": "The agenda is not official. But reports point to one idea: IPL owners investing in other Indian leagues. One, hockey. Two, kabaddi, which had no season in twenty twenty six. Three, volleyball.",
+      "params": {
+        "title": "IPL money for other sports?",
+        "accent": [
+          "other"
+        ],
+        "steps": [
+          "Hockey India League",
+          "Pro Kabaddi League",
+          "Prime Volleyball League"
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "timeline",
+      "voice": "The bigger plan. On eighteen November, the ministry formed a fourteen member committee to make leagues pay for themselves. It has eight weeks, so its deadline lands in the same week as this meeting.",
+      "params": {
+        "title": "The bigger plan",
+        "accent": [
+          "plan"
+        ],
+        "events": [
+          {
+            "year": "18 NOV",
+            "label": "14-member committee"
+          },
+          {
+            "year": "+8 WKS",
+            "label": "Report due"
+          },
+          {
+            "year": "13 JAN",
+            "label": "Meets IPL teams"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "compare",
+      "voice": "Two IPL owners already sit on that committee. Reliance, the owner of Mumbai Indians. And GMR and JSW, who own Delhi Capitals.",
+      "params": {
+        "leftColor": "MI",
+        "rightColor": "DC",
+        "left": {
+          "title": "Mumbai Indians",
+          "points": [
+            "Owner: Reliance",
+            "On committee"
+          ]
+        },
+        "right": {
+          "title": "Delhi Capitals",
+          "points": [
+            "Owners: GMR, JSW",
+            "On committee"
+          ]
+        }
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: if IPL money helps hockey and kabaddi, every Indian sport wins. Should IPL owners fund other sports? Comment yes or no. Tomorrow at eleven, fresh IPL news.",
+      "params": {
+        "text": "13 Jan: Ministry meets IPL",
+        "accent": [
+          "Ministry"
+        ],
+        "next": "Tomorrow 11 AM: IPL news"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "Sports Ministry IPL meeting: all 10 franchises called to New Delhi on 13 January, reportedly a first.\n\n📧 Reports say IPL COO Hemang Amin emailed teams twice: the meeting, then who will attend. Owners or senior managers? Not clear yet.\n🏑 No official agenda. Reports point to IPL owners investing in other leagues: hockey, kabaddi, volleyball.\n📋 A 14-member ministry committee formed on 18 Nov, with Reliance (MI) and GMR and JSW (DC) on it, has eight weeks to report: the same week as the meeting.\n\nTell me: Should IPL owners fund other Indian sports? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#indiansports",
+    "#bcci"
+  ],
+  "first_comment": "Which sport should IPL owners back first? 👇",
+  "research": {
+    "why": "All 10 IPL franchises reportedly called to a Sports Ministry meeting in Delhi on 13 Jan, the first direct meeting",
+    "sources": [
+      "https://khelnow.com/cricket/sports-ministry-meeting-ipl-franchises-202701",
+      "https://www.india.com/sports/cricket/ipl-franchises-set-for-key-meeting-with-sports-ministry-on-january-13-8558811/",
+      "https://theprint.in/sport/ipl-coo-amin-ioa-ceo-iyer-in-sports-ministry-committee-to-create-framework-for-leagues-in-india/3101902/"
+    ]
+  },
+  "ticker": "SPORTS MINISTRY TO MEET ALL 10 IPL TEAMS   ●   13 JAN, NEW DELHI   ●   REPORTEDLY A FIRST   ●   AGENDA NOT OFFICIAL   ●   14-MEMBER LEAGUES COMMITTEE"
+}

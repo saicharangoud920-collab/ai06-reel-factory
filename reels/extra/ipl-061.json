@@ -1,0 +1,145 @@
+{
+  "id": "ipl-061",
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "badge": "IPL 2027",
+  "badge_sub": "83 DAYS TO GO",
+  "strap": "IPL",
+  "format": "IPL series",
+  "day": 31,
+  "title": "Nikhil Chaudhary's knee: Punjab's ₹1 Cr cover needs cover",
+  "highlights": [
+    "Chaudhary",
+    "knee",
+    "Punjab"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "One crore buy, stretchered off. Punjab could lose your backup all rounder.",
+      "params": {
+        "headline": "₹1 Cr buy, stretchered off",
+        "accent": [
+          "stretchered",
+          "off"
+        ],
+        "sub": "Nikhil Chaudhary · PBKS"
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "statement",
+      "voice": "New Year's Day, Big Bash League. Nikhil Chaudhary top scored for Hobart against Brisbane. Then, while fielding, his left knee went. He was taken off the field on a stretcher, and Hobart are waiting for scans.",
+      "params": {
+        "headline": "Left knee, stretchered off",
+        "accent": "red",
+        "accentWords": [
+          "knee"
+        ],
+        "lines": [
+          "1 Jan, BBL",
+          "Hobart vs Brisbane",
+          "Scans awaited"
+        ]
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "timeline",
+      "voice": "His story is special. Born in Delhi, he grew up in Punjab and played for Punjab, but no IPL team picked him. During COVID he got stuck in Brisbane, worked as a courier, and played club cricket. Big Bash in twenty twenty three. Australia debut in June twenty twenty six.",
+      "params": {
+        "title": "Delhi to Australia",
+        "accent": [
+          "Australia"
+        ],
+        "events": [
+          {
+            "year": "1996",
+            "label": "Born in Delhi"
+          },
+          {
+            "year": "COVID",
+            "label": "Stuck in Brisbane"
+          },
+          {
+            "year": "2023",
+            "label": "Big Bash debut"
+          },
+          {
+            "year": "2026",
+            "label": "Australia debut"
+          }
+        ]
+      },
+      "team": "IPL"
+    },
+    {
+      "template": "counter",
+      "voice": "Then the IPL auction in Goa. Punjab Kings bought him at his base price, one crore, as cover for Marcus Stoinis, who hurt his hamstring in December.",
+      "params": {
+        "label": "Punjab's cover buy",
+        "value": 1,
+        "prefix": "₹",
+        "suffix": " Cr",
+        "sub": "Base price, Goa"
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "mythfact",
+      "voice": "So is he out of IPL twenty twenty seven? Actually, nobody knows yet. Michael Hussey said on commentary: I hope it is not an ACL injury. That could put him out for nearly a year.",
+      "params": {
+        "myth": "He's out of IPL 2027",
+        "fact": "Not known until the scans"
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "photo",
+      "voice": "Punjab's home ground in Mohali. Marco Jansen left, Hardik Pandya is racing to be fit, and now the backup all rounder is hurt too.",
+      "params": {
+        "query": "PCA Stadium Mohali",
+        "label": "Punjab's worry list",
+        "accent": [
+          "worry"
+        ],
+        "stat": "Jansen · Hardik · Chaudhary",
+        "tag": "HOME GROUND"
+      },
+      "team": "PBKS"
+    },
+    {
+      "template": "recap",
+      "voice": "My take: every team fears injury news in January. Should Punjab sign another all rounder now? Comment yes or no. Next, at four PM, why the Sports Ministry is meeting all ten IPL teams.",
+      "params": {
+        "text": "Chaudhary: scans decide",
+        "accent": [
+          "scans"
+        ],
+        "next": "4 PM: Ministry meets IPL teams"
+      },
+      "team": "IPL"
+    }
+  ],
+  "caption": "Nikhil Chaudhary knee injury: Punjab Kings' ₹1 Cr backup all-rounder was stretchered off in the BBL.\n\n🩹 New Year's Day, Hobart vs Brisbane at the Gabba: he top-scored, then hurt his left knee while fielding. Scans awaited.\n🧳 Born in Delhi, grew up in Punjab, no IPL pick. Stuck in Brisbane during COVID, worked as a courier, then the Big Bash and an Australia debut in June 2026.\n💰 Punjab bought him at his ₹1 Cr base price in Goa as cover for Marcus Stoinis. Michael Hussey: \"I hope it is not an ACL injury.\"\n\nTell me: Should Punjab sign another all-rounder now? 👇",
+  "hashtags": [
+    "#ipl2027",
+    "#ipl",
+    "#cricket",
+    "#pbks",
+    "#punjabkings"
+  ],
+  "first_comment": "Who should be Punjab's backup all-rounder? 👇",
+  "research": {
+    "why": "PBKS injury news: ₹1 Cr buy Nikhil Chaudhary stretchered off with a left knee injury in the BBL on 1 Jan; scans awaited",
+    "sources": [
+      "https://www.outlookindia.com/sports/cricket/nikhil-chaudhary-hobart-hurricanes-bbl-2026-27-injury-ipl-punjab-kings-future",
+      "https://www.abc.net.au/news/2027-01-02/heat-goes-top-of-bbl-as-hobart-suffers-injury-blow/107550974",
+      "https://cricket.com.au/news/4629843/match-report-brisbane-heat-v-hobart-hurricanes-bbl16-stats-highlights-latest-news-hope-johnson-bartlett-webster-vidler-labuschagne",
+      "https://www.world-today-news.com/ponting-jansen-left-punjab-kings-in-the-lurch-pbks-sign-boult-chaudhary-as-cover/",
+      "https://en.wikipedia.org/wiki/Nikhil_Chaudhary_(cricketer)"
+    ]
+  },
+  "ticker": "NIKHIL CHAUDHARY: LEFT KNEE INJURY IN BBL   ●   STRETCHERED OFF ON 1 JAN   ●   SCANS AWAITED   ●   PBKS BOUGHT HIM FOR ₹1 CR   ●   COVER FOR MARCUS STOINIS"
+}

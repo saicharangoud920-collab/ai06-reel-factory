@@ -59,3 +59,5 @@
 - 2027-01-01 · ipl-058 · Ayush Mhatre's CSK comeback plan: two hamstring injuries, surgery, Dhoni's calm
 - 2027-01-02 · ipl-059 · Ben Stokes, new KKR captain: 59 and 3/28 in the BBL, first IPL since 2023
 - 2027-01-02 · ipl-060 · Varanasi's ₹450 Cr stadium: two LSG home games possible, not confirmed
+- 2027-01-03 · ipl-061 · Nikhil Chaudhary's knee: Punjab's ₹1 Cr Stoinis cover stretchered off in the BBL
+- 2027-01-03 · ipl-062 · Sports Ministry meets all 10 IPL franchises on 13 January: other leagues, 14-member committee
