@@ -1,0 +1,148 @@
+{
+  "id": "day031-am",
+  "day": 31,
+  "slot": "am",
+  "level": "Trending",
+  "title": "Your AI chat title can leak",
+  "format": "Trending explained",
+  "research": {
+    "trend": "Claude chat titles sent to fraud-check firm Sift (researcher David Bellamy, 30-31 Dec 2026; Anthropic confirmed 31 Dec, covered by TNW, Implicator, Trending Topics 31 Dec-1 Jan): Sift's script, used for fraud checks, read page titles, so Claude's auto-written chat titles (plus project/artifact titles, page addresses, an account ID, device details, and some phone locations where allowed) went to Sift from June 2024 to December 2026, per Anthropic. Full conversations were not sent. Bellamy's sample: a Sept 2026 chat titled 'B12 and pins and needles relief'. Anthropic: 'Sift doesn't need all this data, and we shouldn't have sent it'; Rahul Patil apologised for slow communication. Fix rolling out (update phone app to 1.260709+, restart desktop app, refresh tabs); Sift helping delete the data; number affected not disclosed; independent checks disagree on whether it is fully stopped.",
+    "why": "Fresh (31 Dec-1 Jan) privacy story Anthropic confirmed; Claude privacy reels (Day 27, 28) are our most-viewed, and it teaches how AI auto-titles and third-party scripts work",
+    "sources": [
+      "https://thenextweb.com/news/claude-chat-titles-sift-mac-app-bellamy",
+      "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "https://www.implicator.ai/claude-chat-titles-sift-fraud-firm/",
+      "https://www.trendingtopics.eu/claude-app-chat-titles-sift/"
+    ]
+  },
+  "highlights": [
+    "title",
+    "label",
+    "Sift"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "voice": "Stop thinking only your AI chat is private. Its title told an outside company what you asked. Here's what happened with Claude.",
+      "params": {
+        "headline": "Your chat title leaked?",
+        "accent": [
+          "title"
+        ],
+        "sub": "Claude privacy slip"
+      }
+    },
+    {
+      "template": "chat",
+      "voice": "Real example. Researcher David Bellamy asked Claude, the AI from Anthropic, about tingling hands. Claude titled that chat by itself. B12 and pins and needles relief.",
+      "params": {
+        "title": "Claude",
+        "messages": [
+          {
+            "from": "user",
+            "text": "My hands tingle. Is it B12?"
+          },
+          {
+            "from": "ai",
+            "text": "Let's look at common causes."
+          },
+          {
+            "from": "ai",
+            "text": "Title: B12 and pins and needles"
+          }
+        ]
+      }
+    },
+    {
+      "template": "statement",
+      "voice": "Think of a sealed parcel at a courier shop in Hyderabad. Nobody opens the box, but the label says, B12 tablets, tingling hands. The chat was the box. The title was the label.",
+      "params": {
+        "headline": "Sealed box, loud label",
+        "accent": "amber",
+        "accentWords": [
+          "label"
+        ],
+        "lines": [
+          "Chat = sealed box",
+          "Title = the label"
+        ]
+      }
+    },
+    {
+      "template": "flow",
+      "voice": "So how did the label travel? Claude's app used Sift, an outside company that catches fake accounts. Sift's code reads the title of any page it runs on. So the title went to Sift, with an account ID and device details.",
+      "params": {
+        "title": "How the title left",
+        "accent": [
+          "title"
+        ],
+        "inputs": [
+          "Chat title",
+          "Account ID",
+          "Device details"
+        ],
+        "box": "Sift",
+        "output": "Fraud check"
+      }
+    },
+    {
+      "template": "timeline",
+      "voice": "Anthropic says this ran from June twenty twenty four to December twenty twenty six, but full chats were not sent. It wrote, Sift doesn't need all this data, and we shouldn't have sent it. How many users were hit isn't known.",
+      "params": {
+        "title": "Two and a half years",
+        "accent": [
+          "years"
+        ],
+        "events": [
+          {
+            "year": "Jun 24",
+            "label": "Titles start going"
+          },
+          {
+            "year": "Sep 26",
+            "label": "Health title sent"
+          },
+          {
+            "year": "Dec 26",
+            "label": "Anthropic admits it"
+          }
+        ]
+      }
+    },
+    {
+      "template": "steps",
+      "voice": "What can you do? One, update the Claude phone app. Two, restart the desktop app and refresh tabs. Three, remember, an AI title summarises your question.",
+      "params": {
+        "title": "What you can do",
+        "accent": [
+          "do"
+        ],
+        "steps": [
+          "Update the app",
+          "Restart and refresh",
+          "Titles reveal topics"
+        ]
+      }
+    },
+    {
+      "template": "recap",
+      "voice": "So remember, a title can say as much as the chat. Tomorrow, another big AI story. Until then, keep your titles private.",
+      "params": {
+        "text": "AI titles can reveal secrets",
+        "accent": [
+          "titles"
+        ],
+        "next": "Tomorrow: the next AI story"
+      }
+    }
+  ],
+  "caption": "Day 31: Your AI chat title can leak. AI privacy news: Claude's app sent chat titles to Sift, an outside fraud-check firm.\n\nClaude writes a short title for every chat by itself, and Anthropic says those titles quietly went to Sift from June 2024 all the way to December 2026. Full chats? Not sent. A fix is rolling out.\nOne researcher's title read \"B12 and pins and needles relief\". The box stayed sealed. The label didn't.\nAnthropic: \"Sift doesn't need all this data, and we shouldn't have sent it.\" How many users were affected isn't known yet.\n\nWould you rename a private AI chat after this? 👇\n\nSend this to the friend who tells AI everything 😅\n\nFollow for tomorrow's AI story. See it. Simplify it. Solve it. That's SSS.",
+  "hashtags": [
+    "#ainews",
+    "#claudeai",
+    "#privacy",
+    "#dataprivacy",
+    "#learnai"
+  ],
+  "first_comment": "Would you rename a private AI chat after this? Yes or no?"
+}
