@@ -21,3 +21,4 @@
 - 2026-12-30 · news-20261230-pm · Delhi cold wave: Palam 2.8°C, coldest morning of season; IMD declares cold wave, 123 flights late and 13 cancelled, 31 trains late, relief likely from 2 Jan
 - 2026-12-31 · news-20261231-pm · From 1 Jan banks may skip SMS for payments of Rs 500 or less (RBI rule; HDFC UPI 1 Jan, ICICI 7 Jan, Canara SMS above Rs 200 debits), email alerts stay; tonight last day for belated ITR (fee Rs 1,000/5,000)
 - 2027-01-01 · news-20270101-pm · Gurez (Bandipora) avalanche of 27 Dec: GG Sheikh village cut off for days, at least 36 dead (some reports 41), Army says 107 of ~163 rescued, IAF airlift; Dal Lake ice warning
+- 2027-01-02 · news-20270102-pm · Draft MoRTH motor insurance rules: clean record 1-2% off third-party base premium, 1-5 offences +1%, 6+ +2% (13 offence types incl. helmet, speeding, drunk driving); new bikes 6-yr cover from Rs 3,488, cars 4-yr; 30 days for comments

@@ -1,0 +1,145 @@
+{
+  "id": "news-20270102-pm",
+  "day": 0,
+  "slot": "extra",
+  "level": "Trending",
+  "look": "ipl",
+  "team": "NEWS",
+  "badge": "TRENDING",
+  "badge_sub": "INDIA",
+  "strap": "BIG NEWS",
+  "title": "Your challans could change your insurance price",
+  "format": "Trending news",
+  "ticker": "DRAFT MOTOR INSURANCE RULES   ●   CLEAN RECORD: UP TO 2% OFF   ●   6+ OFFENCES: 2% EXTRA   ●   NEW BIKES: 6-YEAR COVER   ●   30 DAYS FOR PUBLIC COMMENTS",
+  "highlights": [
+    "challans",
+    "insurance",
+    "discount",
+    "extra"
+  ],
+  "scenes": [
+    {
+      "template": "hook",
+      "team": "NEWS",
+      "voice": "Six challans in a year, and your bike insurance could cost you 2% more. Here's the new plan.",
+      "params": {
+        "headline": "Challans may raise insurance",
+        "accent": [
+          "insurance"
+        ],
+        "sub": "Draft rules · 1 January"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "On January first, the road transport ministry released draft rules. They link your third party insurance, the cover every vehicle must have by law, to your traffic record.",
+      "params": {
+        "query": "India highway traffic",
+        "label": "Every car and bike",
+        "accent": [
+          "bike"
+        ],
+        "stat": "Third party cover",
+        "tag": "DRAFT RULES"
+      }
+    },
+    {
+      "template": "compare",
+      "team": "NEWS",
+      "voice": "Here's how it works. No offence last year? One percent off the base premium. Clean for two years in a row? Two percent off. But one to five offences means one percent extra, and more than five means two percent extra.",
+      "params": {
+        "left": {
+          "title": "Clean",
+          "points": [
+            "1 year: 1% off",
+            "2 years: 2% off"
+          ]
+        },
+        "right": {
+          "title": "Challans",
+          "points": [
+            "1-5: 1% extra",
+            "6+: 2% extra"
+          ]
+        },
+        "leftColor": "IND",
+        "rightColor": "NEWS"
+      }
+    },
+    {
+      "template": "statement",
+      "team": "NEWS",
+      "voice": "Thirteen kinds of offences count, including speeding, drunk driving, overloading, and riding without a helmet or seat belt.",
+      "params": {
+        "headline": "What counts?",
+        "lines": [
+          "Speeding",
+          "Drunk driving",
+          "No helmet",
+          "No seat belt"
+        ],
+        "accent": "red",
+        "accentWords": [
+          "counts"
+        ]
+      }
+    },
+    {
+      "template": "counter",
+      "team": "IND",
+      "voice": "New vehicles change too. A new bike would need six years of cover, starting at about three thousand four hundred eighty eight rupees. New cars move to four years.",
+      "params": {
+        "label": "New bike, 6-year cover",
+        "accent": [
+          "6-year"
+        ],
+        "value": 3488,
+        "prefix": "Rs ",
+        "sub": "From, by engine size"
+      }
+    },
+    {
+      "template": "footage",
+      "team": "NEWS",
+      "voice": "It's only a draft for now. The public gets thirty days to send objections before the rules are final.",
+      "params": {
+        "query": "motorcycle helmet street",
+        "label": "Not final yet",
+        "accent": [
+          "final"
+        ],
+        "stat": "30 days for comments",
+        "tag": "DRAFT"
+      }
+    },
+    {
+      "template": "recap",
+      "team": "NEWS",
+      "voice": "So every challan may soon have a price tag on your insurance. Fair or unfair? Tell me below. Next news at 8 AM.",
+      "params": {
+        "text": "Ride clean, pay less",
+        "accent": [
+          "clean"
+        ],
+        "next": "Next news: 8 AM"
+      }
+    }
+  ],
+  "caption": "Motor insurance and traffic challans: draft rules could make safe drivers pay less\nOn 1 January the road transport ministry proposed linking third-party insurance to your traffic record. No offences for a year: 1% off the base premium; two clean years: 2% off. One to five offences: 1% extra; more than five: 2% extra. New bikes would need 6-year cover and new cars 4-year cover. It's a draft, open for public comments for 30 days.\n\nTell me: is this fair for bike and car owners? 👇",
+  "hashtags": [
+    "#indianews",
+    "#challan",
+    "#motorinsurance",
+    "#trafficrules"
+  ],
+  "first_comment": "Would this make you ride more carefully? 🏍️",
+  "research": {
+    "why": "Draft MoRTH rules (1 Jan): clean record up to 2% off, violators up to 2% extra on third-party insurance; touches every vehicle owner",
+    "sources": [
+      "https://swarajyamag.com/infrastructure/centre-proposes-linking-motor-insurance-premiums-to-traffic-violations-up-to-2-per-cent-discount-for-clean-driving-records",
+      "https://vajiramandravi.com/current-affairs/draft-motor-insurance-rules/",
+      "https://www.millenniumpost.in/big-stories/drive-clean-pay-less-centre-plans-insurance-premium-rejig-689260"
+    ]
+  }
+}
