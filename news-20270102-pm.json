@@ -1,0 +1,21 @@
+{
+  "id": "news-20270102-pm",
+  "day": 0,
+  "slot": "extra",
+  "title": "Your challans could change your insurance price",
+  "status": "ready",
+  "problems": [],
+  "words": 176,
+  "scenes": 8,
+  "music": "music/ai06-ambient-1.mp3",
+  "render_seconds": 462,
+  "duration": 78.9,
+  "size_mb": 48.0,
+  "caption": "Motor insurance and traffic challans: draft rules could make safe drivers pay less\nOn 1 January the road transport ministry proposed linking third-party insurance to your traffic record. No offences for a year: 1% off the base premium; two clean years: 2% off. One to five offences: 1% extra; more than five: 2% extra. New bikes would need 6-year cover and new cars 4-year cover. It's a draft, open for public comments for 30 days.\n\nTell me: is this fair for bike and car owners? \ud83d\udc47",
+  "hashtags": [
+    "#indianews",
+    "#challan",
+    "#motorinsurance",
+    "#trafficrules"
+  ]
+}
